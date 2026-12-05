@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Cognoscent Echo: SMIP Node</title>
+    <script src="https://cdn.tailwindcss.com" data-tailwind-cdn
+              onload="window.__smipTailwindReady = true"
+              onerror="window.__smipTailwindReady = false"></script>
+    <script>
+        window.tailwind = window.tailwind || {};
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            black: '#050505',
+                            dark: '#0a0a0a',
+                            gray: '#171717',
+                            neon: '#00ff41',
+                            red: '#ff003c',
+                            blue: '#00f0ff',
+                            dim: 'rgba(0, 255, 65, 0.05)'
+                        }
+                    },
+                    fontFamily: {
+                        mono: ['"Courier New"', 'Courier', 'monospace'],
+                        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="h-screen w-screen flex flex-col items-center justify-center p-3 md:p-6 lg:p-8 selection:bg-cyber-neon selection:text-black">
+
+    <!-- Main Container -->
+    <div id="video-container" class="relative w-full max-w-6xl max-h-[80vh] aspect-video bg-cyber-dark border border-gray-800 shadow-[0_0_60px_rgba(0,255,65,0.08)] rounded-xl overflow-hidden flex flex-col font-sans shrink-0 gpu-layer">
+        <div class="scanlines"></div>
+
+        <!-- Browser Chrome -->
+        <header class="h-10 md:h-12 bg-cyber-black border-b border-gray-800 flex items-center px-4 md:px-6 justify-between shrink-0 z-40">
+            <div class="flex space-x-2">
+                <div class="w-2.5 h-2.5 md:w-3 md:h-3 rounded-full bg-cyber-red/60" aria-hidden="true"></div>
+                <div class="w-2.5 h-2.5 md:w-3 md:h-3 rounded-full bg-yellow-500/60" aria-hidden="true"></div>
+                <div class="w-2.5 h-2.5 md:w-3 md:h-3 rounded-full bg-cyber-neon/60" aria-hidden="true"></div>
+            </div>
+
+            <div class="flex-1 flex justify-center px-4">
+                <div id="address-bar" class="bg-cyber-gray border border-gray-700/50 rounded px-3 py-1 text-[10px] md:text-xs text-gray-400 font-mono tracking-widest transition-all duration-300 shadow-[inset_0_0_10px_rgba(0,0,0,0.5)] truncate max-w-md">
+                    <i class="fas fa-lock text-cyber-neon/70 mr-1.5"></i>
+                    <span id="address-text">SMIP_CORE // localhost:3000</span>
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-3 md:space-x-4 text-[10px] md:text-xs font-mono text-gray-500">
+                <span id="sys-time" aria-live="off">00:00:00</span>
+                <div id="wifi-icon" class="text-cyber-neon transition-colors duration-300 flex items-center gap-1">
+                    <i class="fas fa-network-wired" aria-hidden="true"></i>
+                    <span id="net-status" class="hidden md:inline text-[10px]">ONLINE</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Scene Area -->
+        <main class="relative flex-1 overflow-hidden bg-cyber-dark" role="region" aria-label="Presentation stage">
+
+            <!-- Scene 1 & 3: SMIP UI -->
+            <div id="scene-app" class="absolute inset-0 flex fade-scene active gpu-layer mobile-stack">
+                <!-- Sidebar -->
+                <aside class="w-full md:w-72 bg-cyber-black border-r border-gray-800 p-4 md:p-6 flex flex-col z-10 shrink-0">
+                    <h2 class="text-xl md:text-2xl font-black text-white tracking-tighter mb-6 glitch-text uppercase" data-text="SMIP_NODE">SMIP_NODE</h2>
+
+                    <div class="text-[10px] font-mono text-gray-500 mb-2 uppercase tracking-widest">Audit Trail / Logs</div>
+                    <nav>
+                        <ul class="space-y-1 font-mono text-xs" role="list">
+                            <li class="bg-cyber-gray border-l-2 border-cyber-neon text-cyber-neon px-3 py-2 shadow-[0_0_10px_rgba(0,255,65,0.05)]">
+                                <span aria-hidden="true">&gt;</span> AUDIT_01: OmniCorp Probe
+                            </li>
+                            <li class="px-3 py-2 text-gray-500 hover:text-gray-300 cursor-pointer transition-colors">
+                                <span aria-hidden="true">&gt;</span> AUDIT_02: Ghost Update
+                            </li>
+                            <li class="px-3 py-2 text-gray-500 hover:text-gray-300 cursor-pointer transition-colors">
+                                <span aria-hidden="true">&gt;</span> AUDIT_03: Kyoto Gradients
+                            </li>
+                        </ul>
+                    </nav>
+
+                    <div class="mt-auto border border-gray-800 p-3 bg-[#0a0a0a] rounded text-[10px] font-mono space-y-2">
+                        <div class="flex justify-between text-gray-500 mb-1">
+                            <span>BFT CONSENSUS:</span><span class="text-cyber-neon">55.5%</span>
+                        </div>
+                        <div class="flex justify-between text-gray-500">
+                            <span>PQC SESSION:</span><span class="text-white">X25519+ML-KEM</span>
+                        </div>
+                        <div class="flex justify-between text-gray-500 pt-2 border-t border-gray-800">
+                            <span>STATUS:</span><span class="text-cyber-neon animate-pulse">SOVEREIGN</span>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Main Content -->
+                <div class="flex-1 flex flex-col relative min-w-0">
+                    <!-- Top Bar -->
+                    <div class="h-8 md:h-10 border-b border-gray-800 flex items-center px-4 md:px-6 text-[10px] md:text-xs font-mono text-gray-500 justify-between bg-cyber-black/80 backdrop-blur">
+                        <span>// ZERO-PROOF VERIFICATION ACTIVE</span>
+                        <span class="text-cyber-blue">WASM_ENGINE: RUNNING</span>
+                    </div>
+
+                    <!-- Story Content -->
+                    <div class="flex-1 overflow-y-auto p-4 md:p-8 space-y-4 md:space-y-6 font-mono text-xs md:text-sm" id="story-container">
+                        <div class="text-gray-400">
+                            <span class="text-cyber-red font-bold">03:47:12 [SYS]</span> Baseline memory allocation complete. eBPF steering active.
+                        </div>
+                        <p class="text-gray-300 leading-relaxed border-l border-gray-700 pl-3 md:pl-4">
+                            The basement air tasted of ozone and old concrete. Elias watched the terminal screen glow in the dark. The memory footprint had grown by exactly 128 kilobytes. It wasn't an accident. It was a signature. A message written in memory allocation that said: I was here. OmniCorp was inside the code.
+                        </p>
+
+                        <div id="generated-container" class="hidden gpu-layer">
+                            <div class="text-cyber-neon mb-2 font-mono text-xs md:text-sm">
+                                <span class="animate-pulse" aria-hidden="true">&gt;</span> INFERENCING LOCAL NEURAL NET...
+                            </div>
+                            <div id="generated-text-wrapper" class="border-l-2 border-cyber-blue bg-cyber-blue/5 p-3">
+                                <p id="generated-text" class="text-cyber-blue leading-relaxed typewriter-cursor"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Input Area -->
+                    <div class="p-3 md:p-6 bg-cyber-black/90 border-t border-gray-800 backdrop-blur">
+                        <div class="flex items-center border border-gray-700 bg-cyber-dark px-3 md:px-4 py-2.5 md:py-3 focus-within:border-cyber-blue transition-colors shadow-inner">
+                            <span class="text-cyber-neon mr-2 md:mr-3" aria-hidden="true">&gt;</span>
+                            <span id="prompt-input" class="text-gray-500 font-mono text-xs md:text-sm w-full outline-none bg-transparent truncate">Awaiting node operator input...</span>
+                            <i class="fas fa-terminal text-gray-600 ml-2" aria-hidden="true"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scene 2: DevTools -->
+            <div id="scene-devtools" class="absolute bottom-0 left-0 right-0 h-[45%] md:h-1/2 bg-[#1e1e1e] border-t border-cyber-blue shadow-[0_-10px_30px_rgba(0,240,255,0.1)] flex flex-col slide-panel z-20 font-mono gpu-layer" aria-hidden="true">
+                <div class="h-8 md:h-10 bg-[#252526] border-b border-[#333] flex items-center px-3 md:px-4 text-xs text-gray-400 justify-between">
+                    <div class="flex space-x-4 md:space-x-6">
+                        <span class="cursor-pointer hover:text-white">Console</span>
+                        <span class="text-cyber-blue border-b border-cyber-blue pb-1">Network</span>
+                        <span class="cursor-pointer hover:text-white">Performance</span>
+                    </div>
+                    <button class="text-gray-500 hover:text-white cursor-pointer p-1" onclick="SMIP.hideDevTools()" aria-label="Close developer tools">
+                        <i class="fas fa-times" aria-hidden="true"></i>
+                    </button>
+                </div>
+
+                <div class="p-2 border-b border-[#333] flex items-center bg-[#1e1e1e]">
+                    <div class="flex items-center bg-[#2d2d2d] rounded px-2 py-1 border border-[#3c3c3c]">
+                        <i class="fas fa-filter text-gray-500 text-[10px] mr-2" aria-hidden="true"></i>
+                        <span class="text-[#d4d4d4] text-xs">wasm</span>
+                    </div>
+                </div>
+
+                <div class="flex-1 overflow-auto bg-[#1e1e1e] text-xs">
+                    <table class="w-full text-left border-collapse">
+                        <thead class="text-[#cccccc] bg-[#2d2d2d] sticky top-0">
+                            <tr>
+                                <th class="py-1 px-2 md:px-3 font-normal border-r border-[#3c3c3c]">Name</th>
+                                <th class="py-1 px-2 md:px-3 font-normal border-r border-[#3c3c3c]">Status</th>
+                                <th class="py-1 px-2 md:px-3 font-normal border-r border-[#3c3c3c]">Type</th>
+                                <th class="py-1 px-2 md:px-3 font-normal border-r border-[#3c3c3c]">Time</th>
+                                <th class="py-1 px-2 md:px-3 font-normal">Size</th>
+                            </tr>
+                        </thead>
+                        <tbody id="network-tbody">
+                            <tr id="wasm-network-row" class="hover:bg-[#2a2d2e] border-b border-[#333] hidden gpu-layer">
+                                <td class="py-1 px-2 md:px-3 text-[#4ec9b0] flex items-center">
+                                    <i class="fas fa-file-code text-gray-500 mr-2 text-[10px]" aria-hidden="true"></i>smip_core_narrative.wasm
+                                </td>
+                                <td class="py-1 px-2 md:px-3 text-[#89d185]">200</td>
+                                <td class="py-1 px-2 md:px-3 text-[#cccccc]">wasm</td>
+                                <td class="py-1 px-2 md:px-3 text-[#cccccc]">14ms</td>
+                                <td class="py-1 px-2 md:px-3 text-[#cccccc]">4.2 MB</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Scene 4: GitHub -->
+            <div id="scene-github" class="absolute inset-0 bg-[#0d1117] fade-scene flex flex-col hidden z-30 font-sans gpu-layer" aria-hidden="true">
+                <div class="h-14 md:h-16 bg-[#161b22] flex items-center px-4 md:px-6 text-white space-x-3 md:space-x-4 border-b border-gray-700 shadow-md">
+                    <i class="fab fa-github text-2xl md:text-3xl" aria-hidden="true"></i>
+                    <div class="flex flex-col min-w-0">
+                        <span class="text-xs md:text-sm font-semibold text-cyber-blue truncate">rwilliamspbg-ops / <span class="font-bold text-white">SMP_Novels</span></span>
+                        <span class="text-[10px] text-gray-400 border border-gray-600 rounded px-1 w-max mt-0.5">Public</span>
+                    </div>
+                </div>
+
+                <div class="p-4 md:p-8 max-w-5xl mx-auto w-full overflow-y-auto">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-2">
+                        <div class="flex space-x-2">
+                            <div class="bg-[#21262d] border border-[#30363d] rounded-md px-3 py-1 text-xs md:text-sm text-[#c9d1d9] font-medium hover:bg-[#30363d] cursor-pointer">
+                                <i class="fas fa-code-branch mr-2" aria-hidden="true"></i>main
+                            </div>
+                        </div>
+                        <div class="bg-green-600 text-white rounded-md px-3 md:px-4 py-1 md:py-1.5 text-xs md:text-sm font-semibold hover:bg-green-700 cursor-pointer">
+                            <i class="fas fa-code mr-2" aria-hidden="true"></i>Code
+                        </div>
+                    </div>
+
+                    <div class="border border-[#30363d] rounded-md overflow-hidden bg-[#0d1117]">
+                        <div class="bg-[#161b22] p-2 md:p-3 text-xs md:text-sm text-[#8b949e] border-b border-[#30363d] flex flex-col md:flex-row justify-between items-start md:items-center gap-1">
+                            <div class="flex items-center min-w-0">
+                                <div class="w-5 h-5 md:w-6 md:h-6 rounded-full bg-gray-600 mr-2 md:mr-3 flex items-center justify-center text-white text-[10px] md:text-xs shrink-0">
+                                    <i class="fas fa-user" aria-hidden="true"></i>
+                                </div>
+                                <span class="font-semibold text-[#c9d1d9] mr-2">rwilliamspbg-ops</span>
+                                <span class="truncate">Deployed Zero-Copy Memory allocation</span>
+                            </div>
+                            <span class="text-[10px] md:text-xs shrink-0">1 hour ago</span>
+                        </div>
+
+                        <div>
+                            <div class="flex flex-col md:flex-row justify-between p-2 md:p-3 border-b border-[#30363d] text-xs md:text-sm hover:bg-[#161b22] cursor-pointer gap-1">
+                                <div class="flex items-center text-[#c9d1d9] min-w-0">
+                                    <i class="fas fa-folder text-[#58a6ff] w-5 shrink-0" aria-hidden="true"></i>
+                                    <span class="truncate">src/frontend</span>
+                                </div>
+                                <div class="text-[#8b949e] truncate">Update UI bindings for PBG Charter</div>
+                                <div class="text-[#8b949e] shrink-0">2 hours ago</div>
+                            </div>
+                            <div class="flex flex-col md:flex-row justify-between p-2 md:p-3 border-b border-[#30363d] text-xs md:text-sm hover:bg-[#161b22] cursor-pointer bg-[#161b22]/50 gap-1">
+                                <div class="flex items-center text-[#c9d1d9] min-w-0">
+                                    <i class="fas fa-folder text-[#58a6ff] w-5 shrink-0" aria-hidden="true"></i>
+                                    <span class="truncate">src/wasm_core</span>
+                                </div>
+                                <div class="text-[#8b949e] truncate">Optimize memory allocation for model inference (Rowhammer fix)</div>
+                                <div class="text-[#8b949e] shrink-0">1 hour ago</div>
+                            </div>
+                            <div class="flex flex-col md:flex-row justify-between p-2 md:p-3 text-xs md:text-sm hover:bg-[#161b22] cursor-pointer gap-1">
+                                <div class="flex items-center text-[#c9d1d9] min-w-0">
+                                    <i class="fas fa-file-alt text-[#8b949e] w-5 shrink-0" aria-hidden="true"></i>
+                                    <span class="truncate">README.md</span>
+                                </div>
+                                <div class="text-[#8b949e] truncate">Initial commit: The hum begins</div>
+                                <div class="text-[#8b949e] shrink-0">5 hours ago</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Speaker Bubble with Visualizer -->
+        <div id="speaker-bubble" class="absolute bottom-4 md:bottom-6 left-4 md:left-6 w-16 h-16 md:w-24 md:h-24 rounded-full border-2 border-gray-600 bg-cyber-black overflow-hidden shadow-[0_0_20px_rgba(0,0,0,0.8)] z-50 transition-all duration-500 hidden items-center justify-center gpu-layer" aria-label="Audio visualizer">
+            <canvas id="viz-canvas" width="96" height="96" aria-hidden="true"></canvas>
+            <div id="speaker-icon" class="absolute inset-0 flex items-center justify-center">
+                <i class="fas fa-code text-2xl md:text-4xl text-gray-400 drop-shadow-md" aria-hidden="true"></i>
+            </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div id="progress-container" class="absolute top-12 md:top-14 left-0 right-0 h-0.5 bg-gray-800 z-40 hidden">
+            <div id="progress-bar" class="h-full bg-cyber-neon scene-progress shadow-[0_0_10px_rgba(0,255,65,0.5)]" style="width: 0%"></div>
+        </div>
+
+        <!-- Play Overlay -->
+        <div id="play-overlay" class="smip-overlay" data-state="loading" aria-busy="true">
+            <div class="smip-splash">
+                <h1 id="splash-title" class="glitch-text smip-title" data-text="THE COGNOSCENT ECHO">THE COGNOSCENT ECHO</h1>
+
+                <div class="smip-actions">
+                    <button id="start-btn" type="button" class="smip-start" disabled aria-describedby="app-status">
+                        <i class="fas fa-play" aria-hidden="true"></i>
+                        <span>Initialize Protocol</span>
+                    </button>
+
+                    <div id="key-hints" class="smip-hints">
+                        <span><kbd>Space</kbd> to start</span>
+                        <span><kbd>&rarr;</kbd> to skip</span>
+                    </div>
+                </div>
+
+                <p class="smip-audio-note">Audio output required to hear the hum</p>
+
+                <div id="app-status" class="smip-status" data-state="loading" role="status" aria-live="polite" aria-atomic="true">
+                    <span id="app-spinner" class="smip-spinner" aria-hidden="true"></span>
+                    <span id="app-status-text">Initializing console…</span>
+                </div>
+
+                <div id="app-error" class="smip-error" role="alert" hidden>
+                    <p id="app-error-text">The console could not load its stylesheet. Check your connection and retry.</p>
+                    <button id="retry-btn" type="button" class="smip-retry">Retry</button>
+                </div>
+
+                <p id="voice-status" class="smip-voice">Loading neural voice patterns…</p>
+            </div>
+        </div>
+
+        <!-- Skip/Controls Overlay (shown during playback) -->
+        <div id="controls-overlay" class="absolute top-14 right-4 z-[90] hidden flex gap-2">
+            <button id="skip-btn" class="bg-black/60 border border-gray-700 text-gray-400 hover:text-white px-2 py-1 rounded text-[10px] font-mono uppercase tracking-wider backdrop-blur transition-colors">
+                Skip <i class="fas fa-forward ml-1" aria-hidden="true"></i>
+            </button>
+            <button id="replay-btn" class="bg-black/60 border border-gray-700 text-gray-400 hover:text-white px-2 py-1 rounded text-[10px] font-mono uppercase tracking-wider backdrop-blur transition-colors">
+                Replay <i class="fas fa-redo ml-1" aria-hidden="true"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Captions -->
+    <div id="captions-container" class="mt-4 md:mt-6 w-full max-w-4xl text-center z-50 hidden font-mono min-h-[60px] md:min-h-[80px] px-4 shrink-0 flex items-center justify-center">
+        <p id="captions-text" class="text-cyber-neon/90 text-sm md:text-lg lg:text-xl font-medium tracking-wide transition-opacity duration-300 drop-shadow-[0_0_8px_rgba(0,255,65,0.5)] leading-relaxed">
+            > System initializing...
+        </p>
+    </div>
+
+    <script src="./smip-demo.js"></script>
+
+</body>
+</html>
