@@ -80,7 +80,7 @@ The full chapter text and the PDF relationship are in `NARRATIVE.md`. The vote i
 
 - `@fastify/static` serves `frontend/` with `index.html` as the directory index. `frontend/src/app.js` and `style.css` are static assets.
 - `/novel.pdf` checks that the root PDF exists and streams it as `application/pdf` with `Content-Disposition: inline`. The PDF is a separate artifact; no route parses its text or connects it to the 6-chapter graph.
-- The root `index.html` demo and the GitHub Pages static deployment were removed. The app is served by the API, not by a static host.
+- The GitHub Pages site is the static demo (the root `index.html` demo); it is not production. The app/API is served by the API, not by a static host.
 
 ## Security controls in the current build
 

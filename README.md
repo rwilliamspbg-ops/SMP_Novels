@@ -2,7 +2,7 @@
 
 Interactive narrative prototype: you are a protocol engineer, legal arbiter, and quantum analyst inside the Aegis Core. The current build is a working core loop — register, read a chapter, choose an action, persist progress, continue — and it serves the full manuscript PDF.
 
-**Status:** prototype/demo, not a production SaaS. There is no WASM/Go execution, no AI generation, no React, and no Monaco editor in the shipped path. The interactive graph has 6 chapters; the PDF is a separate 38-chapter manuscript.
+**Status:** prototype/demo, not a production SaaS. The GitHub Pages site is the demo, including the WASM/zero-copy/Rowhammer demo work; the shipped prototype path below is the API/PDF/frontend baseline and still has no WASM/Go execution, AI generation, React, or Monaco editor. The interactive graph has 6 chapters; the PDF is a separate 38-chapter manuscript.
 
 ## What works (verified)
 
@@ -12,7 +12,7 @@ Interactive narrative prototype: you are a protocol engineer, legal arbiter, and
 - Choice → state transition in a transaction: JSONB decisions, event log, optional governance vote; progress survives a full server restart.
 - Governance beat on chapter 2: the choice records a per-user vote for `G-2029-047` and advances the story. The tally endpoint reports per-option counts. It is not a global consensus engine and does not determine an ending.
 - Static frontend (vanilla JS, no build) and `THE_COGNOSCENT_ECHO.pdf` served by the API.
-- `npm test`: 5/5 core-loop tests (restart persistence, user isolation, admin authorization, input validation, manuscript/training/restart).
+- `npm test`: 11 backend tests (5 core-loop + 6 content/expansion: restart persistence, user isolation, admin authorization, input validation, manuscript/training/restart, and expansion validation/narrative schema).
 - Playwright E2E: register → chapter 1 → 2 (vote panel) → 4 (terminal) → reload still shows chapter 4 → 40-chapter manuscript picker → train/generate/restart → PDF and anonymous admin checks; loading/retry/error states and mobile/accessibility checks are covered by `npm run test:e2e:ux`.
 
 ## Quick start (Docker, recommended)
@@ -46,7 +46,7 @@ For tests, create a separate database and point `backend/.env.test` at it:
 createdb interactive_novel_test
 cp .env.example backend/.env.test
 # set DB_NAME=interactive_novel_test and your host/port
-npm test           # from backend; 5 tests
+npm test           # from backend; 11 tests
 ```
 
 `backend/.env.test` is gitignored. The test truncates the story/progress/governance tables at startup.
@@ -60,6 +60,7 @@ backend/
   src/narrativeData.js    the 6-chapter graph (source of truth)
   src/audit_narrative.js  graph audit CLI
   test/core-loop.test.js  integration tests (real Postgres)
+  test/expansion-content.test.js  content/expansion tests (real Postgres)
   test/e2e.cjs            Playwright UI E2E
   scripts/run-e2e.sh      isolated local E2E harness (own Postgres + app port)
 frontend/
@@ -84,7 +85,7 @@ The narrative is code, not a DB table. There is no `chapters` table in the runti
 ## Tests and verification
 
 ```bash
-cd backend && npm test          # 5 integration tests against PostgreSQL
+cd backend && npm test          # 11 integration tests against PostgreSQL
 cd .. && npm run test:e2e       # needs the app running on :3001 and Playwright Chromium
 ```
 
