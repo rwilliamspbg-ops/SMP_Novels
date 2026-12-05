@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1.0.0",
+  "collection": "interactive-expansion",
+  "status": "staged",
+  "source": "Original expansion draft for the six-chapter Aegis Core graph; not derived from the PDF.",
+  "normalization": "Paragraphs separated by blank lines; no hard wraps; no soft-hyphen line breaks.",
+  "chapters": [
+    {
+      "id": 7,
+      "file": "chapter-07-the-null-sink.json"
+    },
+    {
+      "id": 8,
+      "file": "chapter-08-the-mirror-layer.json"
+    }
+  ],
+  "insertions": [
+    {
+      "chapterId": 3,
+      "atIndex": 2,
+      "choice": {
+        "text": "Trace the leak to the null-sink",
+        "nextChapter": 7
+      }
+    },
+    {
+      "chapterId": 6,
+      "atIndex": 1,
+      "choice": {
+        "text": "Ask Elias about the Mirror Layer",
+        "nextChapter": 8
+      }
+    }
+  ]
+}

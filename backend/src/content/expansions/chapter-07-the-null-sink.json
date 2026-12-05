@@ -1,0 +1,23 @@
+{
+  "id": 7,
+  "number": 7,
+  "title": "The Null-Sink",
+  "text": "You patch the descriptor ring by hand, checking every index twice. The throughput drops again three seconds later—not a stutter, a steady leak, as if the packets are counted twice and delivered once. The AF_XDP ring looks clean. The memory fabric does not.\n\nThe Aegis Core is cold at this hour, the racks ticking as they thermal-cycle. Elias is already on the comms. 'It is not the ring,' he says. 'Something is writing past the end of the frame pool into a region the allocator thinks is free. Follow the write before the next collection cycle.'\n\nYou follow it. An eBPF probe catches the descriptor before it reaches the network: a null-sink address, stable across every retry. The sink is not empty. It is a shadow frame pool, mapped into the same physical pages as the live pool, holding frames from an earlier consensus run. One frame carries your credentials. Another carries a timestamp from before the blackout. A third carries a quorum signature that does not verify.\n\n'The sink is a staging area,' Elias says. 'Whoever built it wanted the evidence to look like a leak. If you seal it now, the bleed stops and the evidence goes with it. If you follow the frames, you find out what they were staging.'\n\nThe probe trace is short and ugly: a stale descriptor, a reference count that never decremented, a write pattern that looks less like an attack than a scheduled job. Somebody left a door open and then walked away. The question is whether they came back.\n\nYou think about the frame with your credentials. It is not a copy of your key; it is a key that still works, signed by an identity the live system has not issued since the blackout. The shadow pool is not a bug. It is a room someone built and then tried to pretend was not there.\n\nThe next collection cycle is already counting down. If you seal the sink, you lose the proof but keep the Echo stable. If you follow the frames, you keep the proof and risk pulling the Mirror Layer into the living pool. The hum under the floor does not prefer one outcome. It only waits for you to choose.\n\nThe sink hums under your hands, patient as a held breath. Follow the staged frames into the Mirror Layer, where the first consensus run is still keeping time, or seal the shadow pages, invalidate the stale descriptor, and finish the patch while the Echo is still yours to save.",
+  "choices": [
+    {
+      "text": "Follow the staged frames",
+      "nextChapter": 8
+    },
+    {
+      "text": "Seal the sink and finish the patch",
+      "nextChapter": 6
+    }
+  ],
+  "interactiveElement": {
+    "type": "code_snippet",
+    "id": "chapter7_null_sink",
+    "language": "go",
+    "description": "Sealing the null-sink before the next collection cycle",
+    "initialCode": "func sealNullSink(sink *FramePool, probe *ebpf.Probe) error {\n\tif err := probe.LockDescriptor(sink.Descriptor); err != nil {\n\t\treturn err\n\t}\n\tif err := probe.FlushShadow(sink.ShadowPages); err != nil {\n\t\treturn err\n\t}\n\treturn probe.Invalidate(sink.Descriptor)\n}"
+  }
+}
