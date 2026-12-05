@@ -24,9 +24,12 @@ const {
   getUserByUsername,
   DUMMY_HASH,
   getClient,
+  withTransaction,
   closePool
 } = require('./database');
 const { chapters: narrativeChapters, getChapter, getAllChapters } = require('./narrativeData');
+const { getChapter: getManuscriptChapter, getManuscript } = require('./manuscript');
+const training = require('./training');
 
 const SESSION_COOKIE = 'ce_session';
 const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000;
@@ -201,6 +204,45 @@ function createApp() {
     }
     const tally = await recordVote(proposalId, optionId, request.user.id);
     return { success: true, tally };
+  });
+
+  app.get('/api/manuscript', async () => getManuscript());
+
+  app.get('/api/manuscript/:id', async (request) => {
+    const chapter = getManuscriptChapter(request.params.id);
+    if (!chapter) throw new HttpError(404, 'Chapter not found');
+    return chapter;
+  });
+
+  app.get('/api/training/status', async () => training.status());
+
+  app.post('/api/training/train', async (request) => {
+    const order = Number(request.body?.order ?? 3);
+    if (!Number.isInteger(order) || order < 1 || order > 5) {
+      throw new HttpError(400, 'order must be an integer between 1 and 5');
+    }
+    return training.train(order);
+  });
+
+  app.post('/api/training/generate', async (request) => {
+    const body = request.body || {};
+    const words = Number(body.words ?? 120);
+    if (!Number.isInteger(words) || words < 1 || words > 2000) {
+      throw new HttpError(400, 'words must be an integer between 1 and 2000');
+    }
+    if (!training.isTrained()) throw new HttpError(409, 'Train the model first');
+    return training.generate(String(body.seed ?? 'The hum'), words);
+  });
+
+  app.post('/api/training/reset', async () => training.reset());
+
+  app.post('/api/restart', { preHandler: requireUser }, async (request) => {
+    await withTransaction(async (client) => {
+      await client.query('DELETE FROM governance_votes WHERE user_id = $1', [request.user.id]);
+      await client.query('DELETE FROM readers_progress WHERE user_id = $1', [request.user.id]);
+    });
+    training.reset();
+    return { success: true, training: { trained: false } };
   });
 
   app.get('/admin/chapters', { preHandler: [requireUser, requireAdmin] }, async () => ({

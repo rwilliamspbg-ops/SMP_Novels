@@ -10,8 +10,14 @@
   <main id="app">
     <header class="topbar">
       <div class="brand">COGNOSCENT <span>ECHO</span></div>
+      <nav id="view-nav" class="view-nav" aria-label="Reader views" hidden>
+        <button id="view-story" class="active" type="button">Story</button>
+        <button id="view-manuscript" type="button">Manuscript</button>
+        <button id="view-training" type="button">Training</button>
+      </nav>
       <div id="session" class="session" hidden>
         <span id="user-label" class="muted"></span>
+        <button id="restart" type="button" class="link-button">Restart</button>
         <a class="link" href="/novel.pdf" target="_blank" rel="noopener">Manuscript PDF</a>
         <button id="logout" type="button" class="link-button">Log out</button>
       </div>
@@ -45,6 +51,44 @@
       <div id="choices-container" class="choices-container"></div>
       <p id="story-error" class="error" role="alert" hidden></p>
       <p id="status" class="status" role="status"></p>
+    </section>
+
+    <section id="manuscript-panel" class="panel manuscript" hidden>
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">The full novel</p>
+          <h2>Manuscript</h2>
+        </div>
+        <div class="manuscript-controls">
+          <label for="manuscript-select">Chapter</label>
+          <select id="manuscript-select"></select>
+          <button id="manuscript-load" type="button">Load</button>
+        </div>
+      </div>
+      <p id="manuscript-error" class="error" role="alert" hidden></p>
+      <article id="manuscript-text" class="manuscript-text"></article>
+      <p id="manuscript-meta" class="meta"></p>
+    </section>
+
+    <section id="training-panel" class="panel training" hidden>
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">Local language model</p>
+          <h2>Training</h2>
+        </div>
+      </div>
+      <p id="training-status" class="status">No model loaded.</p>
+      <div class="training-grid">
+        <label>Order <input id="training-order" type="number" min="1" max="5" value="3"></label>
+        <label>Seed <input id="training-seed" type="text" value="The hum"></label>
+        <label>Words <input id="training-words" type="number" min="1" max="2000" value="80"></label>
+      </div>
+      <div class="training-actions">
+        <button id="training-train" type="button">Train on manuscript</button>
+        <button id="training-generate" type="button" disabled>Generate passage</button>
+        <button id="training-reset" type="button">Reset</button>
+      </div>
+      <pre id="training-output" class="code-block training-output"></pre>
     </section>
 
     <p id="fatal" class="error" role="alert" hidden></p>

@@ -2,7 +2,11 @@ const state = {
   user: null,
   progress: null,
   chapter: null,
-  mode: 'login'
+  mode: 'login',
+  manuscript: null,
+  manuscriptLoaded: false,
+  training: { trained: false, order: 3 },
+  trainingLoaded: false
 };
 
 const el = (id) => document.getElementById(id);
@@ -10,6 +14,9 @@ const el = (id) => document.getElementById(id);
 function showAuth(message) {
   el('auth-panel').hidden = false;
   el('story-panel').hidden = true;
+  el('manuscript-panel').hidden = true;
+  el('training-panel').hidden = true;
+  el('view-nav').hidden = true;
   el('session').hidden = true;
   el('story-error').hidden = true;
   if (message) showError(message);
@@ -21,8 +28,10 @@ function showAuth(message) {
 function showApp() {
   el('auth-panel').hidden = true;
   el('story-panel').hidden = false;
+  el('view-nav').hidden = false;
   el('session').hidden = false;
   el('user-label').textContent = state.user ? state.user.username : '';
+  showView('story');
 }
 
 function showError(message) {
@@ -41,14 +50,164 @@ function hideError() {
   el('auth-error').hidden = true;
 }
 
+
+function showView(name) {
+  const isStory = name === 'story';
+  el('story-panel').hidden = !isStory;
+  el('manuscript-panel').hidden = name !== 'manuscript';
+  el('training-panel').hidden = name !== 'training';
+  el('view-story').classList.toggle('active', isStory);
+  el('view-manuscript').classList.toggle('active', name === 'manuscript');
+  el('view-training').classList.toggle('active', name === 'training');
+  if (name === 'manuscript' && !state.manuscriptLoaded) loadManuscript();
+  if (name === 'training' && !state.trainingLoaded) loadTrainingStatus();
+}
+
+function showManuscriptError(message) {
+  const node = el('manuscript-error');
+  node.textContent = message;
+  node.hidden = false;
+}
+
+function setTrainingStatus(message) {
+  el('training-status').textContent = message || '';
+}
+
+function updateTrainingUi() {
+  const training = state.training || {};
+  const trained = Boolean(training.trained);
+  el('training-generate').disabled = !trained;
+  if (!trained) {
+    el('training-status').textContent = 'No model loaded. Train on the manuscript to generate a passage.';
+    el('training-output').textContent = '';
+    return;
+  }
+  const tokens = Number(training.tokens || 0).toLocaleString();
+  const vocabulary = Number(training.vocabulary || 0).toLocaleString();
+  el('training-status').textContent = `Model trained: ${tokens} tokens, ${vocabulary} vocabulary, order ${training.order || '-'}. Generate a passage.`;
+}
+
+async function loadManuscript() {
+  try {
+    const data = await api('/api/manuscript');
+    state.manuscript = data;
+    state.manuscriptLoaded = true;
+    const select = el('manuscript-select');
+    select.replaceChildren();
+    for (const chapter of data.chapters) {
+      const option = document.createElement('option');
+      option.value = String(chapter.id);
+      option.textContent = typeof chapter.number === 'number'
+        ? `${chapter.number}. ${chapter.title}`
+        : chapter.title;
+      select.append(option);
+    }
+    select.value = '1';
+    await loadManuscriptChapter('1');
+  } catch (error) {
+    showManuscriptError(error.message);
+  }
+}
+
+async function loadManuscriptChapter(id) {
+  try {
+    const chapter = state.manuscript?.chapters.find((candidate) => String(candidate.id) === String(id));
+    if (!chapter) throw new Error('Chapter not found');
+    el('manuscript-text').textContent = chapter.text;
+    el('manuscript-meta').textContent = `${chapter.title} · page ${chapter.page} · ${chapter.words.toLocaleString()} words`;
+    el('manuscript-error').hidden = true;
+  } catch (error) {
+    showManuscriptError(error.message);
+  }
+}
+
+async function loadTrainingStatus() {
+  try {
+    state.training = await api('/api/training/status');
+    state.trainingLoaded = true;
+    updateTrainingUi();
+  } catch {
+    // The panel still works; the user can train from the default state.
+  }
+}
+
+async function trainModel() {
+  const order = Number(el('training-order').value);
+  el('training-train').disabled = true;
+  setTrainingStatus('Training on the manuscript...');
+  try {
+    const data = await api('/api/training/train', {
+      method: 'POST',
+      body: JSON.stringify({ order })
+    });
+    state.training = data;
+    state.trainingLoaded = true;
+    updateTrainingUi();
+    el('training-output').textContent = `Model trained on ${data.chapters} sections (${data.elapsedMs} ms). Click Generate.`;
+  } catch (error) {
+    setTrainingStatus(error.message);
+  } finally {
+    el('training-train').disabled = false;
+  }
+}
+
+async function generateModel() {
+  const seed = el('training-seed').value.trim() || 'The hum';
+  const words = Number(el('training-words').value);
+  el('training-generate').disabled = true;
+  setTrainingStatus('Generating...');
+  try {
+    const data = await api('/api/training/generate', {
+      method: 'POST',
+      body: JSON.stringify({ seed, words })
+    });
+    el('training-output').textContent = data.text;
+    setTrainingStatus(`Generated ${data.words} words (order ${data.order}).`);
+  } catch (error) {
+    setTrainingStatus(error.message);
+  } finally {
+    el('training-generate').disabled = !(state.training?.trained);
+  }
+}
+
+async function resetTraining() {
+  try {
+    await api('/api/training/reset', { method: 'POST', body: '{}' });
+    state.training = { trained: false, order: 3 };
+    state.trainingLoaded = true;
+    updateTrainingUi();
+  } catch (error) {
+    setTrainingStatus(error.message);
+  }
+}
+
+async function restartStory() {
+  if (!window.confirm('Restart from chapter 1? This clears your current progress and training.')) return;
+  setStatus('Restarting...');
+  try {
+    await api('/api/restart', { method: 'POST', body: '{}' });
+    state.training = { trained: false, order: 3 };
+    state.trainingLoaded = true;
+    updateTrainingUi();
+    await loadProgress();
+    setStatus('Story restarted from chapter 1.');
+  } catch (error) {
+    if (error.status === 401) showAuth('Your session expired. Please sign in again.');
+    else showStoryError(error.message);
+    setStatus('');
+  }
+}
+
 function setStatus(message) {
   el('status').textContent = message || '';
 }
 
 async function api(path, options = {}) {
+  const headers = { ...(options.headers || {}) };
+  if (options.body !== undefined) headers['Content-Type'] = 'application/json';
   const response = await fetch(path, {
     credentials: 'same-origin',
-    headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+    headers,
     ...options
   });
 
@@ -260,5 +419,15 @@ el('logout').addEventListener('click', async () => {
   state.chapter = null;
   showAuth();
 });
+
+
+el('view-story').addEventListener('click', () => showView('story'));
+el('view-manuscript').addEventListener('click', () => showView('manuscript'));
+el('view-training').addEventListener('click', () => showView('training'));
+el('manuscript-load').addEventListener('click', () => loadManuscriptChapter(el('manuscript-select').value));
+el('training-train').addEventListener('click', trainModel);
+el('training-generate').addEventListener('click', generateModel);
+el('training-reset').addEventListener('click', resetTraining);
+el('restart').addEventListener('click', restartStory);
 
 boot();
