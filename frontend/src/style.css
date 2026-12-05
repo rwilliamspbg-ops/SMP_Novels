@@ -302,6 +302,8 @@ button:disabled {
 .session { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .session .link-button, .session .link { margin-left: 0; }
 .panel-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
+#auth-panel h2 { margin-top: 0; color: var(--accent); font-size: 1.6rem; letter-spacing: 0.04em; }
+
 .panel-head h2 { margin: 0; }
 .manuscript-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .manuscript { max-width: 980px; }
@@ -313,3 +315,202 @@ button:disabled {
 .training-actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
 .training-output { white-space: pre-wrap; min-height: 120px; max-height: 420px; overflow: auto; }
 .code-block { background: #171717; border: 1px solid #333; padding: 12px; border-radius: 6px; overflow: auto; }
+
+/* ---------- UX, accessibility and mobile states ---------- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.panel input:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 1px;
+}
+
+button:focus-visible,
+.link-button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+section[tabindex="-1"]:focus {
+  outline: none;
+}
+
+.retry-button {
+  padding: 0.55rem 1rem;
+  color: var(--text);
+  background: #1f1f26;
+  border: 1px solid #4a4a55;
+  border-radius: 6px;
+  font-weight: 600;
+  min-height: 44px;
+}
+
+.retry-button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: #23232a;
+}
+
+.topbar {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    "brand session"
+    "nav nav";
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.brand {
+  grid-area: brand;
+}
+
+.view-nav {
+  grid-area: nav;
+  justify-content: flex-start;
+}
+
+.session {
+  grid-area: session;
+  justify-content: flex-end;
+}
+
+.boot-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  max-width: 420px;
+  margin: 15vh auto 0;
+  text-align: center;
+}
+
+.boot-status {
+  margin: 0;
+  color: var(--muted);
+}
+
+.boot-spinner {
+  width: 42px;
+  height: 42px;
+  border: 3px solid var(--line);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+.boot-panel.has-error .boot-spinner {
+  display: none;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.error {
+  overflow-wrap: anywhere;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+button,
+.link-button,
+input,
+select {
+  min-height: 44px;
+}
+
+input,
+select {
+  font-size: 1rem;
+}
+
+.panel[aria-busy="true"] {
+  cursor: progress;
+}
+
+@media (max-width: 640px) {
+  .topbar {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "brand"
+      "session"
+      "nav";
+    gap: 0.75rem;
+  }
+
+  .session {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .view-nav {
+    width: 100%;
+  }
+
+  .view-nav button {
+    flex: 1 1 auto;
+  }
+
+  .story-text {
+    font-size: 1.05rem;
+  }
+
+  .manuscript-text {
+    font-size: 1rem;
+  }
+
+  .manuscript-controls {
+    align-items: stretch;
+  }
+
+  .manuscript-controls select,
+  .manuscript-controls button {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .code-panel,
+  .vote-panel {
+    padding: 0.85rem;
+  }
+
+  .code-block {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .boot-panel {
+    margin-top: 10vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}

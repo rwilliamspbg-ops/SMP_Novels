@@ -6,12 +6,75 @@ const state = {
   manuscript: null,
   manuscriptLoaded: false,
   training: { trained: false, order: 3 },
-  trainingLoaded: false
+  trainingLoaded: false,
+  trainingBusy: false,
+  busy: false
 };
 
 const el = (id) => document.getElementById(id);
 
+const AUTH_LABELS = {
+  login: 'Sign in',
+  register: 'Create account'
+};
+
+const AUTH_LOADING_LABELS = {
+  login: 'Signing in…',
+  register: 'Creating account…'
+};
+
+function showBoot(message, onRetry) {
+  const panel = el('boot-panel');
+  panel.hidden = false;
+  panel.classList.toggle('has-error', Boolean(message));
+  if (message) {
+    el('boot-status').textContent = 'Something went wrong.';
+    el('boot-error').textContent = message;
+    el('boot-error').hidden = false;
+  } else {
+    el('boot-status').textContent = 'Loading your session…';
+    el('boot-error').textContent = '';
+    el('boot-error').hidden = true;
+  }
+  el('boot-retry').hidden = !onRetry;
+  el('boot-retry').onclick = onRetry || null;
+  el('auth-panel').hidden = true;
+  el('story-panel').hidden = true;
+  el('manuscript-panel').hidden = true;
+  el('training-panel').hidden = true;
+  el('view-nav').hidden = true;
+  el('session').hidden = true;
+}
+
+function hideBoot() {
+  const panel = el('boot-panel');
+  panel.hidden = true;
+  panel.classList.remove('has-error');
+  el('boot-retry').onclick = null;
+}
+
+function setAuthError(message) {
+  const node = el('auth-error');
+  node.textContent = message || '';
+  node.hidden = !message;
+  if (message) {
+    el('username').setAttribute('aria-invalid', 'true');
+    el('password').setAttribute('aria-invalid', 'true');
+  } else {
+    el('username').removeAttribute('aria-invalid');
+    el('password').removeAttribute('aria-invalid');
+  }
+}
+
+function resetAuthUi() {
+  const button = el('auth-submit');
+  button.disabled = false;
+  button.removeAttribute('aria-busy');
+  button.textContent = AUTH_LABELS[state.mode] || 'Sign in';
+}
+
 function showAuth(message) {
+  hideBoot();
   el('auth-panel').hidden = false;
   el('story-panel').hidden = true;
   el('manuscript-panel').hidden = true;
@@ -19,8 +82,8 @@ function showAuth(message) {
   el('view-nav').hidden = true;
   el('session').hidden = true;
   el('story-error').hidden = true;
-  if (message) showError(message);
-  else hideError();
+  resetAuthUi();
+  setAuthError(message || '');
   el('password').value = '';
   el('username').focus();
 }
@@ -31,13 +94,32 @@ function showApp() {
   el('view-nav').hidden = false;
   el('session').hidden = false;
   el('user-label').textContent = state.user ? state.user.username : '';
-  showView('story');
+  showView('story', { focus: false });
+  hideBoot();
 }
 
-function showError(message) {
-  const node = el('auth-error');
-  node.textContent = message;
-  node.hidden = false;
+function setCurrentView(name) {
+  for (const button of [el('view-story'), el('view-manuscript'), el('view-training')]) {
+    if (button.id === `view-${name}`) button.setAttribute('aria-current', 'page');
+    else button.removeAttribute('aria-current');
+  }
+}
+
+function showView(name, options = {}) {
+  const isStory = name === 'story';
+  el('story-panel').hidden = !isStory;
+  el('manuscript-panel').hidden = name !== 'manuscript';
+  el('training-panel').hidden = name !== 'training';
+  el('view-story').classList.toggle('active', isStory);
+  el('view-manuscript').classList.toggle('active', name === 'manuscript');
+  el('view-training').classList.toggle('active', name === 'training');
+  setCurrentView(name);
+  if (name === 'manuscript' && !state.manuscriptLoaded) loadManuscript();
+  if (name === 'training' && !state.trainingLoaded) loadTrainingStatus();
+  if (options.focus !== false) {
+    const target = isStory ? el('story-panel') : el(`${name}-panel`);
+    if (target) target.focus();
+  }
 }
 
 function showStoryError(message) {
@@ -46,37 +128,40 @@ function showStoryError(message) {
   node.hidden = false;
 }
 
-function hideError() {
-  el('auth-error').hidden = true;
-}
-
-
-function showView(name) {
-  const isStory = name === 'story';
-  el('story-panel').hidden = !isStory;
-  el('manuscript-panel').hidden = name !== 'manuscript';
-  el('training-panel').hidden = name !== 'training';
-  el('view-story').classList.toggle('active', isStory);
-  el('view-manuscript').classList.toggle('active', name === 'manuscript');
-  el('view-training').classList.toggle('active', name === 'training');
-  if (name === 'manuscript' && !state.manuscriptLoaded) loadManuscript();
-  if (name === 'training' && !state.trainingLoaded) loadTrainingStatus();
-}
-
-function showManuscriptError(message) {
-  const node = el('manuscript-error');
-  node.textContent = message;
-  node.hidden = false;
+function setStatus(message) {
+  el('status').textContent = message || '';
 }
 
 function setTrainingStatus(message) {
   el('training-status').textContent = message || '';
 }
 
+function setTrainingError(message, onRetry) {
+  const node = el('training-error');
+  node.textContent = message || '';
+  node.hidden = !message;
+  const retry = el('training-retry');
+  retry.hidden = !onRetry;
+  retry.onclick = onRetry || null;
+}
+
+function setTrainingBusy(busy, message) {
+  state.trainingBusy = busy;
+  el('training-train').disabled = busy;
+  el('training-generate').disabled = busy;
+  el('training-reset').disabled = busy;
+  el('training-train').textContent = busy ? 'Training…' : 'Train on manuscript';
+  el('training-generate').textContent = busy ? 'Generating…' : 'Generate passage';
+  el('training-reset').textContent = busy ? 'Resetting…' : 'Reset';
+  el('training-panel').setAttribute('aria-busy', String(busy));
+  if (message) setTrainingStatus(message);
+}
+
 function updateTrainingUi() {
   const training = state.training || {};
   const trained = Boolean(training.trained);
-  el('training-generate').disabled = !trained;
+  el('training-generate').disabled = !trained || state.trainingBusy;
+  if (state.trainingBusy) return;
   if (!trained) {
     el('training-status').textContent = 'No model loaded. Train on the manuscript to generate a passage.';
     el('training-output').textContent = '';
@@ -87,7 +172,25 @@ function updateTrainingUi() {
   el('training-status').textContent = `Model trained: ${tokens} tokens, ${vocabulary} vocabulary, order ${training.order || '-'}. Generate a passage.`;
 }
 
+function setManuscriptLoading(isLoading, message) {
+  el('manuscript-status').hidden = !isLoading;
+  el('manuscript-status').textContent = message || '';
+  el('manuscript-panel').setAttribute('aria-busy', String(isLoading));
+}
+
+function showManuscriptError(message, onRetry) {
+  const node = el('manuscript-error');
+  node.textContent = message;
+  node.hidden = false;
+  const retry = el('manuscript-retry');
+  retry.hidden = !onRetry;
+  retry.onclick = onRetry || null;
+}
+
 async function loadManuscript() {
+  setManuscriptLoading(true, 'Loading chapters…');
+  el('manuscript-error').hidden = true;
+  el('manuscript-retry').hidden = true;
   try {
     const data = await api('/api/manuscript');
     state.manuscript = data;
@@ -105,120 +208,158 @@ async function loadManuscript() {
     select.value = '1';
     await loadManuscriptChapter('1');
   } catch (error) {
-    showManuscriptError(error.message);
+    showManuscriptError(error.message, () => loadManuscript());
+  } finally {
+    setManuscriptLoading(false);
   }
 }
 
 async function loadManuscriptChapter(id) {
-  try {
-    const chapter = state.manuscript?.chapters.find((candidate) => String(candidate.id) === String(id));
-    if (!chapter) throw new Error('Chapter not found');
-    el('manuscript-text').textContent = chapter.text;
-    el('manuscript-meta').textContent = `${chapter.title} · page ${chapter.page} · ${chapter.words.toLocaleString()} words`;
-    el('manuscript-error').hidden = true;
-  } catch (error) {
-    showManuscriptError(error.message);
-  }
+  const chapter = state.manuscript?.chapters.find((candidate) => String(candidate.id) === String(id));
+  if (!chapter) throw new Error('Chapter not found');
+  el('manuscript-text').textContent = chapter.text;
+  el('manuscript-meta').textContent = `${chapter.title} · page ${chapter.page} · ${chapter.words.toLocaleString()} words`;
+  el('manuscript-error').hidden = true;
+  el('manuscript-retry').hidden = true;
 }
 
 async function loadTrainingStatus() {
   try {
     state.training = await api('/api/training/status');
     state.trainingLoaded = true;
+    setTrainingError('');
     updateTrainingUi();
-  } catch {
-    // The panel still works; the user can train from the default state.
+  } catch (error) {
+    state.trainingLoaded = false;
+    state.training = { trained: false, order: 3 };
+    updateTrainingUi();
+    setTrainingError(error.message, () => loadTrainingStatus());
   }
 }
 
 async function trainModel() {
   const order = Number(el('training-order').value);
-  el('training-train').disabled = true;
-  setTrainingStatus('Training on the manuscript...');
+  if (!Number.isInteger(order) || order < 1 || order > 5) {
+    setTrainingError('Order must be a whole number from 1 to 5.', () => el('training-train').focus());
+    return;
+  }
+  setTrainingBusy(true, 'Training on the manuscript…');
   try {
     const data = await api('/api/training/train', {
       method: 'POST',
-      body: JSON.stringify({ order })
+      body: JSON.stringify({ order }),
+      timeout: 60000
     });
     state.training = data;
     state.trainingLoaded = true;
+    setTrainingError('');
     updateTrainingUi();
     el('training-output').textContent = `Model trained on ${data.chapters} sections (${data.elapsedMs} ms). Click Generate.`;
+    setTrainingStatus('Model trained. Generate a passage when ready.');
   } catch (error) {
-    setTrainingStatus(error.message);
+    setTrainingError(error.message, () => trainModel());
   } finally {
-    el('training-train').disabled = false;
+    setTrainingBusy(false);
   }
 }
 
 async function generateModel() {
-  const seed = el('training-seed').value.trim() || 'The hum';
   const words = Number(el('training-words').value);
-  el('training-generate').disabled = true;
-  setTrainingStatus('Generating...');
+  if (!Number.isInteger(words) || words < 1 || words > 2000) {
+    setTrainingError('Words must be a whole number from 1 to 2000.', () => el('training-generate').focus());
+    return;
+  }
+  const seed = el('training-seed').value.trim() || 'The hum';
+  setTrainingBusy(true, 'Generating…');
   try {
     const data = await api('/api/training/generate', {
       method: 'POST',
-      body: JSON.stringify({ seed, words })
+      body: JSON.stringify({ seed, words }),
+      timeout: 60000
     });
     el('training-output').textContent = data.text;
+    setTrainingError('');
     setTrainingStatus(`Generated ${data.words} words (order ${data.order}).`);
   } catch (error) {
-    setTrainingStatus(error.message);
+    setTrainingError(error.message, () => generateModel());
   } finally {
-    el('training-generate').disabled = !(state.training?.trained);
+    setTrainingBusy(false);
   }
 }
 
 async function resetTraining() {
+  setTrainingBusy(true, 'Resetting model…');
   try {
-    await api('/api/training/reset', { method: 'POST', body: '{}' });
+    await api('/api/training/reset', { method: 'POST', body: '{}', timeout: 60000 });
     state.training = { trained: false, order: 3 };
     state.trainingLoaded = true;
+    setTrainingError('');
     updateTrainingUi();
+    setTrainingStatus('Model reset. Train to generate a passage.');
   } catch (error) {
-    setTrainingStatus(error.message);
+    setTrainingError(error.message, () => resetTraining());
+  } finally {
+    setTrainingBusy(false);
   }
 }
 
 async function restartStory() {
   if (!window.confirm('Restart from chapter 1? This clears your current progress and training.')) return;
-  setStatus('Restarting...');
+  const button = el('restart');
+  button.disabled = true;
+  setStatus('Restarting…');
   try {
-    await api('/api/restart', { method: 'POST', body: '{}' });
+    await api('/api/restart', { method: 'POST', body: '{}', timeout: 30000 });
     state.training = { trained: false, order: 3 };
     state.trainingLoaded = true;
+    setTrainingError('');
     updateTrainingUi();
     await loadProgress();
     setStatus('Story restarted from chapter 1.');
+    el('story-panel').focus();
   } catch (error) {
     if (error.status === 401) showAuth('Your session expired. Please sign in again.');
     else showStoryError(error.message);
     setStatus('');
+  } finally {
+    button.disabled = false;
   }
-}
-
-function setStatus(message) {
-  el('status').textContent = message || '';
 }
 
 async function api(path, options = {}) {
-  const headers = { ...(options.headers || {}) };
-  if (options.body !== undefined) headers['Content-Type'] = 'application/json';
-  const response = await fetch(path, {
-    credentials: 'same-origin',
-    headers,
-    ...options
-  });
+  const { headers: optionHeaders, timeout: timeoutOption, ...rest } = options;
+  const controller = new AbortController();
+  const timeoutMs = timeoutOption || 15000;
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const headers = { ...(optionHeaders || {}) };
+    if (rest.body !== undefined) headers['Content-Type'] = 'application/json';
+    let response;
+    try {
+      response = await fetch(path, {
+        credentials: 'same-origin',
+        headers,
+        ...rest,
+        signal: controller.signal
+      });
+    } catch (error) {
+      if (error.name === 'AbortError') {
+        throw new Error(`Request timed out after ${Math.round(timeoutMs / 1000)} seconds. Check your connection and try again.`);
+      }
+      throw new Error('Network error — check your connection and try again.');
+    }
 
-  if (response.status === 204) return null;
-  const data = await response.json().catch(() => ({}));
-  if (!response.ok) {
-    const error = new Error(data.error || `Request failed (${response.status})`);
-    error.status = response.status;
-    throw error;
+    if (response.status === 204) return null;
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      const error = new Error(data.error || `Request failed (${response.status})`);
+      error.status = response.status;
+      throw error;
+    }
+    return data;
+  } finally {
+    clearTimeout(timer);
   }
-  return data;
 }
 
 function updateMetrics() {
@@ -266,6 +407,7 @@ function renderChapter(chapter) {
         try {
           await navigator.clipboard.writeText(code.textContent);
           copy.textContent = 'Copied';
+          setTimeout(() => { copy.textContent = 'Copy code'; }, 2000);
         } catch {
           copy.textContent = 'Copy failed';
         }
@@ -317,10 +459,25 @@ function renderChapter(chapter) {
   });
 }
 
+function setChoicesDisabled(disabled) {
+  for (const button of el('choices-container').querySelectorAll('.choice')) {
+    button.disabled = disabled;
+  }
+}
+
+function focusStory() {
+  const firstChoice = el('choices-container').querySelector('.choice');
+  if (firstChoice) firstChoice.focus();
+  else el('story-panel').focus();
+}
+
 async function choose(index, button) {
-  if (!state.chapter) return;
-  button.disabled = true;
-  setStatus('Recording choice...');
+  if (!state.chapter || state.busy) return;
+  state.busy = true;
+  el('story-panel').setAttribute('aria-busy', 'true');
+  setChoicesDisabled(true);
+  button.setAttribute('aria-busy', 'true');
+  setStatus('Recording choice…');
   el('story-error').hidden = true;
 
   try {
@@ -339,14 +496,19 @@ async function choose(index, button) {
       el('story-text').textContent = 'The path ends here. Your choices are saved.';
       setStatus('Run complete. Start a new session to explore again.');
     }
+    focusStory();
   } catch (error) {
-    button.disabled = false;
-    setStatus('');
     if (error.status === 401) {
       showAuth('Your session expired. Please sign in again.');
     } else {
       showStoryError(error.message);
+      setStatus('');
+      el('story-panel').focus();
     }
+  } finally {
+    state.busy = false;
+    el('story-panel').setAttribute('aria-busy', 'false');
+    setChoicesDisabled(false);
   }
 }
 
@@ -361,40 +523,54 @@ async function loadProgress() {
 }
 
 async function boot() {
+  showBoot(null);
   try {
     const me = await api('/auth/me');
     state.user = me.user;
     await loadProgress();
+    el('story-panel').focus({ preventScroll: true });
   } catch (error) {
     if (error.status === 401) {
-      showAuth();
+      showAuth('Your session expired. Please sign in again.');
     } else {
-      const fatal = el('fatal');
-      fatal.textContent = `Unable to reach the server: ${error.message}`;
-      fatal.hidden = false;
+      showBoot(`Unable to load your session: ${error.message}`, () => boot());
     }
   }
 }
 
 el('auth-form').addEventListener('submit', async (event) => {
   event.preventDefault();
-  hideError();
+  setAuthError('');
   const username = el('username').value.trim();
   const password = el('password').value;
   const mode = state.mode;
+  const button = el('auth-submit');
 
-  el('auth-submit').disabled = true;
+  button.disabled = true;
+  button.setAttribute('aria-busy', 'true');
+  button.textContent = AUTH_LOADING_LABELS[mode] || 'Signing in…';
+
+  let authenticated = false;
   try {
     const data = await api(`/auth/${mode}`, {
       method: 'POST',
       body: JSON.stringify({ username, password })
     });
+    authenticated = true;
     state.user = data.user;
     await loadProgress();
+    el('story-panel').focus({ preventScroll: true });
   } catch (error) {
-    showError(error.message);
+    if (authenticated) {
+      if (error.status === 401) showAuth('Your session expired. Please sign in again.');
+      else showBoot(`Unable to load your progress: ${error.message}`, () => boot());
+    } else {
+      setAuthError(error.message);
+    }
   } finally {
-    el('auth-submit').disabled = false;
+    button.disabled = false;
+    button.removeAttribute('aria-busy');
+    button.textContent = AUTH_LABELS[state.mode] || 'Sign in';
   }
 });
 
@@ -403,9 +579,9 @@ el('toggle-mode').addEventListener('click', () => {
   el('toggle-mode').textContent = state.mode === 'login'
     ? 'Create an account'
     : 'Back to sign in';
-  el('auth-submit').textContent = state.mode === 'login' ? 'Sign in' : 'Create account';
+  el('auth-submit').textContent = AUTH_LABELS[state.mode] || 'Sign in';
   el('password').autocomplete = state.mode === 'login' ? 'current-password' : 'new-password';
-  hideError();
+  setAuthError('');
 });
 
 el('logout').addEventListener('click', async () => {
@@ -420,11 +596,23 @@ el('logout').addEventListener('click', async () => {
   showAuth();
 });
 
-
 el('view-story').addEventListener('click', () => showView('story'));
 el('view-manuscript').addEventListener('click', () => showView('manuscript'));
 el('view-training').addEventListener('click', () => showView('training'));
-el('manuscript-load').addEventListener('click', () => loadManuscriptChapter(el('manuscript-select').value));
+el('manuscript-load').addEventListener('click', async () => {
+  const button = el('manuscript-load');
+  const label = button.textContent;
+  button.disabled = true;
+  button.textContent = 'Loading…';
+  try {
+    await loadManuscriptChapter(el('manuscript-select').value);
+  } catch (error) {
+    showManuscriptError(error.message, () => loadManuscript());
+  } finally {
+    button.disabled = false;
+    button.textContent = label;
+  }
+});
 el('training-train').addEventListener('click', trainModel);
 el('training-generate').addEventListener('click', generateModel);
 el('training-reset').addEventListener('click', resetTraining);

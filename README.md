@@ -14,6 +14,7 @@ Interactive narrative prototype: you are a protocol engineer, legal arbiter, and
 - Static frontend (vanilla JS, no build) and `THE_COGNOSCENT_ECHO.pdf` served by the API.
 - `npm test`: 4/4 core-loop tests (restart persistence, user isolation, admin authorization, input validation).
 - Playwright E2E: register → chapter 1 → 2 (vote panel) → 4 (terminal) → reload still shows chapter 4.
+- Loading/retry/error states for boot, progress, manuscript, and training, plus a mobile-first reader layout with accessible controls (covered by `npm run test:e2e:ux`).
 
 ## Quick start (Docker, recommended)
 
@@ -86,7 +87,7 @@ cd backend && npm test          # 4 integration tests against PostgreSQL
 cd .. && npm run test:e2e       # needs the app running on :3001 and Playwright Chromium
 ```
 
-The E2E script is `test/e2e.cjs`; set `BASE_URL` if the app is elsewhere. Install the browser once with `npx playwright install chromium`.
+The E2E script is `test/e2e.cjs`; the loading/retry/mobile/accessibility checks are in `test/e2e-ux.cjs` (`npm run test:e2e:ux`). Set `BASE_URL` if the app is elsewhere. Install the browser once with `npx playwright install chromium`.
 
 ## Security note
 

@@ -1,98 +1,113 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cognoscent Echo</title>
-  <link rel="stylesheet" href="/src/style.css">
-</head>
-<body>
-  <main id="app">
-    <header class="topbar">
-      <div class="brand">COGNOSCENT <span>ECHO</span></div>
-      <nav id="view-nav" class="view-nav" aria-label="Reader views" hidden>
-        <button id="view-story" class="active" type="button">Story</button>
-        <button id="view-manuscript" type="button">Manuscript</button>
-        <button id="view-training" type="button">Training</button>
-      </nav>
-      <div id="session" class="session" hidden>
-        <span id="user-label" class="muted"></span>
-        <button id="restart" type="button" class="link-button">Restart</button>
-        <a class="link" href="/novel.pdf" target="_blank" rel="noopener">Manuscript PDF</a>
-        <button id="logout" type="button" class="link-button">Log out</button>
-      </div>
-    </header>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>Cognoscent Echo</title>
+    <link rel="stylesheet" href="/src/style.css">
+  </head>
+  <body>
+    <noscript><p class="error">This experience requires JavaScript enabled.</p></noscript>
+    <main id="app">
+      <h1 class="sr-only">Cognoscent Echo</h1>
+      <header class="topbar">
+        <div class="brand">COGNOSCENT <span>ECHO</span></div>
+        <nav id="view-nav" class="view-nav" aria-label="Reader views" hidden>
+          <button id="view-story" class="active" type="button">Story</button>
+          <button id="view-manuscript" type="button">Manuscript</button>
+          <button id="view-training" type="button">Training</button>
+        </nav>
+        <div id="session" class="session" hidden>
+          <span id="user-label" class="muted"></span>
+          <button id="restart" type="button" class="link-button">Restart</button>
+          <a class="link" href="/novel.pdf" target="_blank" rel="noopener">Manuscript PDF</a>
+          <button id="logout" type="button" class="link-button">Log out</button>
+        </div>
+      </header>
 
-    <section id="auth-panel" class="panel">
-      <h1>Enter the Core</h1>
-      <p class="muted">Create a reader account or sign in. Progress is stored server-side.</p>
-      <form id="auth-form">
-        <label>Username
-          <input id="username" name="username" autocomplete="username" required minlength="3" maxlength="32" spellcheck="false">
-        </label>
-        <label>Password
-          <input id="password" name="password" type="password" autocomplete="current-password" required minlength="10" maxlength="128">
-        </label>
-        <button id="auth-submit" type="submit">Sign in</button>
-      </form>
-      <button id="toggle-mode" type="button" class="link-button">Create an account</button>
-      <p id="auth-error" class="error" role="alert" hidden></p>
-    </section>
-
-    <section id="story-panel" hidden>
-      <div class="metrics" aria-label="Reader metrics">
-        <div><span>TP</span><strong id="metric-throughput">-</strong></div>
-        <div><span>LAT</span><strong id="metric-latency">-</strong></div>
-        <div><span>RES</span><strong id="metric-resilience">-</strong></div>
-        <div><span>CH</span><strong id="metric-chapter">-</strong></div>
-      </div>
-      <article id="story-text" class="story-text"></article>
-      <div id="interactive-zone"></div>
-      <div id="choices-container" class="choices-container"></div>
-      <p id="story-error" class="error" role="alert" hidden></p>
-      <p id="status" class="status" role="status"></p>
-    </section>
-
-    <section id="manuscript-panel" class="panel manuscript" hidden>
-      <div class="panel-head">
+      <section id="boot-panel" class="panel boot-panel" role="status" aria-live="polite">
+        <div id="boot-spinner" class="boot-spinner" aria-hidden="true"></div>
         <div>
-          <p class="eyebrow">The full novel</p>
-          <h2>Manuscript</h2>
+          <p id="boot-status" class="boot-status">Loading your session…</p>
+          <p id="boot-error" class="error" role="alert" hidden></p>
         </div>
-        <div class="manuscript-controls">
-          <label for="manuscript-select">Chapter</label>
-          <select id="manuscript-select"></select>
-          <button id="manuscript-load" type="button">Load</button>
-        </div>
-      </div>
-      <p id="manuscript-error" class="error" role="alert" hidden></p>
-      <article id="manuscript-text" class="manuscript-text"></article>
-      <p id="manuscript-meta" class="meta"></p>
-    </section>
+        <button id="boot-retry" type="button" class="retry-button" hidden>Retry</button>
+      </section>
 
-    <section id="training-panel" class="panel training" hidden>
-      <div class="panel-head">
-        <div>
-          <p class="eyebrow">Local language model</p>
-          <h2>Training</h2>
-        </div>
-      </div>
-      <p id="training-status" class="status">No model loaded.</p>
-      <div class="training-grid">
-        <label>Order <input id="training-order" type="number" min="1" max="5" value="3"></label>
-        <label>Seed <input id="training-seed" type="text" value="The hum"></label>
-        <label>Words <input id="training-words" type="number" min="1" max="2000" value="80"></label>
-      </div>
-      <div class="training-actions">
-        <button id="training-train" type="button">Train on manuscript</button>
-        <button id="training-generate" type="button" disabled>Generate passage</button>
-        <button id="training-reset" type="button">Reset</button>
-      </div>
-      <pre id="training-output" class="code-block training-output"></pre>
-    </section>
+      <section id="auth-panel" class="panel" hidden>
+        <h2>Enter the Core</h2>
+        <p class="muted">Create a reader account or sign in. Progress is stored server-side.</p>
+        <form id="auth-form">
+          <label>Username
+            <input id="username" name="username" autocomplete="username" required minlength="3" maxlength="32" spellcheck="false">
+          </label>
+          <label>Password
+            <input id="password" name="password" type="password" autocomplete="current-password" required minlength="10" maxlength="128">
+          </label>
+          <button id="auth-submit" type="submit">Sign in</button>
+        </form>
+        <button id="toggle-mode" type="button" class="link-button">Create an account</button>
+        <p id="auth-error" class="error" role="alert" hidden></p>
+      </section>
 
-    <p id="fatal" class="error" role="alert" hidden></p>
-  </main>
-  <script src="/src/app.js" defer></script>
-</body>
+      <section id="story-panel" hidden tabindex="-1" aria-labelledby="story-heading">
+        <h2 id="story-heading" class="sr-only">Story</h2>
+        <div class="metrics" aria-label="Reader metrics">
+          <div><span>TP</span><strong id="metric-throughput">-</strong></div>
+          <div><span>LAT</span><strong id="metric-latency">-</strong></div>
+          <div><span>RES</span><strong id="metric-resilience">-</strong></div>
+          <div><span>CH</span><strong id="metric-chapter">-</strong></div>
+        </div>
+        <article id="story-text" class="story-text"></article>
+        <div id="interactive-zone"></div>
+        <div id="choices-container" class="choices-container"></div>
+        <p id="story-error" class="error" role="alert" hidden></p>
+        <p id="status" class="status" role="status"></p>
+      </section>
+
+      <section id="manuscript-panel" class="panel manuscript" hidden>
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">The full novel</p>
+            <h2 id="manuscript-heading">Manuscript</h2>
+          </div>
+          <div class="manuscript-controls">
+            <label for="manuscript-select">Chapter</label>
+            <select id="manuscript-select"></select>
+            <button id="manuscript-load" type="button">Load</button>
+          </div>
+        </div>
+        <p id="manuscript-status" class="status" role="status" aria-live="polite" hidden></p>
+        <p id="manuscript-error" class="error" role="alert" hidden></p>
+        <button id="manuscript-retry" type="button" class="retry-button" hidden>Retry</button>
+        <article id="manuscript-text" class="manuscript-text"></article>
+        <p id="manuscript-meta" class="meta"></p>
+      </section>
+
+      <section id="training-panel" class="panel training" hidden>
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Local language model</p>
+            <h2 id="training-heading">Training</h2>
+          </div>
+        </div>
+        <p id="training-status" class="status" role="status" aria-live="polite">No model loaded.</p>
+        <p id="training-error" class="error" role="alert" hidden></p>
+        <button id="training-retry" type="button" class="retry-button" hidden>Retry</button>
+        <div class="training-grid">
+          <label>Order <input id="training-order" type="number" min="1" max="5" value="3"></label>
+          <label>Seed <input id="training-seed" type="text" value="The hum"></label>
+          <label>Words <input id="training-words" type="number" min="1" max="2000" value="80"></label>
+        </div>
+        <div class="training-actions">
+          <button id="training-train" type="button">Train on manuscript</button>
+          <button id="training-generate" type="button" disabled>Generate passage</button>
+          <button id="training-reset" type="button">Reset</button>
+        </div>
+        <pre id="training-output" class="code-block training-output"></pre>
+      </section>
+    </main>
+    <script src="/src/app.js" defer></script>
+  </body>
 </html>
