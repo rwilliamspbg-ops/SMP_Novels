@@ -1,36 +1,37 @@
 {
   "name": "cognoscent-echo-backend",
   "version": "1.0.0-production",
-  "description": "Cognoscent Echo Interactive Platform - Backend API with PostgreSQL",
+  "description": "Fastify + PostgreSQL API and static client for the Cognoscent Echo interactive narrative.",
   "main": "src/server_fastify.js",
   "scripts": {
     "start": "node src/server_fastify.js",
     "dev": "nodemon src/server_fastify.js",
-    "test": "jest --coverage",
+    "test": "node --test test/core-loop.test.js",
     "lint": "eslint src/",
     "audit-narrative": "node src/audit_narrative.js",
     "health-check": "node -e \"const f=require('./src/database'); f.initializeSchema().then(()=>console.log('DB OK')).catch(e=>console.error(e))\"",
     "init-db": "node -e \"const db=require('./src/database'); db.initializeSchema().then(()=>console.log('Schema initialized')).catch(e=>{console.error(e); process.exit(1)})\"",
     "reset-user": "node -e \\\"const {getReaderProgress} = require('./src/database'); const uid=process.argv[2]||'test-user'; getReaderProgress(uid).then(p=>console.log(JSON.stringify(p,null,2))).catch(e=>console.error(e))\\\"",
-    "migrate": "node ./scripts/migrate.js",
-    "check-env": "node -e \"const required=['JWT_SECRET','DB_HOST','DB_NAME','DB_USER','DB_PASSWORD','FRONTEND_URL']; require('dotenv').config(); const missing=required.filter(k=>!process.env[k]); if(missing.length){console.error('Missing env vars:',missing.join(', ')); process.exit(1)} else {console.log('All required env vars present')}\""
+    "check-env": "node -e \"const required=['DB_HOST','DB_NAME','DB_USER','DB_PASSWORD']; require('dotenv').config(); const missing=required.filter(k=>!process.env[k]); if(missing.length){console.error('Missing env vars:',missing.join(', ')); process.exit(1)} else {console.log('All required env vars present')}\""
   },
   "dependencies": {
-    "fastify": "^4.26.2",
-    "@fastify/cors": "^8.5.0",
-    "@fastify/rate-limit": "^9.1.0",
-    "helmet": "^7.1.0",
-    "pg": "^8.11.3",
+    "@fastify/cookie": "^11.1.5",
+    "@fastify/cors": "^11.4.3",
+    "@fastify/rate-limit": "^11.3.0",
+    "@fastify/static": "^11.0.0",
     "dotenv": "^16.3.1",
+    "fastify": "^5.12.8",
+    "helmet": "^8.3.0",
+    "pg": "^8.11.3",
     "pino-pretty": "^10.3.1"
   },
   "devDependencies": {
-    "nodemon": "^3.0.2",
     "eslint": "^8.56.0",
-    "jest": "^29.7.0"
+    "jest": "^29.7.0",
+    "nodemon": "^3.0.2"
   },
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=20.0.0"
   },
   "keywords": [
     "interactive-novel",
