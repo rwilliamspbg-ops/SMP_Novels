@@ -117,3 +117,13 @@ Rollback: check out the previous commit (or use the previous image tag) and run 
 - Multi-replica deployment: the app does not have a shared rate-limit store. Sessions are in Postgres, but the in-memory rate limiter is per process. Run one replica for this version.
 - HTTPS inside the Node container: terminate TLS at the proxy.
 - A WASM/AI sandbox: not implemented; see `SECURITY.md` and `ROADMAP.md`.
+
+## Hardening/ops checklist
+
+- [ ] Rate limits are shared across replicas (Postgres store) or the app runs one replica with the documented per-process caveat.
+- [ ] Login lockout is enabled; the alert webhook destination is configured and monitored.
+- [ ] `scripts/verify-postgres-backup.sh` has been run against the production backup; restore is tested, not just dumped.
+- [ ] `.env`/secrets are injected from the deployment secret store; historical values are rotated (see `SECURITY.md`).
+- [ ] One replica only unless the shared rate-limit store and any other shared state are verified.
+- [ ] TLS terminates at the reverse proxy; the app does not terminate TLS inside the container.
+- [ ] Backup schedule, retention, and restore drill are documented with an owner and a date.
