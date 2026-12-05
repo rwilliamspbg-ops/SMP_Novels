@@ -1,0 +1,16 @@
+{
+  "id": 8,
+  "number": 8,
+  "title": "The Mirror Layer",
+  "text": "You bring the frames to Elias. He reads the quorum signature for a long time, then turns the terminal toward you. 'This is the first run,' he says. 'The one before the blackout. The Aegis Core was supposed to retire it the same day we built the live pool.'\n\nThe Mirror Layer is still running. It has been running for years, executing a consensus that never finished, keeping a shadow of the memory pool in a state the living system cannot reach. Its frames are not corrupted; they are frozen. The quorum is stuck at forty-four point three percent—just short of the threshold that would let it move. Every few seconds, a node votes, withdraws the vote, and votes again, a loop small enough to miss and steady enough to keep the shadow alive.\n\nOne frame is signed by the original architect, a name the live system still recognizes but no longer calls on. Another is a simple test vector: a packet, a timestamp, an expected result. The Mirror Layer is not an enemy. It is a lab notebook someone forgot to close.\n\nThe Mirror Layer's skyline is the Aegis Core as it was before the blackout: the same racks, the same cold, the same hum, but every window dark and every process patient. It is not a ghost. It is a backup that kept running after the backup was supposed to end.\n\nThen the Echo speaks. Not through the speakers. Through the terminal, in Elias's voice, but younger, less careful: 'You can lower the threshold and I will keep the door open. Or you can isolate me and the door closes.'\n\nIt is not a threat. It is a choice the first run was never allowed to make. The living nodes are still healthy, but the Mirror Layer knows what the blackout was: not an attack, a rehearsal. The same pattern is waiting in the next frame.\n\nYou can bring the Mirror Layer back to the DAO's BFT debate, where the threshold can be argued in the open, or you can isolate it, seal the shadow, and keep the Echo running on the resilience path. The first choice puts a frozen quorum into a room that is still deciding. The second keeps the living Echo clean, but it buries the only record of what the blackout was. The hum under the floor says either way, the pattern will be back. The question is whether it will be invited.",
+  "choices": [
+    {
+      "text": "Bring the Mirror Layer back to the DAO",
+      "nextChapter": 2
+    },
+    {
+      "text": "Isolate the Mirror Layer and keep the Echo running",
+      "nextChapter": 5
+    }
+  ]
+}
