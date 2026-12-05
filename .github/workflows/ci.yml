@@ -1,4 +1,4 @@
-name: CI/CD Pipeline
+name: CI
 
 on:
   push:
@@ -7,13 +7,11 @@ on:
     branches: [main, develop]
 
 jobs:
-  # Test Suite Job
-  test-suite:
+  test:
     runs-on: ubuntu-latest
-
     services:
       postgres:
-        image: postgres:15
+        image: postgres:15-alpine
         env:
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: postgres
@@ -21,117 +19,60 @@ jobs:
         ports:
           - 5432:5432
         options: >-
-          --health-cmd pg_isready
+          --health-cmd "pg_isready -U postgres"
           --health-interval 10s
           --health-timeout 5s
-          --health-retries 5
-
+          --health-retries 10
     steps:
       - uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: '20'
-          cache: 'npm'
+          cache: npm
           cache-dependency-path: backend/package-lock.json
-
-      - name: Install dependencies
-        working-directory: ./backend
+      - name: Install backend
+        working-directory: backend
         run: npm ci
+      - name: Test
+        working-directory: backend
+        env:
+          DB_HOST: localhost
+          DB_PORT: '5432'
+          DB_NAME: interactive_novel
+          DB_USER: postgres
+          DB_PASSWORD: postgres
+          NODE_ENV: test
+          LOG_LEVEL: error
+        run: npm test
 
-      - name: Run basic tests (test_suite_lite)
-        working-directory: ./backend
-        run: |
-          npm test -- --testPathPattern="src/test_suite_lite.test.js" || echo "Test suite lite completed (may have expected failures)"
-
-      - name: Run edge case tests
-        working-directory: ./backend
-        run: |
-          if [ -f src/test_lite_final.test.js ]; then
-            npm test -- --testPathPattern="src/test_lite_final.test.js"
-          else
-            echo "Edge case test file not found, skipping"
-          fi
-
-      - name: Check environment variables
-        working-directory: ./backend
-        run: |
-          if [ -f ../.env.example ]; then
-            echo "Environment template exists"
-          else
-            echo "Warning: No .env.example found"
-          fi
-
-  # Code Quality Job
-  code-quality:
+  docker:
+    needs: test
     runs-on: ubuntu-latest
-
     steps:
       - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Build image
+        run: docker build -f backend/Dockerfile -t cognoscent-echo:ci .
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+  security:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: '20'
-          cache: 'npm'
+          cache: npm
           cache-dependency-path: backend/package-lock.json
-
-      - name: Install dependencies
-        working-directory: ./backend
+      - name: Install backend
+        working-directory: backend
         run: npm ci
-
-  # Docker Build Job
-  docker-build:
-    runs-on: ubuntu-latest
-    needs: test-suite
-
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
-
-      - name: Build backend Docker image
+      - name: Production dependency audit
+        working-directory: backend
+        run: npm audit --omit=dev --audit-level=high
+      - name: Reject tracked secret-like files
         run: |
-          docker build -f backend/Dockerfile \
-            -t cognoscent-echo-backend:latest \
-            ./backend
-
-      - name: Build frontend Docker image
-        run: |
-          docker build -f frontend/Dockerfile \
-            -t cognoscent-echo-frontend:latest \
-            ./frontend
-
-  # Security Scan Job
-  security-scan:
-    runs-on: ubuntu-latest
-    needs: code-quality
-
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-
-      - name: Run npm audit
-        working-directory: ./backend
-        run: |
-          if [ -f package-lock.json ]; then
-            npm audit --audit-level=moderate || true
-          else
-            echo "Warning: package-lock.json not found, skipping audit"
-          fi
-
-      - name: Check for hardcoded secrets
-        run: |
-          echo "Checking for potential secrets in code..."
-          if grep -rE "(password|secret|key)\s*[:=]\s*['\"][^$'\"]{8,}" . 2>/dev/null \
-             | grep -v ".git" | grep -v ".env" | grep -v "node_modules" | head -5; then
-            echo "Warning: Potential hardcoded passwords detected"
-          else
-            echo "No obvious secret patterns found"
+          if git ls-files | grep -E '(^|/)\.env($|[^.])|\.env\.txt$|\.pem$|\.key$' | grep -v '\.example$'; then
+            echo "Tracked secret-like file found"
+            exit 1
           fi
