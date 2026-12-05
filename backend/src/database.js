@@ -3,6 +3,7 @@ const crypto = require('crypto');
 require('dotenv').config();
 
 const { chapters: narrativeChapters } = require('./narrativeData');
+const { ensureRateLimitTable } = require('./rate-limit-store');
 
 const pool = new Pool({
   host: process.env.DB_HOST || 'localhost',
@@ -155,14 +156,32 @@ async function initializeSchema() {
         "SELECT column_name FROM information_schema.columns WHERE table_name = 'readers_progress'"
       );
       if (!cols.rows.some((row) => row.column_name === 'version')) {
-        throw new Error(
-          'Incompatible readers_progress schema detected. Reset the development database ' +
-          '(for Docker: docker compose down -v) or run a migration before starting.'
-        );
-      }
-    }
+              throw new Error(
+                'Incompatible readers_progress schema detected. Reset the development database ' +
+                '(for Docker: docker compose down -v) or run a migration before starting.'
+              );
+            }
+          }
 
-    await client.query('COMMIT');
+          await ensureRateLimitTable(client);
+
+          await client.query(`
+            CREATE TABLE IF NOT EXISTS login_attempts (
+              scope TEXT PRIMARY KEY,
+              failures INTEGER NOT NULL DEFAULT 0,
+              first_failed_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+              last_failed_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+              locked_until TIMESTAMPTZ
+            )
+          `);
+          await client.query(
+            'CREATE INDEX IF NOT EXISTS idx_login_attempts_last_failed ON login_attempts(last_failed_at)'
+          );
+          await client.query(
+            "DELETE FROM login_attempts WHERE last_failed_at < now() - interval '1 day'"
+          );
+
+          await client.query('COMMIT');
   } catch (error) {
     await client.query('ROLLBACK');
     throw error;

@@ -25,16 +25,25 @@ const {
   DUMMY_HASH,
   getClient,
   withTransaction,
-  closePool
+  closePool,
+  pool
 } = require('./database');
 const { chapters: narrativeChapters, getChapter, getAllChapters } = require('./narrativeData');
 const { getChapter: getManuscriptChapter, getManuscript } = require('./manuscript');
 const training = require('./training');
+const { LoginLockout } = require('./login-lockout');
+const { SecurityAlerts } = require('./security-alerts');
+const { createFastifyStoreAdapter, createRateLimitStore } = require('./rate-limit-store');
 
 const SESSION_COOKIE = 'ce_session';
 const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 const FRONTEND_ROOT = path.join(__dirname, '../../frontend');
 const PDF_PATH = path.join(__dirname, '../../THE_COGNOSCENT_ECHO.pdf');
+
+function positiveIntEnv(name, fallback) {
+  const parsed = Number.parseInt(process.env[name] || '', 10);
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : fallback;
+}
 
 function cookieOptions() {
   return {
@@ -62,8 +71,26 @@ function createApp() {
     bodyLimit: 10 * 1024
   });
 
+  const alerts = new SecurityAlerts({ logger: app.log });
+  const loginLockout = new LoginLockout(pool, alerts, {
+    windowSeconds: positiveIntEnv('LOGIN_WINDOW_SECONDS', 900),
+    maxFailures: positiveIntEnv('LOGIN_MAX_FAILURES', 10),
+    lockSeconds: positiveIntEnv('LOGIN_LOCKOUT_SECONDS', 900),
+    ipMaxFailures: positiveIntEnv('LOGIN_IP_MAX_FAILURES', 30),
+    ipWindowSeconds: positiveIntEnv('LOGIN_IP_WINDOW_SECONDS', 900),
+    ipLockSeconds: positiveIntEnv('LOGIN_IP_LOCKOUT_SECONDS', 900),
+    alertAfter: positiveIntEnv('LOGIN_ALERT_AFTER', 5)
+  });
+
+  const rateLimitStore = createRateLimitStore({ pool, backend: process.env.RATE_LIMIT_STORE });
+  if (process.env.RATE_LIMIT_STORE === 'memory') {
+    app.log.warn(
+      'RATE_LIMIT_STORE=memory: rate limits are per-process and are NOT shared across replicas'
+    );
+  }
+
   app.register(helmet);
-    app.register(cors, {
+  app.register(cors, {
     origin: (origin, callback) => {
       const allowed = (process.env.CORS_ORIGINS || 'http://localhost:3001')
         .split(',')
@@ -79,10 +106,11 @@ function createApp() {
   app.register(rateLimit, {
     max: parseInt(process.env.RATE_LIMIT_MAX || '100', 10),
     timeWindow: process.env.RATE_LIMIT_TIME_WINDOW || '1m',
-    allowList: ['127.0.0.1', '::1']
+    allowList: ['127.0.0.1', '::1'],
+    store: createFastifyStoreAdapter(rateLimitStore)
   });
   app.register(cookie);
-    app.register(staticPlugin, {
+  app.register(staticPlugin, {
     root: FRONTEND_ROOT,
     index: ['index.html'],
     prefix: '/',
@@ -124,31 +152,57 @@ function createApp() {
   });
 
   app.post('/auth/register', {
-    config: { rateLimit: { max: 5, timeWindow: '1m' } }
-  }, async (request, reply) => {
-    const { username, password } = request.body || {};
-    const user = await createUser({ username, password, role: 'reader' });
-    const session = await createSession(user.id);
-    reply.setCookie(SESSION_COOKIE, session.token, cookieOptions());
-    return reply.code(201).send({ user: publicUser(user), expiresAt: session.expiresAt });
-  });
+      config: {
+        rateLimit: {
+          max: 5,
+          timeWindow: '1m',
+          keyGenerator: (request) => `register:${request.ip}`
+        }
+      }
+    }, async (request, reply) => {
+      const { username, password } = request.body || {};
+      const user = await createUser({ username, password, role: 'reader' });
+      const session = await createSession(user.id);
+      reply.setCookie(SESSION_COOKIE, session.token, cookieOptions());
+      return reply.code(201).send({ user: publicUser(user), expiresAt: session.expiresAt });
+    });
 
-  app.post('/auth/login', {
-    config: { rateLimit: { max: 5, timeWindow: '1m' } }
-  }, async (request, reply) => {
-    const { username, password } = request.body || {};
-    const user = await getUserByUsername(username);
-    const valid = user && verifyPassword(password || '', user.password_hash);
-    if (!user && !valid) {
-      // Burn a hash comparison even for unknown users to reduce timing signals.
-      verifyPassword(password || '', DUMMY_HASH);
-    }
-    if (!valid) return reply.code(401).send({ error: 'Invalid username or password' });
+    app.post('/auth/login', {
+      config: {
+        rateLimit: {
+          max: positiveIntEnv('LOGIN_RATE_LIMIT_MAX', 5),
+          timeWindow: '1m',
+          keyGenerator: (request) => `login:${request.ip}`
+        }
+      }
+    }, async (request, reply) => {
+      const { username, password } = request.body || {};
+      if (typeof username !== 'string' || typeof password !== 'string') {
+        return reply.code(400).send({ error: 'Username and password are required' });
+      }
 
-    const session = await createSession(user.id);
-    reply.setCookie(SESSION_COOKIE, session.token, cookieOptions());
-    return { user: publicUser(user), expiresAt: session.expiresAt };
-  });
+      const locked = await loginLockout.check(username, request.ip);
+      if (locked.locked) {
+        reply.header('Retry-After', String(locked.retryAfter));
+        return reply.code(429).send({ error: 'Too many failed login attempts. Try again later.' });
+      }
+
+      const user = await getUserByUsername(username);
+      const valid = user && verifyPassword(password, user.password_hash);
+      if (!user && !valid) {
+        // Burn a hash comparison even for unknown users to reduce timing signals.
+        verifyPassword(password, DUMMY_HASH);
+      }
+      if (!valid) {
+        await loginLockout.recordFailure(username, request.ip);
+        return reply.code(401).send({ error: 'Invalid username or password' });
+      }
+
+      await loginLockout.reset(username);
+      const session = await createSession(user.id);
+      reply.setCookie(SESSION_COOKIE, session.token, cookieOptions());
+      return { user: publicUser(user), expiresAt: session.expiresAt };
+    });
 
   app.post('/auth/logout', async (request, reply) => {
     await deleteSession(request.cookies?.[SESSION_COOKIE]);
