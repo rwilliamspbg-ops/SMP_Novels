@@ -1,69 +1,54 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>COGNOSCENT ECHO | SaaS Platform</title>
-    <link rel="stylesheet" href="src/style.css">
-    <!-- Load Monaco Editor from CDN -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.44.0/min/vs/loader.min.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cognoscent Echo</title>
+  <link rel="stylesheet" href="/src/style.css">
 </head>
-<body class="saas-theme">
-    <div id="app">
-        <header>
-            <h1 class="logo">COGNOSCENT <span class="echo">ECHO</span></h1>
-            <div id="dashboard" class="dashboard">
-                <div class="metric">TP: <span id="metric-throughput">-</span></div>
-                <div class="metric">LAT: <span id="metric-latency">-</span></div>
-                <div class="metric">RES: <span id="metric-resilience">-</span></div>
-                <div class="metric">NRG: <span id="metric-energy">-</span></div>
-            </div>
-            <button id="admin-toggle" style="font-size: 0.7rem; padding: 2px 5px;">SaaS Admin</button>
-        </header>
+<body>
+  <main id="app">
+    <header class="topbar">
+      <div class="brand">COGNOSCENT <span>ECHO</span></div>
+      <div id="session" class="session" hidden>
+        <span id="user-label" class="muted"></span>
+        <a class="link" href="/novel.pdf" target="_blank" rel="noopener">Manuscript PDF</a>
+        <button id="logout" type="button" class="link-button">Log out</button>
+      </div>
+    </header>
 
-        <div id="auth-container" style="display:none;">
-            <div class="auth-card">
-                <h2 style="color:#00ffcc">Enter the Core</h2>
-                <form id="login-form">
-                    <input type="text" name="username" placeholder="Username" autocomplete="username" required aria-label="Username">
-                    <input type="password" name="password" placeholder="Password" autocomplete="current-password" required aria-label="Password">
-                    <button type="submit" class="run-btn">Authenticate</button>
-                </form>
-            </div>
-        </div>
+    <section id="auth-panel" class="panel">
+      <h1>Enter the Core</h1>
+      <p class="muted">Create a reader account or sign in. Progress is stored server-side.</p>
+      <form id="auth-form">
+        <label>Username
+          <input id="username" name="username" autocomplete="username" required minlength="3" maxlength="32" spellcheck="false">
+        </label>
+        <label>Password
+          <input id="password" name="password" type="password" autocomplete="current-password" required minlength="10" maxlength="128">
+        </label>
+        <button id="auth-submit" type="submit">Sign in</button>
+      </form>
+      <button id="toggle-mode" type="button" class="link-button">Create an account</button>
+      <p id="auth-error" class="error" role="alert" hidden></p>
+    </section>
 
-        <div id="admin-panel" style="display:none;" class="admin-panel">
-            <h2 style="color:#00ffcc">Novel Authoring Suite</h2>
-            <div class="node-editor">
-                <div class="node-col">
-                    <label for="node-text">Chapter Text</label>
-                    <textarea id="node-text" class="node-input" rows="5" placeholder="Enter chapter text..."></textarea>
-                </div>
-                <div class="node-col">
-                    <label for="node-ai">AI Persona Prompt</label>
-                    <textarea id="node-ai" class="node-input" rows="5" placeholder="Enter AI persona prompt..."></textarea>
-                </div>
-            </div>
-            <button class="run-btn" id="save-node">Deploy Chapter to Core</button>
-        </div>
+    <section id="story-panel" hidden>
+      <div class="metrics" aria-label="Reader metrics">
+        <div><span>TP</span><strong id="metric-throughput">-</strong></div>
+        <div><span>LAT</span><strong id="metric-latency">-</strong></div>
+        <div><span>RES</span><strong id="metric-resilience">-</strong></div>
+        <div><span>CH</span><strong id="metric-chapter">-</strong></div>
+      </div>
+      <article id="story-text" class="story-text"></article>
+      <div id="interactive-zone"></div>
+      <div id="choices-container" class="choices-container"></div>
+      <p id="story-error" class="error" role="alert" hidden></p>
+      <p id="status" class="status" role="status"></p>
+    </section>
 
-        <main id="story-container">
-            <div id="story-text" class="story-text"></div>
-            <div id="interactive-zone"></div>
-            <div id="choices-container" class="choices-container"></div>
-        </main>
-    </div>
-    
-    <!-- Application Logic -->
-    <!-- Bridge must load first for API access -->
-    <script src="src/bridge.js"></script>
-    <!-- NavigatorPlayer manages story state and navigation -->
-    <script src="src/NavigatorPlayer.js"></script>
-    <!-- CopilotKit agent integration for AI-driven actions -->
-    <script src="src/CopilotAgentController.js"></script>
-    <!-- AI navigation bridge for event dispatch -->
-    <script src="src/ai_nav_bridge.js"></script>
-    <!-- Main application logic -->
-    <script src="src/main.js"></script>
+    <p id="fatal" class="error" role="alert" hidden></p>
+  </main>
+  <script src="/src/app.js" defer></script>
 </body>
 </html>
