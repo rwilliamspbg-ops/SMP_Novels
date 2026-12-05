@@ -9,7 +9,7 @@ Last updated: 2026-12-05
 - Fixed the core loop: choice index 0, full progress shape, transactional persistence, and restart survival.
 - Simplified Docker to one image (API + static frontend + PDF) and one Compose file; removed Redis, Prometheus/Grafana, and the separate frontend service.
 - Archived 42 stale root documents; kept README, installation, architecture, deployment, narrative, security, changelog, and roadmap.
-- Added a 4-test core-loop suite (restart persistence, isolation, admin authorization, validation) and a Playwright E2E flow.
+- Added a 5-test core-loop suite (restart persistence, isolation, admin authorization, validation, manuscript/training/restart) and a Playwright E2E flow. CI runs both against an isolated Postgres service and uploads E2E failure artifacts (trace, screenshot, report, server log).
 - Removed the live `.env*` files from the Git index and replaced the examples with placeholders. **History still contains the old values — rotate them (see SECURITY.md).**
 
 

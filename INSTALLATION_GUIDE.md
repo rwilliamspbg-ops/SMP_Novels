@@ -118,12 +118,13 @@ cd backend
 npm test
 ```
 
-The suite starts the Fastify app on a random port, truncates the story/progress/governance/session/user tables, and runs four tests:
+The suite starts the Fastify app on a random port, truncates the story/progress/governance/session/user tables, and runs five tests:
 
 1. The core loop persists across a full server restart (chapter 1 → 2 → 4, then restart, then verify chapter 4).
 2. Authorization and isolation (anonymous requests are rejected; user B is not affected by user A's choice).
 3. Admin routes require an admin role (anonymous gets 401, a normal user gets 403, an admin can read chapters).
 4. Input validation (bad chapter IDs, missing choices, out-of-range choices, stale chapter choices).
+5. Manuscript, training, and restart (40-chapter manuscript, train/generate, reset progress and model, and 409 when generating before training).
 
 The test truncates shared tables, so use a dedicated test database, not your development database.
 
@@ -145,6 +146,14 @@ npm run test:e2e
 ```
 
 Set `BASE_URL` if the app is on another host/port. The script uses a unique username per run and checks that chapter 4 survives a reload.
+
+For an isolated local run with its own PostgreSQL container and app port (same steps as the CI e2e job), use:
+
+```bash
+bash scripts/run-e2e.sh
+```
+
+The harness runs the backend tests and the E2E, then leaves reports under `test-results/`; on failure it writes `e2e-failure.json`, a screenshot, and a Playwright trace. It requires Docker and works in Linux, macOS, WSL, or Git Bash. GitHub Actions runs the same flow in the `e2e` job against a service Postgres container.
 
 ## Verify the installation manually
 

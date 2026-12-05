@@ -12,9 +12,8 @@ Interactive narrative prototype: you are a protocol engineer, legal arbiter, and
 - Choice → state transition in a transaction: JSONB decisions, event log, optional governance vote; progress survives a full server restart.
 - Governance beat on chapter 2: the choice records a per-user vote for `G-2029-047` and advances the story. The tally endpoint reports per-option counts. It is not a global consensus engine and does not determine an ending.
 - Static frontend (vanilla JS, no build) and `THE_COGNOSCENT_ECHO.pdf` served by the API.
-- `npm test`: 4/4 core-loop tests (restart persistence, user isolation, admin authorization, input validation).
-- Playwright E2E: register → chapter 1 → 2 (vote panel) → 4 (terminal) → reload still shows chapter 4.
-- Loading/retry/error states for boot, progress, manuscript, and training, plus a mobile-first reader layout with accessible controls (covered by `npm run test:e2e:ux`).
+- `npm test`: 5/5 core-loop tests (restart persistence, user isolation, admin authorization, input validation, manuscript/training/restart).
+- Playwright E2E: register → chapter 1 → 2 (vote panel) → 4 (terminal) → reload still shows chapter 4 → 40-chapter manuscript picker → train/generate/restart → PDF and anonymous admin checks; loading/retry/error states and mobile/accessibility checks are covered by `npm run test:e2e:ux`.
 
 ## Quick start (Docker, recommended)
 
@@ -47,7 +46,7 @@ For tests, create a separate database and point `backend/.env.test` at it:
 createdb interactive_novel_test
 cp .env.example backend/.env.test
 # set DB_NAME=interactive_novel_test and your host/port
-npm test           # from backend; 4 tests
+npm test           # from backend; 5 tests
 ```
 
 `backend/.env.test` is gitignored. The test truncates the story/progress/governance tables at startup.
@@ -61,6 +60,8 @@ backend/
   src/narrativeData.js    the 6-chapter graph (source of truth)
   src/audit_narrative.js  graph audit CLI
   test/core-loop.test.js  integration tests (real Postgres)
+  test/e2e.cjs            Playwright UI E2E
+  scripts/run-e2e.sh      isolated local E2E harness (own Postgres + app port)
 frontend/
   index.html              game shell
   src/app.js              client flow (register/login, chapter, choices, metrics)
@@ -83,11 +84,19 @@ The narrative is code, not a DB table. There is no `chapters` table in the runti
 ## Tests and verification
 
 ```bash
-cd backend && npm test          # 4 integration tests against PostgreSQL
+cd backend && npm test          # 5 integration tests against PostgreSQL
 cd .. && npm run test:e2e       # needs the app running on :3001 and Playwright Chromium
 ```
 
 The E2E script is `test/e2e.cjs`; the loading/retry/mobile/accessibility checks are in `test/e2e-ux.cjs` (`npm run test:e2e:ux`). Set `BASE_URL` if the app is elsewhere. Install the browser once with `npx playwright install chromium`.
+
+For an isolated local run with its own PostgreSQL container and app port (same steps as the CI e2e job):
+
+```bash
+bash scripts/run-e2e.sh
+```
+
+The harness runs the backend tests and the E2E, then leaves reports under `test-results/`. On failure it writes `e2e-failure.json`, a screenshot, and a Playwright trace. GitHub Actions runs the same flow in the `e2e` job against a service Postgres container.
 
 ## Security note
 

@@ -8,7 +8,7 @@ Last updated: 2026-12-05
 - Fastify 5 + PostgreSQL 15; opaque session cookies; scrypt passwords; admin role check; parameterized SQL.
 - 6-chapter interactive graph with a governance beat on chapter 2; the PDF is a separate 38-chapter manuscript.
 - One Docker image serves the API, static frontend, and PDF; one Compose file runs Postgres + the app.
-- 4/4 core-loop integration tests and a Playwright E2E flow (register → 1 → 2 → 4 → reload → PDF/admin checks).
+- 5/5 core-loop integration tests and a Playwright E2E flow (register → 1 → 2 → 4 → reload → manuscript → train/generate/restart → PDF/admin checks), with the E2E running in CI against an isolated Postgres service.
 - Documentation consolidated to eight root files; the old duplicate summary/deployment/Copilot docs are archived.
 
 ## Next, in priority order
@@ -31,6 +31,6 @@ Last updated: 2026-12-05
 ## Definition of done for the next major release
 
 - A repeatable `docker compose up` demo that a newcomer can complete without reading this document.
-- The core-loop test and E2E run in CI (the integration test is in CI; the E2E is local until it is wired in).
+- The core-loop tests and E2E run in CI; `scripts/run-e2e.sh` provides the same isolated local flow.
 - Any new feature has a test that would fail if the feature were removed, and the documentation describes the actual behavior rather than the intended one.
 - No tracked secrets, no known high/critical production audit findings, and no "90% complete" claims without a reproducible demo.
