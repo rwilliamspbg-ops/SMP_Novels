@@ -175,7 +175,7 @@ docker-compose.yml
 ### Environment Variables (docker-compose.yml)
 ```env
 MONGODB_URI=mongodb://mongodb:27017/interactive_novel
-JWT_SECRET=saas_super_secret_key_99
+JWT_SECRET=<REDACTED: rotate/verify>
 ```
 
 ### To Change

@@ -44,6 +44,7 @@ id_rsa*
 credentials*
 serviceAccount*.json
 secret*
+*.secret
 secrets/
 *.sqlite
 *.db
