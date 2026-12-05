@@ -116,7 +116,7 @@ The container healthcheck calls `/health`, which checks the database. The app cr
 - **Schema in code:** `initializeSchema()` is idempotent and is the single schema definition. The old `init-db.sql` had incompatible constraints (notably the governance unique key) and was removed.
 - **No Redis:** votes are per-user rows and tallies are SQL aggregates. A separate store was not justified for this workload.
 - **Narrative in code:** the graph is small, versioned, and easy to audit; a DB table would add a second source of truth without a content-management requirement yet.
-- **Display-only code snippets:** the first chapter's Go snippet is illustrative. A real sandbox would require a separate execution boundary, resource limits, and a threat model; it is intentionally out of scope.
+- **Display-only code snippets:** the first chapter's Go snippet is illustrative. A real sandbox would require a separate execution boundary, resource limits, and a threat model; it is intentionally out of scope. The Wave 2 decision record and future executor design are in `docs/wave2-sandbox-architecture.md`.
 
 ## Directory tree (current)
 
