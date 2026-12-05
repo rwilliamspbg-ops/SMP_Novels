@@ -1,6 +1,6 @@
 #!/bin/sh
 # Verify that a PostgreSQL dump can be restored into a throwaway database.
-# Requires psql/pg_dump/pg_restore and a reachable source database.
+# Requires psql/pg_dump and a reachable source database.
 # Usage: scripts/verify-postgres-backup.sh [source-db] [target-db]
 set -eu
 
@@ -17,10 +17,13 @@ cleanup() {
 }
 trap cleanup EXIT HUP INT TERM
 
-pg_dump -h "$HOST" -p "$PORT" -U "$USER" -Fc "$SOURCE_DB" -f "$TMP_DUMP"
+# Plain SQL so the dump can be filtered for settings introduced by newer
+# pg_dump versions that older PostgreSQL servers do not recognize.
+pg_dump -h "$HOST" -p "$PORT" -U "$USER" -Fp "$SOURCE_DB" -f "$TMP_DUMP"
 dropdb -h "$HOST" -p "$PORT" -U "$USER" --if-exists "$TARGET_DB"
 createdb -h "$HOST" -p "$PORT" -U "$USER" "$TARGET_DB"
-pg_restore -h "$HOST" -p "$PORT" -U "$USER" -d "$TARGET_DB" --clean --if-exists "$TMP_DUMP"
+grep -vE '^SET transaction_timeout[[:space:]]*=[[:space:]]*0;$' "$TMP_DUMP" \
+  | psql -h "$HOST" -p "$PORT" -U "$USER" -v ON_ERROR_STOP=1 -d "$TARGET_DB" >/dev/null
 
 for table in readers_progress governance_votes narrative_events; do
   source_count=$(psql -h "$HOST" -p "$PORT" -U "$USER" -At -d "$SOURCE_DB" -c "select count(*) from $table")
