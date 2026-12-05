@@ -1,0 +1,16 @@
+.git
+.env
+.env.*
+.gitignore
+.dockerignore
+node_modules
+**/node_modules
+archive
+backend/test
+backend/tests
+backend/scripts
+backend/sandbox
+frontend/node_modules
+**/*.md
+!README.md
+!ARCHITECTURE.md
