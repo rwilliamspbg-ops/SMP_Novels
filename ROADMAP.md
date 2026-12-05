@@ -1,76 +1,36 @@
-# SMP Novels Roadmap
+# Roadmap
 
-Last updated: 2026-05-15
+Last updated: 2026-12-05
 
-## Current Product State
+## Current state (verified)
 
-The core interactive story loop is functional: users can authenticate, load chapters, view the live metrics HUD, and receive PDF-backed story context in the AI engine. The application is usable as a demo, but it is not yet a production-complete SaaS release.
+- Working core loop: register/sign in, read a chapter, choose, persist progress, continue, and survive a server restart.
+- Fastify 5 + PostgreSQL 15; opaque session cookies; scrypt passwords; admin role check; parameterized SQL.
+- 6-chapter interactive graph with a governance beat on chapter 2; the PDF is a separate 38-chapter manuscript.
+- One Docker image serves the API, static frontend, and PDF; one Compose file runs Postgres + the app.
+- 4/4 core-loop integration tests and a Playwright E2E flow (register → 1 → 2 → 4 → reload → PDF/admin checks).
+- Documentation consolidated to eight root files; the old duplicate summary/deployment/Copilot docs are archived.
 
-## Roadmap Overview
+## Next, in priority order
 
-### Phase 1: Stabilization
+1. **Real code sandbox (if the code playground is a product requirement).** Move execution out of the browser to a separate service/container with no network, memory/CPU/time limits, no secrets, authenticated requests, and an audit log. Keep the current display-only snippet until then; do not run user code in the web origin.
+2. **Editor or a clearer story-content path.** Either add a validated content-loading path (JSON/DB) with an admin UI, or keep the graph in code and say so. Avoid an admin UI that writes without schema validation.
+3. **AI memory/assistant, if wanted.** Persistent, scoped, opt-in memory with a real model boundary, cost controls, and a clear separation from the deterministic narrative graph. The current build has no runtime AI route.
+4. **Governance depth.** Decide whether the vote is a narrative device or a product mechanic. If it is a product mechanic, define aggregation, quorum, tie-breaking, expiry, and how the result affects the story; add an admin/observer view. Do not label a per-user tally "global consensus."
+5. **Hardening.** Shared rate limiting for multiple replicas, login lockout/alerting, MFA/password reset if accounts are real, CSRF token if the cookie model changes, dependency review, and a fresh-clone secret scan in CI.
+6. **PDF integration, if wanted.** Choose whether the PDF is the source of truth or a companion. If it becomes the source, build an extraction/validation pipeline and a migration plan; do not assume the PDF and the six chapters will stay aligned.
 
-Goal: remove release blockers and make the current experience predictable.
+## Not claimed / out of scope for this version
 
-- Implement the missing chapter authoring endpoint used by the admin UI.
-- Add a persistent storage path for the novel data and saves that survives restarts.
-- Add smoke tests for auth, chapter loading, WebSocket metrics, and AI responses.
-- Harden error handling for backend/database outages.
-- Verify chapter loading against a seeded novel on fresh environments.
+- A 36/38-chapter interactive graph. The code has 6 chapters; the PDF has 38 numbered chapters plus prologue/epilogue.
+- Global governance consensus, epilogue selection, or a real-time DAO.
+- WASM/Go execution, AI-generated content, Monaco-based editing, or React.
+- Production SaaS guarantees: billing, multi-tenancy, compliance, SLAs, or a shared rate-limit store.
+- Multi-replica deployment without a shared limiter/session design (sessions are in Postgres; the limiter is per process).
 
-Exit criteria:
-- The frontend can load and author content without dead-end UI actions.
-- The backend starts cleanly and serves the story on a fresh container.
-- Basic automated checks pass in CI or a local test script.
+## Definition of done for the next major release
 
-### Phase 2: Product Completion
-
-Goal: make the interactive novel feel like a finished application rather than a prototype.
-
-- Complete the admin story editing workflow end-to-end.
-- Replace placeholder game logic with real narrative state transitions.
-- Add validation for chapter structure, choices, and interactive payloads.
-- Improve user feedback for save states, auth failures, and chapter transitions.
-- Add basic observability for API errors and slow responses.
-
-Exit criteria:
-- Narrative changes can be created, edited, and saved reliably.
-- Story progression is consistent across page reloads and sessions.
-- The UI clearly communicates success and failure states.
-
-### Phase 3: Production Readiness
-
-Goal: prepare the stack for real deployment and operational support.
-
-- Add environment-specific configuration for frontend and backend URLs.
-- Introduce rate limiting and stronger auth/session hardening.
-- Move secrets to managed environment variables and document rotation.
-- Add CI checks for linting, tests, and build validation.
-- Define backup and restore procedures for MongoDB.
-
-Exit criteria:
-- A release candidate can be built and verified in CI.
-- Operational runbooks exist for startup, rollback, and recovery.
-- Deployment no longer depends on manual local assumptions.
-
-### Phase 4: Scale and Monetization
-
-Goal: support real SaaS usage patterns.
-
-- Add subscription billing and entitlement enforcement.
-- Introduce CDN and caching for static delivery.
-- Separate authoring, runtime, and analytics concerns.
-- Add role-based permissions for admin, author, and reader access.
-- Plan horizontal scaling for backend and WebSocket traffic.
-
-Exit criteria:
-- Paid tiers can be enforced cleanly.
-- The stack can grow without rewriting core flows.
-- Platform economics and deployment costs are measurable.
-
-## Near-Term Priorities
-
-1. Implement the admin update endpoint.
-2. Add smoke tests for the current happy path.
-3. Seed or persist novel data for clean environment startup.
-4. Add explicit environment configuration for frontend API targets.
+- A repeatable `docker compose up` demo that a newcomer can complete without reading this document.
+- The core-loop test and E2E run in CI (the integration test is in CI; the E2E is local until it is wired in).
+- Any new feature has a test that would fail if the feature were removed, and the documentation describes the actual behavior rather than the intended one.
+- No tracked secrets, no known high/critical production audit findings, and no "90% complete" claims without a reproducible demo.

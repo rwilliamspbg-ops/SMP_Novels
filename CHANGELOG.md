@@ -1,8 +1,19 @@
-# Changelog - Cognoscent Echo v2.0+
+# Changelog - Cognoscent Echo
 
-Last updated: 2026-05-18
+Last updated: 2026-12-05
 
-## [Unreleased]
+## Overhaul — 2026-12-05
+
+- Replaced the legacy Express/Mongo/Redis/React/WASM scaffolding with a Fastify 5 + PostgreSQL API and a vanilla JS client.
+- Added session-cookie authentication (scrypt, opaque 7-day sessions), admin role checks, and session-derived user identity.
+- Fixed the core loop: choice index 0, full progress shape, transactional persistence, and restart survival.
+- Simplified Docker to one image (API + static frontend + PDF) and one Compose file; removed Redis, Prometheus/Grafana, and the separate frontend service.
+- Archived 42 stale root documents; kept README, installation, architecture, deployment, narrative, security, changelog, and roadmap.
+- Added a 4-test core-loop suite (restart persistence, isolation, admin authorization, validation) and a Playwright E2E flow.
+- Removed the live `.env*` files from the Git index and replaced the examples with placeholders. **History still contains the old values — rotate them (see SECURITY.md).**
+
+
+## [Earlier Unreleased — 2026-05]
 
 ### Major Improvements (Scorecard 65% → Target 80%)
 
