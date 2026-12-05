@@ -13,8 +13,8 @@
 - ✅ Replaced `<change_me_api_key_for_authentication>` with secure API_KEY
 - ✅ Set STRIPE keys to test mode for development
 
-**JWT_SECRET:** `fdf73e1b68737be155474fdf7a5153d2d52686238ab40ec5c455034a3019f81b`
-**API_KEY:** `4BEB610A2020B81E5721829A2DA38DE356C841D7E8247C5988088B5534A111E0`
+**JWT_SECRET:** `<REDACTED: rotate/verify>`
+**API_KEY:** `<REDACTED: rotate/verify>`
 
 #### Backend `.env` (C:\Users\rwill\SMP_Novels\backend\.env)
 - ✅ Same secure JWT_SECRET and API_KEY applied
