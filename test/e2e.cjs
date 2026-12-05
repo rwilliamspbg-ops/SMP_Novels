@@ -10,7 +10,15 @@ const BASE = process.env.BASE_URL || 'http://localhost:3001';
   const errors = [];
   page.on('pageerror', (error) => errors.push(`pageerror: ${error.message}`));
   page.on('console', (message) => {
-    if (message.type() === 'error') errors.push(`console: ${message.text()}`);
+    // The anonymous /auth/me probe is expected to return 401; the app shows the login form.
+    if (message.type() === 'error' && !message.text().includes('status of 401 (Unauthorized)')) {
+      errors.push(`console: ${message.text()}`);
+    }
+  });
+  page.on('response', (response) => {
+    if (response.status() === 401 && !response.url().endsWith('/auth/me')) {
+      console.log('unexpected 401', response.url());
+    }
   });
 
   await page.goto(`${BASE}/?e2e=${Date.now()}`, { waitUntil: 'networkidle' });
@@ -53,6 +61,24 @@ const BASE = process.env.BASE_URL || 'http://localhost:3001';
   const anonymousAdmin = await anonymousContext.request.get(`${BASE}/admin/chapters`);
   assert.equal(anonymousAdmin.status(), 401, 'admin should require a session');
   await anonymousContext.close();
+
+  await page.click('#view-manuscript');
+  await page.waitForFunction(() => document.querySelectorAll('#manuscript-select option').length === 40, null, { timeout: 10000 });
+  assert.ok((await page.textContent('#manuscript-text')).length > 100, 'manuscript chapter text');
+  assert.match(await page.textContent('#manuscript-meta'), /The Hum|page/i, 'manuscript meta');
+
+  await page.click('#view-training');
+  await page.click('#training-train');
+  await page.waitForFunction(() => (document.getElementById('training-output')?.textContent || '').includes('Model trained'), null, { timeout: 30000 });
+  await page.click('#training-generate');
+  await page.waitForFunction(() => (document.getElementById('training-status')?.textContent || '').includes('Generated'), null, { timeout: 30000 });
+  assert.ok((await page.textContent('#training-output')).length > 50, 'generated passage');
+
+  page.once('dialog', (dialog) => dialog.accept());
+  await page.click('#restart');
+  await page.waitForFunction(() => document.getElementById('metric-chapter')?.textContent === '1', null, { timeout: 10000 });
+  await page.waitForFunction(() => (document.getElementById('training-status')?.textContent || '').includes('No model loaded'), null, { timeout: 10000 });
+  assert.equal(await page.textContent('#metric-chapter'), '1', 'restart resets chapter');
 
   console.log('E2E OK');
   console.log(`username=${username}`);

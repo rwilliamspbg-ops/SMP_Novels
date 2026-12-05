@@ -294,3 +294,22 @@ button:disabled {
     flex-direction: column;
   }
 }
+
+/* ---------- Extended reader views ---------- */
+.view-nav { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.view-nav button { background: #232323; color: inherit; border: 1px solid #3a3a3a; }
+.view-nav button.active { background: #e5c07b; color: #111; border-color: #e5c07b; }
+.session { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.session .link-button, .session .link { margin-left: 0; }
+.panel-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
+.panel-head h2 { margin: 0; }
+.manuscript-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.manuscript { max-width: 980px; }
+.manuscript-text { white-space: pre-wrap; line-height: 1.65; max-width: 820px; }
+.manuscript-meta, .meta { color: #9a9a9a; font-size: 0.9em; }
+.training { max-width: 820px; }
+.training-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 12px 0; }
+.training-grid label { display: grid; gap: 4px; }
+.training-actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+.training-output { white-space: pre-wrap; min-height: 120px; max-height: 420px; overflow: auto; }
+.code-block { background: #171717; border: 1px solid #333; padding: 12px; border-radius: 6px; overflow: auto; }

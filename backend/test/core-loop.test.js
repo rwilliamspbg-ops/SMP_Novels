@@ -294,3 +294,98 @@ test('input validation', async () => {
   });
   assert.equal(staleChoice.status, 409);
 });
+
+
+test('manuscript, training, and restart', async () => {
+  const manuscript = await call(server.baseUrl, '/api/manuscript');
+  assert.equal(manuscript.status, 200);
+  assert.equal(manuscript.body.chapterCount, 40);
+  assert.ok(manuscript.body.wordCount > 19000);
+  assert.equal(manuscript.body.chapters[0].id, 'prologue');
+  const chapterOne = manuscript.body.chapters.find((chapter) => chapter.id === 1);
+  assert.equal(chapterOne.title, 'The Hum');
+  assert.ok(chapterOne.text.length > 1000);
+
+  const oneChapter = await call(server.baseUrl, '/api/manuscript/1');
+  assert.equal(oneChapter.status, 200);
+  assert.equal(oneChapter.body.id, 1);
+
+  const trained = await call(server.baseUrl, '/api/training/train', {
+    method: 'POST',
+    body: { order: 3 }
+  });
+  assert.equal(trained.status, 200);
+  assert.equal(trained.body.trained, true);
+  assert.ok(trained.body.tokens > 19000);
+  assert.ok(trained.body.vocabulary > 1000);
+  assert.ok(trained.body.contexts > 10000);
+  assert.equal(trained.body.chapters, 40);
+
+  const generated = await call(server.baseUrl, '/api/training/generate', {
+    method: 'POST',
+    body: { seed: 'The hum', words: 80 }
+  });
+  assert.equal(generated.status, 200);
+  assert.ok(generated.body.words >= 80);
+  assert.ok(generated.body.text.length > 100);
+  assert.equal(generated.body.order, 3);
+
+  const username = `r${suffix}`;
+  const registered = await call(server.baseUrl, '/auth/register', {
+    method: 'POST',
+    body: { username, password: 'password123' }
+  });
+  assert.equal(registered.status, 201);
+  const cookie = cookieOf(registered);
+
+  const first = await call(server.baseUrl, '/choice', {
+    method: 'POST',
+    cookie,
+    body: { chapterId: 1, choiceIndex: 0 }
+  });
+  assert.equal(first.status, 200);
+  assert.equal(first.body.nextChapterId, 2);
+
+  const vote = await call(server.baseUrl, '/choice', {
+    method: 'POST',
+    cookie,
+    body: { chapterId: 2, choiceIndex: 0 }
+  });
+  assert.equal(vote.status, 200);
+  assert.equal(vote.body.nextChapterId, 4);
+  assert.equal(vote.body.progress.currentChapter, 4);
+
+  const { pool } = require('../src/database');
+  const user = await pool.query('SELECT id FROM users WHERE username = $1', [username]);
+  const votesBefore = await pool.query(
+    'SELECT COUNT(*)::int AS count FROM governance_votes WHERE user_id = $1',
+    [user.rows[0].id]
+  );
+  assert.equal(votesBefore.rows[0].count, 1);
+
+  const restarted = await call(server.baseUrl, '/api/restart', { method: 'POST', cookie });
+  assert.equal(restarted.status, 200);
+  assert.equal(restarted.body.success, true);
+  assert.equal(restarted.body.training.trained, false);
+
+  const progress = await call(server.baseUrl, '/progress', { cookie });
+  assert.equal(progress.body.progress.currentChapter, 1);
+  assert.deepEqual(progress.body.progress.decisionsMade, {});
+
+  const votesAfter = await pool.query(
+    'SELECT COUNT(*)::int AS count FROM governance_votes WHERE user_id = $1',
+    [user.rows[0].id]
+  );
+  assert.equal(votesAfter.rows[0].count, 0);
+
+  const status = await call(server.baseUrl, '/api/training/status');
+  assert.equal(status.body.trained, false);
+  const generateAfterReset = await call(server.baseUrl, '/api/training/generate', {
+    method: 'POST',
+    body: { seed: 'The hum', words: 10 }
+  });
+  assert.equal(generateAfterReset.status, 409);
+
+  const chapterOneAgain = await call(server.baseUrl, '/chapter/1');
+  assert.equal(chapterOneAgain.status, 200);
+});
