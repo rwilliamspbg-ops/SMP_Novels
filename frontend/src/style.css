@@ -2474,6 +2474,7 @@ section[tabindex="-1"]:focus {
 .code-editor {
   display: block;
   width: 100%;
+  min-width: 0;
   min-height: 240px;
   max-height: 60vh;
   margin: 0;
