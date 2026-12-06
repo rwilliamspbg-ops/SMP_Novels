@@ -198,8 +198,8 @@ Wave 2 (this branch) wires the package and the manuscript reader:
   line-break candidates (108 soft-hyphen: 101 joined + 7 allowlisted compounds
   kept; 10 em-dash), and store per-entry and source sha256 hashes. `/api/manuscript`
   is metadata only; `/api/manuscript/:id` returns a verified body.
-- 22 tests: 5 integration + 6 content/schema + 6 manuscript normalization +
-  5 narrative-loader.
+- 30 tests: 5 integration + 6 content/schema + 6 manuscript normalization +
+  5 narrative-loader + 8 sandbox catalog/assist/rate-limit/blank-lab.
 - E2E: the baseline flow now covers the manifest/body split and hashes;
   `test/e2e-expansions.cjs` covers 1 → 3 → 7 → 8 → 5 and 1 → 3 → 6 → 8.
   `.github/workflows/wave2-expansion-e2e.yml` runs the expansion E2E in CI.

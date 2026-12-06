@@ -1,6 +1,12 @@
 # Changelog - Cognoscent Echo
 
-Last updated: 2026-12-05
+Last updated: 2026-12-06
+
+## Unreleased — 2026-12-06
+
+- Shipped the Phase 1 browser sandbox: a chapter 1 FramePool lesson (Go reference, JavaScript practice, Run/Reset/Check) and a top-level Sandbox tab with a lesson catalog and blank lab. Code runs in an isolated Web Worker with a 2.5s hard timeout; the backend never executes user code.
+- Added `POST /api/sandbox/assist` (session-authenticated, per-user rate-limited, OpenAI-compatible). AI is optional — with no config the UI still runs and checks and shows a clear unconfigured state.
+- Added `backend/test/sandbox.test.js` (8 tests: catalog, validation, unknown lesson, unconfigured AI, upstream prompt/request, per-user rate limit, blank-lab empty reference, upstream failure). The backend suite is now 30 tests (22 existing + 8 sandbox).
 
 ## Overhaul — 2026-12-05
 
