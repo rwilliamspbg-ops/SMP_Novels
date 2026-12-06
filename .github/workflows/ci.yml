@@ -164,7 +164,13 @@ jobs:
         with:
           node-version: '20'
           cache: npm
-          cache-dependency-path: backend/package-lock.json
+          cache-dependency-path: |
+            package-lock.json
+            backend/package-lock.json
+      - name: Install root
+        run: npm ci
+      - name: Root production dependency audit
+        run: npm audit --omit=dev --audit-level=high
       - name: Install backend
         working-directory: backend
         run: npm ci
@@ -177,3 +183,20 @@ jobs:
             echo "Tracked secret-like file found"
             exit 1
           fi
+
+  secret-history:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Scan history (report only)
+        run: |
+          docker run --rm -v "$PWD:/repo" -w /repo zricethezav/gitleaks:latest detect --source /repo --log-opts="--all" --report-format json --report-path gitleaks-history.json --exit-code 0 || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gitleaks-history
+          path: gitleaks-history.json
+          if-no-files-found: ignore
+          retention-days: 7
