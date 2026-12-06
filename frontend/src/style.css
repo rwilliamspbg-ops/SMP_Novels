@@ -367,16 +367,28 @@ section[tabindex="-1"]:focus {
 
 .topbar {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto auto 1fr;
   grid-template-areas:
-    "brand session"
-    "nav nav";
+    "brand demo session"
+    "nav nav nav";
   align-items: center;
   gap: 0.5rem 1rem;
 }
 
 .brand {
   grid-area: brand;
+}
+
+.demo-console {
+  grid-area: demo;
+  align-self: center;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.demo-console:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .view-nav {
