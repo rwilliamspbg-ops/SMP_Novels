@@ -38,10 +38,11 @@ Chapter 2 is a narrative choice, not a separate voting UI. The two options carry
 
 - `GET /governance/tally/G-2029-047` returns the total and per-option counts.
 - `POST /governance/vote` can record a standalone vote (auth required) and returns the updated tally.
-- A reader can change their choice/vote; the unique key `(proposal_id, user_id)` upserts the option rather than adding a second vote.
+- The story choice is one-shot: after the reader advances, `/choice` requires them to still be on chapter 2 and returns 409. A reader can change the recorded vote afterward only through `POST /governance/vote`; that endpoint does not change `decisions_made`, `branch_selections`, or the next chapter.
+- The vote row is a per-user mirror, not an audit of standalone votes: `narrative_events` records the chapter choice, not a standalone `/governance/vote`.
 - The tally does not control the story. The story branch is the choice the reader made. There is no global consensus, quorum, ending selection, or real-time aggregation.
 
-This is deliberately honest: the chapter is a governance *theme* and a per-user vote, not a decentralized consensus system.
+Decision record: this is a **narrative device**, not a product governance mechanic. See [docs/governance-decision.md](docs/governance-decision.md). The tally is a diagnostic count; there is no quorum, expiry, weight, observer decision, or consensus outcome.
 
 ## Adding a chapter
 

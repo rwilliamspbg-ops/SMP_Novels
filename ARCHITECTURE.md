@@ -51,8 +51,8 @@ Fastify 5 (:3001)
 | `users` | `id` (UUID text), `username` (unique, 3-32), `password_hash`, `role` (`reader`/`admin`), `created_at` | Passwords are scrypt hashes. |
 | `sessions` | `token_hash` (PK), `user_id` (FK cascade), `expires_at`, `created_at` | Only the SHA-256 hash of the cookie token is stored. |
 | `readers_progress` | `id`, `user_id` (unique FK cascade), `current_chapter`, `decisions_made` (JSONB), `branch_selections` (JSONB), `metrics` (JSONB), `unlocked_nodes` (text[]), `version`, timestamps | One row per reader; `decisions_made` maps chapter ID to choice index. |
-| `governance_votes` | `id`, `proposal_id`, `user_id` (FK cascade), `option_id` (>0), `voted_at`, `UNIQUE (proposal_id, user_id)` | One vote per user per proposal; a changed choice upserts the option. |
-| `narrative_events` | `id`, `user_id` (FK cascade), `event_type`, `payload` (JSONB), `occurred_at` | Append-only audit/event log for choices and votes. |
+| `governance_votes` | `id`, `proposal_id`, `user_id` (FK cascade), `option_id` (>0), `voted_at`, `UNIQUE (proposal_id, user_id)` | One vote per user per proposal; a standalone `/governance/vote` can change the option, but the story choice is one-shot after the reader advances. |
+| `narrative_events` | `id`, `user_id` (FK cascade), `event_type`, `payload` (JSONB), `occurred_at` | Append-only event log for chapter choices; standalone votes are not mirrored here. |
 
 There is deliberately no `chapters` table: chapter text and choices live in `narrativeData.js`, which is versioned with the code. The old `init-db.sql` and the duplicate `chapters` schema were removed to prevent drift.
 
@@ -80,7 +80,7 @@ The full chapter text and the PDF relationship are in `NARRATIVE.md`. The vote i
 
 - `@fastify/static` serves `frontend/` with `index.html` as the directory index. `frontend/src/app.js` and `style.css` are static assets.
 - `/novel.pdf` checks that the root PDF exists and streams it as `application/pdf` with `Content-Disposition: inline`. The PDF is a separate artifact; no route parses its text or connects it to the 6-chapter graph.
-- The root `index.html` demo and the GitHub Pages static deployment were removed. The app is served by the API, not by a static host.
+- The GitHub Pages site is the static demo (the root `index.html` demo); it is not production. The app/API is served by the API, not by a static host.
 
 ## Security controls in the current build
 
@@ -116,7 +116,7 @@ The container healthcheck calls `/health`, which checks the database. The app cr
 - **Schema in code:** `initializeSchema()` is idempotent and is the single schema definition. The old `init-db.sql` had incompatible constraints (notably the governance unique key) and was removed.
 - **No Redis:** votes are per-user rows and tallies are SQL aggregates. A separate store was not justified for this workload.
 - **Narrative in code:** the graph is small, versioned, and easy to audit; a DB table would add a second source of truth without a content-management requirement yet.
-- **Display-only code snippets:** the first chapter's Go snippet is illustrative. A real sandbox would require a separate execution boundary, resource limits, and a threat model; it is intentionally out of scope.
+- **Display-only code snippets:** the first chapter's Go snippet is illustrative. A real sandbox would require a separate execution boundary, resource limits, and a threat model; it is intentionally out of scope. The Wave 2 decision record and future executor design are in `docs/wave2-sandbox-architecture.md`.
 
 ## Directory tree (current)
 
@@ -146,5 +146,5 @@ ARCHITECTURE.md
 - Single-instance deployment: rate limiting is per-process, and the app does not include a shared limiter store. Multiple replicas would need one.
 - No WASM/Go execution, AI generation, Monaco editor, or admin authoring UI.
 - The PDF is a static manuscript, not an interactive graph.
-- The vote endpoint and the narrative choice both record votes, but the story does not read the tally to change an ending.
+- The vote endpoint and the narrative choice both write the per-user vote row, but only the narrative choice advances the story; the story does not read the tally to change an ending.
 - The old repository history still contains tracked environment files; the working tree and index no longer do. Rotation and, if required, history rewriting are documented in `SECURITY.md`.

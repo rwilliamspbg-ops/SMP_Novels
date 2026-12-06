@@ -11,7 +11,7 @@ Removing files from the index does **not** remove them from history. The histori
 ### Audit detail (2026-12-05)
 
 - `archive/docs-v3.3/DOCKER_LAUNCH_AND_LOGIN_FIX.md:16-17` contained the same two 64-hex values as `.env.development:13-14`. The file was tracked and is redacted by this change; the historical commit still contains the values, and any fork/cache may retain them.
-- The main working tree's `.env.development` still contains both values (untracked/ignored). Removing them from the index was not rotation: every developer/machine copy must be deleted and the values rotated.
+- The main working tree's `.env.development` was found to contain both values; that working-tree copy is now absent (checked 2026-12-05) (untracked/ignored). Removing them from the index was not rotation: every developer/machine copy must be deleted and the values rotated.
 - `backend/.env.txt:13,16,5,6,9` (removed in 819695c) contained a 39-character `DB_PASSWORD`, a 57-character `JWT_SECRET` that is a shell-expansion default (not a literal), and 15/10/15-character `OPENAI_API_KEY`, `PINECONE_API_KEY`, and `STRIPE_SECRET_KEY` values. The short provider values are too short to be live keys; treat them as placeholders, but verify.
 - Old `.env` (removed in 819695c) contained a 53-character `JWT_SECRET`, a 34-character `DB_PASSWORD`, and `DATABASE_URL`/`MONGODB_URI`/`REDIS_URL` values. These are historical; validate whether any deployment used them.
 - Old `.env.production` (removed in 819695c) used shell-expansion defaults (`${...:-...}`) for `JWT_SECRET`, `API_KEY`, `DB_PASSWORD`, and `POSTGRES_PASSWORD`; those are template defaults, not committed literals. Confirm no deployment resolved them to a real value.
