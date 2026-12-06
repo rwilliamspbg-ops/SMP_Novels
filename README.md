@@ -14,6 +14,7 @@ Interactive narrative prototype: you are a protocol engineer, legal arbiter, and
 - Static frontend (vanilla JS, no build) and `THE_COGNOSCENT_ECHO.pdf` served by the API.
 - `npm test`: 11 backend tests (5 core-loop + 6 content/expansion: restart persistence, user isolation, admin authorization, input validation, manuscript/training/restart, and expansion validation/narrative schema).
 - Playwright E2E: register → chapter 1 → 2 (vote panel) → 4 (terminal) → reload still shows chapter 4 → 40-chapter manuscript picker → train/generate/restart → PDF and anonymous admin checks; loading/retry/error states and mobile/accessibility checks are covered by `npm run test:e2e:ux`.
+- Standalone SMIP demo console (`frontend/smip-demo`): start/skip/replay, captions, speech synthesis, scene transitions, and a mobile layout; linked from the reader UI.
 
 ## Quick start (Docker, recommended)
 
@@ -51,6 +52,10 @@ npm test           # from backend; 11 tests
 
 `backend/.env.test` is gitignored. The test truncates the story/progress/governance tables at startup.
 
+### Demo console
+
+`frontend/smip-demo/` is a standalone presentation console. It has start/skip/replay, captions, speech synthesis, scene transitions, and a mobile layout; the reader UI links to it as **Demo console**. Open `frontend/smip-demo/index.html` directly, or serve the `frontend` directory and use the link. It loads Tailwind/Font Awesome/CDN assets, so network access is required.
+
 ## Project layout
 
 ```
@@ -67,6 +72,7 @@ frontend/
   index.html              game shell
   src/app.js              client flow (register/login, chapter, choices, metrics)
   src/style.css           UI styles
+  smip-demo/              standalone presentation console (start/skip/replay, captions, speech)
 THE_COGNOSCENT_ECHO.pdf   separate manuscript (served at /novel.pdf)
 docker-compose.yml        Postgres + API
 ```

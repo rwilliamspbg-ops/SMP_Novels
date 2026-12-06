@@ -1,0 +1,429 @@
+
+        :root {
+            --neon: #00ff41;
+            --red: #ff003c;
+            --blue: #00f0ff;
+            --bg: #000;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--neon);
+            font-family: 'Inter', sans-serif;
+            background-image:
+                radial-gradient(circle at 50% 50%, rgba(0, 255, 65, 0.05) 0%, transparent 60%),
+                linear-gradient(rgba(0, 255, 65, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 65, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 24px 24px, 24px 24px;
+        }
+
+        /* Performance: contain paint for animated elements */
+        .gpu-layer {
+            will-change: transform, opacity;
+            contain: layout style paint;
+        }
+
+        /* Glitch Effect - Optimized */
+        .glitch-text {
+            position: relative;
+            display: inline-block;
+        }
+        .glitch-text::before, .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.8;
+            pointer-events: none;
+        }
+        .glitch-text::before {
+            left: 2px;
+            text-shadow: -2px 0 var(--red);
+            clip-path: inset(20% 0 60% 0);
+            animation: glitch-1 3s infinite linear alternate-reverse;
+        }
+        .glitch-text::after {
+            left: -2px;
+            text-shadow: 2px 0 var(--blue);
+            clip-path: inset(60% 0 20% 0);
+            animation: glitch-2 2.5s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-1 {
+            0%, 100% { clip-path: inset(10% 0 85% 0); }
+            20% { clip-path: inset(35% 0 50% 0); }
+            40% { clip-path: inset(80% 0 5% 0); }
+            60% { clip-path: inset(50% 0 30% 0); }
+            80% { clip-path: inset(5% 0 90% 0); }
+        }
+        @keyframes glitch-2 {
+            0%, 100% { clip-path: inset(65% 0 10% 0); }
+            20% { clip-path: inset(10% 0 75% 0); }
+            40% { clip-path: inset(45% 0 35% 0); }
+            60% { clip-path: inset(90% 0 2% 0); }
+            80% { clip-path: inset(25% 0 55% 0); }
+        }
+
+        /* Scanlines */
+        .scanlines {
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                rgba(0, 0, 0, 0.15) 2px,
+                rgba(0, 0, 0, 0.15) 4px
+            );
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        /* Speaking Ring & Pulse */
+        @keyframes pulse-ring-neon {
+            0% { transform: scale(0.92); box-shadow: 0 0 0 0 rgba(0, 240, 255, 0.6); }
+            70% { transform: scale(1); box-shadow: 0 0 0 20px rgba(0, 240, 255, 0); }
+            100% { transform: scale(0.92); box-shadow: 0 0 0 0 rgba(0, 240, 255, 0); }
+        }
+        .speaking-ring {
+            animation: pulse-ring-neon 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+            border-color: var(--blue) !important;
+        }
+
+        /* Slide transitions */
+        .slide-panel {
+            transform: translateY(110%);
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .slide-panel.active {
+            transform: translateY(0);
+        }
+
+        /* Fade transitions */
+        .fade-scene {
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+        }
+        .fade-scene.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Typewriter cursor */
+        .typewriter-cursor::after {
+            content: '█';
+            animation: blink 1s step-end infinite;
+            color: var(--neon);
+            margin-left: 2px;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Progress bar */
+        .scene-progress {
+            transition: width 0.3s ease;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--neon); }
+
+        /* Reduced motion */
+                @media (prefers-reduced-motion: reduce) {
+                    *, *::before, *::after {
+                        animation-duration: 0.01ms !important;
+                        animation-iteration-count: 1 !important;
+                        transition-duration: 0.01ms !important;
+                        scroll-behavior: auto !important;
+                    }
+                    .scanlines { display: none; }
+                    /* Keep the glitch readable, but stop the flicker. */
+                    .glitch-text::before, .glitch-text::after { animation: none !important; opacity: 0.6; }
+                    .speaking-ring { animation: none !important; }
+                    .smip-spinner { animation: none !important; border-top-color: rgba(0, 255, 65, 0.65); }
+                }
+
+        /* Mobile responsiveness */
+        @media (max-width: 768px) {
+            .mobile-stack { flex-direction: column !important; }
+            .mobile-hide { display: none !important; }
+            .mobile-full { width: 100% !important; height: auto !important; }
+        }
+
+        /* Selection */
+        ::selection {
+            background: var(--neon);
+            color: #000;
+        }
+
+        /* Focus styles for accessibility */
+        button:focus-visible, [tabindex]:focus-visible {
+            outline: 2px solid var(--blue);
+            outline-offset: 2px;
+        }
+
+        /* Canvas visualizer */
+        #viz-canvas {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* ============================================================
+           Wave 2: readability, touch targets, focus, motion, fluid layout
+           Palette is unchanged: neon #00ff41, red #ff003c, blue #00f0ff.
+           ============================================================ */
+
+        :root {
+            --smip-text: #e5e7eb;
+            --smip-text-secondary: #9ca3af; /* 7.5:1 against #000 */
+            --smip-tap: 44px;
+            --smip-pad: clamp(16px, 4vw, 32px);
+            --smip-gap: clamp(12px, 2.4vw, 24px);
+        }
+
+        html, body { height: 100%; }
+        body {
+            height: 100vh;
+            height: 100dvh;
+        }
+
+        /* --- Splash: full-viewport so the console can never clip it --- */
+        #play-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: var(--smip-pad);
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            background: rgba(0, 0, 0, 0.94);
+            backdrop-filter: blur(8px);
+        }
+        #play-overlay[hidden] { display: none; }
+
+        .smip-splash {
+            width: 100%;
+            max-width: 680px;
+            margin-block: auto; /* centers when short, scrolls from the top when tall */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--smip-gap);
+            text-align: center;
+            padding: clamp(4px, 1.5vh, 16px) 0;
+        }
+
+        .smip-title {
+            display: block;
+            margin: 0;
+            font-size: clamp(1.6rem, 5.5vw, 2.25rem);
+            line-height: 1.05;
+            letter-spacing: 0.06em;
+            text-wrap: balance;
+        }
+
+        .smip-actions {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: clamp(10px, 2vw, 16px);
+        }
+
+        .smip-start {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6em;
+            min-height: var(--smip-tap);
+            padding: 0.85rem 1.5rem;
+            font-family: "Courier New", Courier, monospace;
+            font-weight: 700;
+            font-size: clamp(0.875rem, 2.8vw, 1.125rem);
+            line-height: 1.2;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--neon);
+            background: transparent;
+            border: 2px solid var(--neon);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 150ms ease, color 150ms ease;
+        }
+        .smip-start:hover:not(:disabled) { background: var(--neon); color: #000; }
+        .smip-start:disabled { opacity: 0.55; cursor: progress; }
+        .smip-start:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+        .smip-start .fa-play { font-size: 0.9em; }
+
+        .smip-hints {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.4rem 1rem;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.75rem;
+            line-height: 1.4;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--smip-text-secondary);
+        }
+        .smip-hints kbd {
+            display: inline-block;
+            min-width: 1.9rem;
+            margin: 0 0.1rem;
+            padding: 0.12rem 0.4rem;
+            border: 1px solid #4b5563;
+            border-bottom-width: 2px;
+            border-radius: 4px;
+            color: #d1d5db;
+            font: inherit;
+            text-align: center;
+        }
+
+        .smip-audio-note {
+            margin: 0;
+            max-width: 46ch;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.75rem;
+            line-height: 1.5;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--smip-text-secondary);
+        }
+
+        .smip-status {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            min-height: 1.5rem;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.875rem;
+            line-height: 1.4;
+            color: var(--smip-text-secondary);
+        }
+        .smip-status[data-state="ready"] { color: var(--neon); }
+        .smip-status[data-state="error"] { color: #fca5a5; }
+
+        .smip-spinner {
+                    width: 0.9rem;
+                    height: 0.9rem;
+                    flex: 0 0 auto;
+                    border: 2px solid rgba(0, 255, 65, 0.25);
+                    border-top-color: var(--neon);
+                    border-radius: 50%;
+                    animation: smip-spin 800ms linear infinite;
+                }
+                .smip-spinner[hidden] { display: none; }
+        @keyframes smip-spin { to { transform: rotate(360deg); } }
+
+        .smip-error {
+            width: 100%;
+            max-width: 460px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.9rem 1rem;
+            border: 1px solid rgba(255, 0, 60, 0.6);
+            border-radius: 8px;
+            background: rgba(255, 0, 60, 0.08);
+            color: #fecaca;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.875rem;
+            line-height: 1.45;
+            text-align: left;
+        }
+        .smip-error[hidden] { display: none; }
+        .smip-error p { margin: 0; }
+
+        .smip-retry {
+            min-height: var(--smip-tap);
+            min-width: 8rem;
+            padding: 0.6rem 1.25rem;
+            font-family: "Courier New", Courier, monospace;
+            font-weight: 700;
+            font-size: 0.875rem;
+            line-height: 1;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #000;
+            background: var(--red);
+            border: 1px solid var(--red);
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .smip-retry:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+        .smip-voice {
+            margin: 0;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.75rem;
+            line-height: 1.4;
+            color: var(--smip-text-secondary);
+        }
+        .smip-voice.is-ready { color: var(--neon); }
+
+        /* Keyboard hints are a keyboard/mouse convenience; hide on coarse pointers. */
+        @media (hover: none), (pointer: coarse) {
+            .smip-hints { display: none !important; }
+        }
+
+        /* Touch targets for the playback controls. */
+        #skip-btn, #replay-btn {
+            min-height: var(--smip-tap);
+            min-width: 44px;
+            padding: 0.6rem 0.9rem;
+            font-size: 0.75rem;
+            color: #d1d5db;
+            background: rgba(0, 0, 0, 0.72);
+        }
+        #skip-btn:focus-visible, #replay-btn:focus-visible {
+            outline: 3px solid var(--blue);
+            outline-offset: 2px;
+        }
+
+        /* Readability: lift the console's 10px chrome and gray-500/600 copy. */
+        #video-container .text-\[10px\] { font-size: 12px; }
+        #video-container .text-gray-500,
+        #video-container .text-gray-600 { color: var(--smip-text-secondary); }
+        #video-container .text-gray-400 { color: #cbd5e1; }
+
+        /* Visible keyboard focus for every interactive control. */
+        :where(a, button, [tabindex], input, select, textarea):focus-visible {
+            outline: 3px solid var(--blue);
+            outline-offset: 3px;
+        }
+
+        /* Fluid adjustments for the two small/short viewports. */
+        @media (max-width: 480px) {
+            :root { --smip-pad: 16px; --smip-gap: 12px; }
+            .smip-title { font-size: clamp(1.5rem, 8vw, 2rem); }
+        }
+        @media (max-height: 480px) {
+            :root { --smip-gap: 10px; }
+            .smip-title { font-size: clamp(1.35rem, 5.5vh, 1.9rem); }
+            .smip-splash { padding-block: 4px; }
+        }
+    
