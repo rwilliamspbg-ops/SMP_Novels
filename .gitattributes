@@ -1,0 +1,4 @@
+backend/src/content/manuscript.json text eol=lf
+backend/src/content/manuscript.manifest.json text eol=lf
+backend/src/content/manuscript.dehyphenation-review.json text eol=lf
+backend/src/content/manuscript/bodies/*.json text eol=lf

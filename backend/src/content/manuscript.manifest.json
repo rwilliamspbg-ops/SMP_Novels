@@ -8,8 +8,8 @@
   "sourceWordCount": 19792,
   "source": {
     "file": "content/manuscript.json",
-    "sha256": "8e969566d504e0bb287ccbc43a072e07a4e312ee71433b0482a9a1a847a2a6d4",
-    "bytes": 129321
+    "sha256": "ed0fbd5c8dde6f0a09c7aa5a47b7bddc7a184909030480f6976c868fa4974098",
+    "bytes": 128990
   },
   "normalization": {
     "hardWrapsJoined": 1576,
