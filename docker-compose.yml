@@ -38,6 +38,15 @@ services:
       RATE_LIMIT_MAX: ${RATE_LIMIT_MAX:-100}
       RATE_LIMIT_TIME_WINDOW: ${RATE_LIMIT_TIME_WINDOW:-1m}
       LOG_LEVEL: ${LOG_LEVEL:-info}
+      # Optional AI tutoring (OpenAI-compatible). Leave the key empty to keep
+      # AI assist disabled; Run/Check still work in the browser worker.
+      # Compose reads these from the project-root .env (or exports). The API
+      # key is server-side only and must never be committed. MODEL/TIMEOUT_MS
+      # fall back to the backend defaults when empty.
+      SANDBOX_AI_BASE_URL: ${SANDBOX_AI_BASE_URL:-}
+      SANDBOX_AI_API_KEY: ${SANDBOX_AI_API_KEY:-}
+      SANDBOX_AI_MODEL: ${SANDBOX_AI_MODEL:-}
+      SANDBOX_AI_TIMEOUT_MS: ${SANDBOX_AI_TIMEOUT_MS:-}
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
       interval: 30s

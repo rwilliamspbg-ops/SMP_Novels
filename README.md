@@ -120,6 +120,8 @@ Chapter 1 is a live lesson, not a display-only snippet: the interactive zone sho
 
 - [Architecture, security model, API reference, manual test checklist, and Phase 2 backlog](docs/sandbox-phase1.md)
 - Shared catalog: `GET /api/sandbox/lessons`; assist: `POST /api/sandbox/assist` (see `.env.example` for the OpenAI-compatible vars).
+- AI config (optional): local → `backend/.env`; Docker Compose → project-root `.env` (Compose reads it and passes the vars to the backend). See [where the variables come from](docs/sandbox-phase1.md#where-the-variables-come-from).
+- Verify with a real session: `node scripts/smoke-sandbox-ai.js` with `SMOKE_TEST_SESSION_COOKIE` or `SMOKE_TEST_USERNAME`/`SMOKE_TEST_PASSWORD` set. It exits `2` and sends no request when no session is available.
 - Automated coverage: `backend/test/sandbox.test.js` (catalog, validation, unknown lesson, unconfigured AI, upstream failure, per-user rate limit, blank-lab empty reference).
 
 ## Tests and verification

@@ -186,6 +186,22 @@ SANDBOX_AI_TIMEOUT_MS=20000
 SANDBOX_AI_RATE_LIMIT_MAX=12
 ```
 
+#### Where the variables come from
+
+The backend reads these from its own process environment. `SANDBOX_AI_RATE_LIMIT_MAX` is optional.
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `SANDBOX_AI_BASE_URL` | none (required) | OpenAI-compatible base URL; `/chat/completions` is appended if missing |
+| `SANDBOX_AI_API_KEY` | none (required) | Bearer token. Server-side only; never expose it to the browser. |
+| `SANDBOX_AI_MODEL` | `gpt-4o-mini` | Model id sent to the upstream |
+| `SANDBOX_AI_TIMEOUT_MS` | `20000` | Per-request upstream timeout |
+| `SANDBOX_AI_RATE_LIMIT_MAX` | `12` | Per-user requests per 60 s |
+
+- **Local development:** run from `backend/` and set them in `backend/.env` (dotenv). Shell exports win over the file. Leave both AI vars empty to disable assist.
+- **Docker Compose:** the container does not read `backend/.env`. Compose reads the project-root `.env` for interpolation and passes the keys to the `backend` service (`docker-compose.yml` supplies empty defaults, so the stack still starts with AI disabled). Put the values in the root `.env` (gitignored) or export them before `docker compose up`, then restart the backend.
+- `.env.example` ships with empty AI values and is the template for both setups.
+
 The endpoint appends `/chat/completions` if the base URL does not already end with it. It sends a system prompt in Elias Vance's voice plus the scoped user message. The system prompt explicitly says the assistant never executes code and must not claim to have run it. The mode instructions constrain `hint` (at most two short hints, no full solution), `fix` (one complete JavaScript fenced block plus a short note), and the other modes.
 
 Rate limiting is per authenticated user (in-memory Map, 12 requests / 60 s by default). The route sets `Retry-After` on 429. This is per process; multi-replica deployments need a shared store. The separate Fastify global rate limiter is configured by `RATE_LIMIT_MAX` / `RATE_LIMIT_TIME_WINDOW` and `RATE_LIMIT_STORE`.
@@ -300,6 +316,40 @@ Full backend suite: **30 pass / 0 fail** (`npm test`), including the 22 pre-exis
 12. Mobile/narrow viewport: the nav, catalog, toolbar, and editor stack without page-level horizontal overflow (checked at the browser's narrow layout; CSS media queries 900/640 px).
 
 The 503 unconfigured path and the 429 rate-limit path were also verified directly against the API (401 unauthenticated; 400 unknown lesson; 503 unconfigured; 200 with the mock; 429 after the per-user limit).
+
+### Real-config smoke test (optional, needs credentials)
+
+`scripts/smoke-sandbox-ai.js` sends one authenticated `explain` request to the local or deployed backend and prints the model and response. It exercises the backend's `SANDBOX_AI_*` configuration, so a pass proves the base URL, key, model and timeout are wired in the process that handled the request. It does not read or print the AI API key and does not create or modify lesson data.
+
+Prerequisites: the backend is running and you have an account plus either a session cookie or username/password. For Docker, run the script on the host against the published port (default `http://127.0.0.1:3001`).
+
+```bash
+# Option A: reuse a browser session (DevTools -> Application -> Cookies -> ce_session)
+SMOKE_TEST_SESSION_COOKIE='***' node scripts/smoke-sandbox-ai.js
+
+# Option B: log in with credentials from the environment (not the command line)
+SMOKE_TEST_USERNAME='...' SMOKE_TEST_PASSWORD='...' node scripts/smoke-sandbox-ai.js
+
+# Options: --url, --lesson, --mode, --user-code, --timeout, --json
+```
+
+Success output:
+
+```text
+Sandbox AI smoke test: PASS
+  backend:  http://127.0.0.1:3001
+  lesson:   chapter1_framepool
+  mode:     explain
+  model:    gpt-4o-mini
+  duration: 812 ms
+
+Assistant response:
+...
+```
+
+Exit codes: `0` pass; `1` backend rejection, unusable response, or client-side timeout; `2` missing/invalid local configuration (no request is sent); `3` network error. With neither a cookie nor credentials the script exits `2` without sending anything. A backend without AI config exits `1` with `503 AI_NOT_CONFIGURED` and guidance to set the vars in the root `.env` (Compose) or `backend/.env` (local) and restart. The client-side default timeout is 45s; if you raise `SANDBOX_AI_TIMEOUT_MS` above that, pass `--timeout` with a larger value.
+
+This change was verified against a local OpenAI-compatible mock and a real backend/session, not a real model: the real model call is blocked on the user's API credentials. Run the script once credentials are available to perform that check.
 
 ---
 
