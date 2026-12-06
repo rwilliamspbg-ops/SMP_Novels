@@ -10,7 +10,8 @@
     "scan:secrets": "node scripts/secret-scan.mjs",
     "test:e2e": "node test/e2e.cjs",
     "test:e2e:ux": "node test/e2e-ux.cjs",
-    "test:e2e:expansions": "node test/e2e-expansions.cjs"
+    "test:e2e:expansions": "node test/e2e-expansions.cjs",
+    "test:smip-demo": "node test/smip-demo-polish.cjs"
   },
   "devDependencies": {
     "playwright": "^1.60.0"
