@@ -1,3 +1,5 @@
+const chapter1Lesson = require('./sandbox/chapter1Lesson');
+
 const chapters = {
   1: {
     id: 1,
@@ -9,13 +11,11 @@ const chapters = {
     interactiveElement: {
       type: 'code_snippet',
       id: 'chapter1_framepool',
+      lessonId: 'chapter1_framepool',
       language: 'go',
-      description: 'Elias is optimizing the FramePool implementation',
-      initialCode: `func NewFramePool(frameSize int) *FramePool {
-    return &FramePool{pool: sync.Pool{New: func() any {
-        return make([]byte, frameSize)
-    }}}
-}`,
+      description: chapter1Lesson.description,
+      initialCode: chapter1Lesson.referenceCode,
+      lesson: chapter1Lesson,
       validationRules: [
         { condition: 'zero-copy', feedback: '? Great! This matches AF_XDP requirements.' }
       ]

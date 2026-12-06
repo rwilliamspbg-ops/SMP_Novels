@@ -1,5 +1,7 @@
 # Wave 2: Code Sandbox Architecture and Decision
 
+> **Status update (2026-12-06):** Phase 1 shipped a browser-only JavaScript sandbox (Web Worker) for the FramePool lesson and the top-level Sandbox tab. It does not execute Go or server-side code. This document remains the historical decision record for why a general remote/WASM sandbox was not built; the shipped architecture, security model, tests, and Phase 2 backlog are in [sandbox-phase1.md](sandbox-phase1.md).
+
 **Status:** decision record + architecture proposal (no prototype built)
 **Date:** 2026-12-05
 **Branch:** `wave2/sandbox-architecture`

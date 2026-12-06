@@ -8,7 +8,13 @@ const state = {
   training: { trained: false, order: 3 },
   trainingLoaded: false,
   trainingBusy: false,
-  busy: false
+  busy: false,
+  sandboxLessons: [],
+  sandboxLessonsPromise: null,
+  sandboxLoading: false,
+  sandboxProgress: {},
+  sandboxSelectedId: null,
+  sandboxView: null
 };
 
 const el = (id) => document.getElementById(id);
@@ -42,6 +48,7 @@ function showBoot(message, onRetry) {
   el('story-panel').hidden = true;
   el('manuscript-panel').hidden = true;
   el('training-panel').hidden = true;
+  el('sandbox-panel').hidden = true;
   el('view-nav').hidden = true;
   el('session').hidden = true;
 }
@@ -79,6 +86,7 @@ function showAuth(message) {
   el('story-panel').hidden = true;
   el('manuscript-panel').hidden = true;
   el('training-panel').hidden = true;
+  el('sandbox-panel').hidden = true;
   el('view-nav').hidden = true;
   el('session').hidden = true;
   el('story-error').hidden = true;
@@ -99,7 +107,7 @@ function showApp() {
 }
 
 function setCurrentView(name) {
-  for (const button of [el('view-story'), el('view-manuscript'), el('view-training')]) {
+  for (const button of [el('view-story'), el('view-manuscript'), el('view-training'), el('view-sandbox')]) {
     if (button.id === `view-${name}`) button.setAttribute('aria-current', 'page');
     else button.removeAttribute('aria-current');
   }
@@ -110,12 +118,15 @@ function showView(name, options = {}) {
   el('story-panel').hidden = !isStory;
   el('manuscript-panel').hidden = name !== 'manuscript';
   el('training-panel').hidden = name !== 'training';
+  el('sandbox-panel').hidden = name !== 'sandbox';
   el('view-story').classList.toggle('active', isStory);
   el('view-manuscript').classList.toggle('active', name === 'manuscript');
   el('view-training').classList.toggle('active', name === 'training');
+  el('view-sandbox').classList.toggle('active', name === 'sandbox');
   setCurrentView(name);
   if (name === 'manuscript' && !state.manuscriptLoaded) loadManuscript();
   if (name === 'training' && !state.trainingLoaded) loadTrainingStatus();
+  if (name === 'sandbox') prepareSandboxView();
   if (options.focus !== false) {
     const target = isStory ? el('story-panel') : el(`${name}-panel`);
     if (target) target.focus();
@@ -127,6 +138,38 @@ function showStoryError(message) {
   node.textContent = message;
   node.hidden = false;
 }
+
+const SANDBOX_PROGRESS_KEY = 'cognoscent.sandbox.progress.v1';
+const SANDBOX_LESSON_KEY = 'cognoscent.sandbox.lesson.v1';
+
+function readSandboxProgress() {
+  try {
+    const raw = localStorage.getItem(SANDBOX_PROGRESS_KEY);
+    const parsed = raw ? JSON.parse(raw) : {};
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function persistSandboxProgress() {
+  try {
+    localStorage.setItem(SANDBOX_PROGRESS_KEY, JSON.stringify(state.sandboxProgress));
+  } catch {
+    // Storage can be unavailable in private browsing; the lab still works in memory.
+  }
+}
+
+function readSandboxSelectedId() {
+  try {
+    return localStorage.getItem(SANDBOX_LESSON_KEY);
+  } catch {
+    return null;
+  }
+}
+
+state.sandboxProgress = readSandboxProgress();
+state.sandboxSelectedId = readSandboxSelectedId();
 
 function setStatus(message) {
   el('status').textContent = message || '';
@@ -148,7 +191,7 @@ function setTrainingError(message, onRetry) {
 function setTrainingBusy(busy, message) {
   state.trainingBusy = busy;
   el('training-train').disabled = busy;
-  el('training-generate').disabled = busy;
+  el('training-generate').disabled = busy || !(state.training && state.training.trained);
   el('training-reset').disabled = busy;
   el('training-train').textContent = busy ? 'Training…' : 'Train on manuscript';
   el('training-generate').textContent = busy ? 'Generating…' : 'Generate passage';
@@ -244,6 +287,177 @@ async function loadTrainingStatus() {
   }
 }
 
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (character) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[character]));
+}
+
+function sandboxLoadingMarkup() {
+  return '<div class="sandbox-state"><p class="eyebrow">Protocol Lab</p><h2>Entering the sandbox…</h2><p class="panel-lede">Loading the lesson catalog…</p></div>';
+}
+
+function sandboxErrorMarkup(message) {
+  return `<div class="sandbox-state sandbox-state-error">
+    <p class="eyebrow">Protocol Lab</p>
+    <h2>Sandbox unavailable</h2>
+    <p class="error" role="alert">${escapeHtml(message)}</p>
+    <button type="button" class="retry-button" data-sandbox-retry>Retry</button>
+  </div>`;
+}
+
+function attachSandboxRetry() {
+  const retry = el('sandbox-workspace').querySelector('[data-sandbox-retry]');
+  if (!retry) return;
+  retry.addEventListener('click', () => {
+    state.sandboxLessons = [];
+    prepareSandboxView();
+  });
+}
+
+async function loadSandboxLessons() {
+  if (state.sandboxLessons.length) return state.sandboxLessons;
+  if (state.sandboxLessonsPromise) return state.sandboxLessonsPromise;
+
+  state.sandboxLessonsPromise = (async () => {
+    state.sandboxLoading = true;
+    try {
+      const data = await api('/api/sandbox/lessons');
+      state.sandboxLessons = Array.isArray(data.lessons) ? data.lessons : [];
+      if (!state.sandboxLessons.length) throw new Error('The lesson catalog is empty.');
+
+      const saved = readSandboxSelectedId();
+      if (saved && state.sandboxLessons.some((lesson) => lesson.id === saved)) {
+        state.sandboxSelectedId = saved;
+      } else {
+        state.sandboxSelectedId = state.sandboxLessons.find((lesson) => lesson.kind === 'story')?.id
+          || state.sandboxLessons[0]?.id
+          || null;
+      }
+      return state.sandboxLessons;
+    } finally {
+      state.sandboxLoading = false;
+      state.sandboxLessonsPromise = null;
+    }
+  })();
+
+  return state.sandboxLessonsPromise;
+}
+
+async function prepareSandboxView() {
+  if (!state.sandboxLessons.length) {
+    el('sandbox-workspace').innerHTML = sandboxLoadingMarkup();
+    setStatus('Loading the protocol lab…');
+    try {
+      await loadSandboxLessons();
+      renderSandboxView();
+      setStatus('');
+    } catch (error) {
+      el('sandbox-workspace').innerHTML = sandboxErrorMarkup(error.message);
+      attachSandboxRetry();
+      setStatus('Sandbox unavailable');
+    }
+    return;
+  }
+
+  renderSandboxView();
+  setStatus('');
+}
+
+function renderSandboxView() {
+  const workspace = el('sandbox-workspace');
+  if (!window.CognoscentSandboxView) {
+    workspace.innerHTML = sandboxErrorMarkup('The Sandbox client failed to load.');
+    attachSandboxRetry();
+    return;
+  }
+
+  workspace.replaceChildren();
+  state.sandboxView = window.CognoscentSandboxView.render({
+    lessons: state.sandboxLessons,
+    assist: askSandboxAssist,
+    progress: state.sandboxProgress,
+    selectedId: state.sandboxSelectedId,
+    onProgressChange: (next) => {
+      state.sandboxProgress = next;
+      persistSandboxProgress();
+    },
+    onSelect: (id) => {
+      state.sandboxSelectedId = id;
+      try {
+        localStorage.setItem(SANDBOX_LESSON_KEY, id);
+      } catch {
+        // The lab remains usable without the remembered selection.
+      }
+    }
+  });
+  workspace.append(state.sandboxView.element);
+}
+
+async function askSandboxAssist(payload) {
+  const data = await api('/api/sandbox/assist', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+    timeout: 25000
+  });
+  return data.content;
+}
+
+function handleLessonChecked(detail) {
+  if (!detail || !detail.lessonId) return;
+  state.sandboxProgress = {
+    ...state.sandboxProgress,
+    [detail.lessonId]: {
+      passed: Boolean(detail.passed),
+      at: detail.at
+    }
+  };
+  persistSandboxProgress();
+  if (detail.passed) {
+    setStatus(`Lesson checked: ${detail.lessonId}. Story progression is unaffected.`);
+  } else {
+    setStatus(`Check failed: ${detail.lessonId}. Refine the practice code and try again.`);
+  }
+}
+
+function renderLegacyCodeSnippet(interactive, zone) {
+  const panel = document.createElement('div');
+  panel.className = 'code-panel';
+
+  const title = document.createElement('p');
+  title.className = 'muted';
+  title.textContent = interactive.description || 'Code snippet';
+
+  const code = document.createElement('pre');
+  code.className = 'code-block';
+  code.textContent = interactive.initialCode || '';
+
+  const copy = document.createElement('button');
+  copy.type = 'button';
+  copy.className = 'link-button';
+  copy.textContent = 'Copy code';
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      copy.textContent = 'Copied';
+      window.setTimeout(() => { copy.textContent = 'Copy code'; }, 2000);
+    } catch {
+      copy.textContent = 'Copy failed';
+    }
+  });
+
+  const note = document.createElement('p');
+  note.className = 'muted';
+  note.textContent = 'The practice lab is unavailable. Your story choices are unaffected.';
+
+  panel.append(title, code, copy, note);
+  zone.append(panel);
+}
+
 async function trainModel() {
   const order = Number(el('training-order').value);
   if (!Number.isInteger(order) || order < 1 || order > 5) {
@@ -300,6 +514,7 @@ async function resetTraining() {
     await api('/api/training/reset', { method: 'POST', body: '{}', timeout: 60000 });
     state.training = { trained: false, order: 3 };
     state.trainingLoaded = true;
+    state.trainingBusy = false;
     setTrainingError('');
     updateTrainingUi();
     setTrainingStatus('Model reset. Train to generate a passage.');
@@ -395,33 +610,23 @@ function renderChapter(chapter) {
     const zone = el('interactive-zone');
 
     if (interactive.type === 'code_snippet') {
-      const panel = document.createElement('div');
-      panel.className = 'code-panel';
+      const lesson = state.sandboxLessons.find((candidate) =>
+        candidate.id === interactive.id ||
+        candidate.id === interactive.lessonId ||
+        (candidate.kind === 'story' && interactive.title && candidate.title === interactive.title)
+      ) || (interactive.lesson && interactive.type === 'code_snippet' ? interactive.lesson : null);
 
-      const title = document.createElement('p');
-      title.className = 'muted';
-      title.textContent = interactive.description || 'Code snippet';
-
-      const code = document.createElement('pre');
-      code.className = 'code-block';
-      code.textContent = interactive.initialCode || '';
-
-      const copy = document.createElement('button');
-      copy.type = 'button';
-      copy.className = 'link-button';
-      copy.textContent = 'Copy code';
-      copy.addEventListener('click', async () => {
-        try {
-          await navigator.clipboard.writeText(code.textContent);
-          copy.textContent = 'Copied';
-          setTimeout(() => { copy.textContent = 'Copy code'; }, 2000);
-        } catch {
-          copy.textContent = 'Copy failed';
-        }
-      });
-
-      panel.append(title, code, copy);
-      zone.append(panel);
+      if (lesson && window.CognoscentSandboxConsole) {
+        const consoleInstance = window.CognoscentSandboxConsole.create({
+          lesson,
+          assist: askSandboxAssist,
+          onChecked: handleLessonChecked,
+          context: 'story'
+        });
+        zone.append(consoleInstance.element);
+      } else {
+        renderLegacyCodeSnippet(interactive, zone);
+      }
     } else if (interactive.type === 'governance_vote') {
       const panel = document.createElement('div');
       panel.className = 'vote-panel';
@@ -525,6 +730,13 @@ async function loadProgress() {
   const chapter = await api(`/chapter/${state.progress.currentChapter}`);
   state.chapter = chapter;
   showApp();
+  if (!state.sandboxLessons.length) {
+    try {
+      await loadSandboxLessons();
+    } catch {
+      // The display-only snippet fallback keeps the story usable.
+    }
+  }
   renderChapter(chapter);
   updateMetrics();
 }
@@ -606,6 +818,7 @@ el('logout').addEventListener('click', async () => {
 el('view-story').addEventListener('click', () => showView('story'));
 el('view-manuscript').addEventListener('click', () => showView('manuscript'));
 el('view-training').addEventListener('click', () => showView('training'));
+el('view-sandbox').addEventListener('click', () => showView('sandbox'));
 el('manuscript-load').addEventListener('click', async () => {
   const button = el('manuscript-load');
   const label = button.textContent;
