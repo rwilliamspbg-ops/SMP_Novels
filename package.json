@@ -6,10 +6,11 @@
   "scripts": {
     "start": "npm --prefix backend start",
     "test": "npm --prefix backend test",
-"test:secrets": "node --test test/secret-scan.test.js",
+    "test:secrets": "node --test test/secret-scan.test.js",
     "scan:secrets": "node scripts/secret-scan.mjs",
     "test:e2e": "node test/e2e.cjs",
-    "test:e2e:ux": "node test/e2e-ux.cjs"
+    "test:e2e:ux": "node test/e2e-ux.cjs",
+    "test:e2e:expansions": "node test/e2e-expansions.cjs"
   },
   "devDependencies": {
     "playwright": "^1.60.0"

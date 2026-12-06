@@ -2,7 +2,7 @@ const { Pool } = require('pg');
 const crypto = require('crypto');
 require('dotenv').config();
 
-const { chapters: narrativeChapters } = require('./narrativeData');
+const { getNarrativeChapter } = require('./narrative-loader');
 const { ensureRateLimitTable } = require('./rate-limit-store');
 
 const pool = new Pool({
@@ -210,7 +210,7 @@ async function makeChoice(userId, chapterId, choiceIndex) {
   if (!Number.isInteger(chapterId) || chapterId < 1) throw new HttpError(400, 'Invalid chapterId');
   if (!Number.isInteger(choiceIndex) || choiceIndex < 0) throw new HttpError(400, 'Invalid choiceIndex');
 
-  const chapter = narrativeChapters[chapterId];
+  const chapter = getNarrativeChapter(chapterId);
   if (!chapter) throw new HttpError(404, 'Chapter not found');
   if (!chapter.choices[choiceIndex]) throw new HttpError(400, 'Invalid choiceIndex');
 
@@ -286,7 +286,7 @@ async function makeChoice(userId, chapterId, choiceIndex) {
     return {
       progress: mapProgress(updated.rows[0]),
       nextChapterId: nextChapter,
-      chapter: nextChapter != null ? narrativeChapters[nextChapter] : null,
+      chapter: nextChapter != null ? getNarrativeChapter(nextChapter) : null,
       decisionsMade: decisions
     };
   });

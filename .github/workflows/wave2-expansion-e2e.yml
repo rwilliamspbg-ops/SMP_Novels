@@ -1,0 +1,84 @@
+name: Wave 2 expansion E2E
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  expansion-e2e:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:15-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: interactive_novel
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d interactive_novel"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DB_HOST: localhost
+      DB_PORT: '5432'
+      DB_NAME: interactive_novel
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+      NODE_ENV: test
+      LOG_LEVEL: info
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            backend/package-lock.json
+      - name: Install root dependencies
+        run: npm ci
+      - name: Install backend dependencies
+        working-directory: backend
+        run: npm ci
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Start app with expansions enabled
+        env:
+          PORT: '3101'
+          HOST: '127.0.0.1'
+          CORS_ORIGINS: 'http://127.0.0.1:3101'
+          EXPANSIONS_ENABLED: '1'
+        run: |
+          nohup node backend/src/server_fastify.js > e2e-expansion-server.log 2>&1 &
+          echo $! > e2e-expansion-server.pid
+      - name: Wait for app
+        run: |
+          for _ in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:3101/health >/dev/null 2>&1; then exit 0; fi
+            sleep 1
+          done
+          echo "Expansion app did not become ready" >&2
+          if [ -f e2e-expansion-server.log ]; then tail -n 200 e2e-expansion-server.log >&2 || true; fi
+          exit 1
+      - name: Run expansion Playwright E2E
+        env:
+          BASE_URL: http://127.0.0.1:3101
+        run: node test/e2e-expansions.cjs
+      - name: Upload failure log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: expansion-e2e-log
+          path: e2e-expansion-server.log
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Stop app
+        if: always()
+        run: |
+          if [ -f e2e-expansion-server.pid ]; then
+            kill "$(cat e2e-expansion-server.pid)" 2>/dev/null || true
+          fi

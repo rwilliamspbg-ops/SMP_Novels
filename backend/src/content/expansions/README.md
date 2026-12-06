@@ -1,8 +1,9 @@
-# Staged expansion package
+# Staged expansion package (opt-in)
 
-This directory contains two proposed expansion chapters for the six-chapter
-Aegis Core graph. They are **staged, not wired into the live runtime**. The
-live graph in `backend/src/narrativeData.js` is unchanged by this package.
+This directory contains two expansion chapters for the six-chapter Aegis Core
+graph. They are **composed onto a validated clone of the baseline only when
+`EXPANSIONS_ENABLED=1`**. The default runtime remains the six-chapter graph in
+`backend/src/narrativeData.js`; the baseline object is never mutated.
 
 ## What is here
 
@@ -62,14 +63,19 @@ npm run content:validate
 # (1 > 3 > 7 > 6 > 8 > 2 > 4)
 
 npm test
-# 11 tests: 5 core-loop/integration + 6 content/schema/rejection tests
+# 22 tests: 5 core-loop/integration + 6 content/schema/rejection
+#          + 6 manuscript normalization/manifest + 5 narrative-loader
 ```
 
-`npm test` runs `test/core-loop.test.js` (against PostgreSQL) and
+`npm test` runs `test/core-loop.test.js` (against PostgreSQL),
 `test/expansion-content.test.js` (schema, normalized prose, graph proposal,
-and three rejection cases). The content tests do not need a database.
+and three rejection cases), `test/manuscript-normalization.test.js` (normalizer,
+manifest hashes, build check, and body loader), and
+`test/narrative-loader.test.js` (baseline, expansion, non-mutation, and
+invalid-package paths). The content/loader/manifest tests do not need a
+database; the integration file does.
 
-## Content-loading/schema path this establishes
+## Content-loading path (implemented)
 
 The package is the first slice of a two-collection content model:
 
@@ -77,17 +83,24 @@ The package is the first slice of a two-collection content model:
    an id, a normalized `text` (blank lines between paragraphs, no hard wraps,
    no soft-hyphen breaks), zero or more choices, and an optional display-only
    interactive element. Choices may carry `optionId` for a governance vote.
-2. **Manuscript** — linear, source of truth for the PDF/reader. It keeps its
-   own 40-entry manifest and per-chapter bodies; it is not merged into the
+2. **Manuscript** — linear, source of truth for the PDF/reader. It has its own
+   40-entry manifest and per-chapter bodies; it is not merged into the
    interactive graph because the texts differ.
 
-The loader should read a manifest first (metadata, hashes, counts, source
-provenance) and fetch only the requested chapter body. Serve
-`GET /api/manuscript` as an index, not a 129 KB full-text dump; keep
-`GET /api/manuscript/:id` for the body. Add a content hash and normalization
-version to the manifest, and run `content:validate` in CI. For the live graph,
-keep `narrativeData.js` as v1 until a JSON loader is compared render-for-render
-behind a flag; the additive insertion map is the migration path.
+`backend/src/narrative-loader.js` reads the package, runs
+`validateExpansionPackage` (schema, additive insertions, reachability, cycles,
+terminals, longest path), and composes the result onto a clone of the baseline.
+The server uses the loaded graph for `/chapter/:id`, `/choice`, and
+`/admin/chapters`; `GET /api/narrative/manifest` reports the active source and
+graph counts. The flag is opt-in and fails fast at startup if the package is
+invalid. `test/narrative-loader.test.js` covers baseline, expansion, non-mutation,
+and invalid-package paths, and `test/e2e-expansions.cjs` covers the UI flows.
+
+For the manuscript, `GET /api/manuscript` is an index (ids, titles, pages,
+normalized word counts, per-entry and source sha256), and
+`GET /api/manuscript/:id` returns one normalized body. `src/manuscript-data.js`
+verifies every body hash against the manifest, and
+`npm run content:manuscript:check` fails if the generated files are stale.
 
 ## Audit notes this package addresses
 
@@ -105,10 +118,13 @@ behind a flag; the additive insertion map is the migration path.
 - The 40-entry manuscript is a PDF extraction, not an authored content file.
   The committed JSON regenerates byte-for-byte from the PDF with the current
   extraction helper, but that helper is outside the repository and hardcodes
-  page-break fixes. The extracted text also contains 118 soft-hyphen line
-  breaks and 1,614 mid-sentence hard line breaks; because the reader uses
+  page-break fixes. The extracted text also contains 118 line-break
+  candidates (108 soft-hyphen breaks: 101 joins and 7 allowlisted compounds
+  kept; 10 em-dash line breaks); because the reader uses
   `white-space: pre-wrap`, those breaks render as a fixed-width column. The
   first normalization pass should join hard wraps, review the hyphen breaks
-  (real compounds vs. broken words), and serve normalized prose. That is a
-  follow-up PR; this package intentionally uses clean authored prose so the
-  schema can enforce the target format.
+  (real compounds vs. broken words), and serve normalized prose. That
+  follow-up is implemented in `backend/src/manuscript-normalize.js` with a
+  committed review list (`manuscript.dehyphenation-review.json`); the expansion
+  package itself still uses clean authored prose so the schema can enforce the
+  target format.

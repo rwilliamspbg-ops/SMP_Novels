@@ -1,0 +1,1084 @@
+{
+  "schemaVersion": "2.0.0",
+  "normalizationVersion": "2.0.0",
+  "source": "content/manuscript.json",
+  "entries": 40,
+  "softHyphenBreaks": 108,
+  "softHyphensJoined": 101,
+  "softHyphensKept": 7,
+  "emDashLineBreaks": 10,
+  "keepCompounds": [
+    "court-room",
+    "enterprise-grade",
+    "half-sleep",
+    "memory-hard",
+    "meta-layer",
+    "quantum-resistant",
+    "strong-arming"
+  ],
+  "note": "Every hyphen/line-break candidate is listed. Actions are join, keep (allowlisted compound), or em-dash. Regenerate with npm run content:manuscript.",
+  "breaks": [
+    {
+      "id": 1,
+      "line": 80,
+      "left": "some",
+      "right": "thing",
+      "action": "join",
+      "token": "something",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 2,
+      "line": 20,
+      "left": "Acquisi",
+      "right": "tions",
+      "action": "join",
+      "token": "Acquisitions",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 2,
+      "line": 82,
+      "left": "cen",
+      "right": "tralized,",
+      "action": "join",
+      "token": "centralized,",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 3,
+      "line": 21,
+      "left": "refer",
+      "right": "enced",
+      "action": "join",
+      "token": "referenced",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 4,
+      "line": 64,
+      "left": "writ",
+      "right": "ten",
+      "action": "join",
+      "token": "written",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 4,
+      "line": 66,
+      "left": "char",
+      "right": "acter,",
+      "action": "join",
+      "token": "character,",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 5,
+      "line": 11,
+      "left": "atten",
+      "right": "tion",
+      "action": "join",
+      "token": "attention",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 5,
+      "line": 75,
+      "left": "somewhere",
+      "right": "probably",
+      "action": "em-dash",
+      "token": "somewhere--probably",
+      "reason": "em-dash"
+    },
+    {
+      "id": 5,
+      "line": 75,
+      "left": "proba",
+      "right": "bly",
+      "action": "join",
+      "token": "probably",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 6,
+      "line": 22,
+      "left": "logarith",
+      "right": "mic",
+      "action": "join",
+      "token": "logarithmic",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 6,
+      "line": 72,
+      "left": "orga",
+      "right": "nizing",
+      "action": "join",
+      "token": "organizing",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 7,
+      "line": 10,
+      "left": "half",
+      "right": "sleep",
+      "action": "keep",
+      "token": "half-sleep",
+      "reason": "allowlisted-compound"
+    },
+    {
+      "id": 7,
+      "line": 37,
+      "left": "dur",
+      "right": "ing",
+      "action": "join",
+      "token": "during",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 7,
+      "line": 37,
+      "left": "mis",
+      "right": "match",
+      "action": "join",
+      "token": "mismatch",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 7,
+      "line": 37,
+      "left": "submissions",
+      "right": "something",
+      "action": "em-dash",
+      "token": "submissions--something",
+      "reason": "em-dash"
+    },
+    {
+      "id": 7,
+      "line": 64,
+      "left": "indepen",
+      "right": "dent.",
+      "action": "join",
+      "token": "independent.",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 8,
+      "line": 4,
+      "left": "understand",
+      "right": "able.",
+      "action": "join",
+      "token": "understandable.",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 8,
+      "line": 33,
+      "left": "compro",
+      "right": "mised",
+      "action": "join",
+      "token": "compromised",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 9,
+      "line": 25,
+      "left": "Gov",
+      "right": "ernments",
+      "action": "join",
+      "token": "Governments",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 9,
+      "line": 39,
+      "left": "voice",
+      "right": "not",
+      "action": "em-dash",
+      "token": "voice--not",
+      "reason": "em-dash"
+    },
+    {
+      "id": 10,
+      "line": 2,
+      "left": "En",
+      "right": "hancement",
+      "action": "join",
+      "token": "Enhancement",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 10,
+      "line": 9,
+      "left": "ob",
+      "right": "vious,",
+      "action": "join",
+      "token": "obvious,",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 10,
+      "line": 13,
+      "left": "sim",
+      "right": "ply",
+      "action": "join",
+      "token": "simply",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 10,
+      "line": 33,
+      "left": "pur",
+      "right": "chased,",
+      "action": "join",
+      "token": "purchased,",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 10,
+      "line": 33,
+      "left": "identi",
+      "right": "ties",
+      "action": "join",
+      "token": "identities",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 10,
+      "line": 44,
+      "left": "manu",
+      "right": "factured,",
+      "action": "join",
+      "token": "manufactured,",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 11,
+      "line": 1,
+      "left": "Omni",
+      "right": "Corp's",
+      "action": "join",
+      "token": "OmniCorp's",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 11,
+      "line": 2,
+      "left": "fail",
+      "right": "ures.",
+      "action": "join",
+      "token": "failures.",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 11,
+      "line": 6,
+      "left": "Omn",
+      "right": "iMesh,",
+      "action": "join",
+      "token": "OmniMesh,",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 11,
+      "line": 8,
+      "left": "capi",
+      "right": "tal",
+      "action": "join",
+      "token": "capital",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 11,
+      "line": 49,
+      "left": "and",
+      "right": "They",
+      "action": "em-dash",
+      "token": "and--They",
+      "reason": "em-dash"
+    },
+    {
+      "id": 12,
+      "line": 2,
+      "left": "gra",
+      "right": "dients",
+      "action": "join",
+      "token": "gradients",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 12,
+      "line": 7,
+      "left": "architec",
+      "right": "ture,",
+      "action": "join",
+      "token": "architecture,",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 12,
+      "line": 34,
+      "left": "in",
+      "right": "teroperability.",
+      "action": "join",
+      "token": "interoperability.",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 12,
+      "line": 35,
+      "left": "pur",
+      "right": "pose.",
+      "action": "join",
+      "token": "purpose.",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 12,
+      "line": 45,
+      "left": "Or",
+      "right": "Or",
+      "action": "em-dash",
+      "token": "Or--Or",
+      "reason": "em-dash"
+    },
+    {
+      "id": 13,
+      "line": 1,
+      "left": "au",
+      "right": "dit",
+      "action": "join",
+      "token": "audit",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 13,
+      "line": 3,
+      "left": "gra",
+      "right": "dient",
+      "action": "join",
+      "token": "gradient",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 13,
+      "line": 7,
+      "left": "consen",
+      "right": "sus",
+      "action": "join",
+      "token": "consensus",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 13,
+      "line": 8,
+      "left": "sys",
+      "right": "tem,",
+      "action": "join",
+      "token": "system,",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 13,
+      "line": 12,
+      "left": "Uni",
+      "right": "versity",
+      "action": "join",
+      "token": "University",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 13,
+      "line": 12,
+      "left": "quantum",
+      "right": "resistant",
+      "action": "keep",
+      "token": "quantum-resistant",
+      "reason": "allowlisted-compound"
+    },
+    {
+      "id": 13,
+      "line": 20,
+      "left": "ner",
+      "right": "vous",
+      "action": "join",
+      "token": "nervous",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 14,
+      "line": 1,
+      "left": "op",
+      "right": "timized",
+      "action": "join",
+      "token": "optimized",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 14,
+      "line": 14,
+      "left": "opti",
+      "right": "mizations",
+      "action": "join",
+      "token": "optimizations",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 14,
+      "line": 15,
+      "left": "cryp",
+      "right": "tographic",
+      "action": "join",
+      "token": "cryptographic",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 14,
+      "line": 22,
+      "left": "opti",
+      "right": "mizations",
+      "action": "join",
+      "token": "optimizations",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 14,
+      "line": 27,
+      "left": "Possi",
+      "right": "ble",
+      "action": "join",
+      "token": "Possible",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 15,
+      "line": 2,
+      "left": "certifi",
+      "right": "cation",
+      "action": "join",
+      "token": "certification",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 15,
+      "line": 3,
+      "left": "competi",
+      "right": "tors,",
+      "action": "join",
+      "token": "competitors,",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 15,
+      "line": 48,
+      "left": "under",
+      "right": "stood",
+      "action": "join",
+      "token": "understood",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 16,
+      "line": 1,
+      "left": "dis",
+      "right": "covering",
+      "action": "join",
+      "token": "discovering",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 16,
+      "line": 3,
+      "left": "meta",
+      "right": "layer",
+      "action": "keep",
+      "token": "meta-layer",
+      "reason": "allowlisted-compound"
+    },
+    {
+      "id": 16,
+      "line": 8,
+      "left": "computa",
+      "right": "tional",
+      "action": "join",
+      "token": "computational",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 16,
+      "line": 71,
+      "left": "disen",
+      "right": "franchised.",
+      "action": "join",
+      "token": "disenfranchised.",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 16,
+      "line": 78,
+      "left": "condescen",
+      "right": "sion,",
+      "action": "join",
+      "token": "condescension,",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 17,
+      "line": 9,
+      "left": "rowham",
+      "right": "mering,",
+      "action": "join",
+      "token": "rowhammering,",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 17,
+      "line": 10,
+      "left": "at",
+      "right": "tack",
+      "action": "join",
+      "token": "attack",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 17,
+      "line": 36,
+      "left": "enterprise",
+      "right": "grade",
+      "action": "keep",
+      "token": "enterprise-grade",
+      "reason": "allowlisted-compound"
+    },
+    {
+      "id": 17,
+      "line": 41,
+      "left": "memory",
+      "right": "hard",
+      "action": "keep",
+      "token": "memory-hard",
+      "reason": "allowlisted-compound"
+    },
+    {
+      "id": 17,
+      "line": 62,
+      "left": "re",
+      "right": "booted,",
+      "action": "join",
+      "token": "rebooted,",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 18,
+      "line": 2,
+      "left": "poi",
+      "right": "soning",
+      "action": "join",
+      "token": "poisoning",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 18,
+      "line": 8,
+      "left": "Omni",
+      "right": "Corp's",
+      "action": "join",
+      "token": "OmniCorp's",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 18,
+      "line": 10,
+      "left": "op",
+      "right": "portunistic",
+      "action": "join",
+      "token": "opportunistic",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 18,
+      "line": 23,
+      "left": "bound",
+      "right": "aries.",
+      "action": "join",
+      "token": "boundaries.",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 18,
+      "line": 24,
+      "left": "authori",
+      "right": "ties.",
+      "action": "join",
+      "token": "authorities.",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 18,
+      "line": 33,
+      "left": "court",
+      "right": "room",
+      "action": "keep",
+      "token": "court-room",
+      "reason": "allowlisted-compound"
+    },
+    {
+      "id": 18,
+      "line": 41,
+      "left": "Omni",
+      "right": "Corp's",
+      "action": "join",
+      "token": "OmniCorp's",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 19,
+      "line": 11,
+      "left": "any",
+      "right": "one",
+      "action": "join",
+      "token": "anyone",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 19,
+      "line": 65,
+      "left": "watch",
+      "right": "ing",
+      "action": "join",
+      "token": "watching",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 20,
+      "line": 6,
+      "left": "strong",
+      "right": "arming",
+      "action": "keep",
+      "token": "strong-arming",
+      "reason": "allowlisted-compound"
+    },
+    {
+      "id": 20,
+      "line": 16,
+      "left": "argu",
+      "right": "ments",
+      "action": "join",
+      "token": "arguments",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 20,
+      "line": 26,
+      "left": "technology",
+      "right": "how",
+      "action": "em-dash",
+      "token": "technology--how",
+      "reason": "em-dash"
+    },
+    {
+      "id": 20,
+      "line": 29,
+      "left": "Conven",
+      "right": "tion",
+      "action": "join",
+      "token": "Convention",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 20,
+      "line": 37,
+      "left": "protocol",
+      "right": "and",
+      "action": "em-dash",
+      "token": "protocol--and",
+      "reason": "em-dash"
+    },
+    {
+      "id": 20,
+      "line": 44,
+      "left": "re",
+      "right": "mained",
+      "action": "join",
+      "token": "remained",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 20,
+      "line": 44,
+      "left": "flick",
+      "right": "ered",
+      "action": "join",
+      "token": "flickered",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 21,
+      "line": 7,
+      "left": "cryptog",
+      "right": "raphy",
+      "action": "join",
+      "token": "cryptography",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 21,
+      "line": 21,
+      "left": "com",
+      "right": "bined",
+      "action": "join",
+      "token": "combined",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 22,
+      "line": 37,
+      "left": "architec",
+      "right": "ture.",
+      "action": "join",
+      "token": "architecture.",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 23,
+      "line": 13,
+      "left": "cor",
+      "right": "rupted.",
+      "action": "join",
+      "token": "corrupted.",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 23,
+      "line": 14,
+      "left": "correct",
+      "right": "her",
+      "action": "em-dash",
+      "token": "correct--her",
+      "reason": "em-dash"
+    },
+    {
+      "id": 23,
+      "line": 30,
+      "left": "com",
+      "right": "promised,",
+      "action": "join",
+      "token": "compromised,",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 23,
+      "line": 42,
+      "left": "pro",
+      "right": "tocol,",
+      "action": "join",
+      "token": "protocol,",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 24,
+      "line": 7,
+      "left": "proto",
+      "right": "col's",
+      "action": "join",
+      "token": "protocol's",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 24,
+      "line": 25,
+      "left": "thou",
+      "right": "sand",
+      "action": "join",
+      "token": "thousand",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 24,
+      "line": 44,
+      "left": "archi",
+      "right": "tecture.",
+      "action": "join",
+      "token": "architecture.",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 24,
+      "line": 55,
+      "left": "RECKON",
+      "right": "ING",
+      "action": "join",
+      "token": "RECKONING",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 25,
+      "line": 12,
+      "left": "high",
+      "right": "lighting",
+      "action": "join",
+      "token": "highlighting",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 25,
+      "line": 38,
+      "left": "presenta",
+      "right": "tion,",
+      "action": "join",
+      "token": "presentation,",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 26,
+      "line": 6,
+      "left": "fun",
+      "right": "damentally",
+      "action": "join",
+      "token": "fundamentally",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 26,
+      "line": 13,
+      "left": "opera",
+      "right": "tional",
+      "action": "join",
+      "token": "operational",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 26,
+      "line": 52,
+      "left": "pre",
+      "right": "tending",
+      "action": "join",
+      "token": "pretending",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 27,
+      "line": 1,
+      "left": "poi",
+      "right": "soning",
+      "action": "join",
+      "token": "poisoning",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 27,
+      "line": 3,
+      "left": "coali",
+      "right": "tion",
+      "action": "join",
+      "token": "coalition",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 27,
+      "line": 7,
+      "left": "recov",
+      "right": "ery.",
+      "action": "join",
+      "token": "recovery.",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 27,
+      "line": 14,
+      "left": "gra",
+      "right": "dients.",
+      "action": "join",
+      "token": "gradients.",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 27,
+      "line": 14,
+      "left": "unau",
+      "right": "thorized",
+      "action": "join",
+      "token": "unauthorized",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 27,
+      "line": 33,
+      "left": "any",
+      "right": "way.",
+      "action": "join",
+      "token": "anyway.",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 27,
+      "line": 34,
+      "left": "you",
+      "right": "because",
+      "action": "em-dash",
+      "token": "you--because",
+      "reason": "em-dash"
+    },
+    {
+      "id": 28,
+      "line": 4,
+      "left": "proto",
+      "right": "cols",
+      "action": "join",
+      "token": "protocols",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 29,
+      "line": 9,
+      "left": "alter",
+      "right": "natives.",
+      "action": "join",
+      "token": "alternatives.",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 30,
+      "line": 4,
+      "left": "ac",
+      "right": "cepted,",
+      "action": "join",
+      "token": "accepted,",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 30,
+      "line": 9,
+      "left": "under",
+      "right": "neath",
+      "action": "join",
+      "token": "underneath",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 31,
+      "line": 2,
+      "left": "with",
+      "right": "drawal",
+      "action": "join",
+      "token": "withdrawal",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 31,
+      "line": 4,
+      "left": "side",
+      "right": "lines",
+      "action": "join",
+      "token": "sidelines",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 31,
+      "line": 5,
+      "left": "para",
+      "right": "lyzed",
+      "action": "join",
+      "token": "paralyzed",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 31,
+      "line": 20,
+      "left": "months",
+      "right": "he",
+      "action": "em-dash",
+      "token": "months--he",
+      "reason": "em-dash"
+    },
+    {
+      "id": 33,
+      "line": 2,
+      "left": "com",
+      "right": "pute",
+      "action": "join",
+      "token": "compute",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 33,
+      "line": 3,
+      "left": "au",
+      "right": "dited",
+      "action": "join",
+      "token": "audited",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 33,
+      "line": 8,
+      "left": "Con",
+      "right": "sumers",
+      "action": "join",
+      "token": "Consumers",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 33,
+      "line": 15,
+      "left": "ecolog",
+      "right": "ical",
+      "action": "join",
+      "token": "ecological",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 34,
+      "line": 7,
+      "left": "proto",
+      "right": "col's",
+      "action": "join",
+      "token": "protocol's",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 34,
+      "line": 16,
+      "left": "rever",
+      "right": "ence.",
+      "action": "join",
+      "token": "reverence.",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": 35,
+      "line": 8,
+      "left": "In",
+      "right": "stead",
+      "action": "join",
+      "token": "Instead",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": "epilogue",
+      "line": 10,
+      "left": "fre",
+      "right": "quency,",
+      "action": "join",
+      "token": "frequency,",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": "epilogue",
+      "line": 23,
+      "left": "confer",
+      "right": "ences.",
+      "action": "join",
+      "token": "conferences.",
+      "reason": "line-break-artifact"
+    },
+    {
+      "id": "epilogue",
+      "line": 27,
+      "left": "mat",
+      "right": "tered",
+      "action": "join",
+      "token": "mattered",
+      "reason": "line-break-artifact"
+    }
+  ]
+}

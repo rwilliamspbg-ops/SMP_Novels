@@ -298,17 +298,23 @@ test('input validation', async () => {
 
 test('manuscript, training, and restart', async () => {
   const manuscript = await call(server.baseUrl, '/api/manuscript');
-  assert.equal(manuscript.status, 200);
-  assert.equal(manuscript.body.chapterCount, 40);
-  assert.ok(manuscript.body.wordCount > 19000);
-  assert.equal(manuscript.body.chapters[0].id, 'prologue');
-  const chapterOne = manuscript.body.chapters.find((chapter) => chapter.id === 1);
-  assert.equal(chapterOne.title, 'The Hum');
-  assert.ok(chapterOne.text.length > 1000);
+    assert.equal(manuscript.status, 200);
+    assert.equal(manuscript.body.entryCount, 40);
+    assert.equal(manuscript.body.chapterCount, 40);
+    assert.ok(manuscript.body.wordCount > 19000);
+    assert.equal(manuscript.body.chapters[0].id, 'prologue');
+    const entryOne = manuscript.body.chapters.find((chapter) => chapter.id === 1);
+    assert.equal(entryOne.title, 'The Hum');
+    assert.ok(!Object.prototype.hasOwnProperty.call(entryOne, 'text'), 'manifest must not embed chapter bodies');
+    assert.ok(entryOne.words > 600);
+    assert.match(entryOne.sha256, /^[0-9a-f]{64}$/);
 
-  const oneChapter = await call(server.baseUrl, '/api/manuscript/1');
-  assert.equal(oneChapter.status, 200);
-  assert.equal(oneChapter.body.id, 1);
+    const oneChapter = await call(server.baseUrl, '/api/manuscript/1');
+    assert.equal(oneChapter.status, 200);
+    assert.equal(oneChapter.body.id, 1);
+    assert.equal(oneChapter.body.title, 'The Hum');
+    assert.ok(oneChapter.body.text.length > 1000);
+    assert.equal(oneChapter.body.sha256, entryOne.sha256);
 
   const trained = await call(server.baseUrl, '/api/training/train', {
     method: 'POST',

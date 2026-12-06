@@ -1,4 +1,4 @@
-const manuscript = require('./content/manuscript.json');
+const { loadManuscriptData, readManifest } = require('./manuscript-data');
 
 const TOKEN_RE = /[\p{L}\p{N}]+(?:['’\-][\p{L}\p{N}]+)*/gu;
 
@@ -77,7 +77,7 @@ class NgramModel {
       tokens: this.totalTokens,
       vocabulary: this.vocabulary.size,
       contexts: this.uniqueContexts,
-      chapters: manuscript.chapters.length
+      chapters: readManifest().chapters.length
     };
   }
 
@@ -169,7 +169,7 @@ function train(order = 3) {
   const nextOrder = Math.max(1, Math.min(5, Math.floor(Number(order)) || 3));
   model.order = nextOrder;
   const started = Date.now();
-  const result = model.train(manuscript.chapters.map((chapter) => chapter.text));
+  const result = model.train(loadManuscriptData().chapters.map((chapter) => chapter.text));
   trainedAt = new Date().toISOString();
   return { ...result, trainedAt, elapsedMs: Date.now() - started };
 }

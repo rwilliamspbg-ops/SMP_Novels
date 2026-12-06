@@ -6,10 +6,12 @@
   "scripts": {
     "start": "node src/server_fastify.js",
     "dev": "nodemon src/server_fastify.js",
-    "test": "node --test test/core-loop.test.js test/expansion-content.test.js",
+    "test": "node --test test/core-loop.test.js test/expansion-content.test.js test/manuscript-normalization.test.js test/narrative-loader.test.js",
     "lint": "eslint src/",
     "audit-narrative": "node src/audit_narrative.js",
     "content:validate": "node src/content/validateNarrative.js",
+    "content:manuscript": "node scripts/build-manuscript.js",
+    "content:manuscript:check": "node scripts/build-manuscript.js --check",
     "health-check": "node -e \"const f=require('./src/database'); f.initializeSchema().then(()=>console.log('DB OK')).catch(e=>console.error(e))\"",
     "init-db": "node -e \"const db=require('./src/database'); db.initializeSchema().then(()=>console.log('Schema initialized')).catch(e=>{console.error(e); process.exit(1)})\"",
     "reset-user": "node -e \\\"const {getReaderProgress} = require('./src/database'); const uid=process.argv[2]||'test-user'; getReaderProgress(uid).then(p=>console.log(JSON.stringify(p,null,2))).catch(e=>console.error(e))\\\"",

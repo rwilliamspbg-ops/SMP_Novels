@@ -166,10 +166,10 @@ Validation and migration:
   truth. Otherwise treat `manuscript.json` as the extraction artifact and the
   PDF as a companion, and say so in the manifest.
 
-## 4. First PR (this change)
+## 4. First PR (this change) and wave-2 wiring
 
-Staged, not wired. The live graph is untouched; the package proves it can be
-added safely.
+First PR: staged, not wired at that time. The live graph was untouched; the
+package proved it could be added safely.
 
 - `backend/src/content/narrative.schema.json` — chapter/package schema.
 - `backend/src/content/validateNarrative.js` — semantic + graph validator and
@@ -186,17 +186,38 @@ passes 11/11 (5 integration + 6 content). The live graph still has 6 chapters
 and 7 choices; the proposed graph adds chapters 7 and 8 and the new choices
 without changing existing indices.
 
+Wave 2 (this branch) wires the package and the manuscript reader:
+
+- `src/narrative-loader.js` reads and validates the package, composes it onto
+  a clone of the baseline, and is used by `/chapter/:id`, `/choice`,
+  `/admin/chapters`, and `/api/narrative/manifest`. The default remains the
+  six-chapter graph; with `EXPANSIONS_ENABLED=1` it serves 8 chapters and 13
+  choices, fails fast if the package is invalid, and never mutates the baseline.
+- `src/manuscript-normalize.js` and `src/manuscript-data.js` publish 40
+  entries and 19,674 normalized words, join 1,576 hard wraps, review all 118
+  line-break candidates (108 soft-hyphen: 101 joined + 7 allowlisted compounds
+  kept; 10 em-dash), and store per-entry and source sha256 hashes. `/api/manuscript`
+  is metadata only; `/api/manuscript/:id` returns a verified body.
+- 22 tests: 5 integration + 6 content/schema + 6 manuscript normalization +
+  5 narrative-loader.
+- E2E: the baseline flow now covers the manifest/body split and hashes;
+  `test/e2e-expansions.cjs` covers 1 → 3 → 7 → 8 → 5 and 1 → 3 → 6 → 8.
+  `.github/workflows/wave2-expansion-e2e.yml` runs the expansion E2E in CI.
+- Root README/ROADMAP were updated with these counts and the opt-in flag.
+
 Follow-up PRs, in order:
 
-1. Wire chapters 7-8 behind a content loader/feature flag; keep the baseline
-   graph until the E2E covers the new branch.
-2. Normalize the manuscript reader: join hard wraps, review the 118 hyphen
-   breaks, add per-chapter bodies and a manifest hash, switch `/api/manuscript`
-   to index + body.
-3. Add the extraction script and page map to the repo; hash-pin the PDF.
-4. Fix the chapter 2 option metadata and remove or implement `validationRules`.
-5. Add a graph-level CI gate to the live graph and update the root README/ROADMAP
-   test counts.
+1. DONE — wired chapters 7-8 behind the loader/feature flag; the baseline E2E
+   and the expansion E2E cover the new branch.
+2. DONE — normalized the manuscript reader: hard wraps joined, the 118
+   hyphen/em-dash candidates reviewed in a committed list, per-chapter bodies
+   and manifest hashes added, and `/api/manuscript` split into index + body.
+3. Open — add the extraction script and page map to the repo; hash-pin the PDF.
+4. Open — fix the chapter 2 option metadata and remove or implement
+   `validationRules`.
+5. DONE for the expansion and manifest graphs — `content:validate`, the
+   normalization/build check, and both E2E flows run in CI; the root counts
+   are updated. The live baseline graph still relies on its existing E2E gate.
 
 ## 5. Reproduction
 

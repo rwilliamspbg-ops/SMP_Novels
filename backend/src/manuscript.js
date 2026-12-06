@@ -1,17 +1,24 @@
-const manuscript = require('./content/manuscript.json');
+const {
+  getManifest,
+  getChapter,
+  getChapterIds,
+  getAllChapters
+} = require('./manuscript-data');
 
+/**
+ * Backwards-compatible manuscript facade.
+ *
+ * `getManuscript()` returns the manifest (metadata only). Chapter bodies are
+ * served by `/api/manuscript/:id` from the normalized body files.
+ */
 function getManuscript() {
-  return manuscript;
+  return getManifest();
 }
 
-function getChapter(id) {
-  if (id === undefined || id === null) return null;
-  const key = String(id);
-  return manuscript.chapters.find((chapter) => String(chapter.id) === key) || null;
-}
-
-function getChapterIds() {
-  return manuscript.chapters.map((chapter) => chapter.id);
-}
-
-module.exports = { manuscript, getManuscript, getChapter, getChapterIds };
+module.exports = {
+  manuscript: getManifest(),
+  getManuscript,
+  getChapter,
+  getChapterIds,
+  getAllChapters
+};
