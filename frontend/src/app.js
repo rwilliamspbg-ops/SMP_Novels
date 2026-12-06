@@ -206,19 +206,26 @@ async function loadManuscript() {
       select.append(option);
     }
     select.value = '1';
+    // The manifest is metadata only; fetch the first body separately so the
+    // picker is populated as soon as the index arrives.
+    setManuscriptLoading(false);
     await loadManuscriptChapter('1');
   } catch (error) {
-    showManuscriptError(error.message, () => loadManuscript());
-  } finally {
     setManuscriptLoading(false);
+    showManuscriptError(error.message, () => loadManuscript());
   }
 }
 
 async function loadManuscriptChapter(id) {
-  const chapter = state.manuscript?.chapters.find((candidate) => String(candidate.id) === String(id));
-  if (!chapter) throw new Error('Chapter not found');
+  const entry = state.manuscript?.chapters.find(
+    (candidate) => String(candidate.id) === String(id)
+  );
+  if (!entry) throw new Error('Chapter not found');
+  const chapter = await api(`/api/manuscript/${encodeURIComponent(entry.id)}`);
   el('manuscript-text').textContent = chapter.text;
-  el('manuscript-meta').textContent = `${chapter.title} · page ${chapter.page} · ${chapter.words.toLocaleString()} words`;
+  el('manuscript-meta').textContent =
+    `${chapter.title || entry.title} · page ${chapter.page ?? entry.page} · ` +
+    `${Number(chapter.words ?? entry.words).toLocaleString()} words`;
   el('manuscript-error').hidden = true;
   el('manuscript-retry').hidden = true;
 }

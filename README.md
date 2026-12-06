@@ -2,18 +2,19 @@
 
 Interactive narrative prototype: you are a protocol engineer, legal arbiter, and quantum analyst inside the Aegis Core. The current build is a working core loop — register, read a chapter, choose an action, persist progress, continue — and it serves the full manuscript PDF.
 
-**Status:** prototype/demo, not a production SaaS. There is no WASM/Go execution, no AI generation, no React, and no Monaco editor in the shipped path. The interactive graph has 6 chapters; the PDF is a separate 38-chapter manuscript.
+**Status:** prototype/demo, not a production SaaS. There is no WASM/Go execution, no AI generation, no React, and no Monaco editor in the shipped path. The live interactive graph is 6 chapters by default; chapters 7-8 are staged behind `EXPANSIONS_ENABLED=1`. The PDF is a separate 40-entry manuscript.
 
 ## What works (verified)
 
 - Fastify 5 API + PostgreSQL 15; one image serves the API, the static frontend, and the PDF.
 - Session-cookie auth: scrypt password hashes, opaque 32-byte tokens, SHA-256 token hashes, httpOnly/SameSite=Strict/Secure-in-production cookies, 7-day expiry, logout revocation, and a timing-safe unknown-user login path.
-- 6-chapter narrative graph (`backend/src/narrativeData.js`): 1 → 2/3, 2 → 4/5, 3 → 2/6, 6 → 2; terminals 4 and 5.
+- 6-chapter narrative graph (`backend/src/narrativeData.js`): 1 → 2/3, 2 → 4/5, 3 → 2/6, 6 → 2; terminals 4 and 5. Chapters 7-8 are composed onto a validated clone of this graph when `EXPANSIONS_ENABLED=1` (8 chapters, 13 choices, longest path `1 > 3 > 7 > 6 > 8 > 2 > 4`); the baseline object is never mutated.
+- Manuscript reader: `GET /api/manuscript` returns a manifest (ids, titles, pages, normalized word counts, sha256 hashes, source hash) without bodies; `GET /api/manuscript/:id` returns one normalized body. The 40 entries are hard-wrap-normalized, soft-hyphen-reviewed, and hash-verified on load.
 - Choice → state transition in a transaction: JSONB decisions, event log, optional governance vote; progress survives a full server restart.
 - Governance beat on chapter 2: the choice records a per-user vote for `G-2029-047` and advances the story. The tally endpoint reports per-option counts. It is not a global consensus engine and does not determine an ending.
 - Static frontend (vanilla JS, no build) and `THE_COGNOSCENT_ECHO.pdf` served by the API.
-- `npm test`: 5/5 core-loop tests (restart persistence, user isolation, admin authorization, input validation, manuscript/training/restart).
-- Playwright E2E: register → chapter 1 → 2 (vote panel) → 4 (terminal) → reload still shows chapter 4 → 40-chapter manuscript picker → train/generate/restart → PDF and anonymous admin checks; loading/retry/error states and mobile/accessibility checks are covered by `npm run test:e2e:ux`.
+- `npm test`: 22 tests (5 core-loop integration, 6 content/expansion/schema, 6 manuscript normalization/manifest, 5 narrative-loader/feature-flag).
+- Playwright E2E: register → chapter 1 → 2 (vote panel) → 4 (terminal) → reload still shows chapter 4 → 40-chapter manuscript picker → manifest/body hash checks → train/generate/restart → PDF and anonymous admin checks. A separate Playwright job runs the same flow against an app started with `EXPANSIONS_ENABLED=1` and covers 1 → 3 → 7 → 8 → 5 and 1 → 3 → 6 → 8; loading/retry/error states and mobile/accessibility checks are covered by `npm run test:e2e:ux`.
 
 ## Quick start (Docker, recommended)
 
@@ -57,11 +58,26 @@ npm test           # from backend; 5 tests
 backend/
   src/server_fastify.js   Fastify routes, static/PDF serving, auth hooks
   src/database.js         pool, schema, auth/session, progress/choice logic
-  src/narrativeData.js    the 6-chapter graph (source of truth)
+  src/narrativeData.js    the 6-chapter baseline graph
+  src/narrative-loader.js opt-in chapters 7-8 loader and feature flag
+  src/manuscript-normalize.js hard-wrap/soft-hyphen normalizer and manifest builder
+  src/manuscript-data.js  manifest/body loader and sha256 verification
+  src/manuscript.js       backwards-compatible manuscript facade
+  src/training.js         local n-gram training over normalized bodies
   src/audit_narrative.js  graph audit CLI
-  test/core-loop.test.js  integration tests (real Postgres)
-  test/e2e.cjs            Playwright UI E2E
-  scripts/run-e2e.sh      isolated local E2E harness (own Postgres + app port)
+  src/content/manuscript.json                    PDF extraction (provenance)
+  src/content/manuscript.manifest.json           40-entry manifest and hashes
+  src/content/manuscript.dehyphenation-review.json every line-break decision
+  src/content/manuscript/bodies/*.json           normalized per-chapter bodies
+  src/content/expansions/                        staged chapters 7-8 package
+  scripts/build-manuscript.js    regenerate manifest, bodies, and review
+  test/core-loop.test.js                integration tests (real Postgres)
+  test/expansion-content.test.js        expansion schema/graph/rejection tests
+  test/manuscript-normalization.test.js normalizer/manifest/hash tests
+  test/narrative-loader.test.js         feature-flag/loader tests
+  test/e2e.cjs                         baseline Playwright UI E2E
+  test/e2e-expansions.cjs               expansion-flag Playwright UI E2E
+  scripts/run-e2e.sh                    isolated local E2E harness (own Postgres + app port)
 frontend/
   index.html              game shell
   src/app.js              client flow (register/login, chapter, choices, metrics)
@@ -84,11 +100,16 @@ The narrative is code, not a DB table. There is no `chapters` table in the runti
 ## Tests and verification
 
 ```bash
-cd backend && npm test          # 5 integration tests against PostgreSQL
-cd .. && npm run test:e2e       # needs the app running on :3001 and Playwright Chromium
+cd backend && npm test          # 22 tests (5 integration + 17 content/loader/manifest)
+cd .. && npm run test:e2e       # baseline app on :3001 + Playwright Chromium
+EXPANSIONS_ENABLED=1 BASE_URL=http://127.0.0.1:3101 npm run test:e2e:expansions
 ```
 
-The E2E script is `test/e2e.cjs`; the loading/retry/mobile/accessibility checks are in `test/e2e-ux.cjs` (`npm run test:e2e:ux`). Set `BASE_URL` if the app is elsewhere. Install the browser once with `npx playwright install chromium`.
+`npm run content:manuscript` regenerates the manifest, bodies, and dehyphenation review from `src/content/manuscript.json`; `npm run content:manuscript:check` fails if the committed generated files are stale. The test suite runs the check, so a stale manifest cannot merge.
+
+The E2E script is `test/e2e.cjs`; the expansion E2E is `test/e2e-expansions.cjs` and expects an app started with `EXPANSIONS_ENABLED=1` (the CI workflow starts that second instance on port 3101). The loading/retry/mobile/accessibility checks are in `test/e2e-ux.cjs` (`npm run test:e2e:ux`). Set `BASE_URL` if the app is elsewhere. Install the browser once with `npx playwright install chromium`.
+
+The manuscript API is split: `/api/manuscript` is metadata only (40 entries, normalized word counts, per-entry and source sha256), and `/api/manuscript/:id` returns one body. The loader verifies every body hash against the manifest, so a truncated or edited body fails at request/load time instead of serving stale prose. Chapters 7-8 are off by default; start with `EXPANSIONS_ENABLED=1 npm start` to compose and serve the validated 8-chapter, 13-choice graph.
 
 For an isolated local run with its own PostgreSQL container and app port (same steps as the CI e2e job):
 

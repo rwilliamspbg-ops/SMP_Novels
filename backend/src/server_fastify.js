@@ -27,7 +27,12 @@ const {
   withTransaction,
   closePool
 } = require('./database');
-const { chapters: narrativeChapters, getChapter, getAllChapters } = require('./narrativeData');
+const {
+  getAllNarrativeChapters,
+  getNarrativeChapter,
+  getNarrativeManifest,
+  loadNarrativeGraph
+} = require('./narrative-loader');
 const { getChapter: getManuscriptChapter, getManuscript } = require('./manuscript');
 const training = require('./training');
 
@@ -51,6 +56,9 @@ function publicUser(user) {
 }
 
 function createApp() {
+  // Fail fast (rather than serving a broken graph) when the expansion flag is on.
+  loadNarrativeGraph();
+
   const app = Fastify({
     logger: {
       level: process.env.LOG_LEVEL || 'info',
@@ -82,7 +90,7 @@ function createApp() {
     allowList: ['127.0.0.1', '::1']
   });
   app.register(cookie);
-    app.register(staticPlugin, {
+  app.register(staticPlugin, {
     root: FRONTEND_ROOT,
     index: ['index.html'],
     prefix: '/',
@@ -161,7 +169,7 @@ function createApp() {
   app.get('/chapter/:id', async (request, reply) => {
     const chapterId = parseId(request.params.id);
     if (chapterId === null) return reply.code(400).send({ error: 'Chapter ID must be a positive integer' });
-    const chapter = getChapter(chapterId);
+    const chapter = getNarrativeChapter(chapterId);
     if (!chapter) return reply.code(404).send({ error: 'Chapter not found' });
     return chapter;
   });
@@ -206,6 +214,8 @@ function createApp() {
     return { success: true, tally };
   });
 
+  app.get('/api/narrative/manifest', async () => getNarrativeManifest());
+
   app.get('/api/manuscript', async () => getManuscript());
 
   app.get('/api/manuscript/:id', async (request) => {
@@ -246,7 +256,7 @@ function createApp() {
   });
 
   app.get('/admin/chapters', { preHandler: [requireUser, requireAdmin] }, async () => ({
-    chapters: getAllChapters()
+    chapters: getAllNarrativeChapters()
   }));
 
   app.get('/novel.pdf', async (request, reply) => {

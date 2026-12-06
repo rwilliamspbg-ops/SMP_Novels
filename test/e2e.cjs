@@ -155,8 +155,35 @@ async function main() {
     step('verify manuscript reader');
     await page.click('#view-manuscript');
     await page.waitForFunction(() => document.querySelectorAll('#manuscript-select option').length === 40, null, { timeout: 10000 });
+    // The manifest is metadata only; the first body is fetched separately.
+    await page.waitForFunction(() => (document.getElementById('manuscript-text')?.textContent || '').length > 100, null, { timeout: 10000 });
     assert.ok((await page.textContent('#manuscript-text')).length > 100, 'manuscript chapter text');
     assert.match(await page.textContent('#manuscript-meta'), /The Hum|page/i, 'manuscript meta');
+
+    step('verify manuscript manifest/body split and normalization');
+    const manuscriptIndex = await page.request.get(`${BASE}/api/manuscript`);
+    assert.equal(manuscriptIndex.status(), 200, 'manuscript index should succeed');
+    const indexBody = await manuscriptIndex.json();
+    assert.equal(indexBody.entryCount, 40, 'manifest should list 40 entries');
+    assert.equal(indexBody.chapters.some((chapter) => typeof chapter.text === 'string'), false, 'manifest must not embed bodies');
+    const manifestEntry = indexBody.chapters.find((chapter) => chapter.id === 1);
+    assert.ok(manifestEntry, 'manifest should include chapter 1');
+    assert.equal(manifestEntry.words > 0, true, 'manifest should include a normalized word count');
+    assert.match(manifestEntry.sha256, /^[0-9a-f]{64}$/, 'manifest should include a sha256');
+
+    const manuscriptChapter = await page.request.get(`${BASE}/api/manuscript/1`);
+    assert.equal(manuscriptChapter.status(), 200, 'manuscript body should succeed');
+    const chapterBody = await manuscriptChapter.json();
+    assert.ok(chapterBody.text.length > 100, 'manuscript body should include text');
+    assert.equal(chapterBody.sha256, manifestEntry.sha256, 'body hash should match the manifest');
+    assert.ok(!chapterBody.text.includes('soles of\nyour shoes'), 'hard wraps should be joined');
+
+    const narrativeManifest = await page.request.get(`${BASE}/api/narrative/manifest`);
+    assert.equal(narrativeManifest.status(), 200, 'narrative manifest should succeed');
+    const narrative = await narrativeManifest.json();
+    assert.equal(narrative.source, 'baseline', 'the default server should use the baseline graph');
+    assert.equal(narrative.chapterCount, 6);
+    assert.equal(narrative.choiceCount, 7);
 
     step('verify training, generation, and restart');
     await page.click('#view-training');
