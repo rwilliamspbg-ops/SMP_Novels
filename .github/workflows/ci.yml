@@ -130,6 +130,22 @@ jobs:
             kill "$(cat e2e-server.pid)" 2>/dev/null || true
           fi
 
+  smip-demo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: node test/smip-demo-polish.cjs
+
   docker:
     needs: test
     runs-on: ubuntu-latest

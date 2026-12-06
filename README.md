@@ -16,6 +16,7 @@ Interactive narrative prototype: you are a protocol engineer, legal arbiter, and
 - `npm test`: 22 tests (5 core-loop integration, 6 content/expansion/schema, 6 manuscript normalization/manifest, 5 narrative-loader/feature-flag).
 - Playwright E2E: register → chapter 1 → 2 (vote panel) → 4 (terminal) → reload still shows chapter 4 → 40-chapter manuscript picker → manifest/body hash checks → train/generate/restart → PDF and anonymous admin checks. A separate Playwright job runs the same flow against an app started with `EXPANSIONS_ENABLED=1` and covers 1 → 3 → 7 → 8 → 5 and 1 → 3 → 6 → 8; loading/retry/error states and mobile/accessibility checks are covered by `npm run test:e2e:ux`.
 - Standalone SMIP demo console (`frontend/smip-demo`): start/skip/replay, captions, speech synthesis, scene transitions, and a mobile layout; linked from the reader UI.
+- `npm run test:smip-demo` checks the SMIP console polish at 360x640/667x375: secondary-text contrast/min size, 44px targets, keyboard focus, reduced motion, and asset failure/retry.
 
 ## Quick start (Docker, recommended)
 
