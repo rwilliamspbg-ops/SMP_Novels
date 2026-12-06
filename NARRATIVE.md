@@ -13,7 +13,7 @@ There are also three design/outline files in `content/chapters/` (chapter 1 "The
 
 | ID | Summary | Choices / next | Interactive element |
 |---|---|---|---|
-| 1 | You awaken in the Aegis Core; Elias says the FramePool is leaking. | Ask Elias → 2; Examine the terminal → 3 | `code_snippet` (Go, `chapter1_framepool`); display-only with a copy button |
+| 1 | You awaken in the Aegis Core; Elias says the FramePool is leaking. | Ask Elias → 2; Examine the terminal → 3 | `code_snippet` (Go reference, `chapter1_framepool`); live lesson with a JavaScript practice editor, Run/Check, and AI assist |
 | 2 | Byzantine failure in the consensus layer; BFT threshold debate. | Lower threshold → 4 (option 1); Argue resilience → 5 (option 2) | `governance_vote` for `G-2029-047` |
 | 3 | AF_XDP descriptors are failing; coordinated attack on the memory fabric. | Alert Elias → 2; Patch manually → 6 | none |
 | 4 | The protocol stabilizes; centralization creeps in. | — (terminal) | none |
@@ -47,7 +47,7 @@ Decision record: this is a **narrative device**, not a product governance mechan
 ## Adding a chapter
 
 1. Add an entry to `backend/src/narrativeData.js` with a numeric `id`, `text`, and `choices`. Each choice needs `text` and `nextChapter`; use `optionId` for a governance option if applicable.
-2. Optionally add an `interactiveElement` with `type: 'code_snippet'` (display-only) or `type: 'governance_vote'` (metadata only; the choice itself records the vote). The client renders these two types; other types are not implemented.
+2. Optionally add an `interactiveElement` with `type: 'code_snippet'` (live lesson when `lesson` is present; otherwise a display-only snippet) or `type: 'governance_vote'` (metadata only; the choice itself records the vote). The client renders these two types; other types are not implemented.
 3. Ensure every `nextChapter` exists and every chapter is reachable. Run:
 
 ```bash

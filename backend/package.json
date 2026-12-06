@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node src/server_fastify.js",
     "dev": "nodemon src/server_fastify.js",
-    "test": "node --test test/core-loop.test.js test/expansion-content.test.js test/manuscript-normalization.test.js test/narrative-loader.test.js",
+    "test": "node --test test/core-loop.test.js test/expansion-content.test.js test/manuscript-normalization.test.js test/narrative-loader.test.js test/sandbox.test.js",
     "lint": "eslint src/",
     "audit-narrative": "node src/audit_narrative.js",
     "content:validate": "node src/content/validateNarrative.js",

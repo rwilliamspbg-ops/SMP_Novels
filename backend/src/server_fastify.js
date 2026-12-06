@@ -36,6 +36,8 @@ const {
 } = require('./narrative-loader');
 const { getChapter: getManuscriptChapter, getManuscript } = require('./manuscript');
 const training = require('./training');
+const { buildLessonCatalog } = require('./sandbox/lessons');
+const { assist } = require('./sandbox/assist');
 const { LoginLockout } = require('./login-lockout');
 const { SecurityAlerts } = require('./security-alerts');
 const { createFastifyStoreAdapter, createRateLimitStore } = require('./rate-limit-store');
@@ -300,6 +302,23 @@ function createApp() {
 
   app.post('/api/training/reset', async () => training.reset());
 
+  app.get('/api/sandbox/lessons', async () => {
+    const lessons = buildLessonCatalog();
+    return { lessons, count: lessons.length };
+  });
+
+  app.post('/api/sandbox/assist', {
+    preHandler: requireUser,
+    config: { bodyLimit: 32 * 1024 }
+  }, async (request, reply) => {
+    try {
+      return await assist({ request, body: request.body });
+    } catch (error) {
+      if (error.retryAfter) reply.header('Retry-After', String(error.retryAfter));
+      throw error;
+    }
+  });
+
   app.post('/api/restart', { preHandler: requireUser }, async (request) => {
     await withTransaction(async (client) => {
       await client.query('DELETE FROM governance_votes WHERE user_id = $1', [request.user.id]);
@@ -322,16 +341,21 @@ function createApp() {
   });
 
   app.setErrorHandler((error, request, reply) => {
-    const statusCode = Number.isInteger(error.status) && error.status >= 400 && error.status < 500
+    const rawStatus = Number.isInteger(error.status)
       ? error.status
-      : (error.statusCode >= 400 && error.statusCode < 500 ? error.statusCode : 500);
+      : (Number.isInteger(error.statusCode) ? error.statusCode : 500);
+    const statusCode = rawStatus >= 400 && rawStatus < 600 ? rawStatus : 500;
+    // App-level 502/503/504 are actionable (AI upstream/config/timeout), so keep
+    // their messages. Internal 500s remain opaque; other 5xx stay hidden.
+    const expose = statusCode < 500 || [502, 503, 504].includes(statusCode);
 
     if (statusCode >= 500) {
       request.log.error({ err: error }, 'request failed');
     }
 
-    const payload = { error: statusCode >= 500 ? 'Internal server error' : error.message };
-    if (statusCode >= 500 && process.env.NODE_ENV !== 'production') {
+    const payload = { error: expose ? error.message : 'Internal server error' };
+    if (expose && error.code) payload.code = error.code;
+    if (!expose && process.env.NODE_ENV !== 'production') {
       payload.detail = error.message;
     }
     return reply.code(statusCode).send(payload);

@@ -4,70 +4,139 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="dark">
-    <title>Cognoscent Echo</title>
+    <meta name="theme-color" content="#060809">
+    <meta name="description" content="Cognoscent Echo — an interactive fiction experience set in the Aegis Core, backed by the full manuscript and local language-model lessons.">
+    <title>Cognoscent Echo — Interactive Fiction</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23060809'/%3E%3Cpath d='M16 5.5l2.7 7.8 7.8 2.7-7.8 2.7L16 26.5l-2.7-7.7-7.8-2.7 7.8-2.7z' fill='%2363f2c8'/%3E%3C/svg%3E">
     <link rel="stylesheet" href="/src/style.css">
   </head>
   <body>
-    <noscript><p class="error">This experience requires JavaScript enabled.</p></noscript>
-    <main id="app">
+    <a class="skip-link" href="#app">Skip to content</a>
+    <div class="ambient" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <main id="app" tabindex="-1">
       <h1 class="sr-only">Cognoscent Echo</h1>
+
       <header class="topbar">
-        <div class="brand">COGNOSCENT <span>ECHO</span></div>
-        <a class="link demo-console" href="smip-demo/index.html" target="_blank" rel="noopener">Demo console</a>
-        <nav id="view-nav" class="view-nav" aria-label="Reader views" hidden>
-          <button id="view-story" class="active" type="button">Story</button>
-          <button id="view-manuscript" type="button">Manuscript</button>
-          <button id="view-training" type="button">Training</button>
-        </nav>
-        <div id="session" class="session" hidden>
-          <span id="user-label" class="muted"></span>
-          <button id="restart" type="button" class="link-button">Restart</button>
-          <a class="link" href="/novel.pdf" target="_blank" rel="noopener">Manuscript PDF</a>
-          <button id="logout" type="button" class="link-button">Log out</button>
+        <div class="brand-block">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true">◈</span>
+            <span class="brand-text">COGNOSCENT <span>ECHO</span></span>
+          </div>
+          <p class="brand-sub">Interactive fiction · Aegis Core</p>
+        </div>
+
+        <div class="topbar-center">
+          <nav id="view-nav" class="view-nav" aria-label="Reader views" hidden>
+            <span class="view-nav-label" aria-hidden="true">Views</span>
+            <button id="view-story" class="active" type="button" aria-current="page">
+              <span class="view-index" aria-hidden="true">01</span>Story
+            </button>
+            <button id="view-manuscript" type="button">
+              <span class="view-index" aria-hidden="true">02</span>Manuscript
+            </button>
+            <button id="view-training" type="button">
+              <span class="view-index" aria-hidden="true">03</span>Training
+            </button>
+            <button id="view-sandbox" type="button">
+              <span class="view-index" aria-hidden="true">04</span>Sandbox
+            </button>
+          </nav>
+        </div>
+
+        <div class="topbar-actions">
+          <a class="link demo-console" href="smip-demo/index.html" target="_blank" rel="noopener">
+            Demo console <span aria-hidden="true">↗</span>
+          </a>
+          <div id="session" class="session" hidden>
+            <span id="user-label" class="session-user"></span>
+            <button id="restart" type="button" class="link-button">Restart</button>
+            <a class="link" href="/novel.pdf" target="_blank" rel="noopener">Manuscript PDF</a>
+            <button id="logout" type="button" class="link-button">Log out</button>
+          </div>
         </div>
       </header>
 
       <section id="boot-panel" class="panel boot-panel" role="status" aria-live="polite">
-        <div id="boot-spinner" class="boot-spinner" aria-hidden="true"></div>
-        <div>
+        <div class="boot-orbit" aria-hidden="true">
+          <div id="boot-spinner" class="boot-spinner"></div>
+        </div>
+        <div class="boot-copy">
+          <p class="eyebrow">Aegis Core · boot sequence</p>
           <p id="boot-status" class="boot-status">Loading your session…</p>
           <p id="boot-error" class="error" role="alert" hidden></p>
         </div>
         <button id="boot-retry" type="button" class="retry-button" hidden>Retry</button>
       </section>
 
-      <section id="auth-panel" class="panel" hidden>
+      <section id="auth-panel" class="panel auth-panel" hidden>
+        <div class="auth-glow" aria-hidden="true"></div>
+        <p class="eyebrow">Secure access</p>
         <h2>Enter the Core</h2>
-        <p class="muted">Create a reader account or sign in. Progress is stored server-side.</p>
+        <p class="panel-lede">Create a reader account or sign in. Progress is stored server-side.</p>
         <form id="auth-form">
-          <label>Username
-            <input id="username" name="username" autocomplete="username" required minlength="3" maxlength="32" spellcheck="false">
+          <label class="field">Username
+            <input id="username" name="username" type="text" autocomplete="username" required minlength="3" maxlength="32" spellcheck="false">
           </label>
-          <label>Password
+          <label class="field">Password
             <input id="password" name="password" type="password" autocomplete="current-password" required minlength="10" maxlength="128">
           </label>
-          <button id="auth-submit" type="submit">Sign in</button>
+          <p id="auth-error" class="error" role="alert" hidden></p>
+          <button id="auth-submit" type="submit" class="button-primary">Sign in</button>
         </form>
         <button id="toggle-mode" type="button" class="link-button">Create an account</button>
-        <p id="auth-error" class="error" role="alert" hidden></p>
+        <p class="auth-hint">Passwords require at least 10 characters. This is a local demo.</p>
       </section>
 
-      <section id="story-panel" hidden tabindex="-1" aria-labelledby="story-heading">
+      <section id="story-panel" class="panel story-panel" hidden tabindex="-1" aria-labelledby="story-heading">
         <h2 id="story-heading" class="sr-only">Story</h2>
-        <div class="metrics" aria-label="Reader metrics">
-          <div><span>TP</span><strong id="metric-throughput">-</strong></div>
-          <div><span>LAT</span><strong id="metric-latency">-</strong></div>
-          <div><span>RES</span><strong id="metric-resilience">-</strong></div>
-          <div><span>CH</span><strong id="metric-chapter">-</strong></div>
+
+        <div class="story-body">
+          <div class="metrics" role="group" aria-label="Reader metrics">
+            <p class="metrics-title">Telemetry</p>
+            <div class="metric">
+              <span class="metric-label">Throughput</span>
+              <strong class="metric-value" id="metric-throughput">-</strong>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Latency</span>
+              <strong class="metric-value" id="metric-latency">-</strong>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Resilience</span>
+              <strong class="metric-value" id="metric-resilience">-</strong>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Chapter</span>
+              <strong class="metric-value" id="metric-chapter">-</strong>
+            </div>
+          </div>
+
+          <div class="reading-column">
+            <article id="story-text" class="story-text"></article>
+            <div id="interactive-zone" class="interactive-zone"></div>
+            <div id="choices-container" class="choices-container"></div>
+            <div class="story-feedback">
+              <p id="story-error" class="error" role="alert" hidden></p>
+              <p id="status" class="status" role="status"></p>
+            </div>
+          </div>
+
+          <aside class="story-rail" aria-label="Reader notes">
+            <div class="rail-block">
+              <p class="rail-title">Source text</p>
+              <p class="rail-copy">These beats are drawn from <em>The Cognoscent Echo</em>. Open the Manuscript view to read the full chapter, or the PDF for the complete novel.</p>
+            </div>
+            <div class="rail-block">
+              <p class="rail-title">Session</p>
+              <p class="rail-copy">Progress is saved to your account. Restart clears the current run and any trained model.</p>
+            </div>
+          </aside>
         </div>
-        <article id="story-text" class="story-text"></article>
-        <div id="interactive-zone"></div>
-        <div id="choices-container" class="choices-container"></div>
-        <p id="story-error" class="error" role="alert" hidden></p>
-        <p id="status" class="status" role="status"></p>
       </section>
 
-      <section id="manuscript-panel" class="panel manuscript" hidden>
+      <section id="manuscript-panel" class="panel manuscript" hidden aria-labelledby="manuscript-heading">
         <div class="panel-head">
           <div>
             <p class="eyebrow">The full novel</p>
@@ -76,39 +145,86 @@
           <div class="manuscript-controls">
             <label for="manuscript-select">Chapter</label>
             <select id="manuscript-select"></select>
-            <button id="manuscript-load" type="button">Load</button>
+            <button id="manuscript-load" type="button" class="button-secondary">Load</button>
           </div>
         </div>
-        <p id="manuscript-status" class="status" role="status" aria-live="polite" hidden></p>
+
+        <p id="manuscript-status" class="status manuscript-status" role="status" aria-live="polite" hidden></p>
         <p id="manuscript-error" class="error" role="alert" hidden></p>
         <button id="manuscript-retry" type="button" class="retry-button" hidden>Retry</button>
-        <article id="manuscript-text" class="manuscript-text"></article>
-        <p id="manuscript-meta" class="meta"></p>
+
+        <div class="manuscript-reader">
+          <p id="manuscript-meta" class="meta"></p>
+          <article id="manuscript-text" class="manuscript-text"></article>
+        </div>
       </section>
 
-      <section id="training-panel" class="panel training" hidden>
+      <section id="training-panel" class="panel training" hidden aria-labelledby="training-heading">
         <div class="panel-head">
           <div>
             <p class="eyebrow">Local language model</p>
             <h2 id="training-heading">Training</h2>
           </div>
+          <div class="panel-head-side">
+            <p class="panel-aside">A Markov chain trained on the full manuscript.</p>
+            <button id="training-reset" type="button" class="link-button" title="Reset the trained model and clear the output" aria-label="Reset model">Reset</button>
+          </div>
         </div>
-        <p id="training-status" class="status" role="status" aria-live="polite">No model loaded.</p>
+
+        <p id="training-status" class="training-status" role="status" aria-live="polite">No model loaded.</p>
         <p id="training-error" class="error" role="alert" hidden></p>
         <button id="training-retry" type="button" class="retry-button" hidden>Retry</button>
-        <div class="training-grid">
-          <label>Order <input id="training-order" type="number" min="1" max="5" value="3"></label>
-          <label>Seed <input id="training-seed" type="text" value="The hum"></label>
-          <label>Words <input id="training-words" type="number" min="1" max="2000" value="80"></label>
+
+        <div class="training-body">
+          <div class="training-controls">
+            <div class="training-grid">
+              <label class="field">Order
+                <input id="training-order" type="number" min="1" max="5" value="3" inputmode="numeric">
+              </label>
+              <label class="field">Seed
+                <input id="training-seed" type="text" value="The hum" maxlength="80">
+              </label>
+              <label class="field">Words
+                <input id="training-words" type="number" min="1" max="2000" value="80" inputmode="numeric">
+              </label>
+            </div>
+            <p class="training-hint">Order controls the n-gram depth; the seed anchors the passage. Generation includes the seed words.</p>
+            <div class="training-actions">
+              <button id="training-train" type="button" class="button-primary">Train on manuscript</button>
+              <button id="training-generate" type="button" class="button-secondary" disabled>Generate passage</button>
+            </div>
+          </div>
+
+          <div class="training-stage">
+            <div class="code-head">
+              <span>Model output</span>
+              <span class="code-live" aria-hidden="true"></span>
+            </div>
+            <pre id="training-output" class="code-block training-output" tabindex="0" aria-label="Model output"></pre>
+          </div>
         </div>
-        <div class="training-actions">
-          <button id="training-train" type="button">Train on manuscript</button>
-          <button id="training-generate" type="button" disabled>Generate passage</button>
-          <button id="training-reset" type="button">Reset</button>
+      </section>
+
+      <section id="sandbox-panel" class="panel sandbox" hidden tabindex="-1" aria-labelledby="sandbox-heading">
+        <div id="sandbox-workspace" class="sandbox-workspace">
+          <div class="sandbox-loading">
+            <p class="eyebrow">Protocol Lab</p>
+            <h2>Entering the sandbox…</h2>
+            <p class="panel-lede">Loading the lesson catalog…</p>
+          </div>
         </div>
-        <pre id="training-output" class="code-block training-output"></pre>
       </section>
     </main>
+
+    <footer class="site-footer">
+      <span>Interactive fiction</span>
+      <span>Full manuscript</span>
+      <span>Local training</span>
+      <span>Interactive practice</span>
+    </footer>
+    <script src="/src/sandbox-runner.js" defer></script>
+    <script src="/src/sandbox-console.js" defer></script>
+    <script src="/src/sandbox-view.js" defer></script>
     <script src="/src/app.js" defer></script>
   </body>
 </html>
