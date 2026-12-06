@@ -2272,6 +2272,19 @@ section[tabindex="-1"]:focus {
   overflow-wrap: anywhere;
 }
 
+.lesson-title,
+.lesson-description,
+.lesson-meta,
+.lesson-chip,
+.lesson-objectives,
+.lesson-subtitle,
+.lesson-pane-head,
+.lesson-output-head,
+.lesson-toolbar {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .lesson-heading {
   display: grid;
   gap: 0.35rem;
