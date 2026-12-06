@@ -1,6 +1,6 @@
 # Roadmap
 
-Last updated: 2026-12-05
+Last updated: 2026-12-06
 
 ## Current state (verified)
 
@@ -8,11 +8,12 @@ Last updated: 2026-12-05
 - Fastify 5 + PostgreSQL 15; opaque session cookies; scrypt passwords; admin role check; parameterized SQL.
 - 6-chapter interactive graph by default with a governance beat on chapter 2; the PDF is a separate 40-entry manuscript. Chapters 7-8 are composed onto a validated clone when `EXPANSIONS_ENABLED=1` (8 chapters, 13 choices); the baseline is not mutated.
 - One Docker image serves the API, static frontend, and PDF; one Compose file runs Postgres + the app.
-- 22 backend tests (5 core-loop + 6 content/expansion + 6 manuscript normalization/manifest + 5 narrative-loader) and two Playwright E2E flows (baseline 1 → 2 → 4 → reload → manuscript → train/generate/restart; expansion 1 → 3 → 7 → 8 → 5 and 1 → 3 → 6 → 8), both running in CI against an isolated Postgres service.
+- 30 backend tests (5 core-loop + 6 content/expansion + 6 manuscript normalization/manifest + 5 narrative-loader + 8 sandbox catalog/assist/rate-limit/blank-lab) and two Playwright E2E flows (baseline 1 → 2 → 4 → reload → manuscript → train/generate/restart; expansion 1 → 3 → 7 → 8 → 5 and 1 → 3 → 6 → 8), both running in CI against an isolated Postgres service.
 - The manuscript reader serves a hash-verified manifest plus per-chapter normalized bodies; hard wraps are joined, soft-hyphen breaks are reviewed in a published list, and `content:manuscript:check` fails if the generated files are stale.
 - Documentation consolidated to eight root files; the old duplicate summary/deployment/Copilot docs are archived.
 - Shared Postgres-backed rate limiting with an explicit single-process memory fallback, account/IP login lockout with redacted alerting, and a verified backup/restore CI job.
 - Standalone SMIP demo console (`frontend/smip-demo`) with start/skip/replay, captions, speech synthesis, scene transitions, and a mobile layout; linked from the reader UI.
+- Phase 1 browser sandbox (shipped): a chapter 1 FramePool lesson (Go reference, JavaScript practice, Run/Reset/Check) and a top-level Sandbox tab with a lesson catalog and blank lab. Execution is client-side Web Worker JavaScript with a 2.5s hard timeout; the backend never executes user code. `POST /api/sandbox/assist` is session-authenticated, rate-limited, and optional, so Run/Check work with AI unconfigured.
 
 ## Next, in priority order
 

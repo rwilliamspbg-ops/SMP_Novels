@@ -63,8 +63,9 @@ npm run content:validate
 # (1 > 3 > 7 > 6 > 8 > 2 > 4)
 
 npm test
-# 22 tests: 5 core-loop/integration + 6 content/schema/rejection
+# 30 tests: 5 core-loop/integration + 6 content/schema/rejection
 #          + 6 manuscript normalization/manifest + 5 narrative-loader
+#          + 8 sandbox catalog/assist/rate-limit/blank-lab
 ```
 
 `npm test` runs `test/core-loop.test.js` (against PostgreSQL),
