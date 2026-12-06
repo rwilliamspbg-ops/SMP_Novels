@@ -283,6 +283,11 @@ async function restartUser(storageState) {
     assert.equal(await page.getAttribute('#auth-submit', 'aria-busy'), 'true');
 
     await page.waitForFunction(() => !document.getElementById('story-panel').hidden, null, { timeout: 10000 });
+    await page.waitForFunction(
+      () => document.activeElement?.id === 'story-panel',
+      null,
+      { timeout: 10000 }
+    );
     assert.equal(await page.evaluate(() => document.activeElement.id), 'story-panel', 'focus moves to the story panel');
     assertNoPageErrors(pageErrors);
   }, { state: null });

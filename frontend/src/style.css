@@ -2268,6 +2268,8 @@ section[tabindex="-1"]:focus {
   gap: 1rem;
   align-items: start;
   padding: 0.15rem 0.25rem 0.15rem 0.2rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .lesson-heading {
