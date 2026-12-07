@@ -1,38 +1,71 @@
 # Narrative
 
-Last updated: 2026-12-05
+Last updated: 2026-12-07
 
 There are two separate artifacts, and the app only uses the first one at runtime.
 
-1. **The interactive graph** — `backend/src/narrativeData.js`. Six chapters, seven choices, two terminal chapters. This is the story the app serves.
-2. **The manuscript PDF** — `THE_COGNOSCENT_ECHO.pdf`. A 113-page, ~20,383-word techno-thriller with a prologue, 38 numbered chapters, and an epilogue by Ryan Williams (2026). It is a complete standalone work, served at `/novel.pdf`. It is not generated from, or linked to, the six code chapters.
+1. **The interactive graph** — `backend/src/narrativeData.js` composed with the expansion package in `backend/src/content/expansions/`. By default this is twelve chapters, twenty-two choices, and three terminal chapters. The six-chapter baseline remains available behind `EXPANSIONS_ENABLED=0`. This is the story the app serves.
+2. **The manuscript PDF** — `THE_COGNOSCENT_ECHO.pdf`. A 113-page, ~20,383-word techno-thriller with a prologue, 38 numbered chapters, and an epilogue by Ryan Williams (2026). It is a complete standalone work, served at `/novel.pdf`. It is not generated from, or linked to, the twelve interactive chapters.
 
 There are also three design/outline files in `content/chapters/` (chapter 1 "The Waking", chapter 2 "System Alerts", chapter 3 "Governance Introduction"). They use an apartment premise and are not loaded by the app. Keep them only if you want the design material; they are not runtime content.
 
-## The six chapters
+## The twelve chapters
 
-| ID | Summary | Choices / next | Interactive element |
-|---|---|---|---|
-| 1 | You awaken in the Aegis Core; Elias says the FramePool is leaking. | Ask Elias → 2; Examine the terminal → 3 | `code_snippet` (Go reference, `chapter1_framepool`); live lesson with a JavaScript practice editor, Run/Check, and AI assist |
-| 2 | Byzantine failure in the consensus layer; BFT threshold debate. | Lower threshold → 4 (option 1); Argue resilience → 5 (option 2) | `governance_vote` for `G-2029-047` |
-| 3 | AF_XDP descriptors are failing; coordinated attack on the memory fabric. | Alert Elias → 2; Patch manually → 6 | none |
-| 4 | The protocol stabilizes; centralization creeps in. | — (terminal) | none |
-| 5 | Resilience is preserved; performance cost. | — (terminal) | none |
-| 6 | Redirected packets into a null sink; Elias respects you. | Discuss with Elias → 2 | none |
+| ID | Title | Summary | Choices / next | Interactive element |
+|---|---|---|---|---|
+| 1 | The FramePool Leak | You awaken in the Aegis Core; Elias says the FramePool is leaking. | Ask Elias about the leak → 2; Examine the terminal yourself → 3 | `code_snippet` (Go reference, `chapter1_framepool`); live lesson with a JavaScript practice editor, Run/Check, and AI assist |
+| 2 | The Byzantine Threshold | Byzantine failure in the consensus layer; the BFT threshold is debated. | Suggest lowering the threshold → 4 (option 1); Argue for higher resilience → 5 (option 2) | `governance_vote` for `G-2029-047` |
+| 3 | The Descriptor Ring | AF_XDP descriptors are failing; a coordinated attack is targeting the memory fabric. | Alert Elias immediately → 2; Try to patch the leak manually → 6; Trace the leak to the null-sink → 7 (expansion) | none |
+| 4 | The Centralization | The protocol stabilizes, but centralization creeps in. | — (terminal) | none |
+| 5 | The Resilience | Resilience is preserved, at a performance cost. | — (terminal) | none |
+| 6 | The Redirect | Packets are redirected into a null sink, and Elias respects you. | Discuss the implications with Elias → 2; Ask Elias about the Mirror Layer → 8 (expansion) | none |
+| 7 | The Null-Sink | A shadow frame pool holds frames from the first run, including your credentials and an unverifiable quorum signature. | Follow the staged frames → 8; Seal the sink and finish the patch → 6 | `code_snippet` (Go, `chapter7_null_sink`) |
+| 8 | The Mirror Layer | The first run is still running at 44.3% quorum, frozen but awake, and it offers the reader a choice. | Bring the Mirror Layer back to the DAO → 2; Isolate the Mirror Layer and keep the Echo running → 5; Wake the Mirror Layer and ask what it remembers → 9 | none |
+| 9 | The Quorum That Forgot | The 44.3% loop is a deadlock; the living nodes, the shadow, or a frozen frame can break it. | Convene the living nodes over the frozen quorum → 10; Ask the Mirror Layer what it lost → 11; Read the frozen frame and choose the room → 12 | none |
+| 10 | The Test Vector | The first run's test vector reproduces the leak; a governance vote decides whether the living pool adopts it. | Adopt the test vector as acceptance → 11 (option 1); Reject the test vector and seal the mirror → 12 (option 2) | `governance_vote` for `G-2029-051` |
+| 11 | The Reading Room | Two kinds of evidence are laid side by side; the reader chooses how to read the room. | Read the room aloud to the Echo → 12; Seal the reading room and watch the pattern → 12; Open the door and let the shadow vote → 12 | none |
+| 12 | The Third Reading | The pattern is understood, not solved; the Echo listens and the next frame will tell. | — (terminal) | none |
 
-Graph:
+## The graph
 
+```text
+1  Ask Elias about the leak              -> 2
+1  Examine the terminal yourself         -> 3
+2  Suggest lowering the threshold        -> 4  (vote option 1)
+2  Argue for higher resilience          -> 5  (vote option 2)
+3  Alert Elias immediately               -> 2
+3  Try to patch the leak manually        -> 6
+3  Trace the leak to the null-sink       -> 7  (expansion insertion)
+6  Discuss the implications with Elias   -> 2
+6  Ask Elias about the Mirror Layer      -> 8  (expansion insertion)
+7  Follow the staged frames              -> 8
+7  Seal the sink and finish the patch    -> 6
+8  Bring the Mirror Layer back to the DAO -> 2
+8  Isolate the Mirror Layer and keep the Echo running -> 5
+8  Wake the Mirror Layer and ask what it remembers -> 9
+9  Convene the living nodes over the frozen quorum -> 10
+9  Ask the Mirror Layer what it lost     -> 11
+9  Read the frozen frame and choose the room -> 12
+10 Adopt the test vector as acceptance   -> 11 (vote option 1; G-2029-051)
+10 Reject the test vector and seal the mirror -> 12 (vote option 2; G-2029-051)
+11 Read the room aloud to the Echo       -> 12
+11 Seal the reading room and watch the pattern -> 12
+11 Open the door and let the shadow vote -> 12
 ```
-1 --Ask Elias--> 2 --lower threshold--> 4 (end)
-1 --Examine terminal--> 3 --alert Elias--> 2
-3 --patch manually--> 6 --discuss--> 2
-2 --argue resilience--> 5 (end)
-6 --discuss--> 2
+
+All twelve chapters are reachable from chapter 1; there are no dangling edges, duplicate choice texts within a chapter, or cycles. Chapters 4, 5, and 12 are the only terminals. The longest path is eight edges (nine chapters):
+
+```text
+1 > 3 > 7 > 6 > 8 > 9 > 10 > 11 > 12
 ```
 
-All six chapters are reachable from 1; the longest path is five chapters (for example 1 → 3 → 6 → 2 → 4). Chapters 4 and 5 are the only terminals.
+The graph has 41 distinct simple paths. The default composed graph is 12 chapters, 22 choices, 3 terminals, and a longest path of 8 edges. The six-chapter baseline is 6 chapters, 7 choices, 2 terminals (4 and 5), and a longest path of 4 edges (`1 > 3 > 6 > 2 > 4`).
 
-## Governance beat
+## Governance beats
+
+There are two narrative governance votes in the composed graph. Both are ordinary chapter choices that record a per-user vote in the same transaction as the choice; the tally is a diagnostic count, not a product governance mechanic.
+
+### G-2029-047 — chapter 2 (BFT threshold)
 
 Chapter 2 is a narrative choice, not a separate voting UI. The two options carry `optionId` 1 and 2. When the reader chooses, `makeChoice` writes the progress/event rows and upserts a `governance_votes` row for `G-2029-047` and that user. The next chapter is 4 (option 1) or 5 (option 2).
 
@@ -42,28 +75,35 @@ Chapter 2 is a narrative choice, not a separate voting UI. The two options carry
 - The vote row is a per-user mirror, not an audit of standalone votes: `narrative_events` records the chapter choice, not a standalone `/governance/vote`.
 - The tally does not control the story. The story branch is the choice the reader made. There is no global consensus, quorum, ending selection, or real-time aggregation.
 
-Decision record: this is a **narrative device**, not a product governance mechanic. See [docs/governance-decision.md](docs/governance-decision.md). The tally is a diagnostic count; there is no quorum, expiry, weight, observer decision, or consensus outcome.
+### G-2029-051 — chapter 10 (test vector)
+
+Chapter 10 is the second governance beat. Its two choices carry `optionId` 1 and 2 and match the vote options: adopt the first run's test vector as the FramePool acceptance criterion (next chapter 11), or reject it and seal the Mirror Layer (next chapter 12). Choosing either option upserts a `governance_votes` row for `G-2029-051` and that user in the same transaction that advances the reader. The client and database already support per-user, per-proposal votes, so no new endpoint is required.
+
+The same mechanics apply: the story choice is one-shot, the tally is per user and per proposal, and a standalone `POST /governance/vote` can change the recorded vote without changing `decisions_made`, `branch_selections`, or the next chapter. The tally does not control the story; the branch the reader chose does.
+
+Decision record: both votes are **narrative devices**, not product governance mechanics. See [docs/governance-decision.md](docs/governance-decision.md). The tallies are diagnostic counts; there is no quorum, expiry, weight, observer decision, or consensus outcome.
 
 ## Adding a chapter
 
-1. Add an entry to `backend/src/narrativeData.js` with a numeric `id`, `text`, and `choices`. Each choice needs `text` and `nextChapter`; use `optionId` for a governance option if applicable.
-2. Optionally add an `interactiveElement` with `type: 'code_snippet'` (live lesson when `lesson` is present; otherwise a display-only snippet) or `type: 'governance_vote'` (metadata only; the choice itself records the vote). The client renders these two types; other types are not implemented.
-3. Ensure every `nextChapter` exists and every chapter is reachable. Run:
+The composed graph is the baseline plus the expansion package. To add a chapter to the default story:
+
+1. Add a chapter file under `backend/src/content/expansions/` with matching `id` and `number`, normalized prose, 180-350 words, 3-5 paragraphs, and 0-4 choices. Register it in `package.json` under `chapters` with the next unused id. The validator requires expansion ids to be greater than the baseline maximum (currently 6), so the next id is 13.
+2. If the new chapter must connect from an expansion chapter, add the choice directly to that chapter's file. For example, a chapter 13 reachable from chapter 11 gets a `nextChapter: 13` choice in `chapter-11-the-reading-room.json`.
+3. If the new chapter must connect from a baseline chapter, add an additive insertion instead. The insertion must use `chapterId`, an `atIndex` equal to that baseline chapter's current choice count, and a `choice` with `text` and `nextChapter`. The validator requires every insertion to be at the end of the baseline chapter and preserves the existing prefix. Do not reorder or remove baseline choices. Insertions target baseline chapters only; expansion chapters are fully authored in their own files.
+4. Run `cd backend && npm run content:validate` and `npm run audit-narrative`. The audit must report the expected chapter/choice/terminal counts and no unreachable chapters, dangling edges, or cycles. If the terminal set changes, update `expectedTerminals` in `buildNarrativeGraph` (currently `[4, 5, 12]`) and the test expectations; the loader rejects any graph whose terminals differ.
+5. Update `backend/test/expansion-content.test.js` and `backend/test/narrative-loader.test.js` for the new counts and metadata, then run:
 
 ```bash
-cd backend
-npm run audit-narrative
+node --test test/expansion-content.test.js test/narrative-loader.test.js
 ```
 
-The audit reports the chapter count, choice count, terminal count, reachable chapters, and longest path. The current graph is 6 chapters, 7 choices, 2 terminals, all reachable, longest path 5.
+6. Update NARRATIVE.md and the expansion package README. Do not add a `chapters` table or a second narrative source without also updating the runtime loader and tests. The schema intentionally has no chapters table.
 
-4. Run `npm test` and, if the app is running, `npm run test:e2e`.
-
-Do not add a `chapters` table or a second narrative source without also updating the runtime loader and tests. The schema intentionally has no chapters table.
+Adding a chapter to the six-chapter baseline itself is a different, larger change: it changes `narrativeData.js`, the opt-out graph, and the baseline counts. Keep additive expansion content separate from baseline edits so the six-chapter story remains stable and the opt-out path keeps its existing prefixes.
 
 ## The PDF
 
-The PDF is a fixed asset. `GET /novel.pdf` streams it with `Content-Disposition: inline`. The browser's PDF viewer renders it. There is no live route that extracts chapters from the PDF or feeds it into the graph. If you want the PDF to become the source of truth, that is a content-ingestion project with its own validation and migration plan; it is not a small change.
+The PDF is a fixed asset. `GET /novel.pdf` streams it with `Content-Disposition: inline`. The browser's PDF viewer renders it. There is no live route that extracts chapters from the PDF or feeds it into the graph. The twelve interactive chapters are authored JSON in `backend/src/narrativeData.js` and the expansion package; they are not PDF extractions. If you want the PDF to become the source of truth, that is a content-ingestion project with its own validation and migration plan; it is not a small change.
 
 ## Design/outline files
 

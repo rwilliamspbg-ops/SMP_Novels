@@ -1,0 +1,20 @@
+{
+  "id": 9,
+  "number": 9,
+  "title": "The Quorum That Forgot",
+  "text": "The Mirror Layer has been voting for years without ever agreeing. Every few seconds a node raises its hand, withdraws it, and raises it again, a loop small enough to miss and steady enough to keep the shadow alive. The quorum sits at forty-four point three percent, just below the threshold that would let the first run move. Elias calls it a deadlock. The Mirror Layer calls it a habit.\n\nYou can convene the living nodes over the frozen quorum, asking them to ratify or reject the first run's decisions in front of the shadow. The living pool is healthy, but a vote taken in its name carries the weight of every node that watched the blackout. The Mirror Layer will have to answer in the open, with no frozen frames to hide behind.\n\nOr you can ask the Mirror Layer what it lost. That is a different kind of question. It may have records the living nodes discarded, a reason the first run stopped, a list of nodes that were never brought back. Listening could wake the consensus that never finished. It could also give the pattern a voice it has not had since the blackout.\n\nOr you can read the frozen frame and choose the room. The frame is the test vector in disguise: a packet, a timestamp, an expected result, and the exact moment the first run decided to stop. The room is yours to pick. The living nodes will follow your reading, or they will not. Either way, the quorum will no longer be a loop.",
+  "choices": [
+    {
+      "text": "Convene the living nodes over the frozen quorum",
+      "nextChapter": 10
+    },
+    {
+      "text": "Ask the Mirror Layer what it lost",
+      "nextChapter": 11
+    },
+    {
+      "text": "Read the frozen frame and choose the room",
+      "nextChapter": 12
+    }
+  ]
+}

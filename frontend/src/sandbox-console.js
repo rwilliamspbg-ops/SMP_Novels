@@ -34,6 +34,57 @@
     return '';
   }
 
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function formatDuration(durationMs) {
+    const value = Number(durationMs);
+    return Number.isFinite(value) ? `${value} ms` : 'duration unknown';
+  }
+
+  function classifyFailure(result) {
+    if (result.timedOut) return 'timeout';
+    const message = String(result?.error || '');
+    if (/^SyntaxError\s*:?/.test(message)) return 'syntax';
+    if (/^(ReferenceError|TypeError|RangeError|EvalError|URIError|AggregateError|Error)\s*:?/.test(message)) {
+      return 'runtime';
+    }
+    return 'execution';
+  }
+
+  function checkExpectation(test) {
+    if (test.operator === 'notEqual') return `not ${test.expected}`;
+    if (test.operator === 'throws') return 'to throw';
+    if (test.operator === 'ok') return 'truthy';
+    return test.expected;
+  }
+
+  function checkActual(test) {
+    if (test.operator === 'throws') return 'did not throw';
+    return test.actual;
+  }
+
+  function statusFor(result, mode, kind) {
+    if (kind === 'timeout') return ['Action needs attention', 'warn'];
+    if (kind === 'syntax') return ['Syntax error', 'error'];
+    if (kind === 'runtime') return ['Runtime error', 'error'];
+    if (kind === 'worker') return ['Sandbox error', 'error'];
+    if (mode === 'check') {
+      if (result.ok === false) return ['Check failed', 'error'];
+      const tests = Array.isArray(result.testResults) ? result.testResults : [];
+      const passed = tests.filter((test) => test.passed).length;
+      if (result.passed) return [`Passed ${passed}/${tests.length}`, 'ok'];
+      if (tests.length) return [`Failed ${passed}/${tests.length}`, 'error'];
+      return ['No checks ran', 'warn'];
+    }
+    if (result.ok === false) return ['Action failed', 'error'];
+    return ['Complete', 'ok'];
+  }
+
   async function copyText(text) {
     if (navigator.clipboard && window.isSecureContext) {
       try {
@@ -68,12 +119,14 @@
       lesson,
       assist,
       onChecked,
+      onRun,
       context = 'sandbox'
     } = options;
 
     const hasReference = Boolean(lesson.referenceCode && lesson.referenceLanguage);
     const tests = Array.isArray(lesson.tests) ? lesson.tests : [];
     const objectives = Array.isArray(lesson.objectives) ? lesson.objectives : [];
+    const hints = Array.isArray(lesson.hints) ? lesson.hints : [];
     const root = document.createElement('section');
     root.className = 'lesson-console';
     root.setAttribute('aria-label', `${lesson.title} lesson`);
@@ -87,6 +140,8 @@
 
     let activeTab = context === 'story' && hasReference ? 'reference' : 'practice';
     let busy = false;
+    const starter = lesson.practiceStarter || '';
+    let hintsRevealed = 0;
 
     // Header -----------------------------------------------------------------
     const header = document.createElement('header');
@@ -148,6 +203,52 @@
     header.append(heading, objectivesBlock);
     root.append(header);
 
+    // Pre-run task and acceptance criteria -----------------------------------
+    const taskPanel = document.createElement('section');
+    taskPanel.className = 'lesson-task';
+
+    const taskHead = document.createElement('div');
+    taskHead.className = 'lesson-task-head';
+    const taskTitle = document.createElement('p');
+    taskTitle.className = 'lesson-subtitle';
+    taskTitle.textContent = 'Before you run';
+    const taskMeta = document.createElement('span');
+    taskMeta.className = 'lesson-task-meta';
+    taskMeta.textContent = tests.length
+      ? `${tests.length} automated check${tests.length === 1 ? '' : 's'}`
+      : 'No automated checks';
+    taskHead.append(taskTitle, taskMeta);
+
+    const taskText = document.createElement('p');
+    taskText.className = 'lesson-task-text';
+    taskText.textContent = lesson.description;
+
+    const criteriaTitle = document.createElement('p');
+    criteriaTitle.className = 'lesson-subtitle';
+    criteriaTitle.textContent = 'Acceptance criteria';
+
+    const criteria = document.createElement('ul');
+    criteria.className = 'lesson-criteria';
+
+    if (tests.length) {
+      tests.forEach((test, index) => {
+        const item = document.createElement('li');
+        const box = document.createElement('span');
+        box.className = 'criterion-box';
+        box.setAttribute('aria-hidden', 'true');
+        item.append(box, document.createTextNode(`${index + 1}. ${test.name}`));
+        criteria.append(item);
+      });
+    } else {
+      const item = document.createElement('li');
+      item.className = 'lesson-criteria-empty';
+      item.append(document.createTextNode('No automated checks. Write code, run it, and read the console; this is a blank lab.'));
+      criteria.append(item);
+    }
+
+    taskPanel.append(taskHead, taskText, criteriaTitle, criteria);
+    root.append(taskPanel);
+
     // Toolbar ----------------------------------------------------------------
     const toolbar = document.createElement('div');
     toolbar.className = 'lesson-toolbar';
@@ -164,6 +265,54 @@
 
     toolbar.append(runButton, resetButton, checkButton, askButton, status);
     root.append(toolbar);
+
+    // Progressive hints -------------------------------------------------------
+    const hintsBlock = document.createElement('section');
+    hintsBlock.className = 'lesson-hints';
+
+    const hintsHead = document.createElement('div');
+    hintsHead.className = 'lesson-hints-head';
+    const hintsTitle = document.createElement('p');
+    hintsTitle.className = 'lesson-subtitle';
+    hintsTitle.textContent = 'Progressive hints';
+    const hintCounter = document.createElement('span');
+    hintCounter.className = 'lesson-hint-counter';
+    hintCounter.textContent = hints.length ? `0 of ${hints.length}` : '';
+    hintsHead.append(hintsTitle, hintCounter);
+
+    const hintList = document.createElement('ol');
+    hintList.className = 'lesson-hint-list';
+    hintList.setAttribute('aria-live', 'polite');
+
+    const hintNote = document.createElement('p');
+    hintNote.className = 'lesson-hints-note';
+    hintNote.textContent = 'Hints reveal one step at a time and stop before the full implementation.';
+
+    const nextHintButton = makeButton(
+      'Show next hint',
+      'link-button lesson-hint-next',
+      'Reveal the next progressive hint'
+    );
+    nextHintButton.addEventListener('click', () => {
+      if (hintsRevealed >= hints.length) return;
+      const item = document.createElement('li');
+      item.textContent = hints[hintsRevealed];
+      hintList.append(item);
+      hintsRevealed += 1;
+      hintCounter.textContent = `${hintsRevealed} of ${hints.length}`;
+      if (hintsRevealed >= hints.length) {
+        nextHintButton.textContent = 'All hints shown';
+        nextHintButton.disabled = true;
+        nextHintButton.setAttribute('aria-disabled', 'true');
+        hintNote.textContent = 'All hints shown. Re-read the reference and the acceptance criteria if you are still stuck.';
+      } else {
+        hintNote.textContent = 'Hints reveal one step at a time and stop before the full implementation.';
+      }
+      hintList.lastElementChild?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    hintsBlock.append(hintsHead, hintList, nextHintButton, hintNote);
+    if (hints.length) root.append(hintsBlock);
 
     // Tabs -------------------------------------------------------------------
     const tabs = document.createElement('div');
@@ -297,7 +446,12 @@
     output.setAttribute('aria-label', 'Program output and diagnostics');
     output.textContent = 'Run the code to see output here.';
 
-    outputPanel.append(outputHead, output);
+    const checkResults = document.createElement('div');
+    checkResults.className = 'lesson-check-results';
+    checkResults.hidden = true;
+    checkResults.setAttribute('aria-label', 'Detailed check results');
+
+    outputPanel.append(outputHead, output, checkResults);
 
     // AI ----------------------------------------------------------------------
     const aiPanel = document.createElement('section');
@@ -363,12 +517,137 @@
       outputState.dataset.tone = tone || '';
     }
 
-    function renderOutput(text, tone) {
+    function renderOutput(text) {
       output.textContent = text;
-      setStatus(
-        tone === 'error' ? 'Action failed' : tone === 'warn' ? 'Action needs attention' : 'Complete',
-        tone
-      );
+    }
+
+    function checkFailureText(test) {
+      const lines = [];
+      const expected = checkExpectation(test);
+      const actual = checkActual(test);
+      if (expected !== null && expected !== undefined) lines.push(`Expected: ${expected}`);
+      if (actual !== null && actual !== undefined) lines.push(`Actual: ${actual}`);
+      if (test.error) lines.push(`Message: ${test.error}`);
+      return lines.join('\n');
+    }
+
+    function describeExit(result, mode) {
+      if (result.timedOut) return 'timeout (worker terminated)';
+      if (result.ok === false) return '1 (error)';
+      if (mode === 'check') return result.passed ? '0 (all checks passed)' : '1 (checks failed)';
+      return '0 (completed)';
+    }
+
+    function buildReport(result, mode, kind, failedToStart) {
+      const heading = (() => {
+        if (failedToStart) return `Sandbox worker error — ${result.error || 'The worker could not start.'}`;
+        if (kind === 'syntax') return 'Syntax error — fix the editor before running. The worker did not execute anything.';
+        if (kind === 'runtime') return `Runtime error — ${result.error || 'The code threw an exception.'}`;
+        if (kind === 'timeout') return 'Timed out after 2500 ms — the code blocked the worker. Look for an infinite loop or a very long loop; the worker was terminated.';
+        if (kind === 'execution') return `Execution failed — ${result.error || 'The worker returned an error.'}`;
+        if (mode === 'check') return 'Check results';
+        return 'Run complete';
+      })();
+
+      const lines = [heading, `exit status: ${describeExit(result, mode)} · ${formatDuration(result.durationMs)} · limit 2500 ms`];
+      const stdout = String(result.stdout || '').trimEnd();
+      const stderr = String(result.stderr || '').trimEnd();
+      lines.push('', 'stdout:', stdout || '(empty)');
+      lines.push('', 'stderr:', stderr || '(empty)');
+
+      if (result.result) {
+        lines.push('', `solution function: ${result.result.hasSolution ? 'defined' : 'not defined'}`);
+      }
+
+      const tests = Array.isArray(result.testResults) ? result.testResults : [];
+      if (mode === 'check' && tests.length) {
+        const passed = tests.filter((test) => test.passed).length;
+        lines.push('', `checks: ${passed}/${tests.length} passed`);
+        tests.forEach((test) => {
+          lines.push(`${test.passed ? 'PASS' : 'FAIL'}  ${test.name}`);
+          if (!test.passed) {
+            const detail = checkFailureText(test);
+            if (detail) lines.push(...detail.split('\n').map((line) => `  ${line}`));
+          }
+        });
+      }
+
+      if (!stdout && !stderr && tests.length === 0) lines.push('(no output)');
+      return lines.join('\n');
+    }
+
+    function renderCheckRows(result, mode) {
+      checkResults.replaceChildren();
+      const tests = Array.isArray(result.testResults) ? result.testResults : [];
+      if (mode !== 'check' || tests.length === 0) {
+        checkResults.hidden = true;
+        return;
+      }
+
+      checkResults.hidden = false;
+      const passed = tests.filter((test) => test.passed).length;
+      checkResults.append(el('div', 'check-summary', `${passed}/${tests.length} checks passed`));
+
+      tests.forEach((test, index) => {
+        const row = el('div', `check-row ${test.passed ? 'check-row--pass' : 'check-row--fail'}`);
+        row.append(el('span', 'check-status', test.passed ? 'PASS' : 'FAIL'));
+        const body = el('div', 'check-body');
+        body.append(el('p', 'check-name', `${index + 1}. ${test.name}`));
+        if (!test.passed) {
+          const detail = checkFailureText(test);
+          if (detail) body.append(el('pre', 'check-detail', detail));
+        }
+        row.append(body);
+        checkResults.append(row);
+      });
+    }
+
+    function renderExecution(result, mode, failedToStart = false) {
+      const kind = failedToStart ? 'worker' : classifyFailure(result);
+      const tone = kind === 'timeout'
+        ? 'warn'
+        : ['syntax', 'runtime', 'worker', 'execution'].includes(kind)
+          ? 'error'
+          : mode === 'check' && result.passed === false
+            ? 'error'
+            : 'ok';
+
+      renderOutput(buildReport(result, mode, kind, failedToStart));
+      renderCheckRows(result, mode);
+
+      if (mode === 'check' && !failedToStart && result.ok !== false && onChecked) {
+        const tests = Array.isArray(result.testResults) ? result.testResults : [];
+        onChecked({
+          lessonId: lesson.id,
+          passed: result.passed === true,
+          checksPassed: tests.filter((test) => test.passed).length,
+          checksTotal: tests.length,
+          durationMs: Number.isFinite(Number(result.durationMs)) ? Number(result.durationMs) : null,
+          at: new Date().toISOString()
+        });
+      }
+
+      const [message, statusTone] = statusFor(result, mode, kind);
+      setStatus(message, statusTone);
+      return tone;
+    }
+
+    function renderRunnerFailure(error, mode) {
+      const message = String(error?.message || error);
+      const timedOut = /timed out|timeout/i.test(message);
+      renderExecution({
+        ok: false,
+        mode,
+        timedOut,
+        logs: [],
+        stdout: '',
+        stderr: '',
+        testResults: [],
+        passed: false,
+        result: null,
+        error: message,
+        durationMs: null
+      }, mode, !timedOut);
     }
 
     function setBusy(nextBusy, message) {
@@ -385,69 +664,10 @@
       if (message) setStatus(message);
     }
 
-    function renderResult(result, mode) {
-      const lines = [];
-      lines.push(`${mode === 'check' ? 'check' : 'run'} · ${new Date().toLocaleTimeString()}`);
-
-      if (result.logs?.length) {
-        for (const entry of result.logs) {
-          const prefix = entry.type === 'error' || entry.type === 'warn' ? `[${entry.type}] ` : '';
-          lines.push(`${prefix}${entry.text}`);
-        }
-      } else if (result.stdout?.trim()) {
-        lines.push(result.stdout.trimEnd());
-      }
-
-      if (result.stderr?.trim()) {
-        lines.push('', 'stderr:', result.stderr.trimEnd());
-      }
-
-      if (result.testResults?.length) {
-        lines.push('', 'checks:');
-        for (const test of result.testResults) {
-          lines.push(test.passed
-            ? `PASS  ${test.name}`
-            : `FAIL  ${test.name}\n      ${test.error || 'Assertion failed'}`);
-        }
-      }
-
-      if (result.result) {
-        lines.push('', result.result.hasSolution ? 'solution function: defined' : 'solution function: not defined');
-      }
-
-      if (result.error) lines.push('', `error: ${result.error}`);
-
-      if (lines.length === 1) lines.push('(no output)');
-
-      const tone = result.timedOut
-        ? 'warn'
-        : result.ok === false || result.passed === false
-          ? 'error'
-          : 'ok';
-      renderOutput(lines.join('\n'), tone);
-
-      if (mode === 'check') {
-        const passedCount = (result.testResults || []).filter((test) => test.passed).length;
-        const total = result.testResults?.length || 0;
-        if (result.ok === false) setStatus('Check failed', 'error');
-        else if (result.passed) setStatus(`Passed ${passedCount}/${total}`, 'ok');
-        else if (total) setStatus(`Failed ${passedCount}/${total}`, 'error');
-        else setStatus('No checks ran', 'warn');
-      }
-
-      if (mode === 'check' && onChecked) {
-        onChecked({
-          lessonId: lesson.id,
-          passed: result.passed === true,
-          at: new Date().toISOString()
-        });
-      }
-    }
-
     async function runCode() {
       if (busy) return;
       if (!editor.value.trim()) {
-        renderOutput('The practice editor is empty. Add some code or reset to the starter.', 'warn');
+        renderOutput('The practice editor is empty. Add some code or reset to the starter.');
         setStatus('Editor is empty', 'warn');
         return;
       }
@@ -460,10 +680,16 @@
           mode: 'run',
           timeoutMs: 2500
         });
-        renderResult(result, 'run');
+        renderExecution(result, 'run');
+        if (onRun) {
+          onRun({
+            lessonId: lesson.id,
+            at: new Date().toISOString(),
+            durationMs: Number.isFinite(Number(result.durationMs)) ? Number(result.durationMs) : null
+          });
+        }
       } catch (error) {
-        renderOutput(`Sandbox error: ${error.message}`, 'error');
-        setStatus('Sandbox error', 'error');
+        renderRunnerFailure(error, 'run');
       } finally {
         setBusy(false);
       }
@@ -472,7 +698,7 @@
     async function checkCode() {
       if (busy) return;
       if (tests.length === 0) {
-        renderOutput('This lab has no automated checks. Use Run to observe behavior.', 'warn');
+        renderOutput('This lab has no automated checks. Use Run to observe behavior.');
         setStatus('No checks', 'warn');
         return;
       }
@@ -485,20 +711,25 @@
           mode: 'check',
           timeoutMs: 2500
         });
-        renderResult(result, 'check');
+        renderExecution(result, 'check');
       } catch (error) {
-        renderOutput(`Sandbox error: ${error.message}`, 'error');
-        setStatus('Sandbox error', 'error');
+        renderRunnerFailure(error, 'check');
       } finally {
         setBusy(false);
       }
     }
 
     function resetCode() {
-      editor.value = lesson.practiceStarter || '';
+      editor.value = starter;
       updateEditorMeta();
-      renderOutput('Starter code restored. Run or Check to test it.', 'ok');
-      setStatus('Starter restored', 'ok');
+      const restored = editor.value === starter;
+      const lineCount = starter ? starter.split('\n').length : 0;
+      renderOutput(
+        restored
+          ? `Starter restored exactly (${lineCount} lines, ${starter.length} characters). Run or Check to test it.`
+          : 'The starter could not be restored exactly. Reload the page and try again.'
+      );
+      setStatus(restored ? 'Starter restored' : 'Reset failed', restored ? 'ok' : 'error');
       editor.focus();
     }
 
@@ -547,7 +778,7 @@
           useButton.onclick = () => {
             editor.value = suggested;
             updateEditorMeta();
-            renderOutput('Suggested code applied. Run or Check to test it.', 'ok');
+            renderOutput('Suggested code applied. Run or Check to test it.');
             setStatus('Suggested code applied', 'ok');
             editor.focus();
           };
