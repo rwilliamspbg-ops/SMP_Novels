@@ -330,7 +330,10 @@ if (require.main === module) {
     // eslint-disable-next-line global-require
     const { chapters: baseline } = require('../narrativeData');
     const loaded = loadExpansionPackage(packagePath);
-    const { metrics, longestPath } = validateExpansionPackage(loaded, { baseline });
+    const { metrics, longestPath } = validateExpansionPackage(loaded, {
+      baseline,
+      expectedTerminals: [4, 5, 12]
+    });
     console.log(
       `OK: ${metrics.chapterCount} chapters, ${metrics.choiceCount} choices, ` +
       `${metrics.terminalCount} terminals, longest path ${metrics.longestPathEdges} edges ` +

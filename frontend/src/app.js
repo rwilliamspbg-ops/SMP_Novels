@@ -14,7 +14,13 @@ const state = {
   sandboxLoading: false,
   sandboxProgress: {},
   sandboxSelectedId: null,
-  sandboxView: null
+  sandboxView: null,
+  narrativeGraph: null,
+  narrativeGraphError: null,
+  narrativeManifest: null,
+  manuscriptIndex: null,
+  manuscriptIndexPromise: null,
+  pendingView: null
 };
 
 const el = (id) => document.getElementById(id);
@@ -29,7 +35,63 @@ const AUTH_LOADING_LABELS = {
   register: 'Creating account…'
 };
 
+function syncLanding(visible) {
+  const landing = el('landing-panel');
+  const strip = el('manuscript-strip');
+  if (landing) landing.hidden = !visible;
+  if (strip) strip.hidden = !visible;
+  const app = el('app');
+  if (app) app.classList.toggle('has-landing', visible);
+}
+
+function updateLandingMeta() {
+  const storyMeta = el('landing-story-meta');
+  const manuscriptMeta = el('landing-manuscript-meta');
+  const railCopy = el('rail-manuscript-copy');
+  const stripCopy = el('strip-manuscript-copy');
+  const pdfCopy = el('strip-pdf-copy');
+
+  const graph = state.narrativeGraph;
+  const manifest = state.narrativeManifest;
+  const chapterCount = graph
+    ? graph.size
+    : (manifest && Number(manifest.chapterCount)) || null;
+  if (storyMeta) {
+    storyMeta.textContent = chapterCount
+      ? `Interactive fiction · ${chapterCount} chapters`
+      : 'Interactive fiction · choose your path';
+  }
+
+  const index = state.manuscriptIndex;
+  const entries = index
+    ? (Array.isArray(index.chapters) ? index.chapters.length : Number(index.chapterCount)) || null
+    : null;
+  const words = index && Number(index.wordCount) > 0 ? Number(index.wordCount) : null;
+  const metaText = entries
+    ? `${entries} entr${entries === 1 ? 'y' : 'ies'}${words ? ` · ${words.toLocaleString()} words` : ''}`
+    : 'Manuscript unavailable';
+
+  if (manuscriptMeta) manuscriptMeta.textContent = metaText;
+  if (railCopy) railCopy.textContent = entries ? `${metaText}.` : 'The manuscript index is unavailable.';
+  if (stripCopy) {
+    stripCopy.textContent = entries
+      ? `${metaText}. Read chapter by chapter in the reader.`
+      : 'The manuscript index is unavailable. Open the PDF to read the full novel.';
+  }
+  if (pdfCopy) {
+    pdfCopy.textContent = entries && words
+      ? `The complete novel · ${entries} entries · ${words.toLocaleString()} words. Opens in a new tab.`
+      : 'The complete novel in one file. Opens in a new tab.';
+  }
+}
+
 function showBoot(message, onRetry) {
+  syncLanding(false);
+  const routeNote = el('auth-route-note');
+  if (routeNote) {
+    routeNote.hidden = true;
+    routeNote.textContent = '';
+  }
   const panel = el('boot-panel');
   panel.hidden = false;
   panel.classList.toggle('has-error', Boolean(message));
@@ -80,8 +142,9 @@ function resetAuthUi() {
   button.textContent = AUTH_LABELS[state.mode] || 'Sign in';
 }
 
-function showAuth(message) {
+function showAuth(message, focus = true) {
   hideBoot();
+  syncLanding(true);
   el('auth-panel').hidden = false;
   el('story-panel').hidden = true;
   el('manuscript-panel').hidden = true;
@@ -90,19 +153,35 @@ function showAuth(message) {
   el('view-nav').hidden = true;
   el('session').hidden = true;
   el('story-error').hidden = true;
+  const routeNote = el('auth-route-note');
+  if (routeNote) {
+    routeNote.textContent = state.pendingView
+      ? `You'll land in the ${state.pendingView === 'manuscript' ? 'manuscript' : 'sandbox'} view after signing in.`
+      : '';
+    routeNote.hidden = !state.pendingView;
+  }
   resetAuthUi();
   setAuthError(message || '');
   el('password').value = '';
-  el('username').focus();
+  if (focus) el('username').focus();
+  else {
+    const start = el('start-demo');
+    if (start) start.focus({ preventScroll: true });
+  }
 }
 
 function showApp() {
+  syncLanding(false);
+  const pending = state.pendingView;
+  state.pendingView = null;
   el('auth-panel').hidden = true;
   el('story-panel').hidden = false;
   el('view-nav').hidden = false;
   el('session').hidden = false;
   el('user-label').textContent = state.user ? state.user.username : '';
   showView('story', { focus: false });
+  if (pending && pending !== 'story') showView(pending, { focus: true });
+  else el('story-panel').focus({ preventScroll: true });
   hideBoot();
 }
 
@@ -114,6 +193,14 @@ function setCurrentView(name) {
 }
 
 function showView(name, options = {}) {
+  if (state.pendingView === name) {
+    state.pendingView = null;
+    const routeNote = el('auth-route-note');
+    if (routeNote) {
+      routeNote.hidden = true;
+      routeNote.textContent = '';
+    }
+  }
   const isStory = name === 'story';
   el('story-panel').hidden = !isStory;
   el('manuscript-panel').hidden = name !== 'manuscript';
@@ -236,6 +323,9 @@ async function loadManuscript() {
   el('manuscript-retry').hidden = true;
   try {
     const data = await api('/api/manuscript');
+    if (!data || !Array.isArray(data.chapters) || data.chapters.length === 0) {
+      throw new Error('The manuscript is empty.');
+    }
     state.manuscript = data;
     state.manuscriptLoaded = true;
     const select = el('manuscript-select');
@@ -265,6 +355,9 @@ async function loadManuscriptChapter(id) {
   );
   if (!entry) throw new Error('Chapter not found');
   const chapter = await api(`/api/manuscript/${encodeURIComponent(entry.id)}`);
+  if (!chapter || typeof chapter.text !== 'string' || !chapter.text.trim()) {
+    throw new Error('This chapter has no text to display.');
+  }
   el('manuscript-text').textContent = chapter.text;
   el('manuscript-meta').textContent =
     `${chapter.title || entry.title} · page ${chapter.page ?? entry.page} · ` +
@@ -592,6 +685,248 @@ function updateMetrics() {
   el('metric-chapter').textContent = state.progress?.currentChapter ?? '-';
 }
 
+function renderLinearProgress(total, current) {
+  const panel = el('progress-panel');
+  const map = el('chapter-map');
+  const summary = el('progress-summary');
+  const next = el('progress-next');
+  const nextAction = el('progress-next-action');
+  const restart = el('progress-restart');
+  if (!panel || !map) return;
+
+  panel.hidden = false;
+  map.replaceChildren();
+  const percent = total && total > 0
+    ? Math.min(100, Math.max(0, Math.round((Number(current) / total) * 100)))
+    : 0;
+
+  const bar = document.createElement('div');
+  bar.className = 'progress-linear';
+  bar.setAttribute('role', 'progressbar');
+  bar.setAttribute('aria-label', 'Chapter progress');
+  bar.setAttribute('aria-valuemin', '0');
+  bar.setAttribute('aria-valuemax', '100');
+  bar.setAttribute('aria-valuenow', String(percent));
+  const fill = document.createElement('span');
+  fill.className = 'progress-linear-fill';
+  fill.style.width = `${percent}%`;
+  bar.append(fill);
+  map.append(bar);
+
+  if (summary) summary.textContent = `Chapter ${current ?? '—'} · graph unavailable, showing a simple progress line.`;
+  if (next) next.textContent = current ? `Current chapter: ${current}` : 'No current chapter.';
+  if (nextAction) nextAction.hidden = true;
+  if (restart) restart.hidden = !current;
+}
+
+function renderProgressMap() {
+  const panel = el('progress-panel');
+  const map = el('chapter-map');
+  const summary = el('progress-summary');
+  const next = el('progress-next');
+  const nextAction = el('progress-next-action');
+  const restart = el('progress-restart');
+  if (!panel || !map) return;
+
+  const current = state.progress?.currentChapter;
+  if (current == null) {
+    panel.hidden = false;
+    map.replaceChildren();
+    if (summary) summary.textContent = 'No progress yet. Start a new run to begin your path.';
+    if (next) next.textContent = 'Your first choice will begin the story.';
+    if (nextAction) nextAction.hidden = true;
+    if (restart) restart.hidden = true;
+    return;
+  }
+
+  const graph = state.narrativeGraph;
+  if (!graph || !graph.size) {
+    renderLinearProgress(state.narrativeManifest?.chapterCount, current);
+    return;
+  }
+
+  const ids = [...graph.keys()].sort((a, b) => a - b);
+  const choicesFor = (id) => graph.get(id)?.choices || [];
+  const visited = new Set([Number(current)]);
+  const branch = Array.isArray(state.progress?.branchSelections)
+    ? state.progress.branchSelections
+    : [];
+  branch.forEach((id) => visited.add(Number(id)));
+  const decisions = state.progress?.decisionsMade;
+  if (decisions && typeof decisions === 'object') {
+    Object.keys(decisions).forEach((key) => visited.add(Number(key)));
+  }
+  const nextIds = new Set(
+    choicesFor(Number(current))
+      .map((choice) => Number(choice.nextChapter))
+      .filter((id) => Number.isInteger(id))
+  );
+  const total = ids.length;
+  const percent = total ? Math.min(100, Math.round((visited.size / total) * 100)) : 0;
+
+  panel.hidden = false;
+  map.replaceChildren();
+  ids.forEach((id) => {
+    const choices = choicesFor(id);
+    let nodeState;
+    if (id === Number(current)) nodeState = 'current';
+    else if (visited.has(id)) nodeState = 'done';
+    else if (nextIds.has(id)) nodeState = 'next';
+    else if (choices.length === 0) nodeState = 'terminal';
+    else nodeState = 'locked';
+
+    const labelText = nodeState === 'current'
+      ? 'now'
+      : nodeState === 'next'
+        ? 'next'
+        : nodeState === 'terminal'
+          ? 'end'
+          : '';
+
+    const li = document.createElement('li');
+    li.className = `chapter-node chapter-node--${nodeState}`;
+    const number = document.createElement('span');
+    number.className = 'chapter-node__num';
+    number.textContent = String(id);
+    const label = document.createElement('span');
+    label.className = 'chapter-node__label';
+    label.textContent = labelText;
+    li.append(number, label);
+
+    const accessible = nodeState === 'current'
+      ? 'current chapter'
+      : nodeState === 'next'
+        ? 'next chapter'
+        : nodeState === 'done'
+          ? 'visited chapter'
+          : nodeState === 'terminal'
+            ? 'ending chapter'
+            : 'locked chapter';
+    li.setAttribute('aria-label', `Chapter ${id}, ${accessible}`);
+    if (nodeState === 'current') li.setAttribute('aria-current', 'true');
+    map.append(li);
+  });
+
+  if (summary) {
+    summary.textContent = `Chapter ${current} of ${total} · ${visited.size} reached · ${percent}% complete`;
+  }
+
+  const currentChoices = choicesFor(Number(current));
+  if (currentChoices.length) {
+    const first = currentChoices[0];
+    if (next) next.textContent = `Next: Chapter ${first.nextChapter} — ${first.text}`;
+    if (nextAction) {
+      nextAction.hidden = false;
+      nextAction.textContent = 'Go to next choice';
+    }
+    if (restart) restart.hidden = true;
+  } else {
+    if (next) next.textContent = 'This path ends here. Restart to explore another branch.';
+    if (nextAction) nextAction.hidden = true;
+    if (restart) restart.hidden = false;
+  }
+}
+
+async function loadNarrativeManifest() {
+  try {
+    const data = await api('/api/narrative/manifest');
+    state.narrativeManifest = data && typeof data === 'object' ? data : null;
+  } catch {
+    state.narrativeManifest = null;
+  }
+  return state.narrativeManifest;
+}
+
+async function loadNarrativeGraph() {
+  if (state.narrativeGraph) return state.narrativeGraph;
+  if (state.narrativeGraphError) return null;
+
+  const nodes = new Map();
+  const queue = [1];
+  const loading = new Set();
+
+  const ensure = async (id) => {
+    if (nodes.has(id) || loading.has(id)) return;
+    loading.add(id);
+    try {
+      const chapter = await api(`/chapter/${id}`);
+      const choices = Array.isArray(chapter?.choices) ? chapter.choices : [];
+      nodes.set(id, {
+        id,
+        choices: choices.map((choice) => ({
+          text: choice.text,
+          nextChapter: choice.nextChapter
+        }))
+      });
+      for (const choice of choices) {
+        const next = Number(choice.nextChapter);
+        if (Number.isInteger(next) && next > 0 && !nodes.has(next) && !loading.has(next)) {
+          queue.push(next);
+        }
+      }
+    } finally {
+      loading.delete(id);
+    }
+  };
+
+  try {
+    let guard = 0;
+    while (queue.length && guard < 200) {
+      guard += 1;
+      const batch = queue.splice(0, 4);
+      await Promise.all(batch.map(ensure));
+    }
+    if (!nodes.size) throw new Error('No narrative chapters found.');
+    state.narrativeGraph = nodes;
+    state.narrativeGraphError = null;
+    return nodes;
+  } catch (error) {
+    state.narrativeGraphError = error;
+    return null;
+  }
+}
+
+function refreshProgressData() {
+  renderProgressMap();
+  if (state.narrativeGraph) {
+    updateLandingMeta();
+    return;
+  }
+  loadNarrativeManifest()
+    .then(() => loadNarrativeGraph())
+    .then(() => {
+      renderProgressMap();
+      updateLandingMeta();
+    })
+    .catch(() => {
+      renderProgressMap();
+      updateLandingMeta();
+    });
+}
+
+async function loadManuscriptIndex() {
+  if (state.manuscriptIndex) {
+    updateLandingMeta();
+    return state.manuscriptIndex;
+  }
+  if (state.manuscriptIndexPromise) return state.manuscriptIndexPromise;
+
+  state.manuscriptIndexPromise = (async () => {
+    try {
+      const data = await api('/api/manuscript');
+      state.manuscriptIndex = data && typeof data === 'object' ? data : null;
+    } catch {
+      state.manuscriptIndex = null;
+    } finally {
+      state.manuscriptIndexPromise = null;
+    }
+    updateLandingMeta();
+    return state.manuscriptIndex;
+  })();
+
+  return state.manuscriptIndexPromise;
+}
+
 function clearStory() {
   el('story-text').replaceChildren();
   el('interactive-zone').replaceChildren();
@@ -700,6 +1035,7 @@ async function choose(index, button) {
 
     state.progress = result.progress;
     updateMetrics();
+    renderProgressMap();
 
     if (result.chapter) {
       renderChapter(result.chapter);
@@ -726,7 +1062,18 @@ async function choose(index, button) {
 
 async function loadProgress() {
   const data = await api('/progress');
-  state.progress = data.progress;
+  state.progress = data.progress || null;
+  if (!state.progress || state.progress.currentChapter == null) {
+    showApp();
+    clearStory();
+    el('story-text').textContent = 'No progress yet. Start a new run to begin your path.';
+    el('story-error').hidden = true;
+    setStatus('No progress yet. Start a new run to begin the story.');
+    updateMetrics();
+    renderProgressMap();
+    loadManuscriptIndex();
+    return;
+  }
   const chapter = await api(`/chapter/${state.progress.currentChapter}`);
   state.chapter = chapter;
   showApp();
@@ -739,10 +1086,20 @@ async function loadProgress() {
   }
   renderChapter(chapter);
   updateMetrics();
+  refreshProgressData();
+  loadManuscriptIndex();
+}
+
+function prefetchLandingData() {
+  loadNarrativeManifest()
+    .then(() => updateLandingMeta())
+    .catch(() => {});
+  loadManuscriptIndex();
 }
 
 async function boot() {
   showBoot(null);
+  prefetchLandingData();
   try {
     const me = await api('/auth/me');
     state.user = me.user;
@@ -750,7 +1107,7 @@ async function boot() {
     el('story-panel').focus({ preventScroll: true });
   } catch (error) {
     if (error.status === 401) {
-      showAuth('Your session expired. Please sign in again.');
+      showAuth('', false);
     } else {
       showBoot(`Unable to load your session: ${error.message}`, () => boot());
     }
@@ -778,7 +1135,6 @@ el('auth-form').addEventListener('submit', async (event) => {
     authenticated = true;
     state.user = data.user;
     await loadProgress();
-    el('story-panel').focus({ preventScroll: true });
   } catch (error) {
     if (authenticated) {
       if (error.status === 401) showAuth('Your session expired. Please sign in again.');
@@ -815,10 +1171,20 @@ el('logout').addEventListener('click', async () => {
   showAuth();
 });
 
-el('view-story').addEventListener('click', () => showView('story'));
-el('view-manuscript').addEventListener('click', () => showView('manuscript'));
-el('view-training').addEventListener('click', () => showView('training'));
-el('view-sandbox').addEventListener('click', () => showView('sandbox'));
+function navigateView(name) {
+  state.pendingView = null;
+  const routeNote = el('auth-route-note');
+  if (routeNote) {
+    routeNote.hidden = true;
+    routeNote.textContent = '';
+  }
+  showView(name);
+}
+
+el('view-story').addEventListener('click', () => navigateView('story'));
+el('view-manuscript').addEventListener('click', () => navigateView('manuscript'));
+el('view-training').addEventListener('click', () => navigateView('training'));
+el('view-sandbox').addEventListener('click', () => navigateView('sandbox'));
 el('manuscript-load').addEventListener('click', async () => {
   const button = el('manuscript-load');
   const label = button.textContent;
@@ -837,5 +1203,32 @@ el('training-train').addEventListener('click', trainModel);
 el('training-generate').addEventListener('click', generateModel);
 el('training-reset').addEventListener('click', resetTraining);
 el('restart').addEventListener('click', restartStory);
+
+el('rail-manuscript').addEventListener('click', () => navigateView('manuscript'));
+el('progress-next-action').addEventListener('click', () => {
+  const firstChoice = el('choices-container').querySelector('.choice');
+  if (firstChoice) firstChoice.focus();
+  else el('story-panel').focus({ preventScroll: true });
+});
+el('progress-restart').addEventListener('click', () => restartStory());
+
+if (window.CognoscentOnboarding) {
+  window.CognoscentOnboarding.init({
+    onRequestView: (view) => {
+      state.pendingView = view;
+      showAuth('', true);
+    },
+    onStartDemo: () => {
+      if (state.user) {
+        showView('story', { focus: false });
+        const firstChoice = el('choices-container').querySelector('.choice');
+        if (firstChoice) firstChoice.focus();
+        else el('story-panel').focus({ preventScroll: true });
+      } else {
+        showAuth('', true);
+      }
+    }
+  });
+}
 
 boot();

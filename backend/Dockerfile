@@ -11,6 +11,7 @@ FROM node:20-alpine AS production
 RUN apk add --no-cache curl tini && apk upgrade --no-cache
 WORKDIR /app
 COPY --from=builder --chown=node:node /app ./
+COPY --chown=node:node scripts ./scripts
 USER node
 ENV NODE_ENV=production
 ENV PORT=3001

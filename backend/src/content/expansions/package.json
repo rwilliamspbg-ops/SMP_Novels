@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
   "collection": "interactive-expansion",
-  "status": "staged",
-  "source": "Original expansion draft for the six-chapter Aegis Core graph; not derived from the PDF.",
+  "status": "active",
+  "source": "Authored expansion chapters for the six-chapter Aegis Core baseline; composed by default unless EXPANSIONS_ENABLED is explicitly falsey.",
   "normalization": "Paragraphs separated by blank lines; no hard wraps; no soft-hyphen line breaks.",
   "chapters": [
     {
@@ -12,6 +12,22 @@
     {
       "id": 8,
       "file": "chapter-08-the-mirror-layer.json"
+    },
+    {
+      "id": 9,
+      "file": "chapter-09-the-quorum-that-forgot.json"
+    },
+    {
+      "id": 10,
+      "file": "chapter-10-the-test-vector.json"
+    },
+    {
+      "id": 11,
+      "file": "chapter-11-the-reading-room.json"
+    },
+    {
+      "id": 12,
+      "file": "chapter-12-the-third-reading.json"
     }
   ],
   "insertions": [
@@ -24,12 +40,12 @@
       }
     },
     {
-      "chapterId": 6,
-      "atIndex": 1,
-      "choice": {
-        "text": "Ask Elias about the Mirror Layer",
-        "nextChapter": 8
-      }
+          "chapterId": 6,
+          "atIndex": 1,
+          "choice": {
+            "text": "Ask Elias about the Mirror Layer",
+            "nextChapter": 8
+          }
+        }
+      ]
     }
-  ]
-}

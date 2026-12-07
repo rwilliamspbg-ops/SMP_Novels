@@ -53,7 +53,7 @@ async function restartUser(storageState) {
 }
 
 (async () => {
-  const browser = await chromium.launch({ headless: true });
+  const browser = await chromium.launch({ headless: true, ...(process.env.CHROMIUM_EXE ? { executablePath: process.env.CHROMIUM_EXE } : {}) });
   const { username, state } = await registerUser();
   console.log(`user=${username}`);
 

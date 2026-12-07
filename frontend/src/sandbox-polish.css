@@ -1,0 +1,443 @@
+/* Sandbox polish: Chapter 1 run/check UX, progressive hints, and phone layout.
+   Injected by sandbox-view.js so index.html and style.css stay untouched. */
+
+/* ---------- Lesson task / acceptance criteria ------------------------------ */
+
+.lesson-task,
+.lesson-hints,
+.lesson-check-results {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.lesson-task {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.7rem 0.8rem;
+  background: rgba(255, 255, 255, 0.022);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.lesson-task-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.lesson-task-meta {
+  color: var(--faint);
+  font: 9px/1.4 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lesson-task-text {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+.lesson-criteria {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lesson-criteria li {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr);
+  gap: 0.4rem;
+  color: var(--text-soft);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.criterion-box {
+  width: 14px;
+  height: 14px;
+  margin-top: 0.22rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+}
+
+.lesson-criteria-empty {
+  color: var(--vote) !important;
+}
+
+/* ---------- Progressive hints ---------------------------------------------- */
+
+.lesson-hints {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.65rem 0.8rem;
+  background: rgba(99, 242, 200, 0.025);
+  border: 1px dashed var(--line-strong);
+  border-radius: 10px;
+}
+
+.lesson-hints-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.lesson-hint-counter {
+  color: var(--faint);
+  font: 9px/1.4 var(--font-mono);
+  letter-spacing: 0.08em;
+}
+
+.lesson-hint-list {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.lesson-hint-list li {
+  color: var(--text-soft);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.lesson-hints-note {
+  margin: 0;
+  color: var(--faint);
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
+.lesson-hint-next {
+  min-height: 44px;
+  justify-self: start;
+}
+
+/* ---------- Per-check results ----------------------------------------------- */
+
+.lesson-check-results {
+  display: grid;
+  gap: 0.4rem;
+  max-height: 360px;
+  padding: 0.6rem;
+  overflow: auto;
+  background: rgba(0, 0, 0, 0.18);
+  border-top: 1px solid var(--line);
+}
+
+.lesson-check-results[hidden] {
+  display: none;
+}
+
+.lesson-output {
+  overflow: auto;
+}
+
+.check-summary {
+  color: var(--text-soft);
+  font: 10px/1.4 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.check-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 0.5rem;
+  padding: 0.45rem 0.55rem;
+  background: rgba(255, 255, 255, 0.015);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.check-row--pass {
+  border-color: rgba(99, 242, 200, 0.22);
+}
+
+.check-row--fail {
+  border-color: rgba(255, 127, 149, 0.3);
+}
+
+.check-status {
+  color: var(--faint);
+  font: 9px/1.4 var(--font-mono);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.check-row--pass .check-status {
+  color: var(--accent);
+}
+
+.check-row--fail .check-status {
+  color: var(--danger);
+}
+
+.check-body {
+  min-width: 0;
+}
+
+.check-name {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.check-detail {
+  margin: 0.35rem 0 0;
+  padding: 0.4rem 0.5rem;
+  overflow: hidden;
+  color: var(--text-soft);
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 6px;
+  font: 11px/1.5 var(--font-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Catalog progress ---------------------------------------------------------- */
+
+.catalog-progress {
+  color: var(--faint);
+  font: 9px/1.45 var(--font-mono);
+  letter-spacing: 0.01em;
+}
+
+.sandbox-progress-summary,
+.sandbox-sync-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
+.sandbox-progress-summary {
+  padding-top: 0.1rem;
+  border-top: 1px solid var(--line);
+}
+
+.sandbox-sync-note {
+  padding: 0.4rem 0.5rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.sandbox-sync-note[data-tone='ok'] {
+  color: var(--accent);
+  border-color: rgba(99, 242, 200, 0.25);
+}
+
+.sandbox-sync-note[data-tone='error'] {
+  color: var(--vote);
+  border-color: rgba(240, 192, 122, 0.25);
+}
+
+/* Focus visibility ------------------------------------------------------------ */
+
+.lesson-console button:focus-visible,
+.lesson-console a:focus-visible,
+.sandbox-catalog-item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Phone / small-tablet layout -------------------------------------- */
+
+@media (max-width: 640px) {
+  .sandbox-view,
+  .sandbox-layout,
+  .sandbox-main,
+  .sandbox-sidebar,
+  .sandbox-header,
+  .lesson-console,
+  .lesson-task,
+  .lesson-hints,
+  .lesson-toolbar,
+  .lesson-output-panel,
+  .lesson-check-results {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .sandbox-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.7rem;
+  }
+
+  .sandbox-sidebar {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .sandbox-sidebar,
+  .sandbox-header {
+    padding: 0.7rem;
+  }
+
+  .lesson-console {
+    gap: 0.55rem;
+    padding: 0.6rem;
+  }
+
+  .lesson-header {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.6rem;
+  }
+
+  .lesson-task {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0.65rem 0.7rem;
+  }
+
+  .lesson-criteria li {
+    font-size: 0.8rem;
+  }
+
+  .lesson-toolbar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+
+  .lesson-toolbar .button-primary,
+  .lesson-toolbar .button-secondary,
+  .lesson-toolbar .link-button {
+    width: 100%;
+    min-height: 44px;
+    font-size: 0.82rem;
+  }
+
+  .lesson-status {
+    grid-column: 1 / -1;
+    margin-left: 0;
+  }
+
+  .lesson-tabs {
+    overflow-x: auto;
+  }
+
+  .lesson-tab {
+    flex: 1 1 auto;
+    min-height: 44px;
+  }
+
+  .lesson-pane-head {
+    flex-wrap: wrap;
+  }
+
+  .editor-meta {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .code-editor {
+    width: 100%;
+    max-width: 100%;
+    min-height: 220px;
+    max-height: 55vh;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .lesson-output {
+    width: 100%;
+    max-width: 100%;
+    max-height: 240px;
+    font-size: 12px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .lesson-output-head {
+    flex-wrap: wrap;
+  }
+
+  .lesson-check-results {
+    max-height: 320px;
+    padding: 0.5rem;
+  }
+
+  .check-row {
+    grid-template-columns: 40px minmax(0, 1fr);
+  }
+
+  .check-detail {
+    font-size: 11px;
+  }
+
+  .lesson-hints {
+    padding: 0.6rem;
+  }
+
+  .lesson-hint-list li {
+    font-size: 0.82rem;
+  }
+
+  .lesson-hint-next {
+    min-height: 44px;
+  }
+
+  .ai-modes {
+    flex-wrap: wrap;
+  }
+
+  .ai-mode {
+    flex: 1 1 auto;
+    min-height: 44px;
+  }
+
+  .sandbox-catalog-item {
+    min-height: 48px;
+  }
+
+  .sandbox-progress-summary,
+  .sandbox-sync-note {
+    font-size: 0.72rem;
+  }
+
+  .sandbox-sync-note {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 360px) {
+  .lesson-console {
+    gap: 0.45rem;
+    padding: 0.5rem;
+  }
+
+  .lesson-title {
+    font-size: 1.05rem;
+  }
+
+  .lesson-description {
+    font-size: 0.8rem;
+  }
+
+  .lesson-toolbar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .code-editor {
+    min-height: 200px;
+  }
+
+  .lesson-output {
+    max-height: 200px;
+  }
+
+  .lesson-check-results {
+    max-height: 280px;
+  }
+}

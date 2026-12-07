@@ -1,4 +1,4 @@
-name: Wave 2 expansion E2E
+name: Story E2E (default 12-chapter graph)
 
 on:
   pull_request:
@@ -46,12 +46,11 @@ jobs:
         run: npm ci
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
-      - name: Start app with expansions enabled
+      - name: Start app with the default expanded graph
         env:
           PORT: '3101'
           HOST: '127.0.0.1'
           CORS_ORIGINS: 'http://127.0.0.1:3101'
-          EXPANSIONS_ENABLED: '1'
         run: |
           nohup node backend/src/server_fastify.js > e2e-expansion-server.log 2>&1 &
           echo $! > e2e-expansion-server.pid
@@ -64,7 +63,7 @@ jobs:
           echo "Expansion app did not become ready" >&2
           if [ -f e2e-expansion-server.log ]; then tail -n 200 e2e-expansion-server.log >&2 || true; fi
           exit 1
-      - name: Run expansion Playwright E2E
+      - name: Run story Playwright E2E
         env:
           BASE_URL: http://127.0.0.1:3101
         run: node test/e2e-expansions.cjs
@@ -72,7 +71,7 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: expansion-e2e-log
+          name: story-e2e-log
           path: e2e-expansion-server.log
           if-no-files-found: ignore
           retention-days: 7

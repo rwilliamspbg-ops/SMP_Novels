@@ -127,18 +127,19 @@ function createApp() {
     serveDotFiles: false
   });
 
-  app.addHook('onRequest', async (request) => {
+  app.addHook('onRequest', async (request, reply) => {
+    reply.header('x-request-id', request.id);
     const token = request.cookies?.[SESSION_COOKIE];
     if (token) request.user = await getUserByToken(token);
   });
 
-  const requireUser = async (request, reply) => {
-    if (!request.user) return reply.code(401).send({ error: 'Authentication required' });
+  const requireUser = async (request) => {
+    if (!request.user) throw new HttpError(401, 'Authentication required');
   };
 
-  const requireAdmin = async (request, reply) => {
-    if (!request.user) return reply.code(401).send({ error: 'Authentication required' });
-    if (request.user.role !== 'admin') return reply.code(403).send({ error: 'Admin required' });
+  const requireAdmin = async (request) => {
+    if (!request.user) throw new HttpError(401, 'Authentication required');
+    if (request.user.role !== 'admin') throw new HttpError(403, 'Admin required');
   };
 
   const parseId = (value) => {
@@ -148,14 +149,30 @@ function createApp() {
   };
 
   app.get('/health', async (request, reply) => {
-      const client = await getClient();
+    const narrative = loadNarrativeGraph();
+    const payload = {
+      status: 'ok',
+      database: 'ok',
+      app: {
+        name: 'cognoscent-echo',
+        version: require('../package.json').version
+      },
+      narrative: {
+        source: narrative.source,
+        chapterCount: narrative.metrics.chapterCount,
+        choiceCount: narrative.metrics.choiceCount,
+        terminals: narrative.metrics.terminals,
+        longestPath: narrative.metrics.longestPath
+      },
+      timestamp: new Date().toISOString()
+    };
+    const client = await getClient();
     try {
       await client.query('SELECT 1');
-      return reply.send({
-        status: 'ok',
-        database: 'ok',
-        timestamp: new Date().toISOString()
-      });
+      return reply.send({ ...payload, requestId: request.id });
+    } catch (error) {
+      request.log.error({ err: error, requestId: request.id }, 'health check database query failed');
+      return reply.code(503).send({ ...payload, status: 'degraded', database: 'error', requestId: request.id });
     } finally {
       client.release();
     }
@@ -188,13 +205,14 @@ function createApp() {
     }, async (request, reply) => {
       const { username, password } = request.body || {};
       if (typeof username !== 'string' || typeof password !== 'string') {
-        return reply.code(400).send({ error: 'Username and password are required' });
+        throw new HttpError(400, 'Username and password are required');
       }
 
       const locked = await loginLockout.check(username, request.ip);
       if (locked.locked) {
-        reply.header('Retry-After', String(locked.retryAfter));
-        return reply.code(429).send({ error: 'Too many failed login attempts. Try again later.' });
+        const error = new HttpError(429, 'Too many failed login attempts. Try again later.');
+        error.retryAfter = locked.retryAfter;
+        throw error;
       }
 
       const user = await getUserByUsername(username);
@@ -222,11 +240,11 @@ function createApp() {
 
   app.get('/auth/me', { preHandler: requireUser }, async (request) => ({ user: publicUser(request.user) }));
 
-  app.get('/chapter/:id', async (request, reply) => {
+  app.get('/chapter/:id', async (request) => {
     const chapterId = parseId(request.params.id);
-    if (chapterId === null) return reply.code(400).send({ error: 'Chapter ID must be a positive integer' });
+    if (chapterId === null) throw new HttpError(400, 'Chapter ID must be a positive integer');
     const chapter = getNarrativeChapter(chapterId);
-    if (!chapter) return reply.code(404).send({ error: 'Chapter not found' });
+    if (!chapter) throw new HttpError(404, 'Chapter not found');
     return chapter;
   });
 
@@ -235,11 +253,11 @@ function createApp() {
     return { progress };
   });
 
-  app.post('/choice', { preHandler: requireUser }, async (request, reply) => {
+  app.post('/choice', { preHandler: requireUser }, async (request) => {
     const { chapterId, choiceIndex } = request.body || {};
     const chapter = parseId(chapterId);
     if (chapter === null || !Number.isInteger(choiceIndex) || choiceIndex < 0) {
-      return reply.code(400).send({ error: 'chapterId and choiceIndex are required' });
+      throw new HttpError(400, 'chapterId and choiceIndex are required');
     }
 
     const result = await makeChoice(request.user.id, chapter, choiceIndex);
@@ -333,12 +351,35 @@ function createApp() {
   }));
 
   app.get('/novel.pdf', async (request, reply) => {
-    if (!fs.existsSync(PDF_PATH)) return reply.code(404).send({ error: 'PDF not found' });
+    if (!fs.existsSync(PDF_PATH)) throw new HttpError(404, 'PDF not found');
     return reply
       .header('Content-Type', 'application/pdf')
       .header('Content-Disposition', 'inline; filename="the-cognoscent-echo.pdf"')
       .send(fs.createReadStream(PDF_PATH));
   });
+
+  app.setNotFoundHandler((request, reply) => {
+    return reply.code(404).send({
+      error: `Route ${request.method}:${request.url} not found`,
+      code: 'NOT_FOUND',
+      requestId: request.id
+    });
+  });
+
+  const STATUS_CODES = {
+    400: 'VALIDATION_ERROR',
+    401: 'AUTHENTICATION_REQUIRED',
+    403: 'FORBIDDEN',
+    404: 'NOT_FOUND',
+    409: 'CONFLICT',
+    413: 'PAYLOAD_TOO_LARGE',
+    415: 'UNSUPPORTED_MEDIA_TYPE',
+    429: 'RATE_LIMITED',
+    500: 'INTERNAL_ERROR',
+    502: 'UPSTREAM_ERROR',
+    503: 'SERVICE_UNAVAILABLE',
+    504: 'GATEWAY_TIMEOUT'
+  };
 
   app.setErrorHandler((error, request, reply) => {
     const rawStatus = Number.isInteger(error.status)
@@ -348,16 +389,21 @@ function createApp() {
     // App-level 502/503/504 are actionable (AI upstream/config/timeout), so keep
     // their messages. Internal 500s remain opaque; other 5xx stay hidden.
     const expose = statusCode < 500 || [502, 503, 504].includes(statusCode);
+    const code = error.code || STATUS_CODES[statusCode] || 'ERROR';
+    const requestId = request.id;
 
     if (statusCode >= 500) {
-      request.log.error({ err: error }, 'request failed');
+      request.log.error({ err: error, requestId }, 'request failed');
+    } else if (statusCode >= 400) {
+      request.log.info({ statusCode, code, requestId, method: request.method, url: request.url }, 'request rejected');
     }
 
-    const payload = { error: expose ? error.message : 'Internal server error' };
-    if (expose && error.code) payload.code = error.code;
-    if (!expose && process.env.NODE_ENV !== 'production') {
-      payload.detail = error.message;
-    }
+    const payload = {
+      error: expose ? error.message : 'Internal server error',
+      code,
+      requestId
+    };
+    if (error.retryAfter) reply.header('Retry-After', String(error.retryAfter));
     return reply.code(statusCode).send(payload);
   });
 

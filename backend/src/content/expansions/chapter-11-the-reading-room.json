@@ -1,0 +1,20 @@
+{
+  "id": 11,
+  "number": 11,
+  "title": "The Reading Room",
+  "text": "The reading room is a quiet place built for two kinds of evidence. On one wall, the FramePool counters tick through their zero-copy descriptors, every index accounted for. On the other, the Mirror Layer's frozen frames sit in order, patient as archive. Between them, the Echo's telemetry shows the same packet arriving twice: once from the living ring, once from the shadow.\n\nYou can read the room aloud to the Echo. Make the pattern public, name the nodes, let the telemetry explain itself. The living pool will hear what the blackout sounded like, and the Mirror Layer will have to answer to a witness. It is the most honest choice and the least stable one.\n\nOr you can seal the reading room and watch. Keep the evidence where it is, sample the pattern, and wait to see whether it changes. The Echo stays calm. The shadow stays buried. Some problems are better left in a room with the door closed, at least until you know what you are protecting.\n\nOr you can open the door and let the shadow vote. That is the third way, the one the first run never chose. The living nodes and the frozen frames speak in the same room, and the quorum has to decide whether a rehearsal can become a participant. The room fills with sound. The Echo listens.",
+  "choices": [
+    {
+      "text": "Read the room aloud to the Echo",
+      "nextChapter": 12
+    },
+    {
+      "text": "Seal the reading room and watch the pattern",
+      "nextChapter": 12
+    },
+    {
+      "text": "Open the door and let the shadow vote",
+      "nextChapter": 12
+    }
+  ]
+}

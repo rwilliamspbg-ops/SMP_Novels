@@ -23,13 +23,53 @@ const schema = JSON.parse(fs.readFileSync(schemaPath, 'utf8'));
 const ajv = new Ajv({ allErrors: true, strict: false });
 const validateSchema = ajv.compile(schema);
 
+const EXPECTED_CHAPTER_IDS = [7, 8, 9, 10, 11, 12];
+const EXPECTED_TERMINALS = [4, 5, 12];
+const EXPECTED_LONGEST_PATH = [1, 3, 7, 6, 8, 9, 10, 11, 12];
+
 function loadValidated() {
   const loaded = loadExpansionPackage(packagePath);
   for (const { chapter } of loaded.chapters) {
     const valid = validateSchema(chapter);
     assert.equal(valid, true, valid ? '' : JSON.stringify(validateSchema.errors));
   }
-  return validateExpansionPackage(loaded, { baseline });
+  return validateExpansionPackage(loaded, {
+    baseline,
+    expectedTerminals: EXPECTED_TERMINALS
+  });
+}
+
+function assertGraphIsCoherent(proposedGraph) {
+  const ids = Object.keys(proposedGraph)
+    .map(Number)
+    .filter(Number.isInteger)
+    .sort((a, b) => a - b);
+
+  const reachable = new Set([1]);
+  const queue = [1];
+  while (queue.length > 0) {
+    const id = queue.shift();
+    for (const choice of proposedGraph[id].choices) {
+      assert(proposedGraph[choice.nextChapter],
+        `chapter ${id} points at missing chapter ${choice.nextChapter}`);
+      if (!reachable.has(choice.nextChapter)) {
+        reachable.add(choice.nextChapter);
+        queue.push(choice.nextChapter);
+      }
+    }
+  }
+
+  assert.equal(reachable.size, ids.length,
+    `unreachable chapters: ${ids.filter((id) => !reachable.has(id)).join(', ')}`);
+
+  const terminals = ids.filter((id) => proposedGraph[id].choices.length === 0);
+  assert.deepEqual(terminals, EXPECTED_TERMINALS);
+
+  for (const id of ids) {
+    const texts = proposedGraph[id].choices.map((choice) => choice.text);
+    assert.equal(new Set(texts).size, texts.length,
+      `chapter ${id} has duplicate choice text`);
+  }
 }
 
 function stagePackage(mutatePackage, mutateChapter) {
@@ -47,7 +87,8 @@ function stagePackage(mutatePackage, mutateChapter) {
 
 test('expansion chapters conform to the narrative schema', () => {
   const loaded = loadExpansionPackage(packagePath);
-  assert.equal(loaded.chapters.length, 2);
+  assert.equal(loaded.chapters.length, 6);
+  assert.deepEqual(loaded.chapters.map(({ chapter }) => chapter.id), EXPECTED_CHAPTER_IDS);
   for (const { chapter } of loaded.chapters) {
     const valid = validateSchema(chapter);
     assert.equal(valid, true, valid ? '' : JSON.stringify(validateSchema.errors));
@@ -69,18 +110,33 @@ test('expansion text is normalized prose', () => {
   }
 });
 
-test('proposed graph is complete, acyclic, and preserves the baseline', () => {
-  const { metrics, terminals, longestPath, chapters } = loadValidated();
+test('expansion chapters are within the target length and paragraph range', () => {
+  const loaded = loadExpansionPackage(packagePath);
+  assert.equal(loaded.chapters.length, 6);
+  for (const { chapter } of loaded.chapters) {
+    const words = chapter.text.split(/\s+/).filter(Boolean).length;
+    const paragraphs = chapter.text.split('\n\n').length;
+    assert(words >= 180 && words <= 350,
+      `${chapter.title} has ${words} words, expected 180-350`);
+    assert(paragraphs >= 3 && paragraphs <= 5,
+      `${chapter.title} has ${paragraphs} paragraphs, expected 3-5`);
+  }
+});
 
-  assert.equal(chapters.length, 2);
-  assert.equal(metrics.chapterCount, 8);
-  assert.equal(metrics.choiceCount, 13);
-  assert.equal(metrics.terminalCount, 2);
-  assert.deepEqual(terminals, [4, 5]);
-  assert.equal(metrics.longestPathEdges, 6);
-  assert.deepEqual(longestPath, [1, 3, 7, 6, 8, 2, 4]);
+test('proposed graph is complete, acyclic, and preserves the baseline', () => {
+  const { metrics, terminals, longestPath, chapters, proposedGraph } = loadValidated();
+
+  assert.equal(chapters.length, 6);
+  assert.equal(metrics.chapterCount, 12);
+  assert.equal(metrics.choiceCount, 22);
+  assert.equal(metrics.terminalCount, 3);
+  assert.deepEqual(terminals, EXPECTED_TERMINALS);
+  assert.equal(metrics.longestPathEdges, 8);
+  assert.deepEqual(longestPath, EXPECTED_LONGEST_PATH);
   assert.equal(metrics.unreachable.length, 0);
   assert.ok(metrics.pathCount > 10, `expected more than ten simple paths, got ${metrics.pathCount}`);
+
+  assertGraphIsCoherent(proposedGraph);
 
   // The live graph must not be mutated by building a proposal.
   assert.equal(Object.keys(baseline).length, 6);
@@ -107,7 +163,10 @@ test('rejects an insertion that is not additive', () => {
   });
 
   assert.throws(
-    () => validateExpansionPackage(loadExpansionPackage(path.join(dir, 'package.json')), { baseline }),
+    () => validateExpansionPackage(loadExpansionPackage(path.join(dir, 'package.json')), {
+      baseline,
+      expectedTerminals: EXPECTED_TERMINALS
+    }),
     /must be additive/,
     'expected the insertion guard to reject a non-additive edit'
   );
@@ -120,9 +179,28 @@ test('rejects an expansion choice that points at a missing chapter', () => {
   });
 
   assert.throws(
-    () => validateExpansionPackage(loadExpansionPackage(path.join(dir, 'package.json')), { baseline }),
+    () => validateExpansionPackage(loadExpansionPackage(path.join(dir, 'package.json')), {
+      baseline,
+      expectedTerminals: EXPECTED_TERMINALS
+    }),
     /missing chapter 99/,
     'expected the graph validator to reject a dangling edge'
+  );
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test('rejects an invalid expansion package rather than serving it', () => {
+  const dir = stagePackage((pkg) => {
+    pkg.insertions[0].choice.nextChapter = 99;
+  });
+
+  assert.throws(
+    () => validateExpansionPackage(loadExpansionPackage(path.join(dir, 'package.json')), {
+      baseline,
+      expectedTerminals: EXPECTED_TERMINALS
+    }),
+    /unknown chapter 99/,
+    'expected the validator to reject an insertion at an unknown chapter'
   );
   fs.rmSync(dir, { recursive: true, force: true });
 });

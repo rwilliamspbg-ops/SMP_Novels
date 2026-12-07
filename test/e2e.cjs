@@ -68,7 +68,7 @@ async function captureFailure(error, page) {
 
 async function main() {
   fs.mkdirSync(RESULTS_DIR, { recursive: true });
-  const browser = await chromium.launch({ headless: true });
+  const browser = await chromium.launch({ headless: true, ...(process.env.CHROMIUM_EXE ? { executablePath: process.env.CHROMIUM_EXE } : {}) });
   const context = await browser.newContext();
   const page = await context.newPage();
 
@@ -181,9 +181,10 @@ async function main() {
     const narrativeManifest = await page.request.get(`${BASE}/api/narrative/manifest`);
     assert.equal(narrativeManifest.status(), 200, 'narrative manifest should succeed');
     const narrative = await narrativeManifest.json();
-    assert.equal(narrative.source, 'baseline', 'the default server should use the baseline graph');
-    assert.equal(narrative.chapterCount, 6);
-    assert.equal(narrative.choiceCount, 7);
+    assert.equal(narrative.source, 'expanded', 'the default server should use the expanded graph');
+        assert.equal(narrative.chapterCount, 12);
+        assert.equal(narrative.choiceCount, 22);
+        assert.deepEqual([...narrative.expansion.terminals].sort((a, b) => a - b), [4, 5, 12]);
 
     step('verify training, generation, and restart');
     await page.click('#view-training');
