@@ -3,6 +3,13 @@
 **Status:** demo-ready on the default 12-chapter graph. Verified in WSL with Node 24.19.0 and PostgreSQL 18.
 **Not verified:** Docker build/`compose up` (no Docker daemon in this environment) and any production deployment. All results below are from the Node + PostgreSQL path.
 
+## Release
+
+- PR #27 merged to `main` as `05a85b7` (2026-12-07).
+- Post-merge CI: `CI` run `47889466677` and `Hardening` run `47889466697` — both success.
+- `demo/v2-ship` merged and deleted; no open PRs/issues for this sprint.
+- Docker runtime: not executed locally (Docker Desktop unavailable); CI docker build passes. Run `docker compose up --build` when Docker is available to close that check.
+
 ## Verified matrix
 
 | Check | Command | Result |
