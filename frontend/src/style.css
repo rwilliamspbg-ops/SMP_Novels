@@ -1944,6 +1944,20 @@ section[tabindex="-1"]:focus {
   }
 }
 
+@media (max-width: 360px) {
+  .view-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.2rem;
+  }
+
+  .view-nav button {
+    width: 100%;
+    min-width: 0;
+    justify-content: center;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
