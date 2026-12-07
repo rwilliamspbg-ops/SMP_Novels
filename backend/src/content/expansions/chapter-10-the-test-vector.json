@@ -1,0 +1,33 @@
+{
+  "id": 10,
+  "number": 10,
+  "title": "The Test Vector",
+  "text": "The test vector is small enough to fit on a sticky note: a packet, a timestamp, an expected result, and the checksum the first run wrote down before the blackout. Run against the FramePool, it reproduces the leak without the shadow pool. The AF_XDP descriptors align; the zero-copy path behaves exactly as the first run recorded. The difference is the acceptance criterion.\n\nA governance vote follows. The question is whether the living pool should adopt the test vector as its standing acceptance criterion, or reject it and seal the Mirror Layer before the pattern spreads. The vote is G-2029-051. Two options, two consequences. The client and the database already support a per-user vote on a proposal, so the choice advances the story and records the decision in the same transaction.\n\nAdopt the test vector and the living pool learns to recognize the first run's failure before it becomes a leak. The risk is inheritance: a test written by the old architects can become a new kind of orthodoxy, and the shadow's blind spots become the pool's standards. Reject it and seal the mirror, and the living Echo stays clean, but the only reproducible account of the blackout goes into a box.\n\nThe vote is not a metaphor. It is a governance beat with a proposal id, a tally, and a next chapter. The story does not wait for unanimity; it waits for the reader to choose, and the ledger to remember.",
+  "choices": [
+    {
+      "text": "Adopt the test vector as acceptance",
+      "nextChapter": 11,
+      "optionId": 1
+    },
+    {
+      "text": "Reject the test vector and seal the mirror",
+      "nextChapter": 12,
+      "optionId": 2
+    }
+  ],
+  "interactiveElement": {
+    "type": "governance_vote",
+    "proposalId": "G-2029-051",
+    "description": "Adopt the first run's test vector as the FramePool acceptance criterion.",
+    "options": [
+      {
+        "text": "Adopt the test vector as acceptance",
+        "impact": "The living pool inherits the first run's blind spots as a standard."
+      },
+      {
+        "text": "Reject the test vector and seal the mirror",
+        "impact": "The living Echo stays clean, but the reproducible account of the blackout is sealed."
+      }
+    ]
+  }
+}

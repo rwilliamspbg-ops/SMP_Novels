@@ -9,6 +9,7 @@
     <title>Cognoscent Echo — Interactive Fiction</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23060809'/%3E%3Cpath d='M16 5.5l2.7 7.8 7.8 2.7-7.8 2.7L16 26.5l-2.7-7.7-7.8-2.7 7.8-2.7z' fill='%2363f2c8'/%3E%3C/svg%3E">
     <link rel="stylesheet" href="/src/style.css">
+    <link rel="stylesheet" href="/src/onboarding.css">
   </head>
   <body>
     <a class="skip-link" href="#app">Skip to content</a>
@@ -70,6 +71,34 @@
         <button id="boot-retry" type="button" class="retry-button" hidden>Retry</button>
       </section>
 
+      <div id="auth-stage" class="auth-stage">
+      <section id="landing-panel" class="landing" hidden aria-labelledby="landing-title">
+        <div class="landing-main">
+          <p class="eyebrow">Interactive fiction · Aegis Core</p>
+          <h2 id="landing-title" class="landing-title">Cognoscent Echo</h2>
+          <p class="landing-lede">Make choices that reshape a living protocol. Read the full novel, train a local language model on its text, and experiment in a sandboxed browser lab.</p>
+          <div class="landing-actions">
+            <button id="start-demo" type="button" class="button-primary landing-cta">Start Demo</button>
+            <button id="landing-manuscript" type="button" class="button-secondary landing-cta">Read the manuscript</button>
+            <button id="landing-sandbox" type="button" class="button-secondary landing-cta">Play the sandbox</button>
+          </div>
+          <p id="tour-prompt" class="tour-prompt">
+            New here? <button id="tour-launch" type="button" class="link-button" data-tour="landing">Take the 4-step tour</button>
+            <button id="tour-dismiss" type="button" class="icon-button" aria-label="Dismiss tour prompt">✕</button>
+          </p>
+          <div class="landing-meta" id="landing-meta">
+            <span id="landing-story-meta">Interactive fiction · choose your path</span>
+            <span class="landing-meta-sep" aria-hidden="true">·</span>
+            <span id="landing-manuscript-meta">Manuscript loading…</span>
+          </div>
+          <div class="landing-paths">
+            <button id="about-button" type="button" class="link-button">What is this?</button>
+            <span class="landing-meta-sep" aria-hidden="true">·</span>
+            <span class="landing-hint">A local prototype. Progress is saved to your account.</span>
+          </div>
+        </div>
+      </section>
+
       <section id="auth-panel" class="panel auth-panel" hidden>
         <div class="auth-glow" aria-hidden="true"></div>
         <p class="eyebrow">Secure access</p>
@@ -86,11 +115,51 @@
           <button id="auth-submit" type="submit" class="button-primary">Sign in</button>
         </form>
         <button id="toggle-mode" type="button" class="link-button">Create an account</button>
+        <p id="auth-route-note" class="auth-route-note" role="status" hidden></p>
         <p class="auth-hint">Passwords require at least 10 characters. This is a local demo.</p>
+      </section>
+      </div>
+
+      <section id="manuscript-strip" class="manuscript-strip" aria-label="Manuscript and PDF" hidden>
+        <article class="strip-card">
+          <div class="strip-copy">
+            <p class="eyebrow">The full novel</p>
+            <h2 class="strip-title">The Cognoscent Echo</h2>
+            <p id="strip-manuscript-copy" class="strip-copy-text">40 entries · 19,818 words. Read chapter by chapter in the reader.</p>
+          </div>
+          <div class="strip-actions">
+            <button id="strip-manuscript" type="button" class="button-secondary">Open the 40-entry reader</button>
+            <a id="strip-pdf" class="button-secondary" href="/novel.pdf" target="_blank" rel="noopener">THE_COGNOSCENT_ECHO.pdf</a>
+          </div>
+        </article>
+        <article class="strip-card strip-card--pdf">
+          <div class="strip-copy">
+            <p class="eyebrow">Complete novel</p>
+            <h2 class="strip-title">THE_COGNOSCENT_ECHO.pdf</h2>
+            <p id="strip-pdf-copy" class="strip-copy-text">The whole manuscript in one file. Opens in a new tab.</p>
+          </div>
+          <a id="strip-pdf-link" class="button-primary" href="/novel.pdf" target="_blank" rel="noopener">Open the PDF <span aria-hidden="true">↗</span></a>
+        </article>
       </section>
 
       <section id="story-panel" class="panel story-panel" hidden tabindex="-1" aria-labelledby="story-heading">
         <h2 id="story-heading" class="sr-only">Story</h2>
+
+        <section id="progress-panel" class="progress-panel" aria-labelledby="progress-heading" hidden>
+          <div class="progress-copy">
+            <p class="eyebrow">Chapter map</p>
+            <h2 id="progress-heading" class="progress-heading">Your path through Aegis Core</h2>
+            <p id="progress-summary" class="progress-summary">Loading your path…</p>
+          </div>
+          <ol id="chapter-map" class="chapter-map" aria-label="Chapter map"></ol>
+          <div class="progress-side">
+            <p id="progress-next" class="progress-next"></p>
+            <div class="progress-actions">
+              <button id="progress-next-action" type="button" class="button-secondary">Go to next choice</button>
+              <button id="progress-restart" type="button" class="link-button" hidden>Restart run</button>
+            </div>
+          </div>
+        </section>
 
         <div class="story-body">
           <div class="metrics" role="group" aria-label="Reader metrics">
@@ -129,6 +198,19 @@
               <p class="rail-copy">These beats are drawn from <em>The Cognoscent Echo</em>. Open the Manuscript view to read the full chapter, or the PDF for the complete novel.</p>
             </div>
             <div class="rail-block">
+              <p class="rail-title">The full novel</p>
+              <p class="rail-copy" id="rail-manuscript-copy">40 entries · 19,818 words.</p>
+              <div class="rail-actions">
+                <button id="rail-manuscript" type="button" class="link-button">Open reader</button>
+                <a id="rail-pdf" class="link-button" href="/novel.pdf" target="_blank" rel="noopener">Open PDF</a>
+              </div>
+            </div>
+            <div class="rail-block" id="rail-tour-block">
+              <p class="rail-title">New here?</p>
+              <p class="rail-copy">A four-step tour of the reader, choices, chapter map, and manuscript.</p>
+              <button id="rail-tour-button" type="button" class="link-button" data-tour="story">Take the tour</button>
+            </div>
+            <div class="rail-block">
               <p class="rail-title">Session</p>
               <p class="rail-copy">Progress is saved to your account. Restart clears the current run and any trained model.</p>
             </div>
@@ -146,6 +228,7 @@
             <label for="manuscript-select">Chapter</label>
             <select id="manuscript-select"></select>
             <button id="manuscript-load" type="button" class="button-secondary">Load</button>
+            <a id="manuscript-pdf" class="link" href="/novel.pdf" target="_blank" rel="noopener">Open PDF</a>
           </div>
         </div>
 
@@ -216,6 +299,50 @@
       </section>
     </main>
 
+    <div id="tour" class="tour" hidden>
+      <div class="tour-backdrop" data-tour-backdrop aria-hidden="true"></div>
+      <div id="tour-spotlight" class="tour-spotlight" aria-hidden="true"></div>
+      <div id="tour-card" class="tour-card" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="tour-title" aria-describedby="tour-body">
+        <p class="eyebrow" id="tour-kicker">Guided tour</p>
+        <h2 id="tour-title">Welcome</h2>
+        <p id="tour-body" class="tour-body"></p>
+        <div class="tour-meta">
+          <span id="tour-step">Step 1 of 4</span>
+          <span id="tour-dots" class="tour-dots" aria-hidden="true"></span>
+        </div>
+        <div class="tour-actions">
+          <button type="button" class="link-button" data-tour-skip>Skip tour</button>
+          <span class="tour-spacer"></span>
+          <button type="button" class="button-secondary" data-tour-back hidden>Back</button>
+          <button type="button" class="button-primary" data-tour-next>Next</button>
+          <button type="button" class="button-primary" data-tour-finish hidden>Finish</button>
+        </div>
+      </div>
+    </div>
+
+    <dialog id="about-dialog" class="about-dialog" aria-labelledby="about-title">
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow">About this prototype</p>
+          <h2 id="about-title">What is Cognoscent Echo?</h2>
+        </div>
+        <button id="about-close" type="button" class="icon-button" aria-label="Close about dialog">✕</button>
+      </div>
+      <div class="dialog-body">
+        <p>Cognoscent Echo is an interactive narrative prototype: a short branching story set in the Aegis Core, a local Markov-chain training toy, and a browser sandbox for small code lessons. It is not the published novel, and it does not call a remote AI model by default.</p>
+        <ul>
+          <li><strong>The story</strong> is a branching chapter graph. Each choice advances the reader through the graph; terminals end the path.</li>
+          <li><strong>The sandbox</strong> runs lessons in a browser worker. Network access and messaging to the parent page are blocked.</li>
+          <li><strong>The manuscript</strong> is a separate 40-entry reader and the PDF <em>THE_COGNOSCENT_ECHO.pdf</em>. The reader is the interactive index; the PDF is the complete novel.</li>
+          <li><strong>Progress</strong> is stored server-side when you sign in. Without an account, you are looking at the prototype, not saving a run.</li>
+        </ul>
+        <p class="muted">This is a local demo. If something looks offline or unavailable, the interface says so and offers a retry or the PDF.</p>
+      </div>
+      <div class="dialog-actions">
+        <button id="about-done" type="button" class="button-primary">Got it</button>
+      </div>
+    </dialog>
+
     <footer class="site-footer">
       <span>Interactive fiction</span>
       <span>Full manuscript</span>
@@ -225,6 +352,7 @@
     <script src="/src/sandbox-runner.js" defer></script>
     <script src="/src/sandbox-console.js" defer></script>
     <script src="/src/sandbox-view.js" defer></script>
+    <script src="/src/onboarding.js" defer></script>
     <script src="/src/app.js" defer></script>
   </body>
 </html>

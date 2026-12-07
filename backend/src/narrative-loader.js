@@ -1,13 +1,15 @@
 'use strict';
 
 /**
- * Narrative graph loader with an opt-in expansion feature flag.
+ * Narrative graph loader with an opt-out expansion feature flag.
  *
- * The live graph stays `narrativeData.js` (6 chapters, 7 choices) unless
- * `EXPANSIONS_ENABLED` is explicitly truthy. When enabled, the staged
- * chapters 7-8 package is loaded, validated (schema, additive insertions,
- * reachability, cycles, terminals, longest path), and composed onto a clone
- * of the baseline. The baseline object is never mutated.
+ * The live graph is the six-chapter baseline in `narrativeData.js` plus the
+ * staged expansion package (chapters 7-12). Expansions are enabled by
+ * default; only explicit falsey values (`0`, `false`, `no`, `off`, or an
+ * empty string) opt out. When enabled, the package is loaded and validated
+ * (schema, additive insertions, reachability, cycles, terminals, longest
+ * path) and composed onto a clone of the baseline. The baseline object is
+ * never mutated.
  */
 
 const path = require('node:path');
@@ -16,10 +18,11 @@ const { chapters: baseline } = require('./narrativeData');
 const { loadExpansionPackage, validateExpansionPackage } = require('./content/validateNarrative');
 
 const EXPANSION_PACKAGE = path.join(__dirname, 'content', 'expansions', 'package.json');
-const TRUE_VALUES = new Set(['1', 'true', 'yes', 'on']);
+const FALSEY_VALUES = new Set(['0', 'false', 'no', 'off', '']);
 
 function expansionsEnabled(env = process.env) {
-  return TRUE_VALUES.has(String(env.EXPANSIONS_ENABLED || '').toLowerCase());
+  if (env.EXPANSIONS_ENABLED === undefined || env.EXPANSIONS_ENABLED === null) return true;
+  return !FALSEY_VALUES.has(String(env.EXPANSIONS_ENABLED).toLowerCase());
 }
 
 function countChoices(graph) {
@@ -30,6 +33,7 @@ function buildNarrativeGraph(options = {}) {
   const enabled = options.enabled ?? expansionsEnabled();
   const packagePath = path.resolve(options.packagePath || EXPANSION_PACKAGE);
   const baselineGraph = options.baseline || baseline;
+  const expectedTerminals = options.expectedTerminals || [4, 5, 12];
 
   if (!enabled) {
     return {
@@ -46,7 +50,7 @@ function buildNarrativeGraph(options = {}) {
   const loaded = loadExpansionPackage(packagePath);
   const { proposedGraph, metrics, terminals, longestPath } = validateExpansionPackage(
     loaded,
-    { baseline: baselineGraph, expectedTerminals: [4, 5] }
+    { baseline: baselineGraph, expectedTerminals }
   );
 
   return {
@@ -92,6 +96,11 @@ function getNarrativeManifest() {
     .map(Number)
     .filter(Number.isInteger)
     .sort((a, b) => a - b);
+  const baselineIds = Object.keys(baseline)
+    .map(Number)
+    .filter(Number.isInteger);
+  const baselineMaxId = baselineIds.length > 0 ? Math.max(...baselineIds) : 0;
+  const expansionIds = ids.filter((id) => id > baselineMaxId);
 
   return {
     source,
@@ -101,7 +110,7 @@ function getNarrativeManifest() {
     baselineChapterCount: Object.keys(baseline).length,
     expansion: source === 'expanded'
       ? {
-        chapters: [7, 8],
+        chapters: expansionIds,
         addedChoices: countChoices(graph) - countChoices(baseline),
         terminals: metrics.terminals,
         longestPath: metrics.longestPath,

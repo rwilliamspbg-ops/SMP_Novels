@@ -153,28 +153,33 @@ function deepEqual(left, right, seen = new WeakMap()) {
 }
 
 function createAssert() {
-  const fail = (message) => {
-    throw new Error(message);
+  const assertion = (operator, actual, expected, message, defaultMessage) => {
+    const error = new Error(message || defaultMessage || `Expected ${formatValue(actual)} to equal ${formatValue(expected)}`);
+    error.operator = operator;
+    error.actual = actual;
+    error.expected = expected;
+    error.isAssertion = true;
+    throw error;
   };
 
   return {
     equal(actual, expected, message) {
       if (!Object.is(actual, expected)) {
-        fail(message || `Expected ${formatValue(actual)} to equal ${formatValue(expected)}`);
+        assertion('equal', actual, expected, message, `Expected ${formatValue(actual)} to equal ${formatValue(expected)}`);
       }
     },
     notEqual(actual, expected, message) {
       if (Object.is(actual, expected)) {
-        fail(message || 'Expected values to differ');
+        assertion('notEqual', actual, expected, message, 'Expected values to differ');
       }
     },
     deepEqual(actual, expected, message) {
       if (!deepEqual(actual, expected)) {
-        fail(message || `Expected ${formatValue(actual)} to deeply equal ${formatValue(expected)}`);
+        assertion('deepEqual', actual, expected, message, `Expected ${formatValue(actual)} to deeply equal ${formatValue(expected)}`);
       }
     },
     ok(value, message) {
-      if (!value) fail(message || 'Expected a truthy value');
+      if (!value) assertion('ok', value, true, message, 'Expected a truthy value');
     },
     throws(fn, message) {
       let threw = false;
@@ -183,7 +188,7 @@ function createAssert() {
       } catch {
         threw = true;
       }
-      if (!threw) fail(message || 'Expected a throw');
+      if (!threw) assertion('throws', undefined, 'to throw', message, 'Expected a throw');
     }
   };
 }
@@ -204,7 +209,11 @@ function runTests(solution, tests) {
       results.push({
         name: test.name,
         passed: false,
-        error: error?.message || String(error)
+        error: error?.message || String(error),
+        operator: error?.isAssertion ? error.operator : null,
+        assertion: error?.isAssertion === true,
+        expected: error?.isAssertion ? formatValue(error.expected) : null,
+        actual: error?.isAssertion ? formatValue(error.actual) : null
       });
     }
   }

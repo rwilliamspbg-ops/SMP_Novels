@@ -1,9 +1,10 @@
-# Staged expansion package (opt-in)
+# Expansion package (default)
 
-This directory contains two expansion chapters for the six-chapter Aegis Core
-graph. They are **composed onto a validated clone of the baseline only when
-`EXPANSIONS_ENABLED=1`**. The default runtime remains the six-chapter graph in
-`backend/src/narrativeData.js`; the baseline object is never mutated.
+This directory contains six expansion chapters for the six-chapter Aegis Core
+baseline. The package is composed onto a validated clone of the baseline by
+default. Only explicit falsey values for `EXPANSIONS_ENABLED` (`0`, `false`,
+`no`, `off`, or an empty string) opt back to the six-chapter baseline. The
+baseline object is never mutated.
 
 ## What is here
 
@@ -11,34 +12,37 @@ graph. They are **composed onto a validated clone of the baseline only when
 |---|---|
 | `narrative.schema.json` | JSON Schema (draft-07) for a chapter: id/number, title, normalized prose, choices, optional interactive element. |
 | `validateNarrative.js` | Dependency-free semantic validator: normalized text, additive insertions, graph reachability, cycles, terminals, longest path, baseline prefixes. Also a CLI (`node src/content/validateNarrative.js <package.json>`). |
-| `chapter-07-the-null-sink.json` | Chapter 7, "The Null-Sink" (422 words). |
-| `chapter-08-the-mirror-layer.json` | Chapter 8, "The Mirror Layer" (409 words). |
+| `chapter-07-the-null-sink.json` | Chapter 7, "The Null-Sink" (318 words). |
+| `chapter-08-the-mirror-layer.json` | Chapter 8, "The Mirror Layer" (349 words). |
+| `chapter-09-the-quorum-that-forgot.json` | Chapter 9, "The Quorum That Forgot" (260 words). |
+| `chapter-10-the-test-vector.json` | Chapter 10, "The Test Vector" (241 words), including the `G-2029-051` governance vote. |
+| `chapter-11-the-reading-room.json` | Chapter 11, "The Reading Room" (225 words). |
+| `chapter-12-the-third-reading.json` | Chapter 12, "The Third Reading" (225 words), the third terminal. |
 | `package.json` | Package metadata and the additive insertion map. |
 
-## Insertion map (proposed)
+## Composition and insertion map
 
 The package is additive. Every existing chapter keeps its existing choices in
-order; the new choices are appended at the end.
+order; the new choices are appended at the end. The package inserts two choices:
 
 | Insert after | Existing choices | New choice | Target |
 |---|---|---|---|
 | Chapter 3 | 0 alert Elias → 2; 1 patch manually → 6 | "Trace the leak to the null-sink" | 7 |
 | Chapter 6 | 0 discuss with Elias → 2 | "Ask Elias about the Mirror Layer" | 8 |
 
-Chapter 7 then offers:
+Chapter 8's third choice ("Wake the Mirror Layer and ask what it remembers") is
+authored directly in `chapter-08-the-mirror-layer.json` because insertions
+target baseline chapters only.
 
-- "Follow the staged frames" → 8
-- "Seal the sink and finish the patch" → 6
+The composed graph is 12 chapters, 22 choices, and 3 terminals (4, 5, and 12).
+The longest path is eight edges (`1 > 3 > 7 > 6 > 8 > 9 > 10 > 11 > 12`), and
+there are 41 distinct simple paths. Chapters 9-12 add the quorum, test-vector,
+reading-room, and third-reading material. Chapter 10 carries the second
+governance vote, `G-2029-051`, with two options and choices that advance to
+chapters 11 and 12.
 
-Chapter 8 then offers:
-
-- "Bring the Mirror Layer back to the DAO" → 2
-- "Isolate the Mirror Layer and keep the Echo running" → 5
-
-The proposed graph is 8 chapters, 13 choices, 2 terminals (4 and 5), 6 edges
-on the longest path (`1 > 3 > 7 > 6 > 8 > 2 > 4`), and no cycles. Every
-existing baseline path remains available. Choice indices 0 and 1 on chapters
-3 and 6 are untouched, so the existing integration test's
+Every existing baseline path remains available. Choice indices 0 and 1 on
+chapters 3 and 6 are untouched, so the existing integration test's
 `chapterId: 3, choiceIndex: 1` and `chapterId: 6, choiceIndex: 0` flows stay
 valid.
 
@@ -48,10 +52,13 @@ They bridge the six-chapter graph and the 40-entry manuscript without merging
 the two text sources. Chapter 7 explains the null-sink that chapter 6 only
 names; chapter 8 makes the Mirror Layer (a manuscript concept, and the
 manuscript's 44.3% Byzantine consensus figure) a choice rather than a
-set-piece. The chapters use the graph's present-tense, second-person voice and
-the existing technical vocabulary (FramePool, AF_XDP, BFT threshold,
-eBPF, null-sink). Chapter 7 also carries a display-only Go snippet in the same
-shape as chapter 1's `code_snippet`.
+set-piece. Chapters 9-12 turn the quorum deadlock, the first run's test vector,
+and the reading room into a short final act, with three distinct endings:
+chapter 4 (centralization), chapter 5 (resilience), and chapter 12 (the third
+reading). The chapters use the graph's present-tense, second-person voice and
+the existing technical vocabulary (FramePool, AF_XDP, BFT threshold, eBPF,
+null-sink, mirror layer, observability). Chapter 7 also carries a display-only
+Go snippet in the same shape as chapter 1's `code_snippet`.
 
 ## Validation
 
@@ -59,21 +66,31 @@ From `backend/`:
 
 ```bash
 npm run content:validate
-# OK: 8 chapters, 13 choices, 2 terminals, longest path 6 edges
-# (1 > 3 > 7 > 6 > 8 > 2 > 4)
+# OK: 12 chapters, 22 choices, 3 terminals, longest path 8 edges
+# (1 > 3 > 7 > 6 > 8 > 9 > 10 > 11 > 12)
 
-npm test
-# 22 tests: 5 core-loop/integration + 6 content/schema/rejection
-#          + 6 manuscript normalization/manifest + 5 narrative-loader
+npm run audit-narrative
+# 12 chapters, 22 choices, terminals 4, 5, 12, 12/12 reachable
+# Longest path: 8 edges (9 chapters)
+
+EXPANSIONS_ENABLED=0 npm run audit-narrative
+# 6 chapters, 7 choices, terminals 4, 5, 6/6 reachable
+# Longest path: 4 edges (5 chapters)
 ```
 
-`npm test` runs `test/core-loop.test.js` (against PostgreSQL),
-`test/expansion-content.test.js` (schema, normalized prose, graph proposal,
-and three rejection cases), `test/manuscript-normalization.test.js` (normalizer,
-manifest hashes, build check, and body loader), and
-`test/narrative-loader.test.js` (baseline, expansion, non-mutation, and
-invalid-package paths). The content/loader/manifest tests do not need a
-database; the integration file does.
+The content and loader tests do not need a database:
+
+```bash
+node --test test/expansion-content.test.js test/narrative-loader.test.js
+```
+
+`npm test` also runs `test/core-loop.test.js` against PostgreSQL, so it needs
+the database reachable. `test/expansion-content.test.js` covers schema,
+normalized prose, word/paragraph ranges, graph completeness, rejection cases,
+and the coherent expanded graph. `test/narrative-loader.test.js` covers the
+default expansion, explicit opt-out baseline, non-mutation, manifest metadata,
+flag parsing, and invalid-package rejection. The content/loader tests do not
+need a database; the integration file does.
 
 ## Content-loading path (implemented)
 
@@ -90,11 +107,14 @@ The package is the first slice of a two-collection content model:
 `backend/src/narrative-loader.js` reads the package, runs
 `validateExpansionPackage` (schema, additive insertions, reachability, cycles,
 terminals, longest path), and composes the result onto a clone of the baseline.
-The server uses the loaded graph for `/chapter/:id`, `/choice`, and
-`/admin/chapters`; `GET /api/narrative/manifest` reports the active source and
-graph counts. The flag is opt-in and fails fast at startup if the package is
-invalid. `test/narrative-loader.test.js` covers baseline, expansion, non-mutation,
-and invalid-package paths, and `test/e2e-expansions.cjs` covers the UI flows.
+Expansions are enabled by default; set `EXPANSIONS_ENABLED` to an explicit
+falsey value (`0`, `false`, `no`, `off`, or an empty string) to serve the
+six-chapter baseline. The server uses the loaded graph for `/chapter/:id`,
+`/choice`, and `/admin/chapters`; `GET /api/narrative/manifest` reports the
+active source and graph counts. The package is validated at load time and fails
+fast if it is invalid. `test/narrative-loader.test.js` covers the default
+expansion, explicit opt-out baseline, non-mutation, manifest metadata, and
+invalid-package paths, and `test/e2e-expansions.cjs` covers the UI flows.
 
 For the manuscript, `GET /api/manuscript` is an index (ids, titles, pages,
 normalized word counts, per-entry and source sha256), and
@@ -104,9 +124,13 @@ verifies every body hash against the manifest, and
 
 ## Audit notes this package addresses
 
-- The baseline audit CLI reports reachability and terminals only. It does not
-  detect dangling edges, duplicate option ids, cycles, or longest paths. The
-  validator here adds those checks and is the template for a graph-level gate.
+- The baseline audit CLI now walks the composed graph through
+  `narrative-loader.js` and reports chapters, choices, terminals,
+  reachable/unreachable chapters, dangling edges, cycles, and the longest path.
+  It works with expansions on and off. The validator adds reachability,
+  duplicate option id, duplicate choice text, dangling edge, cycle,
+  terminal-set, longest-path, and additive-prefix checks that the older
+  baseline-only audit did not perform.
 - Chapter 2's `governance_vote.options` text ("Maintain 55.5% Threshold" /
   "Lower to 40% for speed") does not match the chapter's two choices
   ("Suggest lowering the threshold" / "Argue for higher resilience"). The
