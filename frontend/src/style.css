@@ -1944,6 +1944,20 @@ section[tabindex="-1"]:focus {
   }
 }
 
+@media (max-width: 360px) {
+  .view-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.2rem;
+  }
+
+  .view-nav button {
+    width: 100%;
+    min-width: 0;
+    justify-content: center;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -2268,6 +2282,21 @@ section[tabindex="-1"]:focus {
   gap: 1rem;
   align-items: start;
   padding: 0.15rem 0.25rem 0.15rem 0.2rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.lesson-title,
+.lesson-description,
+.lesson-meta,
+.lesson-chip,
+.lesson-objectives,
+.lesson-subtitle,
+.lesson-pane-head,
+.lesson-output-head,
+.lesson-toolbar {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .lesson-heading {
@@ -2459,6 +2488,7 @@ section[tabindex="-1"]:focus {
 .code-editor {
   display: block;
   width: 100%;
+  min-width: 0;
   min-height: 240px;
   max-height: 60vh;
   margin: 0;

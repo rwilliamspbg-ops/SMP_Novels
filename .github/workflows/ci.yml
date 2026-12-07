@@ -113,6 +113,10 @@ jobs:
         env:
           BASE_URL: http://127.0.0.1:3100
         run: node test/e2e.cjs
+      - name: Run UX E2E
+        env:
+          BASE_URL: http://127.0.0.1:3100
+        run: npm run test:e2e:ux
       - name: Upload E2E failure artifacts
         if: failure()
         uses: actions/upload-artifact@v4

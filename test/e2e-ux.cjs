@@ -5,6 +5,18 @@ const BASE = process.env.BASE_URL || 'http://127.0.0.1:3001';
 const PASSWORD = 'password123';
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
+const FRAMEPOOL_SOLUTION = `function solution(frameSize) {
+  const free = [];
+
+  return {
+    acquire() {
+      return free.pop() || new Uint8Array(frameSize);
+    },
+    release(buffer) {
+      if (buffer.length === frameSize) free.push(buffer);
+    }
+  };
+}`;
 const results = [];
 
 async function registerUser() {
@@ -61,6 +73,8 @@ async function restartUser(storageState) {
       results.push({ name, ok: false });
       console.error(`not ok - ${name}`);
       console.error(error);
+    } finally {
+      await context.close();
     }
   }
 
@@ -98,6 +112,9 @@ async function restartUser(storageState) {
     await page.unroute('**/chapter/1');
     await page.click('#boot-retry');
     await page.waitForFunction(() => !document.getElementById('story-panel').hidden, null, { timeout: 10000 });
+    // The retry can briefly reset the metric while the final progress render
+    // settles; assert the stable final state, not the transient value.
+    await page.waitForTimeout(200);
     assert.equal(await page.textContent('#metric-chapter'), '1');
     assert.equal(await page.locator('#boot-panel').isHidden(), true);
     assertNoPageErrors(pageErrors);
@@ -140,6 +157,11 @@ async function restartUser(storageState) {
     await page.click('#manuscript-retry');
     await page.waitForFunction(() => document.querySelectorAll('#manuscript-select option').length === 40, null, { timeout: 10000 });
     assert.equal(await page.locator('#manuscript-error').isHidden(), true, 'manuscript error clears after retry');
+    await page.waitForFunction(
+      () => (document.getElementById('manuscript-text')?.textContent || '').length > 100,
+      null,
+      { timeout: 10000 }
+    );
     assert.ok((await page.textContent('#manuscript-text')).length > 100, 'chapter text renders after retry');
     
   });
@@ -261,9 +283,104 @@ async function restartUser(storageState) {
     assert.equal(await page.getAttribute('#auth-submit', 'aria-busy'), 'true');
 
     await page.waitForFunction(() => !document.getElementById('story-panel').hidden, null, { timeout: 10000 });
+    await page.waitForFunction(
+      () => document.activeElement?.id === 'story-panel',
+      null,
+      { timeout: 10000 }
+    );
     assert.equal(await page.evaluate(() => document.activeElement.id), 'story-panel', 'focus moves to the story panel');
     assertNoPageErrors(pageErrors);
   }, { state: null });
+
+  await test('the Sandbox opens FramePool and the lesson checks pass', async ({ context, page, pageErrors }) => {
+    await gotoStory(page);
+    await page.click('#view-sandbox');
+    await page.waitForSelector('.sandbox-catalog-item[data-lesson-id="chapter1_framepool"]');
+    await page.click('.sandbox-catalog-item[data-lesson-id="chapter1_framepool"]');
+    await page.waitForFunction(() =>
+      document.querySelector('#sandbox-panel .lesson-title')?.textContent.includes('FramePool')
+    );
+    const editor = page.locator('#sandbox-panel .code-editor');
+    await editor.waitFor({ state: 'visible' });
+    await editor.fill(FRAMEPOOL_SOLUTION);
+    await page.click('#sandbox-panel .lesson-check');
+    await page.waitForFunction(() =>
+      document.querySelector('#sandbox-panel .lesson-status')?.textContent.includes('Passed 3/3')
+    , null, { timeout: 10000 });
+    assert.match(await page.textContent('#sandbox-panel .lesson-output'), /PASS\s+Returns a frame/);
+    assertNoPageErrors(pageErrors);
+  });
+
+  await test('the blank lab runs local output and enforces the worker timeout', async ({ context, page, pageErrors }) => {
+    await gotoStory(page);
+    await page.click('#view-sandbox');
+    await page.waitForSelector('.sandbox-catalog-item[data-lesson-id="blank_lab"]');
+    await page.click('.sandbox-catalog-item[data-lesson-id="blank_lab"]');
+    const editor = page.locator('#sandbox-panel .code-editor');
+    await editor.waitFor({ state: 'visible' });
+    await editor.fill("console.log('sandbox-ok');");
+    await page.click('#sandbox-panel .lesson-run');
+    await page.waitForFunction(() =>
+      document.querySelector('#sandbox-panel .lesson-output')?.textContent.includes('sandbox-ok')
+    , null, { timeout: 10000 });
+    assert.match(await page.textContent('#sandbox-panel .lesson-status'), /Complete/);
+    assert.equal(await page.locator('#sandbox-panel .lesson-check').isDisabled(), true);
+
+    await page.waitForFunction(() => !document.querySelector('#sandbox-panel .code-editor')?.disabled);
+    await editor.fill('while (true) {}');
+    await page.click('#sandbox-panel .lesson-run');
+    await page.waitForFunction(() => /timed out/i.test(document.querySelector('#sandbox-panel .lesson-output')?.textContent || ''), null, { timeout: 10000 });
+    assert.match(await page.textContent('#sandbox-panel .lesson-status'), /Action needs attention/);
+    assertNoPageErrors(pageErrors);
+  });
+
+  await test('the Sandbox worker blocks network and parent posting', async ({ context, page, pageErrors }) => {
+    await gotoStory(page);
+    await page.click('#view-sandbox');
+    await page.waitForSelector('.sandbox-catalog-item[data-lesson-id="blank_lab"]');
+    await page.click('.sandbox-catalog-item[data-lesson-id="blank_lab"]');
+    const editor = page.locator('#sandbox-panel .code-editor');
+    await editor.waitFor({ state: 'visible' });
+    await editor.fill(`try { fetch('https://example.com'); } catch (error) { console.log('blocked fetch', error.message); }
+try { postMessage('x'); } catch (error) { console.log('blocked postMessage', error.message); }`);
+    await page.click('#sandbox-panel .lesson-run');
+    await page.waitForFunction(() => {
+      const text = document.querySelector('#sandbox-panel .lesson-output')?.textContent || '';
+      return text.includes('blocked fetch') && text.includes('blocked postMessage');
+    }, null, { timeout: 10000 });
+    const output = await page.textContent('#sandbox-panel .lesson-output');
+    assert.match(output, /Network access is disabled/);
+    assert.match(output, /Posting to the parent is disabled/);
+    assertNoPageErrors(pageErrors);
+  });
+
+  await test('AI assist degrades gracefully when the backend has no model configured', async ({ context, page, pageErrors }) => {
+    await gotoStory(page);
+    await page.click('#view-sandbox');
+    await page.waitForSelector('.sandbox-catalog-item[data-lesson-id="chapter1_framepool"]');
+    await page.click('.sandbox-catalog-item[data-lesson-id="chapter1_framepool"]');
+    await page.locator('#sandbox-panel .code-editor').waitFor({ state: 'visible' });
+    await page.click('#sandbox-panel .ai-mode[data-ai-mode="explain"]');
+    await page.waitForFunction(() =>
+      /not configured|AI_NOT_CONFIGURED|Elias could not respond/.test(document.querySelector('#sandbox-panel .ai-body')?.textContent || '')
+    , null, { timeout: 10000 });
+    assert.match(await page.textContent('#sandbox-panel .lesson-status'), /Assist unavailable/);
+    assertNoPageErrors(pageErrors);
+  });
+
+  await test('the Sandbox layout fits a phone viewport', async ({ context, page, pageErrors }) => {
+    await gotoStory(page);
+    await page.click('#view-sandbox');
+    await page.waitForSelector('.sandbox-catalog-item[data-lesson-id="chapter1_framepool"]');
+    await page.click('.sandbox-catalog-item[data-lesson-id="chapter1_framepool"]');
+    const editor = page.locator('#sandbox-panel .code-editor');
+    await editor.waitFor({ state: 'visible' });
+    const overflow = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, inner: window.innerWidth }));
+    assert.ok(overflow.scroll <= overflow.inner + 1, `no horizontal overflow on sandbox: ${JSON.stringify(overflow)}`);
+    const box = await editor.boundingBox();
+    assert.ok(box.width <= 390 + 1, `editor fits the 390px viewport: ${box.width}`);
+    assertNoPageErrors(pageErrors);
+  }, { viewport: { width: 390, height: 844 } });
 
   await browser.close();
 
