@@ -1,6 +1,19 @@
 # Changelog - Cognoscent Echo
 
-Last updated: 2026-12-06
+Last updated: 2026-12-07
+
+## Unreleased — 2026-12-07
+
+### Cognoscent Echo v2 demo release (PR #27)
+
+- Default narrative graph expanded to 12 chapters / 22 choices with terminals 4, 5, and 12; the 6-chapter / 7-choice baseline remains available via `EXPANSIONS_ENABLED=0`. Chapters 7–12 are additive and validated; the baseline is never mutated.
+- Sandbox catalog expanded to six lessons (FramePool, blank lab, bounded frame pools, quorum, descriptor rings, ring buffer) with Run/Check feedback, progressive hints, per-lesson local progress, and optional server sync.
+- Frontend landing/first-run redesign with onboarding/about and a skippable tour, chapter map/progress, manuscript/PDF access, and graceful error/empty states; mobile and accessibility polish.
+- Reliability: async auth guards, request IDs, `/health` narrative metrics, 404/error handling, idempotent demo seed (`npm run seed:demo`), and fixes for the PDF route and the seed CLI argument parser.
+- Tests/CI: new content-contract, error-handling, and demo-seed suites; E2E covers the 12-chapter default graph, the long path, UX/mobile, and the SMIP console. Post-merge CI (`47889466677`) and Hardening (`47889466697`) pass.
+- Docs: README/ARCHITECTURE/ROADMAP/DEMO/DEMO_SCOPE/DEMO_CHECKLIST aligned; the Docker runtime was not executed locally (no daemon), while the CI docker build passes.
+
+Verified: 8/8 backend unit suites, 3/3 Playwright E2E suites, SMIP demo, secret scan, end-to-end demo seed, opt-out baseline, and `/novel.pdf`.
 
 ## Unreleased — 2026-12-06
 
