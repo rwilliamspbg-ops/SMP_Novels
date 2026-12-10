@@ -75,7 +75,7 @@ const BASE = process.env.BASE_URL || 'http://localhost:3101';
 
   await page.click('.choice:nth-child(1)');
   await page.waitForFunction(() => document.getElementById('metric-chapter')?.textContent === '14', null, { timeout: 10000 });
-  assert.match(await page.textContent('#story-text'), /Consensus Reborn/i, 'chapter 14 text');
+  assert.match(await page.textContent('#story-text'), /consensus is reborn/i, 'chapter 14 text');
   assert.match(await page.textContent('#status'), /Run complete/, 'chapter 14 should be terminal');
 
   // Restart and replay to the other new ending, 15.
@@ -103,7 +103,7 @@ const BASE = process.env.BASE_URL || 'http://localhost:3101';
   await page.waitForFunction(() => document.getElementById('metric-chapter')?.textContent === '13', null, { timeout: 10000 });
   await page.click('.choice:nth-child(2)');
   await page.waitForFunction(() => document.getElementById('metric-chapter')?.textContent === '15', null, { timeout: 10000 });
-  assert.match(await page.textContent('#story-text'), /Echo's Witness/i, 'chapter 15 text');
+  assert.match(await page.textContent('#story-text'), /You become the witness/i, 'chapter 15 text');
 
   await page.click('.choice:nth-child(1)');
   await page.waitForFunction(() => document.getElementById('metric-chapter')?.textContent === '16', null, { timeout: 10000 });
@@ -115,7 +115,7 @@ const BASE = process.env.BASE_URL || 'http://localhost:3101';
   await page.waitForFunction(() => document.getElementById('metric-chapter')?.textContent === '19', null, { timeout: 10000 });
   await page.click('.choice:nth-child(1)');
   await page.waitForFunction(() => document.getElementById('metric-chapter')?.textContent === '20', null, { timeout: 10000 });
-  assert.match(await page.textContent('#story-text'), /Ledger of Gaps/i, 'chapter 20 text');
+  assert.match(await page.textContent('#story-text'), /with its gaps intact/i, 'chapter 20 text');
   assert.match(await page.textContent('#status'), /Run complete/, 'chapter 20 should be terminal');
 
   assert.equal(errors.length, 0, `unexpected page errors:\n${errors.join('\n')}`);
