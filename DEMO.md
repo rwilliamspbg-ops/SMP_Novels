@@ -1,6 +1,6 @@
 # Demo guide — Cognoscent Echo
 
-A 12-chapter, 22-choice interactive narrative with three endings, a browser-based systems sandbox, and a 40-entry manuscript/PDF companion. One command starts the demo:
+A 15-chapter, 25-choice interactive narrative with four endings, a browser-based systems sandbox, and a 40-entry manuscript/PDF companion. One command starts the demo:
 
 ```bash
 cp .env.example .env      # set DB_PASSWORD to a generated value
@@ -11,13 +11,13 @@ docker compose up --build # http://localhost:3001
 
 | Time | Beat | What to say / do |
 |---|---|---|
-| 0:00 | Landing | “You are a protocol engineer inside the Aegis Core. The story is 12 chapters; the sandbox lets you poke at the systems it is about.” Point to **Start Demo** and **What is this?** |
+| 0:00 | Landing | “You are a protocol engineer inside the Aegis Core. The story is 20 chapters; the sandbox lets you poke at the systems it is about.” Point to **Start Demo** and **What is this?** |
 | 0:30 | First run | Register a short username and password (or use the seeded demo account). The tour is skippable; the chapter map shows the path. |
 | 1:00 | Chapter 1 sandbox | Walk the FramePool lesson: read the Go reference, edit the JavaScript starter, **Run**, then **Check**. Show one failing check, fix it, and show it pass. This is the “it is not a placeholder” moment. |
-| 1:45 | Story | Choose **Examine the terminal** → chapter 3, then **Trace the leak to the null-sink** → chapter 7. Continue through the Mirror Layer and the quorum branch toward the third ending. |
+| 1:45 | Story | Choose **Examine the terminal** → chapter 3, then **Trace the leak to the null-sink** → chapter 7. Continue through the Mirror Layer and the quorum branch toward chapter 12, then **Ask the Echo for the next frame** → 13 and choose either the quorum path (14) or the witness path (15). |
 | 2:30 | Governance | If you reach chapter 2, show the vote panel and explain that the vote is a per-user narrative device, not a global consensus engine. |
-| 2:45 | Terminal / manuscript | Let the reader reach a terminal (4, 5, or 12) and show **Run complete**. Open the manuscript view and the PDF to show the companion novel. |
-| 3:00 | Sandbox tab | Show the other lessons (bounded frame pools, quorum threshold, descriptor rings, ring buffer) and the blank lab. |
+| 2:45 | Terminal / manuscript | Let the reader reach a terminal (4, 5, 14, or 15) and show **Run complete**. Open the manuscript view and the PDF to show the companion novel. |
+| 3:00 | Sandbox tab | Show the chapter-linked lessons (null-sink triage, frozen quorum, evidence ledger, pattern check, frame sequence, quorum reconciliation, ring drain) and the free labs (bounded frame pools, quorum threshold, descriptor rings, ring buffer, blank). |
 
 ## Presenter account
 

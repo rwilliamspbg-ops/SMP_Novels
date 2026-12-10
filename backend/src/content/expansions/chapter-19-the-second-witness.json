@@ -1,0 +1,23 @@
+{
+  "id": 19,
+  "number": 19,
+  "title": "The Second Witness",
+  "text": "You sign the witness record this time, not just read it. A signature is a claim that a particular sequence of bytes was seen by a particular party at a particular time, and the only way to make that claim useful is to bind it to what came before. Each entry in the chain commits to the digest of the entry before it, so changing one old line breaks every link after it.\n\nThe Echo builds the chain with you: genesis, then the first record, then the correction, then the quarantined vote that was never counted, then the ring drain. You do not choose the hashes; you choose what goes in. That is the part that matters. A witness record is only as honest as its contents, and the contents are a list of what the system did, including the things it did wrong.\n\nThe Mirror Layer adds one line of its own—a memory of the gap, not a vote—and the chain accepts it because it is signed and ordered. Then the Echo asks the question the whole story has been circling: who gets to verify this? You can seal the record and close the cycle, or publish it to the living nodes so they can check it themselves.",
+  "choices": [
+    {
+      "text": "Sign the witness record and close the cycle",
+      "nextChapter": 20
+    },
+    {
+      "text": "Publish the record to the living nodes",
+      "nextChapter": 20
+    }
+  ],
+  "interactiveElement": {
+    "type": "code_snippet",
+    "id": "chapter19_hash_chain",
+    "lessonId": "chapter19_hash_chain",
+    "language": "javascript",
+    "description": "Verify a hash chain and report the first broken link"
+  }
+}

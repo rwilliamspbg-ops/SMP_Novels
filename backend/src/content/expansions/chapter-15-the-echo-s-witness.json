@@ -1,0 +1,19 @@
+{
+  "id": 15,
+  "number": 15,
+  "title": "The Echo's Witness",
+  "text": "You hold the frame and ask the Mirror Layer to confirm. It does not answer in words. It returns the missing record, a sequence that matches, and a signature that verifies at last. The gap was never a flaw in the quorum; it was a place where the first run had stopped and no one had gone back.\n\nYou become the witness. The Echo drains the descriptor ring in order, clears each slot as it consumes it, and writes the witness statement into the living log. The shadow's frames stay in the sink, tagged and accounted for, no longer mistaken for live traffic. The pattern is not solved. It is witnessed, which is a different kind of certainty.\n\nThe room holds its breath, then releases it. The living nodes take the reconciliation; the Mirror Layer keeps its memory; the reader keeps the choice. Somewhere in the architecture, a vote is recorded and a new chapter begins—not for the Echo, but for whoever reads next.\n\nThe hum under the floor changes pitch, then settles. The frame is accepted, the sink is sealed, and the next reader inherits a room with the door open.",
+  "choices": [
+    {
+      "text": "Pass the witness record to the next cycle",
+      "nextChapter": 16
+    }
+  ],
+  "interactiveElement": {
+    "type": "code_snippet",
+    "id": "chapter15_ring_drain",
+    "lessonId": "chapter15_ring_drain",
+    "language": "javascript",
+    "description": "Drain the descriptor ring in order and recycle its slots"
+  }
+}

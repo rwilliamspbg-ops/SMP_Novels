@@ -1,0 +1,23 @@
+{
+  "id": 17,
+  "number": 17,
+  "title": "The Unregistered Node",
+  "text": "The next frame carries a vote from a node that appears in neither roster. It is not a ghost signature; the key is real and the timestamp is recent. It is simply not on the list of nodes the living pool was told to trust. Somewhere between the last reconciliation and this frame, a member joined without being announced, or a duplicate came up with a new name.\n\nYou do not delete the vote. You quarantine it. A vote from an unknown voter can still be evidence—someone was there, someone signed something—but it cannot be counted until the node proves its place. The ledger accepts the record and sets it aside, and the count moves only for the voters whose names are on the roster.\n\nThe Mirror Layer, listening, offers a correction of its own: the unregistered node may be a recovered shadow member, restored from the sink and never re-registered. If that is true, quarantining it costs the vote a voice and buys the log a warning. If it is false, the node is an intruder and the warning is the only thing that keeps it out.\n\nYou can quarantine the node and continue with the roster as it stands, or wake it and make it prove its place before the vote closes. The first keeps the count clean. The second may find a member—or a door.",
+  "choices": [
+    {
+      "text": "Quarantine the unregistered node and continue",
+      "nextChapter": 18
+    },
+    {
+      "text": "Wake the node and make it prove its place",
+      "nextChapter": 19
+    }
+  ],
+  "interactiveElement": {
+    "type": "code_snippet",
+    "id": "chapter17_unregistered_voters",
+    "lessonId": "chapter17_unregistered_voters",
+    "language": "javascript",
+    "description": "Separate known voters from quarantined ones and keep the highest sequence per voter"
+  }
+}

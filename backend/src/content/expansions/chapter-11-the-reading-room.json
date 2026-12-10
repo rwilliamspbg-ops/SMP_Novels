@@ -16,5 +16,12 @@
       "text": "Open the door and let the shadow vote",
       "nextChapter": 12
     }
-  ]
+  ],
+  "interactiveElement": {
+    "type": "code_snippet",
+    "id": "chapter11_evidence_ledger",
+    "lessonId": "chapter11_evidence_ledger",
+    "language": "javascript",
+    "description": "Deduplicate the evidence ledger and keep its sequence order"
+  }
 }

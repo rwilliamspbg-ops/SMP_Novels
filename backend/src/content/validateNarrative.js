@@ -58,7 +58,14 @@ function assertChapterShape(chapter, label) {
     );
     assert(typeof element.description === 'string' && element.description.trim().length > 0, `${elementLabel}: description is required`);
     if (element.type === 'code_snippet') {
-      assert(typeof element.initialCode === 'string' && element.initialCode.length > 0, `${elementLabel}: code_snippet requires initialCode`);
+      const hasCode = typeof element.initialCode === 'string' && element.initialCode.length > 0;
+      const hasLesson = typeof element.lessonId === 'string' && element.lessonId.length > 0;
+      assert(hasCode || hasLesson,
+        `${elementLabel}: code_snippet requires initialCode or a resolvable lessonId`);
+      if (element.lessonId !== undefined) {
+        assert(typeof element.lessonId === 'string' && element.lessonId.length > 0,
+          `${elementLabel}: lessonId must be a non-empty string`);
+      }
     } else {
       assert(typeof element.proposalId === 'string' && element.proposalId.length > 0, `${elementLabel}: governance_vote requires proposalId`);
       assert(Array.isArray(element.options) && element.options.length > 0, `${elementLabel}: governance_vote requires options`);
@@ -332,7 +339,7 @@ if (require.main === module) {
     const loaded = loadExpansionPackage(packagePath);
     const { metrics, longestPath } = validateExpansionPackage(loaded, {
       baseline,
-      expectedTerminals: [4, 5, 12]
+      expectedTerminals: [4, 5, 14, 20]
     });
     console.log(
       `OK: ${metrics.chapterCount} chapters, ${metrics.choiceCount} choices, ` +

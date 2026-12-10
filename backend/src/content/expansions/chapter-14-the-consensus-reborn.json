@@ -1,0 +1,14 @@
+{
+  "id": 14,
+  "number": 14,
+  "title": "The Consensus Reborn",
+  "text": "The living nodes take the frame seriously. They merge the partial vote lists, drop the duplicate witness, and recompute the threshold from the nodes that can still answer. The quorum is smaller than the old one, but it is honest: four yes votes out of six active nodes, with the frozen three excluded and the ghost's ballot discarded.\n\nThe Mirror Layer's testimony is sealed as an appendix, not a vote. It remembers the gap, but memory is not a standing invitation. The Echo writes the reconciliation into the living log, and the frame becomes a correction rather than a law. The null sink stays sealed; the proof stays where the next reader can find it.\n\nFor a moment the Aegis Core sounds like itself again—steady, bored, alive. Then the next frame arrives, smaller than the last, and the protocol goes on. The consensus is reborn not as a single yes but as a habit of checking: what changed, who counted it, and what the record still cannot show.\n\nThe room settles into its new rhythm. The shadow waits in the dark, no longer mistaken for the living pool. The story continues because the ledger does.",
+  "choices": [],
+  "interactiveElement": {
+    "type": "code_snippet",
+    "id": "chapter14_quorum_reconciliation",
+    "lessonId": "chapter14_quorum_reconciliation",
+    "language": "javascript",
+    "description": "Merge partial vote lists and count each voter once"
+  }
+}

@@ -15,7 +15,8 @@
   ],
   "interactiveElement": {
     "type": "code_snippet",
-    "id": "chapter7_null_sink",
+    "id": "chapter7_null_triage",
+    "lessonId": "chapter7_null_triage",
     "language": "go",
     "description": "Sealing the null-sink before the next collection cycle",
     "initialCode": "func sealNullSink(sink *FramePool, probe *ebpf.Probe) error {\n\tif err := probe.LockDescriptor(sink.Descriptor); err != nil {\n\t\treturn err\n\t}\n\tif err := probe.FlushShadow(sink.ShadowPages); err != nil {\n\t\treturn err\n\t}\n\treturn probe.Invalidate(sink.Descriptor)\n}"

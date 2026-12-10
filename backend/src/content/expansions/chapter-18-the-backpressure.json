@@ -1,0 +1,23 @@
+{
+  "id": 18,
+  "number": 18,
+  "title": "The Backpressure",
+  "text": "The descriptor ring fills while the network keeps pushing. This is the moment the patch was written for: a fixed-size buffer between a fast producer and a slow consumer, and no room left to hide the difference. The wrong implementation drops the newest frame and pretends the ring never noticed. The right one applies backpressure—stops the producer, waits, and takes the frame when there is room.\n\nYou instrument both paths. When the ring is full, the producer blocks; when the consumer drains a slot, the blocked writer resumes with the frame it held. Nothing is lost, nothing is retried blindly, and the queue depth is visible instead of assumed. The price is latency: a slow consumer now slows the whole pipeline, honestly, instead of silently losing packets.\n\nThe Echo prints the numbers. Accepted frames, backpressured frames, dropped frames—zero. The hum under the floor drops an octave, as if the system has exhaled.\n\nBut backpressure is a promise as much as a mechanism. If the consumer stays down, the producer waits, and the wait becomes an outage. You can apply backpressure and keep the ring intact, or drop the backlog and restart the cycle clean. The first keeps the evidence. The second keeps the uptime.",
+  "choices": [
+    {
+      "text": "Apply backpressure and keep the ring intact",
+      "nextChapter": 19
+    },
+    {
+      "text": "Drop the backlog and restart the cycle",
+      "nextChapter": 20
+    }
+  ],
+  "interactiveElement": {
+    "type": "code_snippet",
+    "id": "chapter18_backpressure",
+    "lessonId": "chapter18_backpressure",
+    "language": "javascript",
+    "description": "Apply backpressure to a full ring instead of dropping frames"
+  }
+}

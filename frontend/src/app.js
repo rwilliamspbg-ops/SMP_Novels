@@ -1038,6 +1038,13 @@ async function choose(index, button) {
     renderProgressMap();
 
     if (result.chapter) {
+      if (!state.sandboxLessons.length) {
+        try {
+          await loadSandboxLessons();
+        } catch {
+          // The display-only snippet fallback keeps the story usable.
+        }
+      }
       renderChapter(result.chapter);
     } else {
       clearStory();

@@ -1,0 +1,14 @@
+{
+  "id": 20,
+  "number": 20,
+  "title": "The Ledger of Gaps",
+  "text": "The audit is boring, which is the point. You walk the chain from genesis to the last entry, number by number, and compare what is there with what should be there. One sequence is missing—a record the correction replaced but never removed—and one entry is duplicated, a retry that was mistaken for a new frame. Everything else lines up.\n\nYou do not patch the audit. You report it. The ledger stays as it is, gaps and all, because a ledger that has been cleaned to hide its gaps is no longer a record but a story. The missing sequence stays missing; the duplicate stays visible; the verdict is that the log is complete except where it says it is not.\n\nThe Echo writes the report into the living log and closes the window. The ring drains one last time, the sink stays sealed, and the Mirror Layer goes quiet without being shut down. The hum under the floor settles into the rhythm of a system that knows its own edges.\n\nYou are the witness now, and the record is yours to read. The next frame will bring a new question. The ledger will be there, with its gaps intact, waiting to be checked.",
+  "choices": [],
+  "interactiveElement": {
+    "type": "code_snippet",
+    "id": "chapter20_gap_audit",
+    "lessonId": "chapter20_gap_audit",
+    "language": "javascript",
+    "description": "Audit a ledger for missing and duplicate sequence numbers"
+  }
+}

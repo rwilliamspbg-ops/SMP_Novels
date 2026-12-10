@@ -6,9 +6,9 @@ Last updated: 2026-12-05
 
 - Working core loop: register/sign in, read a chapter, choose, persist progress, continue, and survive a server restart.
 - Fastify 5 + PostgreSQL 15; opaque session cookies; scrypt passwords; admin role check; parameterized SQL.
-- 12-chapter interactive graph by default (22 choices, terminals 4/5/12) composed from the 6-chapter baseline and the validated chapters 7-12 expansion package; the PDF is a separate 40-entry manuscript. `EXPANSIONS_ENABLED=0` serves the untouched 6-chapter/7-choice baseline; the baseline is never mutated.
+- 20-chapter interactive graph by default (34 choices, terminals 4/5/14/20) composed from the 6-chapter baseline and the validated chapters 7-20 expansion package; the PDF is a separate 40-entry manuscript. `EXPANSIONS_ENABLED=0` serves the untouched 6-chapter/7-choice baseline; the baseline is never mutated.
 - One Docker image serves the API, static frontend, and PDF; one Compose file runs Postgres + the app.
-- 61 backend tests across 8 suites (core-loop, content-contract, demo-seed, error-handling, expansion/schema, manuscript normalization, narrative-loader, sandbox) and three Playwright E2E flows (default 1 → 2 → 4 → reload → manuscript → train/generate/restart; long-path 1 → 3 → 7 → 8 → 9 → 10 → 11 → 12 plus 6 → 8; loading/retry/mobile/a11y), all running in CI against an isolated Postgres service.
+- 58 non-integration backend tests across 7 suites pass (5 content-contract, 9 demo-seed, 6 error-handling, 8 expansion/schema, 6 manuscript normalization, 7 narrative-loader, 17 sandbox); the 5 core-loop integration tests need a reachable PostgreSQL. Three Playwright E2E flows run against the app (default 1 → 2 → 4 → reload → manuscript → train/generate/restart; long-path 1 → 3 → 7 → 8 → 9 → 10 → 11 → 12 → 13 → 14 plus 13 → 15 and 6 → 8; loading/retry/mobile/a11y), all running in CI against an isolated Postgres service.
 - The manuscript reader serves a hash-verified manifest plus per-chapter normalized bodies; hard wraps are joined, soft-hyphen breaks are reviewed in a published list, and `content:manuscript:check` fails if the generated files are stale.
 - Documentation consolidated to eight root files; the old duplicate summary/deployment/Copilot docs are archived.
 - Shared Postgres-backed rate limiting with an explicit single-process memory fallback, account/IP login lockout with redacted alerting, and a verified backup/restore CI job.
@@ -25,7 +25,7 @@ Last updated: 2026-12-05
 
 ## Not claimed / out of scope for this version
 
-- A 36/38-chapter interactive graph. The default interactive story is 12 chapters (6-chapter baseline opt-in via `EXPANSIONS_ENABLED=0`); the PDF/manuscript has 40 entries (prologue, 1-38, epilogue) and is not merged into the interactive graph.
+- A 36/38-chapter interactive graph. The default interactive story is 20 chapters (6-chapter baseline opt-in via `EXPANSIONS_ENABLED=0`); the PDF/manuscript has 40 entries (prologue, 1-38, epilogue) and is not merged into the interactive graph.
 - Global governance consensus, epilogue selection, or a real-time DAO.
 - WASM/Go execution, AI-generated content, Monaco-based editing, or React.
 - Production SaaS guarantees: billing, multi-tenancy, compliance, or SLAs.
