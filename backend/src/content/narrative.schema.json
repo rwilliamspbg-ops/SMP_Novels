@@ -53,7 +53,7 @@
       "oneOf": [
         {
           "type": "object",
-          "required": ["type", "description", "initialCode"],
+          "required": ["type", "description"],
           "additionalProperties": false,
           "properties": {
             "type": {
@@ -62,6 +62,11 @@
             "id": {
               "type": "string",
               "minLength": 1
+            },
+            "lessonId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
             },
             "language": {
               "type": "string",
@@ -80,7 +85,15 @@
             "validationRules": {
               "type": "array"
             }
-          }
+          },
+          "anyOf": [
+            {
+              "required": ["initialCode"]
+            },
+            {
+              "required": ["lessonId"]
+            }
+          ]
         },
         {
           "type": "object",

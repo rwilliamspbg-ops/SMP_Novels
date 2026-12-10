@@ -28,6 +28,38 @@
     {
       "id": 12,
       "file": "chapter-12-the-third-reading.json"
+    },
+    {
+      "id": 13,
+      "file": "chapter-13-the-next-frame.json"
+    },
+    {
+      "id": 14,
+      "file": "chapter-14-the-consensus-reborn.json"
+    },
+    {
+      "id": 15,
+      "file": "chapter-15-the-echo-s-witness.json"
+    },
+    {
+      "id": 16,
+      "file": "chapter-16-the-correction-window.json"
+    },
+    {
+      "id": 17,
+      "file": "chapter-17-the-unregistered-node.json"
+    },
+    {
+      "id": 18,
+      "file": "chapter-18-the-backpressure.json"
+    },
+    {
+      "id": 19,
+      "file": "chapter-19-the-second-witness.json"
+    },
+    {
+      "id": 20,
+      "file": "chapter-20-the-ledger-of-gaps.json"
     }
   ],
   "insertions": [

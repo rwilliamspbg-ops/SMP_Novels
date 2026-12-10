@@ -1,4 +1,4 @@
-name: Story E2E (default 12-chapter graph)
+name: Story E2E (default 20-chapter graph)
 
 on:
   pull_request:

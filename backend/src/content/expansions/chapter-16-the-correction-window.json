@@ -1,0 +1,23 @@
+{
+  "id": 16,
+  "number": 16,
+  "title": "The Correction Window",
+  "text": "The correction frame arrives while the ring is still warm, and it is smaller than the one before: a sequence number that is not next, a record that was never written, and a pointer to an entry the sealed log already holds. The Echo does not ask you to choose between the old record and the new one. It asks whether the ledger may accept a correction without becoming a different document.\n\nYou open the window. An append-only log cannot be edited; it can only be extended. So the correction enters as a new entry that names the record it fixes, and the old entry stays exactly where it is. The log grows by one line and gains a fact: this record was wrong, here is the correction, and here is the sequence that proves the order.\n\nElias watches the checksums cycle. 'A ledger that can rewrite itself is a rumor with good formatting,' he says. 'One that can only add is slower, but it can be audited.' The window is open for one collection cycle. After that the Echo seals the frame and the correction becomes history, whether or not you used it.\n\nYou have two ways to spend the window. Fold the correction into the log and let the living nodes carry it forward, or hold it and ask the Echo to re-sign the frame before anything moves. The first is faster and leaves a scar in the record. The second is slower and keeps the fact from being borrowed before it is verified.",
+  "choices": [
+    {
+      "text": "Fold the correction into the sealed ledger",
+      "nextChapter": 17
+    },
+    {
+      "text": "Hold the correction and ask the Echo to re-sign it",
+      "nextChapter": 18
+    }
+  ],
+  "interactiveElement": {
+    "type": "code_snippet",
+    "id": "chapter16_correction_window",
+    "lessonId": "chapter16_correction_window",
+    "language": "javascript",
+    "description": "Append a correction to an append-only ledger without rewriting history"
+  }
+}

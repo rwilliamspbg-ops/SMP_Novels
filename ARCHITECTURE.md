@@ -29,7 +29,7 @@ Fastify 5 (:3001)
 |---|---|
 | Fastify entry (`backend/src/server_fastify.js`) | Registers plugins, auth hook, routes, static/PDF serving, error handler. |
 | Database layer (`backend/src/database.js`) | One `pg` Pool, schema creation, password/session helpers, progress and choice transactions, governance tally/vote queries. |
-| Narrative data (`backend/src/narrativeData.js`) + expansion package (`backend/src/content/expansions/`) | The 6-chapter baseline composed with chapters 7-12 by `narrative-loader.js`: 12 chapters/22 choices by default; `EXPANSIONS_ENABLED=0` serves the untouched 6-chapter baseline. Source of truth; no `chapters` table. |
+| Narrative data (`backend/src/narrativeData.js`) + expansion package (`backend/src/content/expansions/`) | The 6-chapter baseline composed with chapters 7-20 by `narrative-loader.js`: 20 chapters/34 choices by default; `EXPANSIONS_ENABLED=0` serves the untouched 6-chapter baseline. Source of truth; no `chapters` table. |
 | Static frontend (`frontend/`) | `index.html`, `src/app.js`, `src/style.css`. No build step; served by `@fastify/static`. |
 | PDF (`THE_COGNOSCENT_ECHO.pdf`) | Separate 38-chapter manuscript; streamed at `/novel.pdf`. Not generated from the code graph. |
 | Docker image (`backend/Dockerfile`) | Builds from the repo root, installs production backend dependencies, copies the frontend and PDF, runs as the non-root `node` user. |
@@ -58,33 +58,36 @@ There is deliberately no `chapters` table: chapter text and choices live in `nar
 
 ## Narrative graph
 
-The executable graph is the 6-chapter baseline composed with the validated expansion package (chapters 7-12). The default graph has 12 chapters, 22 choices, three terminals (4, 5, and 12), and a longest path of 8 edges (9 chapters). `EXPANSIONS_ENABLED=0` serves the untouched 6-chapter baseline: 7 choices, terminals 4 and 5, longest path 4 edges.
+The executable graph is the 6-chapter baseline composed with the validated expansion package (chapters 7-20). The default graph has 20 chapters, 34 choices, four terminals (4, 5, 14, and 20), and a longest path of 15 edges (16 chapters). `EXPANSIONS_ENABLED=0` serves the untouched 6-chapter baseline: 7 choices, terminals 4 and 5, longest path 4 edges.
 
 ```text
 1 -> 2 -> 4 (end)          1 -> 3 -> 2
 2 -> 5 (end)               3 -> 6 -> 2
 3 -> 7 -> 8 -> 5 (end)     6 -> 8 -> 2/5/9
-7 -> 6 or 8                8 -> 9 -> 10/11/12 (end)
+7 -> 6 or 8                8 -> 9 -> 10/11/12
 9 -> 10/11/12              10 -> 11/12
-11 -> 12 (end)
+11 -> 12 -> 13 -> 14/15 (ends)
 ```
 
 - Chapter 1: live `code_snippet` lesson (`chapter1_framepool`) with a Go reference, JavaScript practice editor, Run/Reset/Check, and optional Elias assist.
 - Chapter 2: `governance_vote` for `G-2029-047`; option 1 records option 1 and goes to 4; option 2 records option 2 and goes to 5.
-- Chapters 3-6: no interactive element; chapter 6's second choice inserts the path to 8.
-- Chapter 7: display-only Go snippet (`chapter7_null_sink`); choices go to 8 or 6.
+- Chapters 3-6: no interactive element; chapter 3's third choice and chapter 6's second choice insert the paths to 7 and 8.
+- Chapter 7: Go seal reference plus the `chapter7_null_triage` JavaScript lesson; choices go to 8 or 6.
 - Chapter 8: choices to 2, 5, or 9.
-- Chapter 9: choices to 10, 11, or 12.
+- Chapter 9: `chapter9_frozen_quorum` JavaScript lesson; choices to 10, 11, or 12.
 - Chapter 10: `governance_vote` for `G-2029-051`; option 1 goes to 11, option 2 to 12.
-- Chapter 11: three choices, all to 12.
-- Chapter 12: terminal (third ending).
+- Chapter 11: `chapter11_evidence_ledger` JavaScript lesson; three choices, all to 12.
+- Chapter 12: `chapter12_pattern_check` JavaScript lesson; one choice to 13.
+- Chapter 13: `chapter13_frame_sequence` JavaScript lesson; choices to 14 or 15.
+- Chapter 14: `chapter14_quorum_reconciliation` JavaScript lesson; terminal.
+- Chapter 15: `chapter15_ring_drain` JavaScript lesson; terminal.
 
 The full chapter text and the PDF relationship are in `NARRATIVE.md`. The votes are per-user records and narrative branch points; they are not a global consensus mechanism and do not choose an ending.
 
 ## Static files and PDF
 
 - `@fastify/static` serves `frontend/` with `index.html` as the directory index. `frontend/src/app.js` and `style.css` are static assets.
-- `/novel.pdf` checks that the root PDF exists and streams it as `application/pdf` with `Content-Disposition: inline`. The PDF is a separate artifact; no route parses its text or connects it to the 12-chapter interactive graph.
+- `/novel.pdf` checks that the root PDF exists and streams it as `application/pdf` with `Content-Disposition: inline`. The PDF is a separate artifact; no route parses its text or connects it to the 15-chapter interactive graph.
 - The GitHub Pages site is the static demo (the root `index.html` demo); it is not production. The app/API is served by the API, not by a static host.
 
 ## Security controls in the current build
@@ -132,7 +135,7 @@ backend/
   src/database.js
   src/narrativeData.js
   src/narrative-loader.js
-  src/content/expansions/        chapters 7-12 + composition manifest
+  src/content/expansions/        chapters 7-20 + composition manifest
   src/demoSeed.js
   src/server_fastify.js
   src/audit_narrative.js

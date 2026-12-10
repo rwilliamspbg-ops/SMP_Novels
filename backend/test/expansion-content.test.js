@@ -23,9 +23,9 @@ const schema = JSON.parse(fs.readFileSync(schemaPath, 'utf8'));
 const ajv = new Ajv({ allErrors: true, strict: false });
 const validateSchema = ajv.compile(schema);
 
-const EXPECTED_CHAPTER_IDS = [7, 8, 9, 10, 11, 12];
-const EXPECTED_TERMINALS = [4, 5, 12];
-const EXPECTED_LONGEST_PATH = [1, 3, 7, 6, 8, 9, 10, 11, 12];
+const EXPECTED_CHAPTER_IDS = [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20];
+const EXPECTED_TERMINALS = [4, 5, 14, 20];
+const EXPECTED_LONGEST_PATH = [1, 3, 7, 6, 8, 9, 10, 11, 12, 13, 15, 16, 17, 18, 19, 20];
 
 function loadValidated() {
   const loaded = loadExpansionPackage(packagePath);
@@ -87,7 +87,7 @@ function stagePackage(mutatePackage, mutateChapter) {
 
 test('expansion chapters conform to the narrative schema', () => {
   const loaded = loadExpansionPackage(packagePath);
-  assert.equal(loaded.chapters.length, 6);
+  assert.equal(loaded.chapters.length, 14);
   assert.deepEqual(loaded.chapters.map(({ chapter }) => chapter.id), EXPECTED_CHAPTER_IDS);
   for (const { chapter } of loaded.chapters) {
     const valid = validateSchema(chapter);
@@ -112,7 +112,7 @@ test('expansion text is normalized prose', () => {
 
 test('expansion chapters are within the target length and paragraph range', () => {
   const loaded = loadExpansionPackage(packagePath);
-  assert.equal(loaded.chapters.length, 6);
+  assert.equal(loaded.chapters.length, 14);
   for (const { chapter } of loaded.chapters) {
     const words = chapter.text.split(/\s+/).filter(Boolean).length;
     const paragraphs = chapter.text.split('\n\n').length;
@@ -126,12 +126,12 @@ test('expansion chapters are within the target length and paragraph range', () =
 test('proposed graph is complete, acyclic, and preserves the baseline', () => {
   const { metrics, terminals, longestPath, chapters, proposedGraph } = loadValidated();
 
-  assert.equal(chapters.length, 6);
-  assert.equal(metrics.chapterCount, 12);
-  assert.equal(metrics.choiceCount, 22);
-  assert.equal(metrics.terminalCount, 3);
+  assert.equal(chapters.length, 14);
+  assert.equal(metrics.chapterCount, 20);
+  assert.equal(metrics.choiceCount, 34);
+  assert.equal(metrics.terminalCount, 4);
   assert.deepEqual(terminals, EXPECTED_TERMINALS);
-  assert.equal(metrics.longestPathEdges, 8);
+  assert.equal(metrics.longestPathEdges, 15);
   assert.deepEqual(longestPath, EXPECTED_LONGEST_PATH);
   assert.equal(metrics.unreachable.length, 0);
   assert.ok(metrics.pathCount > 10, `expected more than ten simple paths, got ${metrics.pathCount}`);

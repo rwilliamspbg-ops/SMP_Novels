@@ -1,6 +1,18 @@
 # Changelog - Cognoscent Echo
 
-Last updated: 2026-12-07
+Last updated: 2026-12-10
+
+## Unreleased — 2026-12-10
+
+### Extended narrative arc and chapter-linked training
+
+- Default graph expanded to 20 chapters / 34 choices with terminals 4, 5, 14, and 20.
+Chapters 16-20 add the correction window, unregistered node, backpressure, second witness, and ledger-gap audit; each carries a JavaScript lesson, and chapter 8 gains a frozen-loop lesson. Chapter 15 now hands off to chapter 16 instead of ending. Chapters 13-15 continue from the third reading, and chapter 12 hands off to chapter 13. Chapters 7-20 remain additive; the 6-chapter baseline is untouched.
+- The sandbox catalog is now nineteen lessons (fourteen chapter-linked, five free), each with a reference, starter, checks, and progressive hints. Every JavaScript story lesson's reference passes its checks and its starter leaves work, and the story console and Sandbox catalog share the same catalog.
+- The narrative schema and semantic validator now accept lesson-backed code snippets (`lessonId`, with `initialCode` optional) while keeping the legacy inline-snippet path.
+- Updated NARRATIVE/ARCHITECTURE/ROADMAP/DEMO/DEMO_SCOPE/DEMO_CHECKLIST and the Playwright E2E for the 20-chapter graph, the new terminal at 20, and the expanded lesson catalog.
+
+Verified: 58 non-integration backend tests across 7 suites pass, plus `content:validate` and `audit-narrative` (20 chapters, 34 choices, 4 terminals, 233 paths, longest path 15 edges). The 5 core-loop integration tests need a reachable PostgreSQL; the local credentials in `.env` are rejected in this environment, so they were not run.
 
 ## Unreleased — 2026-12-07
 

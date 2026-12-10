@@ -1,6 +1,6 @@
 # Demo Readiness Checklist — Cognoscent Echo v2
 
-**Status:** demo-ready on the default 12-chapter graph. Verified in WSL with Node 24.19.0 and PostgreSQL 18.
+**Status:** demo-ready on the default 15-chapter graph. Verified in WSL with Node 24.19.0 and PostgreSQL 18.
 **Not verified:** Docker build/`compose up` (no Docker daemon in this environment) and any production deployment. All results below are from the Node + PostgreSQL path.
 
 ## Release
@@ -26,8 +26,8 @@
 
 ## Default graph
 
-12 chapters, 22 choices, terminals **4, 5, 12**, longest path
-`1 > 3 > 7 > 6 > 8 > 9 > 10 > 11 > 12`. Opt-out baseline is 6 chapters / 7 choices / terminals 4-5.
+20 chapters, 34 choices, terminals **4, 5, 14, 20**, longest path
+`1 > 3 > 7 > 6 > 8 > 9 > 10 > 11 > 12 > 13 > 14`. Opt-out baseline is 6 chapters / 7 choices / terminals 4-5.
 
 ## 2–3 minute demo run
 
@@ -35,7 +35,7 @@
 2. `npm start` (or `npm --prefix backend start`) and open `http://localhost:3001`.
 3. Register, or use the demo seed: `DEMO_MODE=1 npm run seed:demo`, then log in as `demo`.
 4. Walk the chapter map; the manuscript and `/novel.pdf` are linked from the view nav.
-5. The sandbox has six lessons; the blank lab and lesson checks are exercised by the UX E2E.
+5. The sandbox has nineteen lessons (fourteen chapter-linked, five free); the blank lab and lesson checks are exercised by the UX E2E.
 
 ## Fixes that closed real demo blockers
 
@@ -52,6 +52,6 @@
 
 ## Scope cuts (see `DEMO_SCOPE.md`)
 
-- Default is the full 12-chapter graph; the 6-chapter baseline remains available via `EXPANSIONS_ENABLED=0`.
-- Six sandbox lessons (FramePool, zero-copy, quorum, mirror, null-sink, third reading) rather than a larger curriculum.
+- Default is the full 15-chapter graph; the 6-chapter baseline remains available via `EXPANSIONS_ENABLED=0`.
+- Thirteen sandbox lessons (FramePool, null-sink triage, frozen quorum, evidence ledger, pattern check, frame sequence, quorum reconciliation, ring drain, plus five free labs) rather than a larger curriculum.
 - No external analytics; error states are surfaced in the UI and logged with `x-request-id`.

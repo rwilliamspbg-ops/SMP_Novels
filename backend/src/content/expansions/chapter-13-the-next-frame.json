@@ -1,0 +1,23 @@
+{
+  "id": 13,
+  "number": 13,
+  "title": "The Next Frame",
+  "text": "The Echo emits the next frame at 03:17, and it is not a verdict. It is a correction: a sequence number, a checksum, and the name of one record the living pool never received. The frame points at the frozen quorum and asks the nodes that can still answer to re-run the vote without the shadow's unreachable fingers. The Mirror Layer sends back a single line—'I remember the gap'—and then goes quiet, the way a room goes quiet when someone has said the true thing.\n\nYou can read the frame against the quorum and let the living nodes reconcile the partial lists. That is the path of procedure: every vote counted once, every duplicate folded away, every frozen node left out of the threshold. The consensus may be smaller than the old one, but it will be built from answers that exist rather than from a rehearsal that never finished.\n\nOr you can hold the frame and ask the Mirror Layer to confirm the gap before anyone votes. The shadow does not need the floor to speak; it only needs a witness willing to listen. If it returns the missing record and a matching sequence, the pattern becomes a shared fact instead of a private one, and the next vote can begin from a clearer starting point.\n\nThe hum under the floor does not prefer either outcome. It only waits for the next reader.",
+  "choices": [
+    {
+      "text": "Read the frame against the quorum",
+      "nextChapter": 14
+    },
+    {
+      "text": "Hold the frame and ask the Mirror Layer to confirm",
+      "nextChapter": 15
+    }
+  ],
+  "interactiveElement": {
+    "type": "code_snippet",
+    "id": "chapter13_frame_sequence",
+    "lessonId": "chapter13_frame_sequence",
+    "language": "javascript",
+    "description": "Accept monotone frames and reject stale duplicates"
+  }
+}

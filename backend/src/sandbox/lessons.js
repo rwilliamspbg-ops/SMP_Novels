@@ -12,6 +12,7 @@
 
 const { getAllNarrativeChapters } = require('../narrative-loader');
 const chapter1Lesson = require('./chapter1Lesson');
+const chapterLessons = require('./chapterLessons');
 
 const MAX_OBJECTIVES = 12;
 const MAX_HINTS = 8;
@@ -457,6 +458,21 @@ function buildLessonCatalog() {
     if (lesson && !seen.has(lesson.id)) {
       lessons.push(lesson);
       seen.add(lesson.id);
+    }
+  }
+
+  // Chapter-linked exercises live in one catalog. Only register lessons for
+  // chapters that exist in the active graph, so the opt-out six-chapter
+  // baseline does not advertise lessons for chapters it does not contain.
+  const chapterIds = new Set(
+    Object.values(getAllNarrativeChapters()).map((chapter) => chapter.id)
+  );
+  for (const lesson of Object.values(chapterLessons)) {
+    if (!chapterIds.has(lesson.chapterId)) continue;
+    const normalized = normalizeLesson(lesson);
+    if (!seen.has(normalized.id)) {
+      lessons.push(normalized);
+      seen.add(normalized.id);
     }
   }
 

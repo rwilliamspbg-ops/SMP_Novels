@@ -16,5 +16,12 @@
       "text": "Read the frozen frame and choose the room",
       "nextChapter": 12
     }
-  ]
+  ],
+  "interactiveElement": {
+    "type": "code_snippet",
+    "id": "chapter9_frozen_quorum",
+    "lessonId": "chapter9_frozen_quorum",
+    "language": "javascript",
+    "description": "Recompute the quorum with the frozen nodes excluded"
+  }
 }

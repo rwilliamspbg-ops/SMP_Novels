@@ -16,5 +16,12 @@
       "text": "Wake the Mirror Layer and ask what it remembers",
       "nextChapter": 9
     }
-  ]
+  ],
+  "interactiveElement": {
+    "type": "code_snippet",
+    "id": "chapter8_frozen_loop",
+    "lessonId": "chapter8_frozen_loop",
+    "language": "javascript",
+    "description": "Classify the Mirror Layer's recent votes as frozen, looping, or converging"
+  }
 }

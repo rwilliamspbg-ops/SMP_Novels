@@ -273,15 +273,23 @@ test('assist wraps upstream failures as 502', async () => {
   );
 });
 
-test('catalog has 5-6 lessons with unique ids and the required labs', () => {
+test('catalog has 12-16 lessons with unique ids and the required labs', () => {
   const lessons = buildLessonCatalog();
   const ids = lessons.map((lesson) => lesson.id);
 
-  assert.ok(lessons.length >= 5 && lessons.length <= 6, `expected 5-6 lessons, got ${lessons.length}`);
+  assert.equal(lessons.length, 19, `expected 19 lessons, got ${lessons.length}`);
   assert.equal(new Set(ids).size, ids.length, 'lesson ids must be unique');
+  assert.equal(lessons.filter((lesson) => lesson.kind === 'story').length, 14);
 
   for (const required of [
     'chapter1_framepool',
+    'chapter7_null_triage',
+    'chapter9_frozen_quorum',
+    'chapter11_evidence_ledger',
+    'chapter12_pattern_check',
+    'chapter13_frame_sequence',
+    'chapter14_quorum_reconciliation',
+    'chapter15_ring_drain',
     'ring_buffer',
     'blank_lab',
     'frame_pool_bounds',
@@ -396,6 +404,44 @@ test('new lesson starters are runnable scaffolds that still leave work to do', (
     assert.ok(
       results.some((result) => !result.passed),
       `${id} starter should not pass every check; it is a scaffold, not the answer`
+    );
+  }
+});
+
+test('every chapter-linked code snippet resolves to a story lesson in that chapter', () => {
+  const { getAllNarrativeChapters } = require('../src/narrative-loader');
+
+  for (const chapter of Object.values(getAllNarrativeChapters())) {
+    const interactive = chapter.interactiveElement;
+    if (!interactive || interactive.type !== 'code_snippet' || !interactive.lessonId) continue;
+
+    const lesson = getLessonById(interactive.lessonId);
+    assert.ok(lesson, `chapter ${chapter.id} points at missing lesson ${interactive.lessonId}`);
+    assert.equal(lesson.kind, 'story');
+    assert.equal(lesson.chapterId, chapter.id);
+  }
+});
+
+test('every JavaScript story lesson passes its checks and its starter leaves work', () => {
+  const storyLessons = buildLessonCatalog().filter(
+    (lesson) => lesson.kind === 'story' && lesson.referenceLanguage === 'javascript' && lesson.tests.length > 0
+  );
+
+  assert.equal(storyLessons.length, 13);
+  for (const lesson of storyLessons) {
+    const reference = loadSolution(lesson.referenceCode);
+    const referenceResults = runLessonTests(reference, lesson.tests);
+    assert.deepEqual(
+      referenceResults.filter((result) => !result.passed),
+      [],
+      `${lesson.id} reference failed`
+    );
+
+    const starter = loadSolution(lesson.practiceStarter);
+    const starterResults = runLessonTests(starter, lesson.tests);
+    assert.ok(
+      starterResults.some((result) => !result.passed),
+      `${lesson.id} starter should not pass every check; it is a scaffold, not the answer`
     );
   }
 });

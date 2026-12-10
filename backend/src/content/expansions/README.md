@@ -1,7 +1,7 @@
 # Expansion package (default)
 
-This directory contains six expansion chapters for the six-chapter Aegis Core
-baseline. The package is composed onto a validated clone of the baseline by
+This directory contains fourteen expansion chapters for the six-chapter Aegis
+Core baseline. The package is composed onto a validated clone of the baseline by
 default. Only explicit falsey values for `EXPANSIONS_ENABLED` (`0`, `false`,
 `no`, `off`, or an empty string) opt back to the six-chapter baseline. The
 baseline object is never mutated.
@@ -16,8 +16,16 @@ baseline object is never mutated.
 | `chapter-08-the-mirror-layer.json` | Chapter 8, "The Mirror Layer" (349 words). |
 | `chapter-09-the-quorum-that-forgot.json` | Chapter 9, "The Quorum That Forgot" (260 words). |
 | `chapter-10-the-test-vector.json` | Chapter 10, "The Test Vector" (241 words), including the `G-2029-051` governance vote. |
-| `chapter-11-the-reading-room.json` | Chapter 11, "The Reading Room" (225 words). |
-| `chapter-12-the-third-reading.json` | Chapter 12, "The Third Reading" (225 words), the third terminal. |
+| `chapter-11-the-reading-room.json` | Chapter 11, "The Reading Room" (225 words), with the `chapter11_evidence_ledger` JavaScript lesson. |
+| `chapter-12-the-third-reading.json` | Chapter 12, "The Third Reading" (225 words), with the `chapter12_pattern_check` JavaScript lesson and the hand-off choice to chapter 13. |
+| `chapter-13-the-next-frame.json` | Chapter 13, "The Next Frame" (234 words), with the `chapter13_frame_sequence` JavaScript lesson and choices to 14 and 15. |
+| `chapter-14-the-consensus-reborn.json` | Chapter 14, "The Consensus Reborn" (195 words), terminal, with the `chapter14_quorum_reconciliation` JavaScript lesson. |
+| `chapter-15-the-echo-s-witness.json` | Chapter 15, "The Echo's Witness" (192 words), with the `chapter15_ring_drain` JavaScript lesson and a hand-off choice to chapter 16. |
+| `chapter-16-the-correction-window.json` | Chapter 16, "The Correction Window" (256 words), with the `chapter16_correction_window` JavaScript lesson. |
+| `chapter-17-the-unregistered-node.json` | Chapter 17, "The Unregistered Node" (228 words), with the `chapter17_unregistered_voters` JavaScript lesson. |
+| `chapter-18-the-backpressure.json` | Chapter 18, "The Backpressure" (204 words), with the `chapter18_backpressure` JavaScript lesson. |
+| `chapter-19-the-second-witness.json` | Chapter 19, "The Second Witness" (209 words), with the `chapter19_hash_chain` JavaScript lesson. |
+| `chapter-20-the-ledger-of-gaps.json` | Chapter 20, "The Ledger of Gaps" (203 words), terminal, with the `chapter20_gap_audit` JavaScript lesson. |
 | `package.json` | Package metadata and the additive insertion map. |
 
 ## Composition and insertion map
@@ -34,12 +42,20 @@ Chapter 8's third choice ("Wake the Mirror Layer and ask what it remembers") is
 authored directly in `chapter-08-the-mirror-layer.json` because insertions
 target baseline chapters only.
 
-The composed graph is 12 chapters, 22 choices, and 3 terminals (4, 5, and 12).
-The longest path is eight edges (`1 > 3 > 7 > 6 > 8 > 9 > 10 > 11 > 12`), and
-there are 41 distinct simple paths. Chapters 9-12 add the quorum, test-vector,
-reading-room, and third-reading material. Chapter 10 carries the second
-governance vote, `G-2029-051`, with two options and choices that advance to
-chapters 11 and 12.
+The composed graph is 20 chapters, 34 choices, and 4 terminals (4, 5, 14, and
+20). The longest path is fifteen edges
+(`1 > 3 > 7 > 6 > 8 > 9 > 10 > 11 > 12 > 13 > 15 > 16 > 17 > 18 > 19 > 20`),
+and there are 233 distinct simple paths. Chapters 9-15 add the quorum deadlock,
+the test-vector vote, the reading room, the third reading, the next-frame
+continuation, and the ending at 14; chapter 15 now hands the witness record to
+chapter 16 instead of ending. Chapters 16-20 add the correction window, the
+unregistered node, backpressure, the second witness, and the final audit, with
+one new terminal (20). Chapter 10 carries the second governance vote,
+`G-2029-051`, with two options and choices that advance to chapters 11 and 12.
+Chapter 12 now carries the pattern-check lesson and a single choice to chapter
+13; chapter 13 branches to 14 and 15. Chapter 8 also carries a JavaScript
+lesson (`chapter8_frozen_loop`) beside its three choices, so every expansion
+chapter except the vote chapter 10 has an in-story coding exercise.
 
 Every existing baseline path remains available. Choice indices 0 and 1 on
 chapters 3 and 6 are untouched, so the existing integration test's
@@ -52,13 +68,17 @@ They bridge the six-chapter graph and the 40-entry manuscript without merging
 the two text sources. Chapter 7 explains the null-sink that chapter 6 only
 names; chapter 8 makes the Mirror Layer (a manuscript concept, and the
 manuscript's 44.3% Byzantine consensus figure) a choice rather than a
-set-piece. Chapters 9-12 turn the quorum deadlock, the first run's test vector,
-and the reading room into a short final act, with three distinct endings:
-chapter 4 (centralization), chapter 5 (resilience), and chapter 12 (the third
-reading). The chapters use the graph's present-tense, second-person voice and
+set-piece. Chapters 9-15 turn the quorum deadlock, the first run's test vector,
+the reading room, the third reading, the next-frame continuation, and the two
+new endings into a short final act, with four distinct endings: chapter 4
+(centralization), chapter 5 (resilience), chapter 14 (the consensus reborn),
+and chapter 15 (the Echo's witness). The chapters use the graph's present-tense,
+second-person voice and
 the existing technical vocabulary (FramePool, AF_XDP, BFT threshold, eBPF,
 null-sink, mirror layer, observability). Chapter 7 also carries a display-only
-Go snippet in the same shape as chapter 1's `code_snippet`.
+Go snippet in the same shape as chapter 1's `code_snippet`, while chapters 7,
+9, and 11-15 carry chapter-linked JavaScript lessons in the shared sandbox
+catalog.
 
 ## Validation
 
@@ -66,12 +86,12 @@ From `backend/`:
 
 ```bash
 npm run content:validate
-# OK: 12 chapters, 22 choices, 3 terminals, longest path 8 edges
-# (1 > 3 > 7 > 6 > 8 > 9 > 10 > 11 > 12)
+# OK: 20 chapters, 34 choices, 4 terminals, longest path 15 edges
+# (1 > 3 > 7 > 6 > 8 > 9 > 10 > 11 > 12 > 13 > 15 > 16 > 17 > 18 > 19 > 20)
 
 npm run audit-narrative
-# 12 chapters, 22 choices, terminals 4, 5, 12, 12/12 reachable
-# Longest path: 8 edges (9 chapters)
+# 20 chapters, 34 choices, terminals 4, 5, 14, 20, 20/20 reachable
+# Longest path: 15 edges (16 chapters)
 
 EXPANSIONS_ENABLED=0 npm run audit-narrative
 # 6 chapters, 7 choices, terminals 4, 5, 6/6 reachable

@@ -4,7 +4,7 @@
  * Narrative graph loader with an opt-out expansion feature flag.
  *
  * The live graph is the six-chapter baseline in `narrativeData.js` plus the
- * staged expansion package (chapters 7-12). Expansions are enabled by
+ * staged expansion package (chapters 7-20). Expansions are enabled by
  * default; only explicit falsey values (`0`, `false`, `no`, `off`, or an
  * empty string) opt out. When enabled, the package is loaded and validated
  * (schema, additive insertions, reachability, cycles, terminals, longest
@@ -33,7 +33,7 @@ function buildNarrativeGraph(options = {}) {
   const enabled = options.enabled ?? expansionsEnabled();
   const packagePath = path.resolve(options.packagePath || EXPANSION_PACKAGE);
   const baselineGraph = options.baseline || baseline;
-  const expectedTerminals = options.expectedTerminals || [4, 5, 12];
+  const expectedTerminals = options.expectedTerminals || [4, 5, 14, 20];
 
   if (!enabled) {
     return {
