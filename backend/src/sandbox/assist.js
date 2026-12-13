@@ -17,6 +17,7 @@ const MAX_REFERENCE_CODE = 6000;
 const MAX_OBJECTIVE = 1200;
 const DEFAULT_TIMEOUT_MS = 20000;
 const DEFAULT_RATE_LIMIT = 12;
+const DEFAULT_MAX_TOKENS = 1400;
 const RATE_WINDOW_MS = 60 * 1000;
 
 const SYSTEM_PROMPT = `You are Elias Vance, Lead Architect of the Aegis Core. You are a precise, calm technical mentor to a protocol engineer working inside the Core.
@@ -148,24 +149,23 @@ function normalizeAssistBody(body = {}) {
   return { mode, lessonId: lessonId || null, chapterId, language, objective, referenceCode, userCode };
 }
 
-function callAssist({ baseUrl, apiKey, model, timeoutMs, prompt }, fetchImpl = fetch) {
+function callAssist({ baseUrl, apiKey, model, timeoutMs, maxTokens = DEFAULT_MAX_TOKENS, prompt }, fetchImpl = fetch) {
   const endpoint = /\/chat\/completions\/?$/i.test(baseUrl)
     ? baseUrl
     : `${baseUrl.replace(/\/+$/, '')}/chat/completions`;
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
+  const headers = { 'Content-Type': 'application/json' };
+  if (apiKey) headers.Authorization = `Bearer ${apiKey}`;
 
   return fetchImpl(endpoint, {
     method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${apiKey}`
-    },
+    headers,
     body: JSON.stringify({
       model,
       temperature: 0.2,
-      max_tokens: 1400,
+      max_tokens: maxTokens,
       messages: [
         { role: 'system', content: SYSTEM_PROMPT },
         { role: 'user', content: prompt }
@@ -239,16 +239,20 @@ async function assist({ request, body, env = process.env, logger = request?.log,
 
   const baseUrl = asText(env.SANDBOX_AI_BASE_URL).replace(/\/+$/, '');
   const apiKey = asText(env.SANDBOX_AI_API_KEY);
-  if (!baseUrl || !apiKey) {
+  // A local OpenAI-compatible runtime (Ollama, llama.cpp, vLLM) needs no key.
+  // Only the base URL is mandatory; the Authorization header is omitted when the
+  // key is empty so a self-contained deployment can leave it unset entirely.
+  if (!baseUrl) {
     throw httpError(
       503,
-      'AI assist is not configured. Set SANDBOX_AI_BASE_URL and SANDBOX_AI_API_KEY in the backend environment.',
+      'AI assist is not configured. Set SANDBOX_AI_BASE_URL (and SANDBOX_AI_API_KEY for hosted providers) in the backend environment.',
       'AI_NOT_CONFIGURED'
     );
   }
 
   const model = asText(env.SANDBOX_AI_MODEL) || 'gpt-4o-mini';
   const timeoutMs = positiveInt(env.SANDBOX_AI_TIMEOUT_MS, DEFAULT_TIMEOUT_MS);
+  const maxTokens = positiveInt(env.SANDBOX_AI_MAX_TOKENS, DEFAULT_MAX_TOKENS);
   const rateLimit = positiveInt(env.SANDBOX_AI_RATE_LIMIT_MAX, DEFAULT_RATE_LIMIT);
   const key = `sandbox-ai:${request?.user?.id || request?.ip || 'anonymous'}`;
   const limit = checkRateLimit(key, rateLimit, now);
@@ -278,6 +282,7 @@ async function assist({ request, body, env = process.env, logger = request?.log,
       apiKey,
       model,
       timeoutMs,
+      maxTokens,
       prompt
     }, fetchImpl);
 

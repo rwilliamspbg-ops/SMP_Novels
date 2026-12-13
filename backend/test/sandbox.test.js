@@ -229,6 +229,35 @@ test('assist calls the OpenAI-compatible endpoint with the lesson context', asyn
   assert.match(payload.messages[1].content, /Mode: hint\./);
 });
 
+test('assist supports a keyless local runtime and honours the output budget', async () => {
+  const calls = [];
+  const fetchImpl = async (url, options) => {
+    calls.push({ url, options });
+    return {
+      ok: true,
+      status: 200,
+      json: async () => ({ choices: [{ message: { content: 'Local reply.' } }] }),
+      text: async () => ''
+    };
+  };
+
+  const result = await assist({
+    request: mockRequest('local-runtime-user'),
+    body: { lessonId: 'ring_buffer', mode: 'review', userCode: '1', language: 'javascript' },
+    env: {
+      SANDBOX_AI_BASE_URL: 'http://127.0.0.1:11434/v1',
+      SANDBOX_AI_MODEL: 'qwen2.5-coder:3b',
+      SANDBOX_AI_MAX_TOKENS: '700'
+    },
+    fetchImpl
+  });
+
+  assert.equal(result.content, 'Local reply.');
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].options.headers.Authorization, undefined);
+  assert.equal(JSON.parse(calls[0].options.body).max_tokens, 700);
+});
+
 test('assist enforces the per-user rate limit', async () => {
   resetRateLimits();
 

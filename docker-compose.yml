@@ -26,6 +26,10 @@ services:
         condition: service_healthy
     ports:
       - "${PORT:-3001}:3001"
+    extra_hosts:
+      # Lets the container reach an Ollama server running on the host
+      # (SANDBOX_AI_BASE_URL=http://host.docker.internal:11434/v1).
+      - "host.docker.internal:host-gateway"
     environment:
       NODE_ENV: ${NODE_ENV:-production}
       PORT: 3001
@@ -47,6 +51,7 @@ services:
       SANDBOX_AI_API_KEY: ${SANDBOX_AI_API_KEY:-}
       SANDBOX_AI_MODEL: ${SANDBOX_AI_MODEL:-}
       SANDBOX_AI_TIMEOUT_MS: ${SANDBOX_AI_TIMEOUT_MS:-}
+      SANDBOX_AI_MAX_TOKENS: ${SANDBOX_AI_MAX_TOKENS:-}
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
       interval: 30s
@@ -54,5 +59,25 @@ services:
       retries: 5
       start_period: 20s
 
+  # Optional, fully self-contained AI runtime. Start it with:
+  #   docker compose --profile local-ai up --build
+  #   docker compose exec ollama ollama pull qwen2.5-coder:3b
+  # then set SANDBOX_AI_BASE_URL=http://ollama:11434/v1 in .env (no API key).
+  # CPU-only on this hardware: qwen2.5-coder:3b is the largest model worth
+  # running for the assist loop; see docs/LOCAL_AI.md.
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["local-ai"]
+    restart: unless-stopped
+    volumes:
+      - ollama_models:/root/.ollama
+    healthcheck:
+      test: ["CMD-SHELL", "ollama list >/dev/null 2>&1"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
 volumes:
   postgres_data:
+  ollama_models:
