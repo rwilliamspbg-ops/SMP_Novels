@@ -4,6 +4,14 @@ Last updated: 2026-12-10
 
 ## Unreleased — 2026-12-10
 
+### Responsive layout and rate-limit fixes
+
+- The chapter map no longer collapses the progress panel between ~700 and ~1100px: `.progress-panel` used `minmax(0, 1fr) auto`, so the map took the whole width and the copy resolved to 0px, stacking "Next: Chapter 2" one word per line with the action button off-screen at `x=-7`. The panel now has explicit grid areas and stacks below 1080px.
+- The header no longer overlaps itself above 900px: the centred nav (490px) did not fit its ~400px track and spilled 18px into the brand and the actions. It takes its own row between 901 and 1300px; above that the topbar is 1216px wide and the decorative index numbers are dropped, because they were what tipped the nav over.
+- Static assets are exempt from `RATE_LIMIT_MAX` (100/min). One page load fetches ~12 files, so a few refreshes returned 429 for `/src/app.js` and the CSS and the app booted blank. All `/api`, `/auth`, `/choice`, `/progress`, `/governance`, `/admin` and `/metrics` routes keep their limits, including login (5/min) and assist (3/min).
+- Tap targets raised to 44px (nav, lesson tabs) and 40px (AI modes, link actions); the 26 labels that sat at 9px are now 10.5px, and chapter-map nodes are 11px on phones.
+- Test counts in `README.md` and `CONTRIBUTING.md` refreshed to the post-hardening suite: 73 tests = 68 unit + 5 core-loop, sandbox suite 27.
+
 ### Sandbox assist loop hardening
 
 - Per-mode output budgets: hint 220, explain 350, review 600, fix 700 tokens (`SANDBOX_AI_MAX_TOKENS` remains a global override), which cuts the common hint reply from ~36 s to ~15 s on a CPU 3B.

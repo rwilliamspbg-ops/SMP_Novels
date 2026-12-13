@@ -33,11 +33,11 @@ The app creates its schema on first boot.
 ## Run the tests
 
 ```bash
-cd backend && npm test        # 64 tests: 59 unit + 5 core-loop
+cd backend && npm test        # 73 tests: 68 unit + 5 core-loop
 ```
 
-- The 59 unit tests need no database.
-- The 5 `test/core-loop.test.js` tests read `backend/.env.test` and need a reachable PostgreSQL. CI provides one as service credentials `postgres` / `postgres` and passes `DB_*` env vars. If your `.env.test` points at a different host, database, or password, those 5 fail while the other 59 pass — fix the credentials or unset them and export `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD` for the run.
+- The 68 unit tests need no database.
+- The 5 `test/core-loop.test.js` tests read `backend/.env.test` and need a reachable PostgreSQL. CI provides one as service credentials `postgres` / `postgres` and passes `DB_*` env vars. If your `.env.test` points at a different host, database, or password, those 5 fail while the other 68 pass — fix the credentials or unset them and export `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD` for the run.
 - `npm test` at the repo root proxies to the same backend suite.
 - Secret scanning: `npm run scan:secrets` (scanner) and `npm run test:secrets` (scanner's own tests).
 - Isolated E2E with its own throwaway Postgres and app port: `bash scripts/run-e2e.sh`. Against an already running app: `npm run test:e2e` with `BASE_URL` if it is not on `:3001`.
