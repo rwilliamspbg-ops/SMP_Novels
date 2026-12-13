@@ -32,8 +32,9 @@ const MODE_TOKEN_BUDGETS = Object.freeze({
 
 // A CPU runtime serves one generation at a time; a local deployment should set
 // SANDBOX_AI_MAX_CONCURRENCY=1 so a second click gets AI_BUSY instead of
-// silently doubling the latency of both requests.
-const DEFAULT_MAX_CONCURRENCY = 2;
+// silently doubling the latency of both requests. The default stays permissive so
+// a hosted provider, which genuinely serves requests in parallel, is not throttled.
+const DEFAULT_MAX_CONCURRENCY = 8;
 
 const SYSTEM_PROMPT = `You are Elias Vance, Lead Architect of the Aegis Core. You are a precise, calm technical mentor to a protocol engineer working inside the Core.
 

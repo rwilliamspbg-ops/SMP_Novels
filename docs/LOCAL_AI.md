@@ -188,7 +188,7 @@ backend has `extra_hosts: host.docker.internal:host-gateway`, so
 - `SANDBOX_AI_RATE_LIMIT_MAX` (default 12/min/user) is generous for a CPU-bound
   model; 3 keeps a queue from forming, because Ollama serialises on 4 cores and
   a second concurrent assist call roughly doubles both latencies. The
-  per-process concurrency guard (`SANDBOX_AI_MAX_CONCURRENCY`, default 2, use 1
+  per-process concurrency guard (`SANDBOX_AI_MAX_CONCURRENCY`, default 8, use 1
   locally) is the front line: it rejects extra clicks with `503 AI_BUSY` and
   `Retry-After: 1` in milliseconds instead of queueing them. A request that
   aborts because the tab closed releases its slot and stops decoding; it is
