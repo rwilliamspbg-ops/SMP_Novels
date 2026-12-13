@@ -4,7 +4,7 @@ This is a prototype/demo repository. Keep changes small, keep the docs honest, a
 
 ## Requirements
 
-- Node.js 20 or newer (`backend/package.json` declares `engines.node >= 20`; CI runs Node 20).
+- Node.js 20 or newer (`backend/package.json` declares `engines.node >= 20`). CI runs Node 22, which is what Ubuntu 26.04 ships, so keep the suite green there too.
 - PostgreSQL 15 for the API and for the integration tests.
 - `openssl` to generate a database password.
 - Docker + Docker Compose only if you run the container stack.

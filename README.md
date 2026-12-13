@@ -42,7 +42,7 @@ The script creates or updates reader `demo`, is idempotent, and prints the passw
 
 ## Quick start (local)
 
-Prerequisites: Node 20+, PostgreSQL 15 (running locally or reachable), and `openssl` for generating a password.
+Prerequisites: Node 20+ (CI and current dev images use 22), PostgreSQL 15 (running locally or reachable), and `openssl` for generating a password.
 
 ```bash
 cp .env.example backend/.env
