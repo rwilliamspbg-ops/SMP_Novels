@@ -140,10 +140,19 @@ function createApp() {
     credentials: true,
     maxAge: 600
   });
+  // Static assets are not API quota: one page load fetches ~12 of them, and a
+  // handful of refreshes exhausted RATE_LIMIT_MAX (100/min) so the *scripts and
+  // stylesheets* came back 429 and the app booted blank. Exempt the document,
+  // the frontend bundle, the favicon and the PDF; every /api, /auth, /choice,
+  // /progress, /governance, /admin and /metrics route stays limited.
+  const STATIC_ASSET = /^\/(?:src\/|assets\/|favicon\.ico$|novel\.pdf$|$)/;
   app.register(rateLimit, {
     max: parseInt(process.env.RATE_LIMIT_MAX || '100', 10),
     timeWindow: process.env.RATE_LIMIT_TIME_WINDOW || '1m',
-    allowList: ['127.0.0.1', '::1'],
+    allowList: (request) =>
+      request.ip === '127.0.0.1'
+      || request.ip === '::1'
+      || (request.method === 'GET' && STATIC_ASSET.test(request.url)),
     store: createFastifyStoreAdapter(rateLimitStore)
   });
   app.register(cookie);

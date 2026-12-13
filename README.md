@@ -14,7 +14,7 @@ Interactive narrative prototype: you are a protocol engineer, legal arbiter, and
 - Governance beat on chapter 2: the choice records a per-user vote for `G-2029-047` and advances the story. The tally endpoint reports per-option counts. It is not a global consensus engine and does not determine an ending.
 - Static frontend (vanilla JS, no build) and `THE_COGNOSCENT_ECHO.pdf` served by the API.
 - Sandbox (Phase 1): chapter 1 is a live FramePool lesson (Go reference, JavaScript practice editor, Run/Reset/Check, and Elias explain/hint/review/fix), and chapters 7-9 and 11-20 carry chapter-linked JavaScript lessons (null-sink triage, frozen loops and quorums, evidence ledgers, pattern checks, frame sequences, quorum reconciliation, ring drains, correction windows, voter registration, backpressure, hash chains, gap audits). The top-level Sandbox tab also has four free practice labs and a blank lab. Code runs in a Web Worker with a 2.5s hard timeout; the backend never executes user code. AI assist is optional, authenticated, and rate-limited.
-- `npm test`: 59 non-integration tests pass across 7 suites (5 content-contract, 9 demo-seed, 6 error-handling, 8 expansion/schema, 6 manuscript normalization/manifest, 7 narrative-loader/feature-flag, 18 sandbox catalog/assist/rate-limit). `npm test` also runs 5 core-loop integration tests that read `backend/.env.test` and need a reachable PostgreSQL; that file is absent here, so those 5 were not run.
+- `npm test`: 68 non-integration tests pass across 7 suites (5 content-contract, 9 demo-seed, 6 error-handling, 8 expansion/schema, 6 manuscript normalization/manifest, 7 narrative-loader/feature-flag, 27 sandbox catalog/assist/budget/abort/rate-limit). `npm test` also runs 5 core-loop integration tests that read `backend/.env.test` and need a reachable PostgreSQL; that file is absent here, so those 5 were not run.
 - Playwright E2E against the default 20-chapter app: register → 1 → 2 (vote panel) → 4 (terminal) → reload still shows chapter 4 → 40-chapter manuscript picker → manifest/body hash checks → train/generate/restart → PDF and anonymous admin checks. A second journey covers the long path `1 → 3 → 7 → 8 → 9 → 10 → 11 → 12 → 13 → 14` (new ending) and the `6 → 8` Mirror Layer insertion, plus the `13 → 15` ending. Loading/retry/error states and mobile/accessibility checks are covered by `npm run test:e2e:ux`.
 - Standalone SMIP demo console (`frontend/smip-demo`): start/skip/replay, captions, speech synthesis, scene transitions, and a mobile layout; linked from the reader UI.
 - `npm run test:smip-demo` checks the SMIP console polish at 360x640/667x375: secondary-text contrast/min size, 44px targets, keyboard focus, reduced motion, and asset failure/retry.
@@ -60,7 +60,7 @@ For tests, create a separate database and point `backend/.env.test` at it:
 createdb interactive_novel_test
 cp .env.example backend/.env.test
 # set DB_NAME=interactive_novel_test and your host/port
-npm test           # from backend; 64 tests across 8 suites
+npm test           # from backend; 73 tests across 8 suites
 ```
 
 `backend/.env.test` is gitignored. The test truncates the story/progress/governance tables at startup.
@@ -138,13 +138,13 @@ Chapter 1 is a live lesson, not a display-only snippet: the interactive zone sho
 
 - [Architecture, security model, API reference, manual test checklist, and Phase 2 backlog](docs/sandbox-phase1.md)
 - Shared catalog: `GET /api/sandbox/lessons`; assist: `POST /api/sandbox/assist` (see `.env.example` for the OpenAI-compatible vars).
-- Automated coverage: `backend/test/sandbox.test.js` (catalog, validation, unknown lesson, unconfigured AI, upstream failure, per-user rate limit, blank-lab empty reference).
+- Automated coverage: `backend/test/sandbox.test.js` (catalog, validation, unknown lesson, unconfigured AI, upstream failure, per-user rate limit, blank-lab empty reference, per-mode token budgets, hint reference gating, concurrency guard, client abort).
 - Running a local model (no API key, no per-token cost) and the measured benchmarks: [docs/LOCAL_AI.md](docs/LOCAL_AI.md).
 
 ## Tests and verification
 
 ```bash
-cd backend && npm test          # 59 non-integration tests (+5 core-loop with PostgreSQL)
+cd backend && npm test          # 68 non-integration tests (+5 core-loop with PostgreSQL)
 cd .. && npm run test:e2e       # baseline app on :3001 + Playwright Chromium
 BASE_URL=http://127.0.0.1:3101 npm run test:e2e:expansions
 ```
