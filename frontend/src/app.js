@@ -491,10 +491,11 @@ function renderSandboxView() {
   workspace.append(state.sandboxView.element);
 }
 
-async function askSandboxAssist(payload) {
+async function askSandboxAssist(payload, { signal } = {}) {
   const data = await api('/api/sandbox/assist', {
     method: 'POST',
     body: JSON.stringify(payload),
+    signal,
     // Must exceed the backend's SANDBOX_AI_TIMEOUT_MS or the browser aborts a
     // reply the server is still producing. 180s matches the documented value
     // for a local model; hosted replies return in ~1-5s regardless.
@@ -645,10 +646,26 @@ async function restartStory() {
 }
 
 async function api(path, options = {}) {
-  const { headers: optionHeaders, timeout: timeoutOption, ...rest } = options;
+  const {
+    headers: optionHeaders,
+    timeout: timeoutOption,
+    signal: externalSignal,
+    ...rest
+  } = options;
   const controller = new AbortController();
   const timeoutMs = timeoutOption || 15000;
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  let timedOut = false;
+  const timer = setTimeout(() => {
+    timedOut = true;
+    controller.abort();
+  }, timeoutMs);
+  // An external signal (e.g. a Cancel control) aborts the same request; the
+  // internal timer still fires on its own schedule, so both can end the fetch.
+  const forwardAbort = () => controller.abort();
+  if (externalSignal) {
+    if (externalSignal.aborted) controller.abort();
+    else externalSignal.addEventListener('abort', forwardAbort, { once: true });
+  }
   try {
     const headers = { ...(optionHeaders || {}) };
     if (rest.body !== undefined) headers['Content-Type'] = 'application/json';
@@ -662,7 +679,12 @@ async function api(path, options = {}) {
       });
     } catch (error) {
       if (error.name === 'AbortError') {
-        throw new Error(`Request timed out after ${Math.round(timeoutMs / 1000)} seconds. Check your connection and try again.`);
+        if (timedOut) {
+          throw new Error(`Request timed out after ${Math.round(timeoutMs / 1000)} seconds. Check your connection and try again.`);
+        }
+        const cancelled = new Error('Request cancelled.');
+        cancelled.cancelled = true;
+        throw cancelled;
       }
       throw new Error('Network error — check your connection and try again.');
     }
@@ -672,11 +694,13 @@ async function api(path, options = {}) {
     if (!response.ok) {
       const error = new Error(data.error || `Request failed (${response.status})`);
       error.status = response.status;
+      if (data.code) error.code = data.code;
       throw error;
     }
     return data;
   } finally {
     clearTimeout(timer);
+    if (externalSignal) externalSignal.removeEventListener('abort', forwardAbort);
   }
 }
 
