@@ -4,6 +4,15 @@ Last updated: 2026-12-10
 
 ## Unreleased — 2026-12-10
 
+### Sandbox assist loop hardening
+
+- Per-mode output budgets: hint 220, explain 350, review 600, fix 700 tokens (`SANDBOX_AI_MAX_TOKENS` remains a global override), which cuts the common hint reply from ~36 s to ~15 s on a CPU 3B.
+- `hint` mode no longer receives the reference implementation — it is the answer, and a 1.5B model reproduced it verbatim in measurement.
+- A closed tab aborts the upstream generation (499 `AI_ABORTED`) instead of running to the timeout; verified against Fastify 5 / Node 22 close semantics.
+- `SANDBOX_AI_MAX_CONCURRENCY` (default 8) returns 503 `AI_BUSY` with `Retry-After` instead of stacking requests on a runtime that serves one at a time. Set it to 1 for a local model.
+- The assist panel shows elapsed seconds, offers Cancel, handles `AI_BUSY`, and no longer tells users to set an API key when a local runtime needs none.
+- CI now proves a successful assist round trip through a deterministic fake provider (`test/fake-openai.cjs`), and the optional `ollama` container is capped at 6 GB with a 30-minute keep-alive.
+
 ### Self-contained AI assist (local model)
 
 - AI assist can now run against a local OpenAI-compatible runtime. `SANDBOX_AI_BASE_URL` alone enables it: `SANDBOX_AI_API_KEY` is optional and the `Authorization` header is omitted when it is empty, so Ollama/llama.cpp/vLLM need no key. `AI_NOT_CONFIGURED` now means "no base URL".

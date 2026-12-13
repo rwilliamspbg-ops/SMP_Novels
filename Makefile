@@ -36,7 +36,7 @@ compose-down:
 	docker-compose down
 
 tests:
-	cd backend && npm install --no-audit --no-fund && node src/test_suite.js && node src/test_suite_lite.js
+	cd backend && npm install --no-audit --no-fund && npm test
 
 verify:
 	@echo "Running verification checks..."

@@ -11,6 +11,7 @@
     "test:e2e": "node test/e2e.cjs",
     "test:e2e:ux": "node test/e2e-ux.cjs",
     "test:e2e:expansions": "node test/e2e-expansions.cjs",
+    "test:e2e:assist": "node test/e2e-assist.cjs",
     "test:smip-demo": "node test/smip-demo-polish.cjs",
     "seed:demo": "node scripts/seed-demo.js"
   },

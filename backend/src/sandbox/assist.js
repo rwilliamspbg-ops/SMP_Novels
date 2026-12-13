@@ -20,6 +20,22 @@ const DEFAULT_RATE_LIMIT = 12;
 const DEFAULT_MAX_TOKENS = 1400;
 const RATE_WINDOW_MS = 60 * 1000;
 
+// Per-mode output budgets. Small local models decode at single-digit tok/s, so a
+// hint that runs to 1400 tokens costs minutes. SANDBOX_AI_MAX_TOKENS remains a
+// global override (hosted deployments set it once); otherwise the mode wins.
+const MODE_TOKEN_BUDGETS = Object.freeze({
+  hint: 220,
+  explain: 350,
+  review: 600,
+  fix: 700
+});
+
+// A CPU runtime serves one generation at a time; a local deployment should set
+// SANDBOX_AI_MAX_CONCURRENCY=1 so a second click gets AI_BUSY instead of
+// silently doubling the latency of both requests. The default stays permissive so
+// a hosted provider, which genuinely serves requests in parallel, is not throttled.
+const DEFAULT_MAX_CONCURRENCY = 8;
+
 const SYSTEM_PROMPT = `You are Elias Vance, Lead Architect of the Aegis Core. You are a precise, calm technical mentor to a protocol engineer working inside the Core.
 
 You explain, hint, review, or fix code. You never execute code and must never claim to have run it or to have observed its output. The user's code runs only in the user's browser inside an isolated Web Worker; this endpoint only reads text.
@@ -30,6 +46,7 @@ const MODE_INSTRUCTIONS = {
   explain: `Mode: explain.
 Explain what the reference implementation does and what the user's code does. Connect the two where useful. Focus on concepts and behavior. Do not rewrite the whole solution unless the user explicitly asks.`,
   hint: `Mode: hint.
+The reference implementation is intentionally withheld in this mode. Derive every hint from the lesson objective and from the user's own code; never reconstruct or paste a full solution.
 Give at most two short, concrete hints. Do not write the complete function and do not reveal the full solution. Point to the next step the user should take.`,
   review: `Mode: review.
 Review correctness, edge cases, performance, and safety. List specific issues in priority order, with the relevant code path or line where possible. Be concise and practical.`,
@@ -97,6 +114,11 @@ function buildAssistPrompt({
   const kind = lesson?.kind === 'story' ? 'story beat' : 'free practice';
   const chapter = lesson?.chapterId != null ? `Chapter ${lesson.chapterId}` : 'No chapter';
   const mergedObjective = objective || (lesson?.objectives || []).join(' ');
+  // In hint mode the reference is the answer: a small model leaks it verbatim.
+  // Everything else (explain/review/fix) genuinely needs it.
+  const referenceBlock = mode === 'hint'
+    ? ['Reference code: withheld in hint mode.']
+    : ['<reference_code>', referenceCode, '</reference_code>'];
 
   return [
     SYSTEM_PROMPT,
@@ -107,9 +129,7 @@ function buildAssistPrompt({
     mergedObjective ? `Objective: ${mergedObjective}` : 'Objective: none provided',
     '',
     `Reference language: ${referenceLanguage}`,
-    '<reference_code>',
-    referenceCode,
-    '</reference_code>',
+    ...referenceBlock,
     '',
     `User code language: ${practiceLanguage}`,
     '<user_code>',
@@ -149,13 +169,40 @@ function normalizeAssistBody(body = {}) {
   return { mode, lessonId: lessonId || null, chapterId, language, objective, referenceCode, userCode };
 }
 
-function callAssist({ baseUrl, apiKey, model, timeoutMs, maxTokens = DEFAULT_MAX_TOKENS, prompt }, fetchImpl = fetch) {
+function abortError() {
+  // 499 is the de-facto "client closed request" status; the route answers with
+  // it directly, so this never surfaces as a generic 500/502.
+  return httpError(499, 'AI assist aborted by the client', 'AI_ABORTED');
+}
+
+function callAssist(
+  { baseUrl, apiKey, model, timeoutMs, maxTokens = DEFAULT_MAX_TOKENS, prompt, signal = null },
+  fetchImpl = fetch
+) {
   const endpoint = /\/chat\/completions\/?$/i.test(baseUrl)
     ? baseUrl
     : `${baseUrl.replace(/\/+$/, '')}/chat/completions`;
 
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  let timedOut = false;
+  const timer = setTimeout(() => {
+    timedOut = true;
+    controller.abort();
+  }, timeoutMs);
+
+  // Either the timeout or the caller (client disconnect) can abort the upstream
+  // generation; the timeout controller stays the single signal handed to fetch.
+  const forwardAbort = () => controller.abort();
+  if (signal) {
+    if (signal.aborted) controller.abort();
+    else signal.addEventListener('abort', forwardAbort, { once: true });
+  }
+
+  const cleanup = () => {
+    clearTimeout(timer);
+    if (signal) signal.removeEventListener('abort', forwardAbort);
+  };
+
   const headers = { 'Content-Type': 'application/json' };
   if (apiKey) headers.Authorization = `Bearer ${apiKey}`;
 
@@ -198,8 +245,16 @@ function callAssist({ baseUrl, apiKey, model, timeoutMs, maxTokens = DEFAULT_MAX
       if (causeError && (causeError.code === 'AI_UPSTREAM_ERROR' || causeError.code === 'AI_EMPTY_RESPONSE')) {
         throw causeError;
       }
-      if (causeError && causeError.name === 'AbortError') {
+      if (timedOut) {
         throw httpError(502, 'AI assist timed out', 'AI_TIMEOUT');
+      }
+      if (causeError && causeError.name === 'AbortError') {
+        // Not our timeout, so the caller aborted (client went away).
+        throw abortError();
+      }
+      if (controller.signal.aborted) {
+        // Some runtimes surface an abort as a plain Error/TypeError.
+        throw abortError();
       }
       const wrapped = httpError(
         502,
@@ -209,10 +264,32 @@ function callAssist({ baseUrl, apiKey, model, timeoutMs, maxTokens = DEFAULT_MAX
       wrapped.cause = causeError;
       throw wrapped;
     })
-    .finally(() => clearTimeout(timer));
+    .finally(cleanup);
 }
 
-async function assist({ request, body, env = process.env, logger = request?.log, fetchImpl = fetch, now = Date.now() } = {}) {
+function resolveTokenBudget(mode, env = {}) {
+  // SANDBOX_AI_MAX_TOKENS is a global override and must keep winning for
+  // back-compat with hosted deployments that set one budget for every mode.
+  const override = positiveInt(env.SANDBOX_AI_MAX_TOKENS, null);
+  if (override) return override;
+  return MODE_TOKEN_BUDGETS[mode] ?? DEFAULT_MAX_TOKENS;
+}
+
+let inFlight = 0;
+
+function resetConcurrency() {
+  inFlight = 0;
+}
+
+async function assist({
+  request,
+  body,
+  env = process.env,
+  logger = request?.log,
+  fetchImpl = fetch,
+  now = Date.now(),
+  signal = null
+} = {}) {
   const input = normalizeAssistBody(body);
 
   const lesson = input.lessonId ? getLessonById(input.lessonId) : null;
@@ -252,67 +329,85 @@ async function assist({ request, body, env = process.env, logger = request?.log,
 
   const model = asText(env.SANDBOX_AI_MODEL) || 'gpt-4o-mini';
   const timeoutMs = positiveInt(env.SANDBOX_AI_TIMEOUT_MS, DEFAULT_TIMEOUT_MS);
-  const maxTokens = positiveInt(env.SANDBOX_AI_MAX_TOKENS, DEFAULT_MAX_TOKENS);
+  const maxTokens = resolveTokenBudget(input.mode, env);
   const rateLimit = positiveInt(env.SANDBOX_AI_RATE_LIMIT_MAX, DEFAULT_RATE_LIMIT);
-  const key = `sandbox-ai:${request?.user?.id || request?.ip || 'anonymous'}`;
-  const limit = checkRateLimit(key, rateLimit, now);
-  if (!limit.allowed) {
+  const maxConcurrency = positiveInt(env.SANDBOX_AI_MAX_CONCURRENCY, DEFAULT_MAX_CONCURRENCY);
+
+  // Busy guard runs before the rate-limit bucket: a CPU runtime serialises
+  // anyway, and a burst of clicks must not spend the minute's quota on requests
+  // that could never have been served.
+  if (inFlight >= maxConcurrency) {
     throw httpError(
-      429,
-      'AI assist rate limit reached. Wait a moment and try again.',
-      'RATE_LIMITED',
-      { retryAfter: limit.retryAfter }
+      503,
+      'AI assist is busy. Another reply is still generating; retry in a moment.',
+      'AI_BUSY',
+      { retryAfter: 1 }
     );
   }
 
-  const prompt = buildAssistPrompt({
-    lesson,
-    mode: input.mode,
-    referenceCode,
-    userCode: input.userCode,
-    objective,
-    referenceLanguage,
-    practiceLanguage
-  });
-
-  const started = Date.now();
+  inFlight += 1;
   try {
-    const content = await callAssist({
-      baseUrl,
-      apiKey,
-      model,
-      timeoutMs,
-      maxTokens,
-      prompt
-    }, fetchImpl);
-
-    const result = {
-      ok: true,
-      mode: input.mode,
-      content,
-      model
-    };
-
-    if (logger?.info) {
-      logger.info({
-        requestId: request?.id,
-        userId: request?.user?.id,
-        mode: input.mode,
-        lessonId: input.lessonId,
-        chapterId,
-        bytes: {
-          reference: referenceCode.length,
-          user: input.userCode.length
-        },
-        durationMs: Date.now() - started,
-        model
-      }, 'sandbox assist');
+    const key = `sandbox-ai:${request?.user?.id || request?.ip || 'anonymous'}`;
+    const limit = checkRateLimit(key, rateLimit, now);
+    if (!limit.allowed) {
+      throw httpError(
+        429,
+        'AI assist rate limit reached. Wait a moment and try again.',
+        'RATE_LIMITED',
+        { retryAfter: limit.retryAfter }
+      );
     }
 
-    return result;
-  } catch (error) {
-    if (logger?.error) {
-      logger.error({
+    const prompt = buildAssistPrompt({
+      lesson,
+      mode: input.mode,
+      referenceCode,
+      userCode: input.userCode,
+      objective,
+      referenceLanguage,
+      practiceLanguage
+    });
+
+    const started = Date.now();
+    try {
+      const content = await callAssist({
+        baseUrl,
+        apiKey,
+        model,
+        timeoutMs,
+        maxTokens,
+        prompt,
+        signal
+      }, fetchImpl);
+
+      const result = {
+        ok: true,
+        mode: input.mode,
+        content,
+        model,
+        maxTokens
+      };
+
+      if (logger?.info) {
+        logger.info({
+          requestId: request?.id,
+          userId: request?.user?.id,
+          mode: input.mode,
+          lessonId: input.lessonId,
+          chapterId,
+          bytes: {
+            reference: referenceCode.length,
+            user: input.userCode.length
+          },
+          maxTokens,
+          durationMs: Date.now() - started,
+          model
+        }, 'sandbox assist');
+      }
+
+      return result;
+    } catch (error) {
+      const fields = {
         requestId: request?.id,
         userId: request?.user?.id,
         mode: input.mode,
@@ -320,20 +415,35 @@ async function assist({ request, body, env = process.env, logger = request?.log,
         statusCode: error.status,
         code: error.code,
         upstreamStatus: error.upstreamStatus,
+        maxTokens,
         durationMs: Date.now() - started
-      }, 'sandbox assist failed');
+      };
+      if (error.code === 'AI_ABORTED') {
+        // A closed tab is expected traffic, not a fault: warn, never error.
+        const warn = logger?.warn || logger?.info;
+        if (warn) warn.call(logger, fields, 'sandbox assist aborted by client');
+      } else if (logger?.error) {
+        logger.error(fields, 'sandbox assist failed');
+      }
+      throw error;
     }
-    throw error;
+  } finally {
+    inFlight -= 1;
   }
 }
 
 module.exports = {
+  DEFAULT_MAX_CONCURRENCY,
+  DEFAULT_MAX_TOKENS,
   DEFAULT_RATE_LIMIT,
   DEFAULT_TIMEOUT_MS,
+  MODE_TOKEN_BUDGETS,
   assist,
   buildAssistPrompt,
   callAssist,
   checkRateLimit,
   normalizeAssistBody,
-  resetRateLimits
+  resetConcurrency,
+  resetRateLimits,
+  resolveTokenBudget
 };

@@ -52,6 +52,8 @@ services:
       SANDBOX_AI_MODEL: ${SANDBOX_AI_MODEL:-}
       SANDBOX_AI_TIMEOUT_MS: ${SANDBOX_AI_TIMEOUT_MS:-}
       SANDBOX_AI_MAX_TOKENS: ${SANDBOX_AI_MAX_TOKENS:-}
+      # Concurrent upstream generations; set 1 for a single CPU-bound local model.
+      SANDBOX_AI_MAX_CONCURRENCY: ${SANDBOX_AI_MAX_CONCURRENCY:-}
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
       interval: 30s
@@ -69,6 +71,11 @@ services:
     image: ollama/ollama:latest
     profiles: ["local-ai"]
     restart: unless-stopped
+    # 6g cap: this host shares 14 GB with Postgres and the Node backend.
+    mem_limit: 6g
+    environment:
+      # Keep the model resident for 30m so repeat assist calls skip the load.
+      OLLAMA_KEEP_ALIVE: 30m
     volumes:
       - ollama_models:/root/.ollama
     healthcheck:

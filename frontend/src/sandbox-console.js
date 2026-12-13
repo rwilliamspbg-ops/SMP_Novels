@@ -140,6 +140,9 @@
 
     let activeTab = context === 'story' && hasReference ? 'reference' : 'practice';
     let busy = false;
+    let aiRequest = null;
+    let aiElapsedTimer = null;
+    let aiElapsedSeconds = 0;
     const starter = lesson.practiceStarter || '';
     let hintsRevealed = 0;
 
@@ -495,8 +498,10 @@
     useButton.hidden = true;
     const copyButton = makeButton('Copy response', 'link-button ai-copy', 'Copy the assistant response');
     copyButton.hidden = true;
+    const cancelButton = makeButton('Cancel', 'link-button ai-cancel', 'Cancel the assistant request');
+    cancelButton.hidden = true;
 
-    aiActions.append(useButton, copyButton);
+    aiActions.append(useButton, copyButton, cancelButton);
     aiPanel.append(aiHead, modes, aiBody, aiActions);
 
     root.append(referencePanel, practicePanel, outputPanel, aiPanel);
@@ -733,23 +738,99 @@
       editor.focus();
     }
 
+    // AI request lifecycle ------------------------------------------------------
+    function stopAiElapsed() {
+      if (aiElapsedTimer === null) return;
+      clearInterval(aiElapsedTimer);
+      aiElapsedTimer = null;
+    }
+
+    function endAiLoading() {
+      stopAiElapsed();
+      // Ticking seconds are announced only as one settled line, not once a second.
+      aiBody.setAttribute('aria-live', 'polite');
+    }
+
+    function renderAiElapsed() {
+      const base = `Elias is reviewing the code… ${aiElapsedSeconds}s`;
+      aiBody.textContent = aiElapsedSeconds >= 8
+        ? `${base} — a local model can take 20–40 seconds.`
+        : base;
+    }
+
+    function startAiElapsed() {
+      stopAiElapsed();
+      aiElapsedSeconds = 0;
+      renderAiElapsed();
+      aiElapsedTimer = setInterval(() => {
+        if (!root.isConnected) {
+          // The console was replaced (lesson switch): drop the ticker and the
+          // request rather than leaving an interval running against a dead panel.
+          stopAiElapsed();
+          cancelAi();
+          return;
+        }
+        aiElapsedSeconds += 1;
+        renderAiElapsed();
+      }, 1000);
+    }
+
+    // Detaches the in-flight request so a late settle cannot paint over newer
+    // state; returns whether there was one.
+    function abandonAiRequest() {
+      if (!aiRequest) return false;
+      const request = aiRequest;
+      aiRequest = null;
+      request.controller.abort();
+      return true;
+    }
+
+    function cancelAi() {
+      if (!abandonAiRequest()) return;
+      endAiLoading();
+      cancelButton.hidden = true;
+      showAiCancelled();
+      // Released here, not in the promise's finally: the user can retry at once
+      // even if the abandoned promise never settles.
+      setBusy(false);
+    }
+
+    function showAiCancelled() {
+      aiBody.textContent = 'Cancelled. Ask again whenever you are ready.';
+      aiBody.dataset.state = 'cancelled';
+      useButton.hidden = true;
+      copyButton.hidden = true;
+      useButton.onclick = null;
+      setStatus('Assist cancelled');
+    }
+
     function clearAi() {
+      const wasLoading = abandonAiRequest();
+      endAiLoading();
+      cancelButton.hidden = true;
       aiBody.textContent = 'Ask Elias to explain, hint, review, or fix the code in the practice editor.';
       aiBody.dataset.state = '';
       useButton.hidden = true;
       copyButton.hidden = true;
       useButton.onclick = null;
-      setStatus('AI response cleared', 'ok');
+      setStatus(wasLoading ? 'Assist cancelled' : 'AI response cleared', wasLoading ? '' : 'ok');
+      if (wasLoading) setBusy(false);
     }
 
     async function ask(mode) {
       if (busy) return;
+      const request = { controller: new AbortController() };
+      aiRequest = request;
+      const isCurrent = () => aiRequest === request;
+
       setBusy(true, 'Elias is reviewing…');
-      aiBody.textContent = 'Elias is reviewing the code…';
       aiBody.dataset.state = 'loading';
+      aiBody.setAttribute('aria-live', 'off');
       useButton.hidden = true;
       copyButton.hidden = true;
       useButton.onclick = null;
+      cancelButton.hidden = false;
+      startAiElapsed();
 
       try {
         const content = await assist({
@@ -760,13 +841,16 @@
           language: lesson.practiceLanguage || 'javascript',
           chapterId: lesson.chapterId ?? null,
           objective: (lesson.objectives || []).join(' ')
-        });
+        }, { signal: request.controller.signal });
+
+        if (!isCurrent()) return;
 
         const text = typeof content === 'string' ? content : content?.content;
         if (!text || !String(text).trim()) {
           throw new Error('The assistant returned an empty response.');
         }
 
+        endAiLoading();
         aiBody.textContent = String(text);
         aiBody.dataset.state = 'ready';
         copyButton.hidden = false;
@@ -788,18 +872,47 @@
 
         setStatus('Elias responded', 'ok');
       } catch (error) {
+        if (!isCurrent()) return;
+        if (request.controller.signal.aborted) {
+          endAiLoading();
+          showAiCancelled();
+          return;
+        }
+
         const message = String(error?.message || error);
-        const unconfigured = /not configured|AI_NOT_CONFIGURED/i.test(message);
-        aiBody.textContent = unconfigured
-          ? 'AI assist is not configured. Set SANDBOX_AI_BASE_URL and SANDBOX_AI_API_KEY in the backend environment, then restart the server. Run and Check still work.'
-          : `Elias could not respond: ${message}`;
-        aiBody.dataset.state = 'error';
+        const code = error?.code || '';
+        // The backend tags these with a machine code and a 503; fall back to the
+        // message text so an older server build still reads correctly.
+        const unconfigured = code === 'AI_NOT_CONFIGURED' || /not configured|AI_NOT_CONFIGURED/i.test(message);
+        const busyElsewhere = code === 'AI_BUSY'
+          || /AI_BUSY|is busy|another reply|another request/i.test(message);
+
+        endAiLoading();
+        if (unconfigured) {
+          aiBody.textContent = 'AI assist is not configured. Set SANDBOX_AI_BASE_URL to an OpenAI-compatible endpoint in the backend environment, then restart the server. A local runtime on that endpoint needs no API key; a hosted one may also need SANDBOX_AI_API_KEY. Run and Check still work.';
+          aiBody.dataset.state = 'error';
+          setStatus('Assist unavailable', 'error');
+        } else if (busyElsewhere) {
+          aiBody.textContent = 'Elias is busy with another request. Give it a few seconds, then ask again. Run and Check still work.';
+          aiBody.dataset.state = 'busy';
+          setStatus('Assistant is busy', 'warn');
+        } else {
+          aiBody.textContent = `Elias could not respond: ${message}`;
+          aiBody.dataset.state = 'error';
+          setStatus('Assist unavailable', 'error');
+        }
         copyButton.hidden = true;
         useButton.hidden = true;
         useButton.onclick = null;
-        setStatus('Assist unavailable', 'error');
       } finally {
-        setBusy(false);
+        // Only the request that still owns the panel cleans up; abandoned ones
+        // (cancelled, cleared, lesson switched) already released their state.
+        if (isCurrent()) {
+          endAiLoading();
+          aiRequest = null;
+          cancelButton.hidden = true;
+          setBusy(false);
+        }
       }
     }
 
@@ -813,6 +926,7 @@
       if (firstMode) firstMode.focus();
     });
     clearButton.addEventListener('click', clearAi);
+    cancelButton.addEventListener('click', cancelAi);
     copyButton.addEventListener('click', async () => {
       const copied = await copyText(aiBody.textContent || '');
       copyButton.textContent = copied ? 'Copied' : 'Copy failed';
@@ -898,7 +1012,11 @@
         editor.value = value;
         updateEditorMeta();
       },
-      destroy: () => root.remove()
+      destroy: () => {
+        stopAiElapsed();
+        cancelAi();
+        root.remove();
+      }
     };
   }
 
