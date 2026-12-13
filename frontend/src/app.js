@@ -495,7 +495,10 @@ async function askSandboxAssist(payload) {
   const data = await api('/api/sandbox/assist', {
     method: 'POST',
     body: JSON.stringify(payload),
-    timeout: 25000
+    // Must exceed the backend's SANDBOX_AI_TIMEOUT_MS or the browser aborts a
+    // reply the server is still producing. 180s matches the documented value
+    // for a local model; hosted replies return in ~1-5s regardless.
+    timeout: 180000
   });
   return data.content;
 }
