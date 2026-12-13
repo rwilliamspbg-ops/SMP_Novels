@@ -89,6 +89,20 @@ jobs:
         run: npm ci
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
+      - name: Start fake AI provider
+        run: |
+          nohup node test/fake-openai.cjs 3211 > fake-ai.log 2>&1 &
+          echo $! > fake-ai.pid
+          for _ in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3211/health >/dev/null 2>&1; then
+              echo "fake AI provider ready"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "Fake AI provider did not become ready" >&2
+          if [ -f fake-ai.log ]; then tail -n 100 fake-ai.log >&2 || true; fi
+          exit 1
       - name: Run backend tests
         working-directory: backend
         run: npm test
@@ -97,6 +111,10 @@ jobs:
           PORT: '3100'
           HOST: '127.0.0.1'
           CORS_ORIGINS: 'http://127.0.0.1:3100'
+          # Points /api/sandbox/assist at test/fake-openai.cjs so the assist E2E
+          # exercises a real round trip instead of the unconfigured 503 path.
+          SANDBOX_AI_BASE_URL: http://127.0.0.1:3211/v1
+          SANDBOX_AI_MODEL: fake-model
         run: |
           nohup node backend/src/server_fastify.js > e2e-server.log 2>&1 &
           echo $! > e2e-server.pid
@@ -117,6 +135,12 @@ jobs:
         env:
           BASE_URL: http://127.0.0.1:3100
         run: npm run test:e2e:ux
+      - name: Run assist E2E
+        env:
+          BASE_URL: http://127.0.0.1:3100
+          SANDBOX_AI_BASE_URL: http://127.0.0.1:3211/v1
+          SANDBOX_AI_MODEL: fake-model
+        run: node test/e2e-assist.cjs
       - name: Upload E2E failure artifacts
         if: failure()
         uses: actions/upload-artifact@v4
@@ -125,6 +149,7 @@ jobs:
           path: |
             test-results/
             e2e-server.log
+            fake-ai.log
           if-no-files-found: ignore
           retention-days: 7
       - name: Stop app
@@ -132,6 +157,9 @@ jobs:
         run: |
           if [ -f e2e-server.pid ]; then
             kill "$(cat e2e-server.pid)" 2>/dev/null || true
+          fi
+          if [ -f fake-ai.pid ]; then
+            kill "$(cat fake-ai.pid)" 2>/dev/null || true
           fi
 
   smip-demo:
