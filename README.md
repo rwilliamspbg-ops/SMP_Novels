@@ -1,6 +1,6 @@
 # Cognoscent Echo
 
-Interactive narrative prototype: you are a protocol engineer, legal arbiter, and quantum analyst inside the Aegis Core. The current build is a demo-ready core loop — register, read a chapter, choose an action, play the sandbox lesson, persist progress, and continue — across a 15-chapter, 25-choice story with four terminal endings, and it serves the full manuscript PDF.
+Interactive narrative prototype: you are a protocol engineer, legal arbiter, and quantum analyst inside the Aegis Core. The current build is a demo-ready core loop — register, read a chapter, choose an action, play the sandbox lesson, persist progress, and continue — across a 20-chapter, 34-choice story with four terminal endings, and it serves the full manuscript PDF.
 
 **Status:** prototype/demo, not a production SaaS. Phase 1 sandbox execution is browser-only JavaScript in a Web Worker (no Go/WASM/server-side execution), and AI assist is optional, read-only tutoring. There is no Monaco editor or React build. The live interactive graph is 20 chapters and 34 choices by default, with four terminal endings (4, 5, 14, and 20); the original 6-chapter, 7-choice baseline remains available behind `EXPANSIONS_ENABLED=0`. The manuscript is a separate 40-entry PDF extraction (prologue, 1-38, epilogue).
 
@@ -13,9 +13,9 @@ Interactive narrative prototype: you are a protocol engineer, legal arbiter, and
 - Choice → state transition in a transaction: JSONB decisions, event log, optional governance vote; progress survives a full server restart.
 - Governance beat on chapter 2: the choice records a per-user vote for `G-2029-047` and advances the story. The tally endpoint reports per-option counts. It is not a global consensus engine and does not determine an ending.
 - Static frontend (vanilla JS, no build) and `THE_COGNOSCENT_ECHO.pdf` served by the API.
-- Sandbox (Phase 1): chapter 1 is a live FramePool lesson (Go reference, JavaScript practice editor, Run/Reset/Check, and Elias explain/hint/review/fix), and chapters 7, 9, and 11-15 carry chapter-linked JavaScript lessons for null-sink triage, frozen quorums, evidence ledgers, pattern checks, frame sequences, quorum reconciliation, and ring drains. The top-level Sandbox tab also has five free practice labs and a blank lab. Code runs in a Web Worker with a 2.5s hard timeout; the backend never executes user code. AI assist is optional, authenticated, and rate-limited.
-- `npm test`: 58 non-integration tests pass across 7 suites (5 content-contract, 9 demo-seed, 6 error-handling, 8 expansion/schema, 6 manuscript normalization/manifest, 7 narrative-loader/feature-flag, 17 sandbox catalog/assist/rate-limit). `npm test` also runs 5 core-loop integration tests that need a reachable PostgreSQL; the local credentials in `.env` are rejected in this environment, so those 5 were not run here.
-- Playwright E2E against the default 15-chapter app: register → 1 → 2 (vote panel) → 4 (terminal) → reload still shows chapter 4 → 40-chapter manuscript picker → manifest/body hash checks → train/generate/restart → PDF and anonymous admin checks. A second journey covers the long path `1 → 3 → 7 → 8 → 9 → 10 → 11 → 12 → 13 → 14` (new ending) and the `6 → 8` Mirror Layer insertion, plus the `13 → 15` ending. Loading/retry/error states and mobile/accessibility checks are covered by `npm run test:e2e:ux`.
+- Sandbox (Phase 1): chapter 1 is a live FramePool lesson (Go reference, JavaScript practice editor, Run/Reset/Check, and Elias explain/hint/review/fix), and chapters 7-9 and 11-20 carry chapter-linked JavaScript lessons (null-sink triage, frozen loops and quorums, evidence ledgers, pattern checks, frame sequences, quorum reconciliation, ring drains, correction windows, voter registration, backpressure, hash chains, gap audits). The top-level Sandbox tab also has four free practice labs and a blank lab. Code runs in a Web Worker with a 2.5s hard timeout; the backend never executes user code. AI assist is optional, authenticated, and rate-limited.
+- `npm test`: 59 non-integration tests pass across 7 suites (5 content-contract, 9 demo-seed, 6 error-handling, 8 expansion/schema, 6 manuscript normalization/manifest, 7 narrative-loader/feature-flag, 18 sandbox catalog/assist/rate-limit). `npm test` also runs 5 core-loop integration tests that read `backend/.env.test` and need a reachable PostgreSQL; that file is absent here, so those 5 were not run.
+- Playwright E2E against the default 20-chapter app: register → 1 → 2 (vote panel) → 4 (terminal) → reload still shows chapter 4 → 40-chapter manuscript picker → manifest/body hash checks → train/generate/restart → PDF and anonymous admin checks. A second journey covers the long path `1 → 3 → 7 → 8 → 9 → 10 → 11 → 12 → 13 → 14` (new ending) and the `6 → 8` Mirror Layer insertion, plus the `13 → 15` ending. Loading/retry/error states and mobile/accessibility checks are covered by `npm run test:e2e:ux`.
 - Standalone SMIP demo console (`frontend/smip-demo`): start/skip/replay, captions, speech synthesis, scene transitions, and a mobile layout; linked from the reader UI.
 - `npm run test:smip-demo` checks the SMIP console polish at 360x640/667x375: secondary-text contrast/min size, 44px targets, keyboard focus, reduced motion, and asset failure/retry.
 
@@ -28,7 +28,7 @@ docker compose up --build
 # open http://localhost:3001
 ```
 
-The app creates its schema on first boot. `docker compose down` keeps the database; `docker compose down -v` deletes it. The default image serves the 15-chapter story; set `EXPANSIONS_ENABLED=0` in `.env` to run the 6-chapter baseline instead.
+The app creates its schema on first boot. `docker compose down` keeps the database; `docker compose down -v` deletes it. The default image serves the 20-chapter story; set `EXPANSIONS_ENABLED=0` in `.env` to run the 6-chapter baseline instead.
 
 ### Demo mode
 
@@ -60,7 +60,7 @@ For tests, create a separate database and point `backend/.env.test` at it:
 createdb interactive_novel_test
 cp .env.example backend/.env.test
 # set DB_NAME=interactive_novel_test and your host/port
-npm test           # from backend; 61 tests across 8 suites
+npm test           # from backend; 64 tests across 8 suites
 ```
 
 `backend/.env.test` is gitignored. The test truncates the story/progress/governance tables at startup.
@@ -98,7 +98,7 @@ backend/
   test/manuscript-normalization.test.js normalizer/manifest/hash tests
   test/narrative-loader.test.js         feature-flag/loader tests
   test/sandbox.test.js                  catalog/assist/rate-limit/blank-lab tests
-  test/e2e.cjs                         default 15-chapter UI E2E
+  test/e2e.cjs                         default 20-chapter UI E2E
   test/e2e-expansions.cjs              long-path story E2E (1 → 15 and 6 → 8)
   test/content-contract.test.js        graph shape/additivity/default-flag tests
   test/demo-seed.test.js               demo password/guard/seed tests
@@ -129,26 +129,27 @@ The narrative is code, not a DB table. There is no `chapters` table in the runti
 - Server-side sandbox progress/scoring: check results are stored locally in the demo; Phase 2 will persist them per user and feed the metrics HUD.
 - Remote multi-user code execution: not implemented; untrusted code must never go to a general-purpose server.
 - React/Vite build: the frontend is plain JS served statically.
-- Global governance consensus/epilogues: the vote is per-user and the graph has two terminal chapters.
+- Global governance consensus/epilogues: the vote is per-user and the graph has four terminal chapters.
 - Admin authoring UI: `/admin/chapters` is a read-only admin endpoint; there is no editor.
 
 ## Sandbox (Phase 1)
 
-Chapter 1 is a live lesson, not a display-only snippet: the interactive zone shows the canonical Go reference, a JavaScript practice editor, Run/Reset/Check, an output console, and Elias explain/hint/review/fix assist. The top-level Sandbox tab adds a six-lesson catalog — the FramePool chapter lesson, bounded frame pools, quorum thresholds, descriptor rings, the ring buffer, and a blank lab — each with reference code, a practice starter, assertions, and progressive hints, plus the same console. Chapter 7 also carries a display-only Go snippet (`chapter7_null_sink`); only chapter 1 is wired to a runnable lesson. Execution is client-side only: a dedicated Web Worker blocks DOM/network/storage/parent access and is terminated after a 2.5s hard timeout. `POST /api/sandbox/assist` is authenticated and rate-limited; it never executes code. AI is optional — with `SANDBOX_AI_BASE_URL`/`SANDBOX_AI_API_KEY` unset the UI still runs and checks, and shows a clear "not configured" state.
+Chapter 1 is a live lesson, not a display-only snippet: the interactive zone shows the canonical Go reference, a JavaScript practice editor, Run/Reset/Check, an output console, and Elias explain/hint/review/fix assist. The top-level Sandbox tab lists all 19 lessons: 14 chapter-linked story lessons (chapters 1, 7-9, and 11-20) and five free lessons (bounded frame pools, quorum thresholds, descriptor rings, the ring buffer, and a blank lab), each with reference code, a practice starter, assertions, and progressive hints, plus the same console. Every chapter with a `code_snippet` element mounts its lesson; the Go reference (for example `chapter7_null_sink`) is display-only beside the JavaScript practice. Execution is client-side only: a dedicated Web Worker blocks DOM/network/storage/parent access and is terminated after a 2.5s hard timeout. `POST /api/sandbox/assist` is authenticated and rate-limited; it never executes code. AI is optional — with `SANDBOX_AI_BASE_URL`/`SANDBOX_AI_API_KEY` unset the UI still runs and checks, and shows a clear "not configured" state.
 
 - [Architecture, security model, API reference, manual test checklist, and Phase 2 backlog](docs/sandbox-phase1.md)
 - Shared catalog: `GET /api/sandbox/lessons`; assist: `POST /api/sandbox/assist` (see `.env.example` for the OpenAI-compatible vars).
 - Automated coverage: `backend/test/sandbox.test.js` (catalog, validation, unknown lesson, unconfigured AI, upstream failure, per-user rate limit, blank-lab empty reference).
+- Running a local model (no API key, no per-token cost) and the measured benchmarks: [docs/LOCAL_AI.md](docs/LOCAL_AI.md).
 
 ## Tests and verification
 
 ```bash
-cd backend && npm test          # 58 non-integration tests (+5 core-loop with PostgreSQL)
+cd backend && npm test          # 59 non-integration tests (+5 core-loop with PostgreSQL)
 cd .. && npm run test:e2e       # baseline app on :3001 + Playwright Chromium
 BASE_URL=http://127.0.0.1:3101 npm run test:e2e:expansions
 ```
 
-The default graph is the 15-chapter story. `EXPANSIONS_ENABLED=0` starts the 6-chapter baseline if you need to compare it; the default E2E and the story E2E both exercise the expanded graph.
+The default graph is the 20-chapter story. `EXPANSIONS_ENABLED=0` starts the 6-chapter baseline if you need to compare it; the default E2E and the story E2E both exercise the expanded graph.
 
 `npm run content:manuscript` regenerates the manifest, bodies, and dehyphenation review from `src/content/manuscript.json`; `npm run content:manuscript:check` fails if the committed generated files are stale. The test suite runs the check, so a stale manifest cannot merge.
 
