@@ -111,10 +111,9 @@ jobs:
           PORT: '3100'
           HOST: '127.0.0.1'
           CORS_ORIGINS: 'http://127.0.0.1:3100'
-          # Points /api/sandbox/assist at test/fake-openai.cjs so the assist E2E
-          # exercises a real round trip instead of the unconfigured 503 path.
-          SANDBOX_AI_BASE_URL: http://127.0.0.1:3211/v1
-          SANDBOX_AI_MODEL: fake-model
+          # Deliberately left without SANDBOX_AI_*: the core and UX suites assert
+          # the unconfigured 503 degradation path. The AI-configured instance for
+          # the assist round trip is started separately below.
         run: |
           nohup node backend/src/server_fastify.js > e2e-server.log 2>&1 &
           echo $! > e2e-server.pid
@@ -135,9 +134,32 @@ jobs:
         env:
           BASE_URL: http://127.0.0.1:3100
         run: npm run test:e2e:ux
+      - name: Start AI-configured app
+        env:
+          PORT: '3201'
+          HOST: '127.0.0.1'
+          CORS_ORIGINS: 'http://127.0.0.1:3201'
+          # Same database, second process: this one is pointed at
+          # test/fake-openai.cjs so /api/sandbox/assist completes a real round
+          # trip while the :3100 instance stays unconfigured for the 503 tests.
+          SANDBOX_AI_BASE_URL: http://127.0.0.1:3211/v1
+          SANDBOX_AI_MODEL: fake-model
+        run: |
+          nohup node backend/src/server_fastify.js > e2e-ai-server.log 2>&1 &
+          echo $! > e2e-ai-server.pid
+          for _ in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:3201/health >/dev/null 2>&1; then
+              echo "AI-configured app ready"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "AI-configured app did not become ready" >&2
+          if [ -f e2e-ai-server.log ]; then tail -n 200 e2e-ai-server.log >&2 || true; fi
+          exit 1
       - name: Run assist E2E
         env:
-          BASE_URL: http://127.0.0.1:3100
+          BASE_URL: http://127.0.0.1:3201
           SANDBOX_AI_BASE_URL: http://127.0.0.1:3211/v1
           SANDBOX_AI_MODEL: fake-model
         run: node test/e2e-assist.cjs
@@ -149,12 +171,16 @@ jobs:
           path: |
             test-results/
             e2e-server.log
+            e2e-ai-server.log
             fake-ai.log
           if-no-files-found: ignore
           retention-days: 7
       - name: Stop app
         if: always()
         run: |
+          if [ -f e2e-ai-server.pid ]; then
+            kill "$(cat e2e-ai-server.pid)" 2>/dev/null || true
+          fi
           if [ -f e2e-server.pid ]; then
             kill "$(cat e2e-server.pid)" 2>/dev/null || true
           fi
