@@ -99,6 +99,12 @@ and a 2k-token prompt can take ~2 min. `SANDBOX_AI_MAX_TOKENS=700` bounds the
 worst case (700 tokens at ~7.7 tok/s ≈ 90 s) without truncating normal answers
 (observed 140–270 tokens).
 
+**Both timeouts must be raised.** The browser aborts `POST /api/sandbox/assist`
+on its own clock (`frontend/src/app.js`, `askSandboxAssist`) and shows
+"Request timed out after N seconds" while the backend is still generating. That
+client value must exceed `SANDBOX_AI_TIMEOUT_MS`, otherwise no server-side
+setting can rescue a local reply. It is 180 s in this build.
+
 ## Setup B — Ollama in Compose (fully self-contained)
 
 ```bash
