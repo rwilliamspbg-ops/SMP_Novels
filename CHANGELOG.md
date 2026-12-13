@@ -4,6 +4,14 @@ Last updated: 2026-12-10
 
 ## Unreleased — 2026-12-10
 
+### Self-contained AI assist (local model)
+
+- AI assist can now run against a local OpenAI-compatible runtime. `SANDBOX_AI_BASE_URL` alone enables it: `SANDBOX_AI_API_KEY` is optional and the `Authorization` header is omitted when it is empty, so Ollama/llama.cpp/vLLM need no key. `AI_NOT_CONFIGURED` now means "no base URL".
+- `SANDBOX_AI_MAX_TOKENS` (default 1400) replaces the hardcoded output budget, so a slow local model can bound its worst case.
+- The browser's assist timeout was 25 s, which discarded local replies the backend was still producing; it now exceeds `SANDBOX_AI_TIMEOUT_MS` (180 s).
+- Compose gains an optional `ollama` service behind `--profile local-ai` plus `host.docker.internal:host-gateway`; `.env.example` documents both local setups.
+- `docs/LOCAL_AI.md` records the measured latency for qwen2.5-coder 1.5b/3b/7b on the N97 target and which model passes the lesson assertions (3b; 1.5b emits the wrong entry point; 7b is non-interactive).
+
 ### Extended narrative arc and chapter-linked training
 
 - Default graph expanded to 20 chapters / 34 choices with terminals 4, 5, 14, and 20.
