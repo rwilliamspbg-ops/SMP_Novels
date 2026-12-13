@@ -18,6 +18,49 @@ the machine.
   sent when `SANDBOX_AI_API_KEY` is non-empty, and `AI_NOT_CONFIGURED` now means
   "no base URL".
 
+## Output budgets, hint gating, and concurrency
+
+Each mode has its own output budget, because "one line of help" and "rewrite
+the function" should not cost the same number of decoded tokens:
+
+| Mode | Default `max_tokens` | Rough decode time at 3B / ~7.7 tok/s |
+|---|---|---|
+| `hint` | 220 | ~30 s |
+| `explain` | 350 | ~45 s |
+| `review` | 600 | ~80 s |
+| `fix` | 700 | ~90 s |
+| _(unknown mode)_ | 1400 | — |
+
+`SANDBOX_AI_MAX_TOKENS`, when set, is a **global override** that wins over every
+mode (kept for back-compat with hosted deployments that set one number). Leave
+it unset to get the table above; the host used for the measurements below should
+leave it unset too, since `hint` no longer needs 700 tokens. The effective
+budget is logged with every call (`maxTokens` on the `sandbox assist` line), so
+latency changes are observable per mode.
+
+`mode: hint` does **not** receive the lesson reference implementation. The
+reference is the answer, and a 1.5B model leaked it verbatim during measurement.
+The prompt carries `Reference code: withheld in hint mode.` instead, and the
+mode instruction tells the model to hint from the objective and the user's code.
+`explain`, `review` and `fix` still get the reference.
+
+One more knob matters on a CPU box:
+
+```dotenv
+SANDBOX_AI_MAX_CONCURRENCY=1
+```
+
+The default is 2. A local runtime serves one generation at a time, so a CPU
+deployment should set **1**: extra clicks then fail fast with `503 AI_BUSY` and
+a `Retry-After` header instead of stacking into a queue where everything looks
+hung and every reply takes twice as long. The counter is per backend process and
+is released in a `finally`, so a request either finishes or aborts.
+
+A browser that closes the tab now aborts the upstream generation immediately
+(the route aborts its `AbortController` when the response socket closes before
+the reply was flushed), so an abandoned question no longer burns CPU up to
+`SANDBOX_AI_TIMEOUT_MS`. That surfaces as `499 AI_ABORTED`, not a 502.
+
 ## Measured on this machine
 
 Host: Intel N97 (4 cores / 4 threads, no HT), single 16 GB DDR4 DIMM
@@ -91,13 +134,15 @@ SANDBOX_AI_BASE_URL=http://127.0.0.1:11434/v1
 SANDBOX_AI_API_KEY=
 SANDBOX_AI_MODEL=qwen2.5-coder:3b
 SANDBOX_AI_TIMEOUT_MS=180000
-SANDBOX_AI_MAX_TOKENS=700
+SANDBOX_AI_MAX_CONCURRENCY=1        # one CPU generation at a time
+# SANDBOX_AI_MAX_TOKENS=700         # optional global override; unset = per-mode budgets
 ```
 
 The 20 s default timeout is a hosted-model assumption; 3B replies take 30–40 s
-and a 2k-token prompt can take ~2 min. `SANDBOX_AI_MAX_TOKENS=700` bounds the
-worst case (700 tokens at ~7.7 tok/s ≈ 90 s) without truncating normal answers
-(observed 140–270 tokens).
+and a 2k-token prompt can take ~2 min. Leave `SANDBOX_AI_MAX_TOKENS` unset so
+each mode uses its own budget (the `fix` worst case is then 700 tokens ≈ 90 s
+without truncating normal answers, which run 140–270 tokens). Setting it is a
+global override — useful only if you want one number for every mode.
 
 **Both timeouts must be raised.** The browser aborts `POST /api/sandbox/assist`
 on its own clock (`frontend/src/app.js`, `askSandboxAssist`) and shows
@@ -110,7 +155,8 @@ setting can rescue a local reply. It is 180 s in this build.
 ```bash
 cp .env.example .env   # set DB_PASSWORD
 # .env: SANDBOX_AI_BASE_URL=http://ollama:11434/v1, SANDBOX_AI_MODEL=qwen2.5-coder:3b,
-#       SANDBOX_AI_TIMEOUT_MS=180000, SANDBOX_AI_MAX_TOKENS=700, key empty
+#       SANDBOX_AI_TIMEOUT_MS=180000, SANDBOX_AI_MAX_CONCURRENCY=1, key empty
+#       (leave SANDBOX_AI_MAX_TOKENS unset to keep the per-mode budgets)
 docker compose --profile local-ai up -d --build
 docker compose exec ollama ollama pull qwen2.5-coder:3b
 ```
@@ -141,7 +187,12 @@ backend has `extra_hosts: host.docker.internal:host-gateway`, so
   like "local model, may take ~40 s"), not in the model settings.
 - `SANDBOX_AI_RATE_LIMIT_MAX` (default 12/min/user) is generous for a CPU-bound
   model; 3 keeps a queue from forming, because Ollama serialises on 4 cores and
-  a second concurrent assist call roughly doubles both latencies.
+  a second concurrent assist call roughly doubles both latencies. The
+  per-process concurrency guard (`SANDBOX_AI_MAX_CONCURRENCY`, default 2, use 1
+  locally) is the front line: it rejects extra clicks with `503 AI_BUSY` and
+  `Retry-After: 1` in milliseconds instead of queueing them. A request that
+  aborts because the tab closed releases its slot and stops decoding; it is
+  logged at `info` as `sandbox assist aborted by client` with code `AI_ABORTED`.
 - Once the stack is running, the repo's own end-to-end check works against the
   local model — raise its timeout, since its default is 45 s:
   `node scripts/smoke-sandbox-ai.js --username <u> --password <p> --timeout 180000`

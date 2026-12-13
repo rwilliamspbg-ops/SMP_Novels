@@ -66,6 +66,33 @@ function publicUser(user) {
   return { id: user.id, username: user.username, role: user.role };
 }
 
+/**
+ * Abort the in-flight AI generation when the browser goes away.
+ *
+ * Fastify 5 / Node 22 semantics, verified against this Node version:
+ * a normal POST marks `request.raw.destroyed = true` as soon as the body is
+ * consumed (stream autoDestroy), so that flag is NOT a disconnect signal. The
+ * response side is reliable: on a client disconnect `reply.raw` emits 'close'
+ * while `writableEnded`/`finished` are still false and `destroyed` is true; on
+ * normal completion 'close' fires after the response is flushed and
+ * `writableEnded` is true. So we only abort when the response was cut short.
+ */
+function watchClientDisconnect(request, reply, controller) {
+  const onClose = () => {
+    if (reply.raw.writableEnded || reply.raw.finished) return;
+    if (!reply.raw.destroyed && !request.raw.aborted) return;
+    if (!controller.signal.aborted) controller.abort();
+  };
+
+  reply.raw.on('close', onClose);
+  // The socket may already be gone before the handler attached its listener.
+  onClose();
+
+  return () => {
+    reply.raw.removeListener('close', onClose);
+  };
+}
+
 function createApp() {
   // Fail fast (rather than serving a broken graph) when the expansion flag is on.
   loadNarrativeGraph();
@@ -329,11 +356,39 @@ function createApp() {
     preHandler: requireUser,
     config: { bodyLimit: 32 * 1024 }
   }, async (request, reply) => {
+    // One controller per request: when the browser closes the tab the upstream
+    // generation stops immediately instead of burning CPU to the full timeout.
+    const abortController = new AbortController();
+    const detachClientAbort = watchClientDisconnect(request, reply, abortController);
+
     try {
-      return await assist({ request, body: request.body });
+      return await assist({
+        request,
+        body: request.body,
+        signal: abortController.signal
+      });
     } catch (error) {
+      if (error.code === 'AI_ABORTED') {
+        // A closed tab is expected traffic, not a fault: info, never error/500.
+        request.log.info(
+          { requestId: request.id, userId: request.user?.id, code: error.code },
+          'sandbox assist aborted by client'
+        );
+        if (reply.raw.writableEnded || reply.raw.destroyed) {
+          // Nothing left to write to; keep Fastify from trying.
+          reply.hijack();
+          return reply;
+        }
+        return reply.code(499).send({
+          error: 'Client closed the request before the assistant replied',
+          code: 'AI_ABORTED',
+          requestId: request.id
+        });
+      }
       if (error.retryAfter) reply.header('Retry-After', String(error.retryAfter));
       throw error;
+    } finally {
+      detachClientAbort();
     }
   });
 
@@ -435,4 +490,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { createApp, start };
+module.exports = { createApp, start, watchClientDisconnect };
