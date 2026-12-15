@@ -1,0 +1,342 @@
+The Hum — pilot verification report
+Generated: 2026-12-15T23:30:44.516Z
+Checks: 326 total, 326 passed, 0 failed
+
+PASS  content: ch1 source sha256 verified  —  c63238a4f49e3cc8…
+PASS  content: ch1 excerpt is verbatim contiguous source text  —  372 words
+PASS  content: ch1 excerpt is short (< 75% of chapter)  —  372/697 words
+PASS  content: ch1 cue paragraphs fall inside the excerpt  —  6 cues
+PASS  content: ch1 sentence split is lossless  —  27 sentences
+PASS  content: ch4 source sha256 verified  —  cc28ebfeb706a01b…
+PASS  content: ch4 excerpt is verbatim contiguous source text  —  434 words
+PASS  content: ch4 excerpt is short (< 75% of chapter)  —  434/765 words
+PASS  content: ch4 cue paragraphs fall inside the excerpt  —  7 cues
+PASS  content: ch4 sentence split is lossless  —  29 sentences
+PASS  content: ch12 source sha256 verified  —  ee0cbd129449e2ae…
+PASS  content: ch12 excerpt is verbatim contiguous source text  —  408 words
+PASS  content: ch12 excerpt is short (< 75% of chapter)  —  408/599 words
+PASS  content: ch12 cue paragraphs fall inside the excerpt  —  7 cues
+PASS  content: ch12 sentence split is lossless  —  26 sentences
+PASS  ch1 1440x900: loads clean for screenshot
+PASS  ch1 360x640: loads clean for screenshot
+PASS  ch4 1440x900: loads clean for screenshot
+PASS  ch4 360x640: loads clean for screenshot
+PASS  ch12 1440x900: loads clean for screenshot
+PASS  ch12 360x640: loads clean for screenshot
+PASS  ch1 360x640: no horizontal overflow  —  doc scrollWidth=360 viewport=360
+PASS  ch1 360x640: no overflowing text containers
+PASS  ch1 360x640: all visible controls are at least 44px
+PASS  ch1 360x640: serif prose and mono labels applied  —  ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "
+PASS  ch1 360x640: mono labels use a mono stack  —  ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consol
+PASS  ch1 360x640: rail is replaced by the chapter row below 1081px  —  rail width=0
+PASS  ch1 360x640: guide is a closed sheet below 1081px  —  hidden, aria-expanded=false
+PASS  ch1 360x640: reader stays within the viewport width  —  reader=16+328 prose.w=328
+PASS  ch1 360x640: no console/page errors
+PASS  ch1 360x640: no external network requests
+PASS  ch1 360x640: rendered prose exactly matches the excerpt data  —  13/13 paragraphs
+PASS  ch1 360x640: no duplicate element IDs  —  0
+PASS  ch1 360x640: all buttons have accessible names  —  0
+PASS  ch1 360x640: article has an h1 and lang="en"  —  en/true
+PASS  ch1 360x640: prose renders the excerpt paragraphs  —  13/13
+PASS  ch1 360x640: starts at cue 1 with the matching motif  —  01 · steady, not loud / osc
+PASS  ch1 360x640: scrolling produces paragraph-level cue changes  —  6 distinct cues: 01 · steady, not loud | 02 · almost subsonic | 03 · architecture | 04 · machine sync
+PASS  ch1 360x640: active motif matches the active cue throughout scrolling  —  0 mismatch(es); first: null
+PASS  ch1 360x640: scene palette is applied from data  —  #0b0906 / #e8dcc8
+PASS  ch1 360x640: ends on the final cue and 100% progress  —  06 · aftertaste / progress 100
+PASS  ch1 360x640: progress starts at 0%  —  progress 0
+PASS  ch1 360x640: line mode toggles on with Enter  —  pressed=true proseHidden=true linesHidden=false
+PASS  ch1 360x640: line mode renders one row per sentence  —  27/27
+PASS  ch1 360x640: line mode marks cue starts  —  6 tagged rows / 6 cues
+PASS  ch1 360x640: line mode has a single active row  —  active=1
+PASS  ch1 360x640: line mode preserves every sentence exactly  —  2197/2197 characters
+PASS  ch1 360x640: line mode toggles back to prose with Enter  —  pressed=false paras=13
+PASS  ch1 360x640: guide opens with Enter and moves focus to Close  —  {"expanded":"true","open":true,"visibility":"visible","active":"guide-close","bottom":628,"top":154}
+PASS  ch1 360x640: open guide sheet stays inside the viewport  —  top=154 bottom=628 viewport=640
+PASS  ch1 360x640: Escape closes the guide and returns focus to the toggle  —  {"expanded":"false","open":false,"visibility":"hidden","active":"guide-toggle"}
+PASS  ch1 360x640: skip link moves focus to the reader  —  activeElement=reader
+PASS  ch1 360x640: still no console/page errors after interactions
+PASS  ch1 360x640: still no external requests
+PASS  ch1 768x1024: no horizontal overflow  —  doc scrollWidth=768 viewport=768
+PASS  ch1 768x1024: no overflowing text containers
+PASS  ch1 768x1024: all visible controls are at least 44px
+PASS  ch1 768x1024: serif prose and mono labels applied  —  ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "
+PASS  ch1 768x1024: mono labels use a mono stack  —  ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consol
+PASS  ch1 768x1024: rail is replaced by the chapter row below 1081px  —  rail width=0
+PASS  ch1 768x1024: guide is a closed sheet below 1081px  —  hidden, aria-expanded=false
+PASS  ch1 768x1024: reader stays within the viewport width  —  reader=20+720 prose.w=720
+PASS  ch1 768x1024: no console/page errors
+PASS  ch1 768x1024: no external network requests
+PASS  ch1 768x1024: rendered prose exactly matches the excerpt data  —  13/13 paragraphs
+PASS  ch1 768x1024: no duplicate element IDs  —  0
+PASS  ch1 768x1024: all buttons have accessible names  —  0
+PASS  ch1 768x1024: article has an h1 and lang="en"  —  en/true
+PASS  ch1 768x1024: prose renders the excerpt paragraphs  —  13/13
+PASS  ch1 768x1024: starts at cue 1 with the matching motif  —  01 · steady, not loud / osc
+PASS  ch1 768x1024: scrolling produces paragraph-level cue changes  —  5 distinct cues: 01 · steady, not loud | 02 · almost subsonic | 03 · architecture | 04 · machine sync
+PASS  ch1 768x1024: active motif matches the active cue throughout scrolling  —  0 mismatch(es); first: null
+PASS  ch1 768x1024: scene palette is applied from data  —  #0b0906 / #e8dcc8
+PASS  ch1 768x1024: ends on the final cue and 100% progress  —  06 · aftertaste / progress 100
+PASS  ch1 768x1024: progress starts at 0%  —  progress 0
+PASS  ch1 768x1024: line mode toggles on with Enter  —  pressed=true proseHidden=true linesHidden=false
+PASS  ch1 768x1024: line mode renders one row per sentence  —  27/27
+PASS  ch1 768x1024: line mode marks cue starts  —  6 tagged rows / 6 cues
+PASS  ch1 768x1024: line mode has a single active row  —  active=1
+PASS  ch1 768x1024: line mode preserves every sentence exactly  —  2197/2197 characters
+PASS  ch1 768x1024: line mode toggles back to prose with Enter  —  pressed=false paras=13
+PASS  ch1 768x1024: guide opens with Enter and moves focus to Close  —  {"expanded":"true","open":true,"visibility":"visible","active":"guide-close","bottom":1012,"top":372}
+PASS  ch1 768x1024: open guide sheet stays inside the viewport  —  top=372 bottom=1012 viewport=1024
+PASS  ch1 768x1024: Escape closes the guide and returns focus to the toggle  —  {"expanded":"false","open":false,"visibility":"hidden","active":"guide-toggle"}
+PASS  ch1 768x1024: skip link moves focus to the reader  —  activeElement=reader
+PASS  ch1 768x1024: still no console/page errors after interactions
+PASS  ch1 768x1024: still no external requests
+PASS  ch1 1440x900: no horizontal overflow  —  doc scrollWidth=1440 viewport=1440
+PASS  ch1 1440x900: no overflowing text containers
+PASS  ch1 1440x900: all visible controls are at least 44px
+PASS  ch1 1440x900: serif prose and mono labels applied  —  ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "
+PASS  ch1 1440x900: mono labels use a mono stack  —  ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consol
+PASS  ch1 1440x900: desktop keeps rail/reader/guide columns separate  —  rail.right=282 reader.x=310 guide.x=1058 reader.right=1030
+PASS  ch1 1440x900: guide is visible on desktop  —  visible, aria-expanded=true
+PASS  ch1 1440x900: motif is masked out of the reading column  —  linear-gradient(90deg, rgb(0, 0, 0) 0px, rgb(0, 0, 0) 13%, rgba(0, 0, 0, 0) 29%,
+PASS  ch1 1440x900: no console/page errors
+PASS  ch1 1440x900: no external network requests
+PASS  ch1 1440x900: rendered prose exactly matches the excerpt data  —  13/13 paragraphs
+PASS  ch1 1440x900: no duplicate element IDs  —  0
+PASS  ch1 1440x900: all buttons have accessible names  —  0
+PASS  ch1 1440x900: article has an h1 and lang="en"  —  en/true
+PASS  ch1 1440x900: prose renders the excerpt paragraphs  —  13/13
+PASS  ch1 1440x900: starts at cue 1 with the matching motif  —  01 · steady, not loud / osc
+PASS  ch1 1440x900: scrolling produces paragraph-level cue changes  —  6 distinct cues: 01 · steady, not loud | 02 · almost subsonic | 03 · architecture | 04 · machine sync
+PASS  ch1 1440x900: active motif matches the active cue throughout scrolling  —  0 mismatch(es); first: null
+PASS  ch1 1440x900: scene palette is applied from data  —  #0b0906 / #e8dcc8
+PASS  ch1 1440x900: ends on the final cue and 100% progress  —  06 · aftertaste / progress 100
+PASS  ch1 1440x900: progress starts at 0%  —  progress 0
+PASS  ch1 1440x900: line mode toggles on with Enter  —  pressed=true proseHidden=true linesHidden=false
+PASS  ch1 1440x900: line mode renders one row per sentence  —  27/27
+PASS  ch1 1440x900: line mode marks cue starts  —  6 tagged rows / 6 cues
+PASS  ch1 1440x900: line mode has a single active row  —  active=1
+PASS  ch1 1440x900: line mode preserves every sentence exactly  —  2197/2197 characters
+PASS  ch1 1440x900: line mode toggles back to prose with Enter  —  pressed=false paras=13
+PASS  ch1 1440x900: Guide toggle collapses the desktop panel  —  {"expanded":"false","display":"none"}
+PASS  ch1 1440x900: Guide toggle restores the desktop panel  —  {"expanded":"true","visibility":"visible"}
+PASS  ch1 1440x900: skip link moves focus to the reader  —  activeElement=reader
+PASS  ch1 1440x900: cue map jumps to cue 4 and marks the paragraph  —  04 · machine sync / current=1 / focused=P
+PASS  ch1 1440x900: still no console/page errors after interactions
+PASS  ch1 1440x900: still no external requests
+PASS  ch4 360x640: no horizontal overflow  —  doc scrollWidth=360 viewport=360
+PASS  ch4 360x640: no overflowing text containers
+PASS  ch4 360x640: all visible controls are at least 44px
+PASS  ch4 360x640: serif prose and mono labels applied  —  ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "
+PASS  ch4 360x640: mono labels use a mono stack  —  ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consol
+PASS  ch4 360x640: rail is replaced by the chapter row below 1081px  —  rail width=0
+PASS  ch4 360x640: guide is a closed sheet below 1081px  —  hidden, aria-expanded=false
+PASS  ch4 360x640: reader stays within the viewport width  —  reader=16+328 prose.w=328
+PASS  ch4 360x640: no console/page errors
+PASS  ch4 360x640: no external network requests
+PASS  ch4 360x640: rendered prose exactly matches the excerpt data  —  8/8 paragraphs
+PASS  ch4 360x640: no duplicate element IDs  —  0
+PASS  ch4 360x640: all buttons have accessible names  —  0
+PASS  ch4 360x640: article has an h1 and lang="en"  —  en/true
+PASS  ch4 360x640: prose renders the excerpt paragraphs  —  8/8
+PASS  ch4 360x640: starts at cue 1 with the matching motif  —  01 · the monster is inside / shimmer
+PASS  ch4 360x640: scrolling produces paragraph-level cue changes  —  7 distinct cues: 01 · the monster is inside | 02 · poison pill | 03 · nightly audit | 04 · first sign
+PASS  ch4 360x640: active motif matches the active cue throughout scrolling  —  0 mismatch(es); first: null
+PASS  ch4 360x640: scene palette is applied from data  —  #100a08 / #f0d9cf
+PASS  ch4 360x640: ends on the final cue and 100% progress  —  07 · calling card / progress 100
+PASS  ch4 360x640: progress starts at 0%  —  progress 0
+PASS  ch4 360x640: line mode toggles on with Enter  —  pressed=true proseHidden=true linesHidden=false
+PASS  ch4 360x640: line mode renders one row per sentence  —  29/29
+PASS  ch4 360x640: line mode marks cue starts  —  7 tagged rows / 7 cues
+PASS  ch4 360x640: line mode has a single active row  —  active=1
+PASS  ch4 360x640: line mode preserves every sentence exactly  —  2609/2609 characters
+PASS  ch4 360x640: line mode toggles back to prose with Enter  —  pressed=false paras=8
+PASS  ch4 360x640: guide opens with Enter and moves focus to Close  —  {"expanded":"true","open":true,"visibility":"visible","active":"guide-close","bottom":628,"top":154}
+PASS  ch4 360x640: open guide sheet stays inside the viewport  —  top=154 bottom=628 viewport=640
+PASS  ch4 360x640: Escape closes the guide and returns focus to the toggle  —  {"expanded":"false","open":false,"visibility":"hidden","active":"guide-toggle"}
+PASS  ch4 360x640: skip link moves focus to the reader  —  activeElement=reader
+PASS  ch4 360x640: still no console/page errors after interactions
+PASS  ch4 360x640: still no external requests
+PASS  ch4 768x1024: no horizontal overflow  —  doc scrollWidth=768 viewport=768
+PASS  ch4 768x1024: no overflowing text containers
+PASS  ch4 768x1024: all visible controls are at least 44px
+PASS  ch4 768x1024: serif prose and mono labels applied  —  ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "
+PASS  ch4 768x1024: mono labels use a mono stack  —  ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consol
+PASS  ch4 768x1024: rail is replaced by the chapter row below 1081px  —  rail width=0
+PASS  ch4 768x1024: guide is a closed sheet below 1081px  —  hidden, aria-expanded=false
+PASS  ch4 768x1024: reader stays within the viewport width  —  reader=20+720 prose.w=720
+PASS  ch4 768x1024: no console/page errors
+PASS  ch4 768x1024: no external network requests
+PASS  ch4 768x1024: rendered prose exactly matches the excerpt data  —  8/8 paragraphs
+PASS  ch4 768x1024: no duplicate element IDs  —  0
+PASS  ch4 768x1024: all buttons have accessible names  —  0
+PASS  ch4 768x1024: article has an h1 and lang="en"  —  en/true
+PASS  ch4 768x1024: prose renders the excerpt paragraphs  —  8/8
+PASS  ch4 768x1024: starts at cue 1 with the matching motif  —  01 · the monster is inside / shimmer
+PASS  ch4 768x1024: scrolling produces paragraph-level cue changes  —  4 distinct cues: 01 · the monster is inside | 02 · poison pill | 03 · nightly audit | 07 · calling card
+PASS  ch4 768x1024: active motif matches the active cue throughout scrolling  —  0 mismatch(es); first: null
+PASS  ch4 768x1024: scene palette is applied from data  —  #100a08 / #f0d9cf
+PASS  ch4 768x1024: ends on the final cue and 100% progress  —  07 · calling card / progress 100
+PASS  ch4 768x1024: progress starts at 0%  —  progress 0
+PASS  ch4 768x1024: line mode toggles on with Enter  —  pressed=true proseHidden=true linesHidden=false
+PASS  ch4 768x1024: line mode renders one row per sentence  —  29/29
+PASS  ch4 768x1024: line mode marks cue starts  —  7 tagged rows / 7 cues
+PASS  ch4 768x1024: line mode has a single active row  —  active=1
+PASS  ch4 768x1024: line mode preserves every sentence exactly  —  2609/2609 characters
+PASS  ch4 768x1024: line mode toggles back to prose with Enter  —  pressed=false paras=8
+PASS  ch4 768x1024: guide opens with Enter and moves focus to Close  —  {"expanded":"true","open":true,"visibility":"visible","active":"guide-close","bottom":1012,"top":372}
+PASS  ch4 768x1024: open guide sheet stays inside the viewport  —  top=372 bottom=1012 viewport=1024
+PASS  ch4 768x1024: Escape closes the guide and returns focus to the toggle  —  {"expanded":"false","open":false,"visibility":"hidden","active":"guide-toggle"}
+PASS  ch4 768x1024: skip link moves focus to the reader  —  activeElement=reader
+PASS  ch4 768x1024: still no console/page errors after interactions
+PASS  ch4 768x1024: still no external requests
+PASS  ch4 1440x900: no horizontal overflow  —  doc scrollWidth=1440 viewport=1440
+PASS  ch4 1440x900: no overflowing text containers
+PASS  ch4 1440x900: all visible controls are at least 44px
+PASS  ch4 1440x900: serif prose and mono labels applied  —  ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "
+PASS  ch4 1440x900: mono labels use a mono stack  —  ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consol
+PASS  ch4 1440x900: desktop keeps rail/reader/guide columns separate  —  rail.right=282 reader.x=310 guide.x=1058 reader.right=1030
+PASS  ch4 1440x900: guide is visible on desktop  —  visible, aria-expanded=true
+PASS  ch4 1440x900: motif is masked out of the reading column  —  linear-gradient(90deg, rgb(0, 0, 0) 0px, rgb(0, 0, 0) 13%, rgba(0, 0, 0, 0) 29%,
+PASS  ch4 1440x900: no console/page errors
+PASS  ch4 1440x900: no external network requests
+PASS  ch4 1440x900: rendered prose exactly matches the excerpt data  —  8/8 paragraphs
+PASS  ch4 1440x900: no duplicate element IDs  —  0
+PASS  ch4 1440x900: all buttons have accessible names  —  0
+PASS  ch4 1440x900: article has an h1 and lang="en"  —  en/true
+PASS  ch4 1440x900: prose renders the excerpt paragraphs  —  8/8
+PASS  ch4 1440x900: starts at cue 1 with the matching motif  —  01 · the monster is inside / shimmer
+PASS  ch4 1440x900: scrolling produces paragraph-level cue changes  —  6 distinct cues: 01 · the monster is inside | 02 · poison pill | 03 · nightly audit | 04 · first sign
+PASS  ch4 1440x900: active motif matches the active cue throughout scrolling  —  0 mismatch(es); first: null
+PASS  ch4 1440x900: scene palette is applied from data  —  #100a08 / #f0d9cf
+PASS  ch4 1440x900: ends on the final cue and 100% progress  —  07 · calling card / progress 100
+PASS  ch4 1440x900: progress starts at 0%  —  progress 0
+PASS  ch4 1440x900: line mode toggles on with Enter  —  pressed=true proseHidden=true linesHidden=false
+PASS  ch4 1440x900: line mode renders one row per sentence  —  29/29
+PASS  ch4 1440x900: line mode marks cue starts  —  7 tagged rows / 7 cues
+PASS  ch4 1440x900: line mode has a single active row  —  active=1
+PASS  ch4 1440x900: line mode preserves every sentence exactly  —  2609/2609 characters
+PASS  ch4 1440x900: line mode toggles back to prose with Enter  —  pressed=false paras=8
+PASS  ch4 1440x900: Guide toggle collapses the desktop panel  —  {"expanded":"false","display":"none"}
+PASS  ch4 1440x900: Guide toggle restores the desktop panel  —  {"expanded":"true","visibility":"visible"}
+PASS  ch4 1440x900: skip link moves focus to the reader  —  activeElement=reader
+PASS  ch4 1440x900: cue map jumps to cue 4 and marks the paragraph  —  04 · first sign / current=1 / focused=P
+PASS  ch4 1440x900: still no console/page errors after interactions
+PASS  ch4 1440x900: still no external requests
+PASS  ch12 360x640: no horizontal overflow  —  doc scrollWidth=360 viewport=360
+PASS  ch12 360x640: no overflowing text containers
+PASS  ch12 360x640: all visible controls are at least 44px
+PASS  ch12 360x640: serif prose and mono labels applied  —  ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "
+PASS  ch12 360x640: mono labels use a mono stack  —  ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consol
+PASS  ch12 360x640: rail is replaced by the chapter row below 1081px  —  rail width=0
+PASS  ch12 360x640: guide is a closed sheet below 1081px  —  hidden, aria-expanded=false
+PASS  ch12 360x640: reader stays within the viewport width  —  reader=16+328 prose.w=328
+PASS  ch12 360x640: no console/page errors
+PASS  ch12 360x640: no external network requests
+PASS  ch12 360x640: rendered prose exactly matches the excerpt data  —  7/7 paragraphs
+PASS  ch12 360x640: no duplicate element IDs  —  0
+PASS  ch12 360x640: all buttons have accessible names  —  0
+PASS  ch12 360x640: article has an h1 and lang="en"  —  en/true
+PASS  ch12 360x640: prose renders the excerpt paragraphs  —  7/7
+PASS  ch12 360x640: starts at cue 1 with the matching motif  —  01 · two blocks / shards
+PASS  ch12 360x640: scrolling produces paragraph-level cue changes  —  7 distinct cues: 01 · two blocks | 02 · copy without rules | 03 · gradient siphon | 04 · unseen victims
+PASS  ch12 360x640: active motif matches the active cue throughout scrolling  —  0 mismatch(es); first: null
+PASS  ch12 360x640: scene palette is applied from data  —  #061012 / #d8f4ef
+PASS  ch12 360x640: ends on the final cue and 100% progress  —  07 · shell identity / progress 100
+PASS  ch12 360x640: progress starts at 0%  —  progress 0
+PASS  ch12 360x640: line mode toggles on with Enter  —  pressed=true proseHidden=true linesHidden=false
+PASS  ch12 360x640: line mode renders one row per sentence  —  26/26
+PASS  ch12 360x640: line mode marks cue starts  —  7 tagged rows / 7 cues
+PASS  ch12 360x640: line mode has a single active row  —  active=1
+PASS  ch12 360x640: line mode preserves every sentence exactly  —  2615/2615 characters
+PASS  ch12 360x640: line mode toggles back to prose with Enter  —  pressed=false paras=7
+PASS  ch12 360x640: guide opens with Enter and moves focus to Close  —  {"expanded":"true","open":true,"visibility":"visible","active":"guide-close","bottom":628,"top":154}
+PASS  ch12 360x640: open guide sheet stays inside the viewport  —  top=154 bottom=628 viewport=640
+PASS  ch12 360x640: Escape closes the guide and returns focus to the toggle  —  {"expanded":"false","open":false,"visibility":"hidden","active":"guide-toggle"}
+PASS  ch12 360x640: skip link moves focus to the reader  —  activeElement=reader
+PASS  ch12 360x640: still no console/page errors after interactions
+PASS  ch12 360x640: still no external requests
+PASS  ch12 768x1024: no horizontal overflow  —  doc scrollWidth=768 viewport=768
+PASS  ch12 768x1024: no overflowing text containers
+PASS  ch12 768x1024: all visible controls are at least 44px
+PASS  ch12 768x1024: serif prose and mono labels applied  —  ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "
+PASS  ch12 768x1024: mono labels use a mono stack  —  ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consol
+PASS  ch12 768x1024: rail is replaced by the chapter row below 1081px  —  rail width=0
+PASS  ch12 768x1024: guide is a closed sheet below 1081px  —  hidden, aria-expanded=false
+PASS  ch12 768x1024: reader stays within the viewport width  —  reader=20+720 prose.w=720
+PASS  ch12 768x1024: no console/page errors
+PASS  ch12 768x1024: no external network requests
+PASS  ch12 768x1024: rendered prose exactly matches the excerpt data  —  7/7 paragraphs
+PASS  ch12 768x1024: no duplicate element IDs  —  0
+PASS  ch12 768x1024: all buttons have accessible names  —  0
+PASS  ch12 768x1024: article has an h1 and lang="en"  —  en/true
+PASS  ch12 768x1024: prose renders the excerpt paragraphs  —  7/7
+PASS  ch12 768x1024: starts at cue 1 with the matching motif  —  01 · two blocks / shards
+PASS  ch12 768x1024: scrolling produces paragraph-level cue changes  —  4 distinct cues: 01 · two blocks | 02 · copy without rules | 03 · gradient siphon | 07 · shell identity
+PASS  ch12 768x1024: active motif matches the active cue throughout scrolling  —  0 mismatch(es); first: null
+PASS  ch12 768x1024: scene palette is applied from data  —  #061012 / #d8f4ef
+PASS  ch12 768x1024: ends on the final cue and 100% progress  —  07 · shell identity / progress 100
+PASS  ch12 768x1024: progress starts at 0%  —  progress 0
+PASS  ch12 768x1024: line mode toggles on with Enter  —  pressed=true proseHidden=true linesHidden=false
+PASS  ch12 768x1024: line mode renders one row per sentence  —  26/26
+PASS  ch12 768x1024: line mode marks cue starts  —  7 tagged rows / 7 cues
+PASS  ch12 768x1024: line mode has a single active row  —  active=1
+PASS  ch12 768x1024: line mode preserves every sentence exactly  —  2615/2615 characters
+PASS  ch12 768x1024: line mode toggles back to prose with Enter  —  pressed=false paras=7
+PASS  ch12 768x1024: guide opens with Enter and moves focus to Close  —  {"expanded":"true","open":true,"visibility":"visible","active":"guide-close","bottom":1012,"top":372}
+PASS  ch12 768x1024: open guide sheet stays inside the viewport  —  top=372 bottom=1012 viewport=1024
+PASS  ch12 768x1024: Escape closes the guide and returns focus to the toggle  —  {"expanded":"false","open":false,"visibility":"hidden","active":"guide-toggle"}
+PASS  ch12 768x1024: skip link moves focus to the reader  —  activeElement=reader
+PASS  ch12 768x1024: still no console/page errors after interactions
+PASS  ch12 768x1024: still no external requests
+PASS  ch12 1440x900: no horizontal overflow  —  doc scrollWidth=1440 viewport=1440
+PASS  ch12 1440x900: no overflowing text containers
+PASS  ch12 1440x900: all visible controls are at least 44px
+PASS  ch12 1440x900: serif prose and mono labels applied  —  ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "
+PASS  ch12 1440x900: mono labels use a mono stack  —  ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consol
+PASS  ch12 1440x900: desktop keeps rail/reader/guide columns separate  —  rail.right=282 reader.x=310 guide.x=1058 reader.right=1030
+PASS  ch12 1440x900: guide is visible on desktop  —  visible, aria-expanded=true
+PASS  ch12 1440x900: motif is masked out of the reading column  —  linear-gradient(90deg, rgb(0, 0, 0) 0px, rgb(0, 0, 0) 13%, rgba(0, 0, 0, 0) 29%,
+PASS  ch12 1440x900: no console/page errors
+PASS  ch12 1440x900: no external network requests
+PASS  ch12 1440x900: rendered prose exactly matches the excerpt data  —  7/7 paragraphs
+PASS  ch12 1440x900: no duplicate element IDs  —  0
+PASS  ch12 1440x900: all buttons have accessible names  —  0
+PASS  ch12 1440x900: article has an h1 and lang="en"  —  en/true
+PASS  ch12 1440x900: prose renders the excerpt paragraphs  —  7/7
+PASS  ch12 1440x900: starts at cue 1 with the matching motif  —  01 · two blocks / shards
+PASS  ch12 1440x900: scrolling produces paragraph-level cue changes  —  5 distinct cues: 01 · two blocks | 02 · copy without rules | 03 · gradient siphon | 04 · unseen victims
+PASS  ch12 1440x900: active motif matches the active cue throughout scrolling  —  0 mismatch(es); first: null
+PASS  ch12 1440x900: scene palette is applied from data  —  #061012 / #d8f4ef
+PASS  ch12 1440x900: ends on the final cue and 100% progress  —  07 · shell identity / progress 100
+PASS  ch12 1440x900: progress starts at 0%  —  progress 0
+PASS  ch12 1440x900: line mode toggles on with Enter  —  pressed=true proseHidden=true linesHidden=false
+PASS  ch12 1440x900: line mode renders one row per sentence  —  26/26
+PASS  ch12 1440x900: line mode marks cue starts  —  7 tagged rows / 7 cues
+PASS  ch12 1440x900: line mode has a single active row  —  active=1
+PASS  ch12 1440x900: line mode preserves every sentence exactly  —  2615/2615 characters
+PASS  ch12 1440x900: line mode toggles back to prose with Enter  —  pressed=false paras=7
+PASS  ch12 1440x900: Guide toggle collapses the desktop panel  —  {"expanded":"false","display":"none"}
+PASS  ch12 1440x900: Guide toggle restores the desktop panel  —  {"expanded":"true","visibility":"visible"}
+PASS  ch12 1440x900: skip link moves focus to the reader  —  activeElement=reader
+PASS  ch12 1440x900: cue map jumps to cue 4 and marks the paragraph  —  04 · unseen victims / current=1 / focused=P
+PASS  ch12 1440x900: still no console/page errors after interactions
+PASS  ch12 1440x900: still no external requests
+PASS  reduced motion: scene/wash transitions are instant  —  0s / 0s
+PASS  reduced motion: no smooth scrolling  —  auto
+PASS  reduced motion: hum trace does not drift  —  stable
+PASS  reduced motion: page still renders cues and prose  —  01 · steady, not loud
+PASS  reduced motion: no console/page errors
+PASS  file:// renders chapter 12 excerpt  —  {"paras":7,"cue":"01 · two blocks","title":"The Hum — Immersive Reader Pilot"}
+PASS  file:// has no page errors
+PASS  file:// makes no http(s) requests
+
+Screenshots:
+  screenshots/ch01-1440x900.png  (1440x900)
+  screenshots/ch01-360x640.png  (360x640)
+  screenshots/ch04-1440x900.png  (1440x900)
+  screenshots/ch04-360x640.png  (360x640)
+  screenshots/ch12-1440x900.png  (1440x900)
+  screenshots/ch12-360x640.png  (360x640)
+  screenshots/ch01-line-1440x900.png
+  screenshots/ch04-line-1440x900.png
+  screenshots/ch12-line-1440x900.png
+  screenshots/ch01-guide-360x640.png

@@ -1,8 +1,20 @@
 # Changelog - Cognoscent Echo
 
-Last updated: 2026-12-10
+Last updated: 2026-12-15
 
-## Unreleased — 2026-12-10
+## Unreleased — 2026-12-15
+
+### Full-walkthrough pilot: visual immersion + Code Studio
+
+- New `/walkthrough/` page serves the complete 40-entry manuscript (prologue, 1–38, epilogue; 19,674 words) with per-chapter scene families F1–F12, paragraph and line cues, a persistent hum trace, line mode, chapter rail, read progress, and completion persistence.
+- New `backend/src/walkthrough-data.js` loader verifies every manifest/body sha256 before serving; `/api/walkthrough`, `/api/walkthrough/:id`, and `/api/walkthrough/beats` expose the story, one chapter at a time, and the proposed code beats. Walkthrough static assets are exempt from the 100/min rate limit.
+- The walkthrough page mounts the CodeMirror 6 spike for chapter 1's signal-baseline lesson: line numbers, Run, Check (3/3 on the starter), 2.5s worker timeout, and the plain-text fallback. The other 37 code beats remain proposed; guides are placeholder fields awaiting editorial review.
+- Dev server and E2E: `npm run serve:walkthrough` and `npm run test:walkthrough`. The E2E covers the 40-entry rail, chapter 1/4/12 navigation and scenes, line mode, CodeMirror Run/Check, completion, 1440×900 and 360×640 overflow, and writes screenshots.
+- Content pipeline: `content/walkthrough/manifest.json` (40 entries, 118 cues), `code-beats.json` (38 proposed beats), and `validate.js`; content validation PASS (40/40 backend match, body/source hashes, scene/cue/beats constraints).
+- Frontend unit tests: 11/11 for text units, cue resolution, hum path, store persistence, and progress.
+- Known limits: only chapter 1 is wired to a lesson; 37 beats and all guides are proposed/pending; the live Fastify API was not exercised because the local `backend/.env` Postgres password is rejected by the running server; visual review used DOM/E2E geometry plus the prior pilot evidence because Vision credits are exhausted; Docker needs the walkthrough content copied into the image before deployment.
+
+Verified: 9/9 walkthrough E2E checks, 11/11 frontend unit tests, content validator PASS, and `node --check` on all new server/tooling modules.
 
 ### Responsive layout and rate-limit fixes
 

@@ -6,6 +6,9 @@
   "scripts": {
     "start": "npm --prefix backend start",
     "test": "npm --prefix backend test",
+    "test:frontend": "node --test \"frontend/test/*.test.mjs\"",
+    "serve:walkthrough": "node frontend/walkthrough/tools/serve.cjs",
+    "test:walkthrough": "node frontend/walkthrough/tools/verify.cjs",
     "test:secrets": "node --test test/secret-scan.test.js",
     "scan:secrets": "node scripts/secret-scan.mjs",
     "test:e2e": "node test/e2e.cjs",

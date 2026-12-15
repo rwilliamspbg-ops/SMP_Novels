@@ -1,0 +1,25 @@
+{
+  "name": "editor-spike",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Standalone CodeMirror 6 sandbox editor spike. Not integrated into the app.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test:mapper": "node --test test/mapper.test.js",
+    "serve": "node scripts/serve.mjs",
+    "e2e": "node scripts/e2e.mjs"
+  },
+  "dependencies": {
+    "@codemirror/autocomplete": "^6.20.4",
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/lang-javascript": "^6.2.5",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/lint": "^6.9.8",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.3"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Hum — Immersive Reader Pilot</title>
+  <meta name="description" content="Standalone static visual prototype of an immersive reader for three manuscript chapters. Excerpts only; not integrated into the app.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0906">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0906'/%3E%3Cpath d='M4 20c6-12 12 12 18-4 3-5 6-2 8-2' fill='none' stroke='%23f0b36a' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#reader">Skip to prose</a>
+
+  <!-- Scene layer: data-driven from window.WALKTHROUGH.scenes / cues. Decorative. -->
+  <div class="scene" id="scene" aria-hidden="true" data-scene="F1">
+    <div class="scene__base"></div>
+    <div class="scene__wash" id="wash-a"></div>
+    <div class="scene__wash" id="wash-b"></div>
+
+    <svg class="scene__motif" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" focusable="false" aria-hidden="true">
+      <g class="motif" data-motif="osc" id="motif-osc">
+        <path class="motif__grid" d="M0 225H1440M0 450H1440M0 675H1440M360 0V900M720 0V900M1080 0V900" />
+        <path class="motif__trace" d="M-80 452 C 110 300 210 622 380 452 S 640 272 790 452 S 1050 632 1210 452 S 1400 312 1520 452" />
+        <circle class="motif__pulse" cx="1246" cy="340" r="7" />
+      </g>
+
+      <g class="motif" data-motif="wave" id="motif-wave">
+        <path class="motif__grid" d="M0 150H1440M0 300H1440M0 450H1440M0 600H1440M0 750H1440M240 0V900M480 0V900M720 0V900M960 0V900M1200 0V900" />
+        <path class="motif__trace motif__trace--sine" d="M-40 450 C 60 250 160 250 260 450 S 460 650 560 450 S 760 250 860 450 S 1060 650 1160 450 S 1360 250 1460 450" />
+        <g class="motif__bars">
+          <rect x="180" y="330" width="10" height="240" rx="5" />
+          <rect x="240" y="270" width="10" height="360" rx="5" />
+          <rect x="300" y="380" width="10" height="140" rx="5" />
+          <rect x="1020" y="300" width="10" height="300" rx="5" />
+          <rect x="1080" y="360" width="10" height="180" rx="5" />
+        </g>
+      </g>
+
+      <g class="motif" data-motif="shimmer" id="motif-shimmer">
+        <g class="motif__rows">
+          <rect x="0" y="120" width="1440" height="46" rx="23" />
+          <rect x="0" y="210" width="1440" height="34" rx="17" />
+          <rect x="0" y="300" width="1440" height="58" rx="29" />
+          <rect x="0" y="410" width="1440" height="26" rx="13" />
+          <rect x="0" y="500" width="1440" height="72" rx="36" />
+          <rect x="0" y="620" width="1440" height="40" rx="20" />
+          <rect x="0" y="710" width="1440" height="24" rx="12" />
+          <rect x="0" y="800" width="1440" height="54" rx="27" />
+        </g>
+        <path class="motif__trace" d="M0 450 H1440" />
+      </g>
+
+      <g class="motif" data-motif="split" id="motif-split">
+        <path class="motif__split-line" d="M720 0 C 660 180 780 300 720 450 C 660 600 790 720 720 900" />
+        <path class="motif__half motif__half--left" d="M720 0 C 660 180 780 300 720 450 C 660 600 790 720 720 900 L 0 900 L 0 0 Z" />
+        <path class="motif__half motif__half--right" d="M720 0 C 780 180 660 300 720 450 C 780 600 650 720 720 900 L 1440 900 L 1440 0 Z" />
+        <g class="motif__embers">
+          <circle cx="240" cy="300" r="5" />
+          <circle cx="360" cy="610" r="4" />
+          <circle cx="1180" cy="260" r="6" />
+          <circle cx="1060" cy="680" r="4" />
+          <circle cx="860" cy="180" r="3" />
+        </g>
+      </g>
+
+      <g class="motif" data-motif="shards" id="motif-shards">
+        <g class="motif__shards">
+          <path d="M180 120 L420 220 L300 460 L60 360 Z" />
+          <path d="M1040 140 L1320 260 L1180 520 L900 400 Z" />
+          <path d="M360 620 L620 700 L520 900 L220 820 Z" />
+          <path d="M860 640 L1140 720 L1040 900 L780 820 Z" />
+          <path d="M640 0 L820 120 L720 300 L540 180 Z" />
+        </g>
+        <path class="motif__trace" d="M0 450 C 300 300 500 600 800 450 S 1200 320 1440 450" />
+      </g>
+
+      <g class="motif" data-motif="grid" id="motif-grid">
+        <g class="motif__bytes">
+          <rect x="120" y="140" width="90" height="90" />
+          <rect x="300" y="140" width="90" height="90" />
+          <rect x="480" y="140" width="90" height="90" />
+          <rect x="120" y="340" width="90" height="90" />
+          <rect x="480" y="340" width="90" height="90" />
+          <rect x="120" y="560" width="90" height="90" />
+          <rect x="300" y="560" width="90" height="90" />
+          <rect x="1080" y="180" width="90" height="90" />
+          <rect x="1260" y="360" width="90" height="90" />
+          <rect x="1080" y="620" width="90" height="90" />
+          <rect x="860" y="700" width="90" height="90" />
+          <rect x="640" y="120" width="90" height="90" />
+        </g>
+        <path class="motif__trace" d="M0 450 H1440" />
+      </g>
+    </svg>
+
+    <p class="scene__watermark" id="scene-watermark" aria-hidden="true">F1 · HUM / SIGNAL</p>
+  </div>
+
+  <div class="shell">
+    <header class="topbar">
+      <div class="topbar__inner">
+        <div class="brand">
+          <span class="brand__mark" aria-hidden="true">◒</span>
+          <div class="brand__text">
+            <p class="brand__title">The Hum</p>
+            <p class="brand__sub">Immersive reader · visual pilot</p>
+          </div>
+        </div>
+
+        <nav class="chapters" aria-label="Chapters">
+          <button type="button" class="chapter-btn" data-chapter="1" aria-current="true">
+            <span class="chapter-btn__num">01</span><span class="chapter-btn__name">The Hum</span>
+          </button>
+          <button type="button" class="chapter-btn" data-chapter="4">
+            <span class="chapter-btn__num">04</span><span class="chapter-btn__name">First Blood</span>
+          </button>
+          <button type="button" class="chapter-btn" data-chapter="12">
+            <span class="chapter-btn__num">12</span><span class="chapter-btn__name">The Mirror</span>
+          </button>
+        </nav>
+
+        <div class="topbar__actions">
+          <button type="button" class="btn" id="line-toggle" aria-pressed="false" aria-controls="prose lines">
+            <span class="btn__label">Line mode</span>
+          </button>
+          <button type="button" class="btn" id="guide-toggle" aria-expanded="true" aria-controls="guide">
+            <span class="btn__label">Guide</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <section class="signal" aria-label="Reading signal">
+      <div class="signal__trace" id="trace" aria-hidden="true">
+        <svg viewBox="0 0 1200 48" preserveAspectRatio="none" focusable="false">
+          <polyline id="trace-line" points="" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" />
+        </svg>
+        <span class="signal__dot" id="trace-dot"></span>
+      </div>
+      <dl class="signal__readout">
+        <div class="signal__item">
+          <dt>Scene</dt>
+          <dd id="sig-scene">F1 · Hum / Signal</dd>
+        </div>
+        <div class="signal__item">
+          <dt>Cue</dt>
+          <dd id="sig-cue">01 · steady, not loud</dd>
+        </div>
+        <div class="signal__item signal__item--progress">
+          <dt>Progress</dt>
+          <dd>
+            <span id="sig-pct">0%</span>
+            <div class="progress" id="progress" role="progressbar" aria-label="Reading progress"
+                 aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <span class="progress__fill" id="progress-fill"></span>
+            </div>
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    <main class="layout" id="layout">
+      <aside class="rail" aria-labelledby="rail-title">
+        <p class="rail__title" id="rail-title">Chapter rail</p>
+        <ol class="rail__list">
+          <li>
+            <button type="button" class="rail__item is-active" data-chapter="1" aria-current="true">
+              <span class="rail__num">01</span>
+              <span class="rail__name">The Hum</span>
+              <span class="rail__bar" aria-hidden="true"><span></span></span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="rail__item" data-chapter="4">
+              <span class="rail__num">04</span>
+              <span class="rail__name">First Blood</span>
+              <span class="rail__bar" aria-hidden="true"><span></span></span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="rail__item" data-chapter="12">
+              <span class="rail__num">12</span>
+              <span class="rail__name">The Mirror Layer</span>
+              <span class="rail__bar" aria-hidden="true"><span></span></span>
+            </button>
+          </li>
+        </ol>
+        <p class="rail__meta" id="rail-meta">Excerpt 1 of 1<br>372 of 697 words</p>
+        <p class="rail__note">Standalone static prototype. Not integrated into the app; no network runtime dependencies.</p>
+      </aside>
+
+      <article class="reader" id="reader" tabindex="-1" aria-labelledby="chapter-title">
+        <header class="reader__head">
+          <p class="kicker">
+            <span>Chapter <span id="ch-num">01</span></span>
+            <span class="kicker__dot" aria-hidden="true">·</span>
+            <span id="ch-scene">F1</span>
+            <span class="kicker__dot" aria-hidden="true">·</span>
+            <span id="ch-scene-name">Hum / Signal</span>
+          </p>
+          <h1 class="reader__title" id="chapter-title">The Hum</h1>
+          <p class="reader__dek" id="ch-dek">A steady hum, a basement server room, and a protocol that works.</p>
+          <p class="excerpt" id="excerpt-note">Excerpt 1 of 1 · paragraphs 1–13 of 32 · 372 of 697 words. Source: <code>bodies/01.json</code>.</p>
+        </header>
+
+        <div class="prose" id="prose" aria-label="Chapter excerpt"></div>
+        <ol class="lines" id="lines" aria-label="Sentences in line view" hidden></ol>
+
+        <footer class="reader__foot">
+          <p class="reader__foot-note" id="foot-note">Excerpt ends here. The full chapter remains in the manuscript body.</p>
+          <div class="reader__nav">
+            <button type="button" class="btn btn--small" id="prev-chapter">Previous</button>
+            <button type="button" class="btn btn--small" id="next-chapter">Next</button>
+          </div>
+        </footer>
+      </article>
+
+      <aside class="guide" id="guide" aria-labelledby="guide-title">
+        <div class="guide__head">
+          <h2 id="guide-title">Guide</h2>
+          <button type="button" class="guide__close" id="guide-close" aria-label="Close guide">Close</button>
+        </div>
+        <div class="guide__body" id="guide-body"></div>
+      </aside>
+    </main>
+  </div>
+
+  <p class="sr-only" role="status" aria-live="polite" id="status"></p>
+  <noscript><p class="noscript">This prototype needs JavaScript enabled to render the excerpt and scene cues.</p></noscript>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

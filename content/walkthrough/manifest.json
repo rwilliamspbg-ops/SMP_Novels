@@ -1,0 +1,1564 @@
+{
+  "schemaVersion": "1.0.0",
+  "kind": "walkthrough-manifest",
+  "entryCount": 40,
+  "wordCount": 19674,
+  "normalizationVersion": "2.0.0",
+  "bodyRoot": "backend/src/content/manuscript",
+  "source": {
+    "file": "backend/src/content/manuscript.json",
+    "sha256": "ed0fbd5c8dde6f0a09c7aa5a47b7bddc7a184909030480f6976c868fa4974098",
+    "bytes": 128990
+  },
+  "entries": [
+    {
+      "id": "prologue",
+      "kind": "prologue",
+      "number": "Prologue",
+      "title": "Prologue: The First Success",
+      "words": 529,
+      "page": 2,
+      "body": "bodies/prologue.json",
+      "sha256": "8c3884751d6c8aab4220f97fa4feedc0c27644bd447af1704660b76a4a4113fc",
+      "sourceSha256": "f28c09067c1be4dc5252ee622e6f3475e4cc335e5666da3132fae1e399dc7a89",
+      "scene": "F1",
+      "cues": [
+        {
+          "id": "prologue-open",
+          "at": "paragraph",
+          "index": 0,
+          "motif": "waveform-origin"
+        },
+        {
+          "id": "prologue-close",
+          "at": "paragraph",
+          "index": 16,
+          "motif": "waveform-origin"
+        }
+      ],
+      "guide": {
+        "summary": "",
+        "why": "",
+        "terms": [],
+        "status": "placeholder"
+      },
+      "codeBeatId": null
+    },
+    {
+      "id": "1",
+      "kind": "chapter",
+      "number": 1,
+      "title": "The Hum",
+      "words": 697,
+      "page": 5,
+      "body": "bodies/01.json",
+      "sha256": "c63238a4f49e3cc899c6b0bef40c7a0478258289315da98abf83a3ef5a677ace",
+      "sourceSha256": "edafdfd2b5a433963b033d90ff76abfddde1dc31e85d96cd8697f2e0e4ae38df",
+      "scene": "F1",
+      "cues": [
+        {
+          "id": "ch-01-open",
+          "at": "paragraph",
+          "index": 0,
+          "motif": "oscilloscope"
+        },
+        {
+          "id": "ch-01-turn",
+          "at": "paragraph",
+          "index": 16,
+          "motif": "oscilloscope"
+        },
+        {
+          "id": "ch-01-close",
+          "at": "paragraph",
+          "index": 32,
+          "motif": "oscilloscope"
+        }
+      ],
+      "guide": {
+        "summary": "",
+        "why": "",
+        "terms": [],
+        "status": "placeholder"
+      },
+      "codeBeatId": "cb-01-signal-baseline-steady-vs-noisy"
+    },
+    {
+      "id": "2",
+      "kind": "chapter",
+      "number": 2,
+      "title": "The Offer",
+      "words": 1001,
+      "page": 9,
+      "body": "bodies/02.json",
+      "sha256": "0f2f3aed2a20159b6c3a6f8dce90da3979564432a433c57e43646d326aedb9c1",
+      "sourceSha256": "588fb15efc0b61c59d12925546edd85f5b34ecf1223adced7549688da227aef3",
+      "scene": "F2",
+      "cues": [
+        {
+          "id": "ch-02-open",
+          "at": "paragraph",
+          "index": 0,
+          "motif": "ruled-grid"
+        },
+        {
+          "id": "ch-02-turn",
+          "at": "paragraph",
+          "index": 9,
+          "motif": "ruled-grid"
+        },
+        {
+          "id": "ch-02-close",
+          "at": "paragraph",
+          "index": 19,
+          "motif": "ruled-grid"
+        }
+      ],
+      "guide": {
+        "summary": "",
+        "why": "",
+        "terms": [],
+        "status": "placeholder"
+      },
+      "codeBeatId": "cb-02-offer-validation-required-fields"
+    },
+    {
+      "id": "3",
+      "kind": "chapter",
+      "number": 3,
+      "title": "The Charter",
+      "words": 747,
+      "page": 13,
+      "body": "bodies/03.json",
+      "sha256": "05ccff4f6e5eecb04ca779195bd9c3ebffe87c7a268d28a4f7a06cba6bde0c6c",
+      "sourceSha256": "f9886c2d1959de965f7cb5fb85330a9f588b25548c58e2f40b8fc88586036b50",
+      "scene": "F2",
+      "cues": [
+        {
+          "id": "ch-03-open",
+          "at": "paragraph",
+          "index": 0,
+          "motif": "legal-columns"
+        },
+        {
+          "id": "ch-03-turn",
+          "at": "paragraph",
+          "index": 7,
+          "motif": "legal-columns"
+        },
+        {
+          "id": "ch-03-close",
+          "at": "paragraph",
+          "index": 15,
+          "motif": "legal-columns"
+        }
+      ],
+      "guide": {
+        "summary": "",
+        "why": "",
+        "terms": [],
+        "status": "placeholder"
+      },
+      "codeBeatId": "cb-03-clause-parser-split-parse-lines"
+    },
+    {
+      "id": "4",
+      "kind": "chapter",
+      "number": 4,
+      "title": "First Blood",
+      "words": 765,
+      "page": 16,
+      "body": "bodies/04.json",
+      "sha256": "cc28ebfeb706a01b411bb45fb164b6e0e8d6f47de8617398c7f0a161539d022e",
+      "sourceSha256": "54b7f1cc965ff64e3045b388e32307011c9306af2bc0e3a4860b9b8bd68651d9",
+      "scene": "F3",
+      "cues": [
+        {
+          "id": "ch-04-open",
+          "at": "paragraph",
+          "index": 0,
+          "motif": "heat-shimmer"
+        },
+        {
+          "id": "ch-04-turn",
+          "at": "paragraph",
+          "index": 6,
+          "motif": "heat-shimmer"
+        },
+        {
+          "id": "ch-04-close",
+          "at": "paragraph",
+          "index": 12,
+          "motif": "heat-shimmer"
+        }
+      ],
+      "guide": {
+        "summary": "",
+        "why": "",
+        "terms": [],
+        "status": "placeholder"
+      },
+      "codeBeatId": "cb-04-integrity-check-hash-verify-a-patch"
+    },
+    {
+      "id": "5",
+      "kind": "chapter",
+      "number": 5,
+      "title": "The Ghost Update",
+      "words": 676,
+      "page": 19,
+      "body": "bodies/05.json",
+      "sha256": "92d2c41be1cea22eac7412564e192060e9628eb9c5253fad4a9021a9d62e08b0",
+      "sourceSha256": "038527a4d35a6e3ad08012ea8612b10aa68a843bd95c92833f32850ac48a97a2",
+      "scene": "F4",
+      "cues": [
+        {
+          "id": "ch-05-open",
+          "at": "paragraph",
+          "index": 0,
+          "motif": "spam-flood"
+        },
+        {
+          "id": "ch-05-turn",
+          "at": "paragraph",
+          "index": 6,
+          "motif": "spam-flood"
+        },
+        {
+          "id": "ch-05-close",
+          "at": "paragraph",
+          "index": 13,
+          "motif": "spam-flood"
+        }
+      ],
+      "guide": {
+        "summary": "",
+        "why": "",
+        "terms": [],
+        "status": "placeholder"
+      },
+      "codeBeatId": "cb-05-proposal-filter-dedupe-rate-limit"
+    },
+    {
+      "id": "6",
+      "kind": "chapter",
+      "number": 6,
+      "title": "Paris and Prague",
+      "words": 685,
+      "page": 22,
+      "body": "bodies/06.json",
+      "sha256": "9c68c31c7c04e55248162907f82fdfe48303991e29734b755251df85ba1b2f7f",
+      "sourceSha256": "d4b622bb7bd861408d319403c53d3a06491d820ec2c0c8c3d9c4b3262329e8e4",
+      "scene": "F5",
+      "cues": [
+        {
+          "id": "ch-06-open",
+          "at": "paragraph",
+          "index": 0,
+          "motif": "maps"
+        },
+        {
+          "id": "ch-06-turn",
+          "at": "paragraph",
+          "index": 7,
+          "motif": "maps"
+        },
+        {
+          "id": "ch-06-close",
+          "at": "paragraph",
+          "index": 15,
+          "motif": "maps"
+        }
+      ],
+      "guide": {
+        "summary": "",
+        "why": "",
+        "terms": [],
+        "status": "placeholder"
+      },
+      "codeBeatId": "cb-06-merge-timelines-coalesce-unique-records"
+    },
+    {
+      "id": "7",
+      "kind": "chapter",
+      "number": 7,
+      "title": "Sleepless",
+      "words": 593,
+      "page": 25,
+      "body": "bodies/07.json",
+      "sha256": "64299ffd9b8b8ceb1619ebb7f72ec9eab56b01c6bf95746499ee6ac7a18183df",
+      "sourceSha256": "ee46e1dca39350e8c843a619c596deae5a874f39ddbb02ee42606c2c9f1d55fa",
+      "scene": "F3",
+      "cues": [
+        {
+          "id": "ch-07-open",
+          "at": "paragraph",
+          "index": 0,
+          "motif": "insomnia-clock"
+        },
+        {
+          "id": "ch-07-turn",
+          "at": "paragraph",
+          "index": 5,
+          "motif": "insomnia-clock"
+        },
+        {
+          "id": "ch-07-close",
+          "at": "paragraph",
+          "index": 10,
+          "motif": "insomnia-clock"
+        }
+      ],
+      "guide": {
+        "summary": "",
+        "why": "",
+        "terms": [],
+        "status": "placeholder"
+      },
+      "codeBeatId": "cb-07-steady-state-async-timeout"
+    },
+    {
+      "id": "8",
+      "kind": "chapter",
+      "number": 8,
+      "title": "The First Slashing",
+      "words": 577,
+      "page": 28,
+      "body": "bodies/08.json",
+      "sha256": "103addd03613829d75cfbe04ff2206837649a7f34b87a56d578da82eb67b1c43",
+      "sourceSha256": "cbff5a499a02e775957f09758d2ff3a33ef4eb60de940f68207a17fcd70f8872",
+      "scene": "F6",
+      "cues": [
+        {
+          "id": "ch-08-open",
+          "at": "paragraph",
+          "index": 0,
+          "motif": "ballot-rings"
+        },
+        {
+          "id": "ch-08-turn",
+          "at": "paragraph",
+          "index": 8,
+          "motif": "ballot-rings"
+        },
+        {
+          "id": "ch-08-close",
+          "at": "paragraph",
+          "index": 16,
+          "motif": "ballot-rings"
+        }
+      ],
+      "guide": {
+        "summary": "",
+        "why": "",
+        "terms": [],
+        "status": "placeholder"
+      },
+      "codeBeatId": "cb-08-quorum-majority-verify-nodes"
+    },
+    {
+      "id": "9",
+      "kind": "chapter",
+      "number": 9,
+      "title": "Crossfire",
+      "words": 575,
+      "page": 31,
+      "body": "bodies/09.json",
+      "sha256": "be0d288d2d533d2e29caae04a5fe61a9ca26b3e96a820ecce51c75a5c2c510b8",
+      "sourceSha256": "b8fffab29cb9736162d6204b08ba52da2798f1bece4d99332a03dd047f26c482",
+      "scene": "F4",
+      "cues": [
+        {
+          "id": "ch-09-open",
+          "at": "paragraph",
+          "index": 0,
+          "motif": "surveillance"
+        },
+        {
+          "id": "ch-09-turn",
+          "at": "paragraph",
+          "index": 6,
+          "motif": "surveillance"
+        },
+        {
+          "id": "ch-09-close",
+          "at": "paragraph",
+          "index": 12,
+          "motif": "surveillance"
+        }
+      ],
+      "guide": {
+        "summary": "",
+        "why": "",
+        "terms": [],
+        "status": "placeholder"
+      },
+      "codeBeatId": "cb-09-tamper-evidence-hash-chain"
+    },
+    {
+      "id": "10",
+      "kind": "chapter",
+      "number": 10,
+      "title": "The Ghost Vote",
+      "words": 565,
+      "page": 35,
+      "body": "bodies/10.json",
+      "sha256": "64af8b3bbeec95425c8d4341213650c19b1dbe990347a84a9b8c362ddd4e2310",
+      "sourceSha256": "776966cbe89ef46a1f55b1fc0e003341221ec6059154025ca26f334191cb8e08",
+      "scene": "F6",
+      "cues": [
+        {
+          "id": "ch-10-open",
+          "at": "paragraph",
+          "index": 0,
+          "motif": "tally"
+        },
+        {
+          "id": "ch-10-turn",
+          "at": "paragraph",
+          "index": 6,
+          "motif": "tally"
+        },
+        {
+          "id": "ch-10-close",
+          "at": "paragraph",
+          "index": 12,
+          "motif": "tally"
+        }
+      ],
+      "guide": {
+        "summary": "",
+        "why": "",
+        "terms": [],
+        "status": "placeholder"
+      },
+      "codeBeatId": "cb-10-vote-tally-weighted-majority"
+    },
+    {
+      "id": "11",
+      "kind": "chapter",
+      "number": 11,
+      "title": "Bogotá Burnout",
+      "words": 500,
+      "page": 38,
+      "body": "bodies/11.json",
+      "sha256": "ea437b05dd98eebf5e236779749db911db41241a8c8d0c093977b9e5cab8fc0a",
+      "sourceSha256": "8f734a862332db4f6d99454e5db6f9312e29fae4b28c822a3021c15926cad417",
+      "scene": "F5",
+      "cues": [
+        {
+          "id": "ch-11-open",
+          "at": "paragraph",
+          "index": 0,
+          "motif": "collapse"
+        },
+        {
+          "id": "ch-11-turn",
+          "at": "paragraph",
+          "index": 4,
+          "motif": "collapse"
+        },
+        {
+          "id": "ch-11-close",
+          "at": "paragraph",
+          "index": 8,
+          "motif": "collapse"
+        }
+      ],
+      "guide": {
+        "summary": "",
+        "why": "",
+        "terms": [],
+        "status": "placeholder"
+      },
+      "sourceTitle": "Bogot Burnout",
+      "codeBeatId": "cb-11-backpressure-bounded-queue"
+    },
+    {
+      "id": "12",
+      "kind": "chapter",
+      "number": 12,
+      "title": "The Mirror Layer",
+      "words": 599,
+      "page": 41,
+      "body": "bodies/12.json",
+      "sha256": "ee0cbd129449e2ae5e37087e5dda245c8fd7b8ba4a35686ff55ded9cfc021e7f",
+      "sourceSha256": "6fb6140ab4bf161c2521f2bf8958e7decc24191077b9a5e8a1a3009631033b9b",
+      "scene": "F7",
+      "cues": [
+        {
+          "id": "ch-12-open",
+          "at": "paragraph",
+          "index": 0,
+          "motif": "shards"
+        },
+        {
+          "id": "ch-12-turn",
+          "at": "paragraph",
+          "index": 7,
+          "motif": "shards"
+        },
+        {
+          "id": "ch-12-close",
+          "at": "paragraph",
+          "index": 14,
+          "motif": "shards"
+        }
+      ],
+      "guide": {
+        "summary": "",
+        "why": "",
+        "terms": [],
+        "status": "placeholder"
+      },
+      "codeBeatId": "cb-12-mirror-diff-dedupe-align-streams"
+    },
+    {
+      "id": "13",
+      "kind": "chapter",
+      "number": 13,
+      "title": "Tokyo Triage",
+      "words": 261,
+      "page": 44,
+      "body": "bodies/13.json",
+      "sha256": "9403570b97c5cdc01216ef9f05039cdc08a28fec1ec8b9b07cc24b10d8b5276d",
+      "sourceSha256": "47c4a114d0986d767a3d12dbe432482c0733d66a2e7d67a2731ecb98ff45ca2e",
+      "scene": "F8",
+      "cues": [
+        {
+          "id": "ch-13-open",
+          "at": "paragraph",
+          "index": 0,
+          "motif": "hospital-grid"
+        },
+        {
+          "id": "ch-13-turn",
+          "at": "paragraph",
+          "index": 2,
+          "motif": "hospital-grid"
+        },
+        {
+          "id": "ch-13-close",
+          "at": "paragraph",
+          "index": 5,
+          "motif": "hospital-grid"
+        }
+      ],
+      "guide": {
+        "summary": "",
+        "why": "",
+        "terms": [],
+        "status": "placeholder"
+      },
+      "codeBeatId": "cb-13-redaction-mask-sensitive-fields"
+    },
+    {
+      "id": "14",
+      "kind": "chapter",
+      "number": 14,
+      "title": "The Leak Protocol",
+      "words": 384,
+      "page": 46,
+      "body": "bodies/14.json",
+      "sha256": "e00d70c5ebc244359a731754125fcc0468bbba748144db10718778af12a04504",
+      "sourceSha256": "f0f10d9e153d97cb2072f26da9ba323b847d5fd460c80ceaa877950e4f27d04c",
+      "scene": "F8",
+      "cues": [
+        {
+          "id": "ch-14-open",
+          "at": "paragraph",
+          "index": 0,
+          "motif": "edge-cases"
+        },
+        {
+          "id": "ch-14-turn",
+          "at": "paragraph",
+          "index": 4,
+          "motif": "edge-cases"
+        },
+        {
+          "id": "ch-14-close",
+          "at": "paragraph",
+          "index": 8,
+          "motif": "edge-cases"
+        }
+      ],
+      "guide": {
+        "summary": "",
+        "why": "",
+        "terms": [],
+        "status": "placeholder"
+      },
+      "codeBeatId": "cb-14-edge-cases-fuzz-property-test"
+    },
+    {
+      "id": "15",
+      "kind": "chapter",
+      "number": 15,
+      "title": "The Green AI Trap",
+      "words": 557,
+      "page": 48,
+      "body": "bodies/15.json",
+      "sha256": "a9dfa31373cdcef4c0e5503b8d9be8a39dc0d872ce75f043d12d7e96d6627fc5",
+      "sourceSha256": "1b1eebfdd6e21eaba11dfc81479cc2ebc633f8ba13b11d541df07dedb94d0892",
+      "scene": "F9",
+      "cues": [
+        {
+          "id": "ch-15-open",
+          "at": "paragraph",
+          "index": 0,
+          "motif": "certification"
+        },
+        {
+          "id": "ch-15-turn",
+          "at": "paragraph",
+          "index": 7,
+          "motif": "certification"
+        },
+        {
+          "id": "ch-15-close",
+          "at": "paragraph",
+          "index": 14,
+          "motif": "certification"
+        }
+      ],
+      "guide": {
+        "summary": "",
+        "why": "",
+        "terms": [],
+        "status": "placeholder"
+      },
+      "codeBeatId": "cb-15-certification-check-metadata-rules"
+    },
+    {
+      "id": "16",
+      "kind": "chapter",
+      "number": 16,
+      "title": "The Watchdog Awakens",
+      "words": 636,
+      "page": 51,
+      "body": "bodies/16.json",
+      "sha256": "6526b604f701eafdd2eca9a0e219a69d5da3d281b916100a42ff4063d06b500f",
+      "sourceSha256": "f5c000caf0c23770c63d54a4defa68ccf9241aca4b7cca2cb2027dbf2f41a3c5",
+      "scene": "F9",
+      "cues": [
+        {
+          "id": "ch-16-open",
+          "at": "paragraph",
+          "index": 0,
+          "motif": "eye"
+        },
+        {
+          "id": "ch-16-turn",
+          "at": "paragraph",
+          "index": 8,
+          "motif": "eye"
+        },
+        {
+          "id": "ch-16-close",
+          "at": "paragraph",
+          "index": 16,
+          "motif": "eye"
+        }
+      ],
+      "guide": {
+        "summary": "",
+        "why": "",
+        "terms": [],
+        "status": "placeholder"
+      },
+      "codeBeatId": "cb-16-audit-anomaly-detection"
+    },
+    {
+      "id": "17",
+      "kind": "chapter",
+      "number": 17,
+      "title": "Memory Wars",
+      "words": 607,
+      "page": 54,
+      "body": "bodies/17.json",
+      "sha256": "386610259bfb8c61a79619132ec13c66e0dcc4017ddc2221a1e945d2119c6c5f",
+      "sourceSha256": "353e95a538ac2f617bb9b299011a2101d3f1da54f10f7cdb49e8d63d405dd544",
+      "scene": "F7",
+      "cues": [
+        {
+          "id": "ch-17-open",
+          "at": "paragraph",
+          "index": 0,
+          "motif": "byte-grid"
+        },
+        {
+          "id": "ch-17-turn",
+          "at": "paragraph",
+          "index": 8,
+          "motif": "byte-grid"
+        },
+        {
+          "id": "ch-17-close",
+          "at": "paragraph",
+          "index": 16,
+          "motif": "byte-grid"
+        }
+      ],
+      "guide": {
+        "summary": "",
+        "why": "",
+        "terms": [],
+        "status": "placeholder"
+      },
+      "codeBeatId": "cb-17-bounds-typed-arrays-overflow"
+    },
+    {
+      "id": "18",
+      "kind": "chapter",
+      "number": 18,
+      "title": "The Kyoto Node",
+      "words": 557,
+      "page": 57,
+      "body": "bodies/18.json",
+      "sha256": "f1d40608e9ec8e88acfe59660327dec54b75c6297ed4e4a032e74d2669c25dee",
+      "sourceSha256": "fc52913c3dfc963eef3ecd141d41285f7f31b1c6edf08c95cc14406fb48d8d40",
+      "scene": "F8",
+      "cues": [
+        {
+          "id": "ch-18-open",
+          "at": "paragraph",
+          "index": 0,
+          "motif": "indigo"
+        },
+        {
+          "id": "ch-18-turn",
+          "at": "paragraph",
+          "index": 5,
+          "motif": "indigo"
+        },
+        {
+          "id": "ch-18-close",
+          "at": "paragraph",
+          "index": 10,
+          "motif": "indigo"
+        }
+      ],
+      "guide": {
+        "summary": "",
+        "why": "",
+        "terms": [],
+        "status": "placeholder"
+      },
+      "codeBeatId": "cb-18-proof-hash-verify-attestation"
+    },
+    {
+      "id": "19",
+      "kind": "chapter",
+      "number": 19,
+      "title": "The Public Ledger",
+      "words": 563,
+      "page": 60,
+      "body": "bodies/19.json",
+      "sha256": "cfe6576a0f945c7701aa96bda8987b5c92484dd07bf29e0f89d79de90b0e8a84",
+      "sourceSha256": "e8499f3a184bf3218ffc4630be0af6465f3fa991026d602287a464590f4c9c62",
+      "scene": "F10",
+      "cues": [
+        {
+          "id": "ch-19-open",
+          "at": "paragraph",
+          "index": 0,
+          "motif": "chain"
+        },
+        {
+          "id": "ch-19-turn",
+          "at": "paragraph",
+          "index": 5,
+          "motif": "chain"
+        },
+        {
+          "id": "ch-19-close",
+          "at": "paragraph",
+          "index": 10,
+          "motif": "chain"
+        }
+      ],
+      "guide": {
+        "summary": "",
+        "why": "",
+        "terms": [],
+        "status": "placeholder"
+      },
+      "codeBeatId": "cb-19-append-only-log-commit-censor"
+    },
+    {
+      "id": "20",
+      "kind": "chapter",
+      "number": 20,
+      "title": "Global Consensus",
+      "words": 547,
+      "page": 63,
+      "body": "bodies/20.json",
+      "sha256": "392c40abf9a66b9b1c4f83101663a0a3c3a16f63d9bd5f584aad428bc52c959d",
+      "sourceSha256": "fab84ec59d4a29e287e5c7bff2a56a0a6ea9eba932cb9f0e285216713ed03d66",
+      "scene": "F10",
+      "cues": [
+        {
+          "id": "ch-20-open",
+          "at": "paragraph",
+          "index": 0,
+          "motif": "nodes"
+        },
+        {
+          "id": "ch-20-turn",
+          "at": "paragraph",
+          "index": 3,
+          "motif": "nodes"
+        },
+        {
+          "id": "ch-20-close",
+          "at": "paragraph",
+          "index": 6,
+          "motif": "nodes"
+        }
+      ],
+      "guide": {
+        "summary": "",
+        "why": "",
+        "terms": [],
+        "status": "placeholder"
+      },
+      "codeBeatId": "cb-20-consensus-merge-partial-lists"
+    },
+    {
+      "id": "21",
+      "kind": "chapter",
+      "number": 21,
+      "title": "The Fission Point",
+      "words": 311,
+      "page": 66,
+      "body": "bodies/21.json",
+      "sha256": "5013b6fafcc2505aa2ce0f4ab04c73379a724ac2cc4d793f383ab9232c6f8d00",
+      "sourceSha256": "90ad64ef052dfec88421a63aa5da86f7689048053a307723b97263cb5840ae93",
+      "scene": "F11",
+      "cues": [
+        {
+          "id": "ch-21-open",
+          "at": "paragraph",
+          "index": 0,
+          "motif": "fringe"
+        },
+        {
+          "id": "ch-21-turn",
+          "at": "paragraph",
+          "index": 3,
+          "motif": "fringe"
+        },
+        {
+          "id": "ch-21-close",
+          "at": "paragraph",
+          "index": 6,
+          "motif": "fringe"
+        }
+      ],
+      "guide": {
+        "summary": "",
+        "why": "",
+        "terms": [],
+        "status": "placeholder"
+      },
+      "codeBeatId": "cb-21-bit-manipulation-quantum-mimic-key"
+    },
+    {
+      "id": "22",
+      "kind": "chapter",
+      "number": 22,
+      "title": "The Dissent Registry",
+      "words": 608,
+      "page": 68,
+      "body": "bodies/22.json",
+      "sha256": "2c105429cc82f0f9c354d20656ce724ec85d97fbe5a58cec3bfc2b95ac0518d1",
+      "sourceSha256": "1e9181ff67108c6b8a828e102924791a96b9c5d88ba9b940e6be8552ab3dc553",
+      "scene": "F4",
+      "cues": [
+        {
+          "id": "ch-22-open",
+          "at": "paragraph",
+          "index": 0,
+          "motif": "registry"
+        },
+        {
+          "id": "ch-22-turn",
+          "at": "paragraph",
+          "index": 5,
+          "motif": "registry"
+        },
+        {
+          "id": "ch-22-close",
+          "at": "paragraph",
+          "index": 10,
+          "motif": "registry"
+        }
+      ],
+      "guide": {
+        "summary": "",
+        "why": "",
+        "terms": [],
+        "status": "placeholder"
+      },
+      "codeBeatId": "cb-22-registry-filter-outliers-flag"
+    },
+    {
+      "id": "23",
+      "kind": "chapter",
+      "number": 23,
+      "title": "The Human Appeal Path",
+      "words": 528,
+      "page": 71,
+      "body": "bodies/23.json",
+      "sha256": "a26128a99f5bb51342b4898fbf1d351739afae3b4ee1f89214c95ea6ca3f8cb0",
+      "sourceSha256": "8c0335c42bbce7b79d37788d263e26f33b0b44770c638751c93ea0f91bbe60f7",
+      "scene": "F12",
+      "cues": [
+        {
+          "id": "ch-23-open",
+          "at": "paragraph",
+          "index": 0,
+          "motif": "wood"
+        },
+        {
+          "id": "ch-23-turn",
+          "at": "paragraph",
+          "index": 6,
+          "motif": "wood"
+        },
+        {
+          "id": "ch-23-close",
+          "at": "paragraph",
+          "index": 13,
+          "motif": "wood"
+        }
+      ],
+      "guide": {
+        "summary": "",
+        "why": "",
+        "terms": [],
+        "status": "placeholder"
+      },
+      "codeBeatId": "cb-23-appeal-workflow-state-machine"
+    },
+    {
+      "id": "24",
+      "kind": "chapter",
+      "number": 24,
+      "title": "Zero-Trust",
+      "words": 401,
+      "page": 74,
+      "body": "bodies/24.json",
+      "sha256": "b4ca77468089f1dd7218fd2330e27517109cb47548e9c0e03ce1558048954242",
+      "sourceSha256": "6f717551144985f82690c30cd90fcbcc95d2f87d3419064bd46a7ca5c7951e3a",
+      "scene": "F8",
+      "cues": [
+        {
+          "id": "ch-24-open",
+          "at": "paragraph",
+          "index": 0,
+          "motif": "nodes"
+        },
+        {
+          "id": "ch-24-turn",
+          "at": "paragraph",
+          "index": 6,
+          "motif": "nodes"
+        },
+        {
+          "id": "ch-24-close",
+          "at": "paragraph",
+          "index": 12,
+          "motif": "nodes"
+        }
+      ],
+      "guide": {
+        "summary": "",
+        "why": "",
+        "terms": [],
+        "status": "placeholder"
+      },
+      "codeBeatId": "cb-24-re-verify-loop-every-node"
+    },
+    {
+      "id": "25",
+      "kind": "chapter",
+      "number": 25,
+      "title": "The Davos Summit",
+      "words": 562,
+      "page": 77,
+      "body": "bodies/25.json",
+      "sha256": "c2f9e6e4622d22821d7316168c9e5e5c4338d55479fd9a5967d36872282983b8",
+      "sourceSha256": "44c642828cf02c883f35fe86b6ab7db2621147b695b2883e9e0e05e60d9fa85a",
+      "scene": "F12",
+      "cues": [
+        {
+          "id": "ch-25-open",
+          "at": "paragraph",
+          "index": 0,
+          "motif": "black-gold"
+        },
+        {
+          "id": "ch-25-turn",
+          "at": "paragraph",
+          "index": 5,
+          "motif": "black-gold"
+        },
+        {
+          "id": "ch-25-close",
+          "at": "paragraph",
+          "index": 10,
+          "motif": "black-gold"
+        }
+      ],
+      "guide": {
+        "summary": "",
+        "why": "",
+        "terms": [],
+        "status": "placeholder"
+      },
+      "codeBeatId": "cb-25-live-demo-event-stream"
+    },
+    {
+      "id": "26",
+      "kind": "chapter",
+      "number": 26,
+      "title": "The Dissent Vote",
+      "words": 425,
+      "page": 80,
+      "body": "bodies/26.json",
+      "sha256": "0c4c79f31d1c52ac3e82ddc583a9c5a3ede52fa6b13565349886c9d4956f7281",
+      "sourceSha256": "f54708ef26676d8c85c1ccb19e7290b6e924a8af9ebc90b1568b14d3174b6e4a",
+      "scene": "F6",
+      "cues": [
+        {
+          "id": "ch-26-open",
+          "at": "paragraph",
+          "index": 0,
+          "motif": "global"
+        },
+        {
+          "id": "ch-26-turn",
+          "at": "paragraph",
+          "index": 4,
+          "motif": "global"
+        },
+        {
+          "id": "ch-26-close",
+          "at": "paragraph",
+          "index": 9,
+          "motif": "global"
+        }
+      ],
+      "guide": {
+        "summary": "",
+        "why": "",
+        "terms": [],
+        "status": "placeholder"
+      },
+      "codeBeatId": "cb-26-global-vote-weighted-threshold"
+    },
+    {
+      "id": "27",
+      "kind": "chapter",
+      "number": 27,
+      "title": "The Final Audit Trail",
+      "words": 392,
+      "page": 82,
+      "body": "bodies/27.json",
+      "sha256": "ba8bc000d2c5029b0904e3485482472b1840d3dc4cad531206bcf166ce2232fe",
+      "sourceSha256": "acd19f4f5c23fe112c4eefe762a25ca7f7778721b6cb750bd101cda2c1a9b67a",
+      "scene": "F9",
+      "cues": [
+        {
+          "id": "ch-27-open",
+          "at": "paragraph",
+          "index": 0,
+          "motif": "847-pages"
+        },
+        {
+          "id": "ch-27-turn",
+          "at": "paragraph",
+          "index": 4,
+          "motif": "847-pages"
+        },
+        {
+          "id": "ch-27-close",
+          "at": "paragraph",
+          "index": 8,
+          "motif": "847-pages"
+        }
+      ],
+      "guide": {
+        "summary": "",
+        "why": "",
+        "terms": [],
+        "status": "placeholder"
+      },
+      "codeBeatId": "cb-27-pagination-aggregate-847-pages"
+    },
+    {
+      "id": "28",
+      "kind": "chapter",
+      "number": 28,
+      "title": "The Legal Shield",
+      "words": 355,
+      "page": 84,
+      "body": "bodies/28.json",
+      "sha256": "d8d263e2b549215762c6c86572300dab7da90da92b10f6b835cfb8bd0c952e23",
+      "sourceSha256": "b18713ffe754abdde28e9dd9cdd9cd10e5e860909584361544884dfc828a36ba",
+      "scene": "F2",
+      "cues": [
+        {
+          "id": "ch-28-open",
+          "at": "paragraph",
+          "index": 0,
+          "motif": "statute"
+        },
+        {
+          "id": "ch-28-turn",
+          "at": "paragraph",
+          "index": 3,
+          "motif": "statute"
+        },
+        {
+          "id": "ch-28-close",
+          "at": "paragraph",
+          "index": 7,
+          "motif": "statute"
+        }
+      ],
+      "guide": {
+        "summary": "",
+        "why": "",
+        "terms": [],
+        "status": "placeholder"
+      },
+      "codeBeatId": "cb-28-statute-regex-legal-text"
+    },
+    {
+      "id": "29",
+      "kind": "chapter",
+      "number": 29,
+      "title": "The Sovereign Cloud",
+      "words": 283,
+      "page": 86,
+      "body": "bodies/29.json",
+      "sha256": "0924fe2c88fcdfea882cc1d9a1cbf299a0bfc17b35d9f2f1291f4e3fb3e5992d",
+      "sourceSha256": "8b17304764c0e7b0498948452cc1e23f1f7f9047e41f47101ba84eedb3d233c2",
+      "scene": "F10",
+      "cues": [
+        {
+          "id": "ch-29-open",
+          "at": "paragraph",
+          "index": 0,
+          "motif": "nodes"
+        },
+        {
+          "id": "ch-29-turn",
+          "at": "paragraph",
+          "index": 2,
+          "motif": "nodes"
+        },
+        {
+          "id": "ch-29-close",
+          "at": "paragraph",
+          "index": 5,
+          "motif": "nodes"
+        }
+      ],
+      "guide": {
+        "summary": "",
+        "why": "",
+        "terms": [],
+        "status": "placeholder"
+      },
+      "codeBeatId": "cb-29-distributed-compute-task-queue"
+    },
+    {
+      "id": "30",
+      "kind": "chapter",
+      "number": 30,
+      "title": "Thorne's Last Stand",
+      "words": 466,
+      "page": 88,
+      "body": "bodies/30.json",
+      "sha256": "bc5abca43b93fabea74e90f8e2e1b86c0122d51f35baf20c906ca107b0587acc",
+      "sourceSha256": "fe6d8e11dbc7fdf032f06ddab14a0f981d8dbd1fa7d08265fb19b8bd24d8437b",
+      "scene": "F3",
+      "cues": [
+        {
+          "id": "ch-30-open",
+          "at": "paragraph",
+          "index": 0,
+          "motif": "coffee-shop"
+        },
+        {
+          "id": "ch-30-turn",
+          "at": "paragraph",
+          "index": 3,
+          "motif": "coffee-shop"
+        },
+        {
+          "id": "ch-30-close",
+          "at": "paragraph",
+          "index": 6,
+          "motif": "coffee-shop"
+        }
+      ],
+      "guide": {
+        "summary": "",
+        "why": "",
+        "terms": [],
+        "status": "placeholder"
+      },
+      "codeBeatId": "cb-30-final-exchange-state-machine"
+    },
+    {
+      "id": "31",
+      "kind": "chapter",
+      "number": 31,
+      "title": "The Aftermath",
+      "words": 326,
+      "page": 90,
+      "body": "bodies/31.json",
+      "sha256": "33de870fea213bf7d868150f5a5b3d0ab89d8d1b531aca0098812d1d954fbe6a",
+      "sourceSha256": "4af2fdc21d605846e2953227e9f3b35363a403a2f9affff3889cc4689870f2e8",
+      "scene": "F5",
+      "cues": [
+        {
+          "id": "ch-31-open",
+          "at": "paragraph",
+          "index": 0,
+          "motif": "markets"
+        },
+        {
+          "id": "ch-31-turn",
+          "at": "paragraph",
+          "index": 3,
+          "motif": "markets"
+        },
+        {
+          "id": "ch-31-close",
+          "at": "paragraph",
+          "index": 7,
+          "motif": "markets"
+        }
+      ],
+      "guide": {
+        "summary": "",
+        "why": "",
+        "terms": [],
+        "status": "placeholder"
+      },
+      "codeBeatId": "cb-31-markets-simulate-volatility"
+    },
+    {
+      "id": "32",
+      "kind": "chapter",
+      "number": 32,
+      "title": "The Echo Protocol",
+      "words": 272,
+      "page": 92,
+      "body": "bodies/32.json",
+      "sha256": "85c2f426c8ceb3fc2ea85cab336f10ffabbeea647a1f45040ab8abf1ae374434",
+      "sourceSha256": "97488c787c163016e696e529c19c68435f62f9042836951d6595a42529c9aaef",
+      "scene": "F11",
+      "cues": [
+        {
+          "id": "ch-32-open",
+          "at": "paragraph",
+          "index": 0,
+          "motif": "spectrum"
+        },
+        {
+          "id": "ch-32-turn",
+          "at": "paragraph",
+          "index": 3,
+          "motif": "spectrum"
+        },
+        {
+          "id": "ch-32-close",
+          "at": "paragraph",
+          "index": 7,
+          "motif": "spectrum"
+        }
+      ],
+      "guide": {
+        "summary": "",
+        "why": "",
+        "terms": [],
+        "status": "placeholder"
+      },
+      "codeBeatId": "cb-32-derivatives-plugin-extension"
+    },
+    {
+      "id": "33",
+      "kind": "chapter",
+      "number": 33,
+      "title": "The Green Award",
+      "words": 261,
+      "page": 94,
+      "body": "bodies/33.json",
+      "sha256": "574e099aaddf8cc299c7f9ace7b958ad2fe50aca4b05d589033e25123596d3e8",
+      "sourceSha256": "f335592f759e49c5011af254738b163eb05ddb12e85ef14da28620e81c00d787",
+      "scene": "F9",
+      "cues": [
+        {
+          "id": "ch-33-open",
+          "at": "paragraph",
+          "index": 0,
+          "motif": "award"
+        },
+        {
+          "id": "ch-33-turn",
+          "at": "paragraph",
+          "index": 2,
+          "motif": "award"
+        },
+        {
+          "id": "ch-33-close",
+          "at": "paragraph",
+          "index": 5,
+          "motif": "award"
+        }
+      ],
+      "guide": {
+        "summary": "",
+        "why": "",
+        "terms": [],
+        "status": "placeholder"
+      },
+      "codeBeatId": "cb-33-certification-schema-validation"
+    },
+    {
+      "id": "34",
+      "kind": "chapter",
+      "number": 34,
+      "title": "Memory's Ghost",
+      "words": 241,
+      "page": 96,
+      "body": "bodies/34.json",
+      "sha256": "ac492ca46a55495421062d76e93114dcfafe5c1e62a2d1e9fa1a3f9d0c12722f",
+      "sourceSha256": "24ccfa402dba3720b744d84d8a9166f1555aa349f9df055106f1a8fa9d963d8a",
+      "scene": "F7",
+      "cues": [
+        {
+          "id": "ch-34-open",
+          "at": "paragraph",
+          "index": 0,
+          "motif": "archive"
+        },
+        {
+          "id": "ch-34-turn",
+          "at": "paragraph",
+          "index": 3,
+          "motif": "archive"
+        },
+        {
+          "id": "ch-34-close",
+          "at": "paragraph",
+          "index": 7,
+          "motif": "archive"
+        }
+      ],
+      "guide": {
+        "summary": "",
+        "why": "",
+        "terms": [],
+        "status": "placeholder"
+      },
+      "codeBeatId": "cb-34-archive-parse-logs"
+    },
+    {
+      "id": "35",
+      "kind": "chapter",
+      "number": 35,
+      "title": "The Next Frontier",
+      "words": 261,
+      "page": 98,
+      "body": "bodies/35.json",
+      "sha256": "1fbc9e2e0f2337ca4b30cd954608a9b39c8987de5c93a9571086257ada5b40e3",
+      "sourceSha256": "7910c93ffde09e67bc8604d89906c3b994cae047ec51378d72d84cfae4c26aad",
+      "scene": "F10",
+      "cues": [
+        {
+          "id": "ch-35-open",
+          "at": "paragraph",
+          "index": 0,
+          "motif": "frontier"
+        },
+        {
+          "id": "ch-35-turn",
+          "at": "paragraph",
+          "index": 2,
+          "motif": "frontier"
+        },
+        {
+          "id": "ch-35-close",
+          "at": "paragraph",
+          "index": 5,
+          "motif": "frontier"
+        }
+      ],
+      "guide": {
+        "summary": "",
+        "why": "",
+        "terms": [],
+        "status": "placeholder"
+      },
+      "codeBeatId": "cb-35-scaling-load-balancer-queue"
+    },
+    {
+      "id": "36",
+      "kind": "chapter",
+      "number": 36,
+      "title": "Quantum Day",
+      "words": 177,
+      "page": 100,
+      "body": "bodies/36.json",
+      "sha256": "950d4c2e8735830e12fde05e7ab33cd782c9e004676262feda8e8732b96994af",
+      "sourceSha256": "385c52217cb258844de8683fe125a654c09691ffd4df677fbf4e4e29c808add6",
+      "scene": "F1",
+      "cues": [
+        {
+          "id": "ch-36-open",
+          "at": "paragraph",
+          "index": 0,
+          "motif": "quantum"
+        },
+        {
+          "id": "ch-36-turn",
+          "at": "paragraph",
+          "index": 1,
+          "motif": "quantum"
+        },
+        {
+          "id": "ch-36-close",
+          "at": "paragraph",
+          "index": 3,
+          "motif": "quantum"
+        }
+      ],
+      "guide": {
+        "summary": "",
+        "why": "",
+        "terms": [],
+        "status": "placeholder"
+      },
+      "codeBeatId": "cb-36-quantum-ready-linear-algebra-bit"
+    },
+    {
+      "id": "37",
+      "kind": "chapter",
+      "number": 37,
+      "title": "The DAO of Tomorrow",
+      "words": 284,
+      "page": 101,
+      "body": "bodies/37.json",
+      "sha256": "de97126e46efb9a887756559556d8da23b3e24e46e589225db1b4f6aaadfeff3",
+      "sourceSha256": "a69a79ffd8467b71993675541c3edc53bbbb36a2ab96f7f78856bb44f1fca7d2",
+      "scene": "F6",
+      "cues": [
+        {
+          "id": "ch-37-open",
+          "at": "paragraph",
+          "index": 0,
+          "motif": "new-generation"
+        },
+        {
+          "id": "ch-37-turn",
+          "at": "paragraph",
+          "index": 4,
+          "motif": "new-generation"
+        },
+        {
+          "id": "ch-37-close",
+          "at": "paragraph",
+          "index": 9,
+          "motif": "new-generation"
+        }
+      ],
+      "guide": {
+        "summary": "",
+        "why": "",
+        "terms": [],
+        "status": "placeholder"
+      },
+      "codeBeatId": "cb-37-new-governance-election-weighted-vote"
+    },
+    {
+      "id": "38",
+      "kind": "chapter",
+      "number": 38,
+      "title": "The Final Code Review",
+      "words": 232,
+      "page": 103,
+      "body": "bodies/38.json",
+      "sha256": "e2bb3a098b7966216d04389295fa4ed3f74d82ffcc702187bc477f7e1153b258",
+      "sourceSha256": "5aba25e368de59fb86519aed6785f6377809ccfbd4b4960d2bbc1b74aac65025",
+      "scene": "F11",
+      "cues": [
+        {
+          "id": "ch-38-open",
+          "at": "paragraph",
+          "index": 0,
+          "motif": "commit"
+        },
+        {
+          "id": "ch-38-turn",
+          "at": "paragraph",
+          "index": 3,
+          "motif": "commit"
+        },
+        {
+          "id": "ch-38-close",
+          "at": "paragraph",
+          "index": 6,
+          "motif": "commit"
+        }
+      ],
+      "guide": {
+        "summary": "",
+        "why": "",
+        "terms": [],
+        "status": "placeholder"
+      },
+      "codeBeatId": "cb-38-first-commit-diff-code-review"
+    },
+    {
+      "id": "epilogue",
+      "kind": "epilogue",
+      "number": "Epilogue",
+      "title": "Epilogue: The Hum Returns",
+      "words": 668,
+      "page": 105,
+      "body": "bodies/epilogue.json",
+      "sha256": "7c007ca4a94c1ca5f30069f282ca2c5f5ae340fb630e1c63f43b059bbdd4c5c0",
+      "sourceSha256": "1f7e4634782e2d432244e67924933cbf88f2f03ea3402727f97a4835d60fbc0f",
+      "scene": "F12",
+      "cues": [
+        {
+          "id": "epilogue-open",
+          "at": "paragraph",
+          "index": 0,
+          "motif": "harbor-sunrise"
+        },
+        {
+          "id": "epilogue-close",
+          "at": "paragraph",
+          "index": 11,
+          "motif": "harbor-sunrise"
+        }
+      ],
+      "guide": {
+        "summary": "",
+        "why": "",
+        "terms": [],
+        "status": "placeholder"
+      },
+      "codeBeatId": null
+    }
+  ]
+}

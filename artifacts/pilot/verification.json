@@ -1,0 +1,1684 @@
+{
+  "generatedAt": "2026-12-15T23:30:44.516Z",
+  "artifact": "artifacts/pilot",
+  "summary": {
+    "total": 326,
+    "passed": 326,
+    "failed": 0
+  },
+  "failures": [],
+  "screenshots": [
+    {
+      "file": "screenshots/ch01-1440x900.png",
+      "viewport": "1440x900"
+    },
+    {
+      "file": "screenshots/ch01-360x640.png",
+      "viewport": "360x640"
+    },
+    {
+      "file": "screenshots/ch04-1440x900.png",
+      "viewport": "1440x900"
+    },
+    {
+      "file": "screenshots/ch04-360x640.png",
+      "viewport": "360x640"
+    },
+    {
+      "file": "screenshots/ch12-1440x900.png",
+      "viewport": "1440x900"
+    },
+    {
+      "file": "screenshots/ch12-360x640.png",
+      "viewport": "360x640"
+    },
+    {
+      "file": "screenshots/ch01-line-1440x900.png",
+      "viewport": null
+    },
+    {
+      "file": "screenshots/ch04-line-1440x900.png",
+      "viewport": null
+    },
+    {
+      "file": "screenshots/ch12-line-1440x900.png",
+      "viewport": null
+    },
+    {
+      "file": "screenshots/ch01-guide-360x640.png",
+      "viewport": null
+    }
+  ],
+  "checks": [
+    {
+      "name": "content: ch1 source sha256 verified",
+      "ok": true,
+      "detail": "c63238a4f49e3cc8…"
+    },
+    {
+      "name": "content: ch1 excerpt is verbatim contiguous source text",
+      "ok": true,
+      "detail": "372 words"
+    },
+    {
+      "name": "content: ch1 excerpt is short (< 75% of chapter)",
+      "ok": true,
+      "detail": "372/697 words"
+    },
+    {
+      "name": "content: ch1 cue paragraphs fall inside the excerpt",
+      "ok": true,
+      "detail": "6 cues"
+    },
+    {
+      "name": "content: ch1 sentence split is lossless",
+      "ok": true,
+      "detail": "27 sentences"
+    },
+    {
+      "name": "content: ch4 source sha256 verified",
+      "ok": true,
+      "detail": "cc28ebfeb706a01b…"
+    },
+    {
+      "name": "content: ch4 excerpt is verbatim contiguous source text",
+      "ok": true,
+      "detail": "434 words"
+    },
+    {
+      "name": "content: ch4 excerpt is short (< 75% of chapter)",
+      "ok": true,
+      "detail": "434/765 words"
+    },
+    {
+      "name": "content: ch4 cue paragraphs fall inside the excerpt",
+      "ok": true,
+      "detail": "7 cues"
+    },
+    {
+      "name": "content: ch4 sentence split is lossless",
+      "ok": true,
+      "detail": "29 sentences"
+    },
+    {
+      "name": "content: ch12 source sha256 verified",
+      "ok": true,
+      "detail": "ee0cbd129449e2ae…"
+    },
+    {
+      "name": "content: ch12 excerpt is verbatim contiguous source text",
+      "ok": true,
+      "detail": "408 words"
+    },
+    {
+      "name": "content: ch12 excerpt is short (< 75% of chapter)",
+      "ok": true,
+      "detail": "408/599 words"
+    },
+    {
+      "name": "content: ch12 cue paragraphs fall inside the excerpt",
+      "ok": true,
+      "detail": "7 cues"
+    },
+    {
+      "name": "content: ch12 sentence split is lossless",
+      "ok": true,
+      "detail": "26 sentences"
+    },
+    {
+      "name": "ch1 1440x900: loads clean for screenshot",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch1 360x640: loads clean for screenshot",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch4 1440x900: loads clean for screenshot",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch4 360x640: loads clean for screenshot",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch12 1440x900: loads clean for screenshot",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch12 360x640: loads clean for screenshot",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch1 360x640: no horizontal overflow",
+      "ok": true,
+      "detail": "doc scrollWidth=360 viewport=360"
+    },
+    {
+      "name": "ch1 360x640: no overflowing text containers",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch1 360x640: all visible controls are at least 44px",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch1 360x640: serif prose and mono labels applied",
+      "ok": true,
+      "detail": "ui-serif, \"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, \""
+    },
+    {
+      "name": "ch1 360x640: mono labels use a mono stack",
+      "ok": true,
+      "detail": "ui-monospace, \"SF Mono\", \"Cascadia Mono\", \"Roboto Mono\", Menlo, Consol"
+    },
+    {
+      "name": "ch1 360x640: rail is replaced by the chapter row below 1081px",
+      "ok": true,
+      "detail": "rail width=0"
+    },
+    {
+      "name": "ch1 360x640: guide is a closed sheet below 1081px",
+      "ok": true,
+      "detail": "hidden, aria-expanded=false"
+    },
+    {
+      "name": "ch1 360x640: reader stays within the viewport width",
+      "ok": true,
+      "detail": "reader=16+328 prose.w=328"
+    },
+    {
+      "name": "ch1 360x640: no console/page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch1 360x640: no external network requests",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch1 360x640: rendered prose exactly matches the excerpt data",
+      "ok": true,
+      "detail": "13/13 paragraphs"
+    },
+    {
+      "name": "ch1 360x640: no duplicate element IDs",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "ch1 360x640: all buttons have accessible names",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "ch1 360x640: article has an h1 and lang=\"en\"",
+      "ok": true,
+      "detail": "en/true"
+    },
+    {
+      "name": "ch1 360x640: prose renders the excerpt paragraphs",
+      "ok": true,
+      "detail": "13/13"
+    },
+    {
+      "name": "ch1 360x640: starts at cue 1 with the matching motif",
+      "ok": true,
+      "detail": "01 · steady, not loud / osc"
+    },
+    {
+      "name": "ch1 360x640: scrolling produces paragraph-level cue changes",
+      "ok": true,
+      "detail": "6 distinct cues: 01 · steady, not loud | 02 · almost subsonic | 03 · architecture | 04 · machine sync"
+    },
+    {
+      "name": "ch1 360x640: active motif matches the active cue throughout scrolling",
+      "ok": true,
+      "detail": "0 mismatch(es); first: null"
+    },
+    {
+      "name": "ch1 360x640: scene palette is applied from data",
+      "ok": true,
+      "detail": "#0b0906 / #e8dcc8"
+    },
+    {
+      "name": "ch1 360x640: ends on the final cue and 100% progress",
+      "ok": true,
+      "detail": "06 · aftertaste / progress 100"
+    },
+    {
+      "name": "ch1 360x640: progress starts at 0%",
+      "ok": true,
+      "detail": "progress 0"
+    },
+    {
+      "name": "ch1 360x640: line mode toggles on with Enter",
+      "ok": true,
+      "detail": "pressed=true proseHidden=true linesHidden=false"
+    },
+    {
+      "name": "ch1 360x640: line mode renders one row per sentence",
+      "ok": true,
+      "detail": "27/27"
+    },
+    {
+      "name": "ch1 360x640: line mode marks cue starts",
+      "ok": true,
+      "detail": "6 tagged rows / 6 cues"
+    },
+    {
+      "name": "ch1 360x640: line mode has a single active row",
+      "ok": true,
+      "detail": "active=1"
+    },
+    {
+      "name": "ch1 360x640: line mode preserves every sentence exactly",
+      "ok": true,
+      "detail": "2197/2197 characters"
+    },
+    {
+      "name": "ch1 360x640: line mode toggles back to prose with Enter",
+      "ok": true,
+      "detail": "pressed=false paras=13"
+    },
+    {
+      "name": "ch1 360x640: guide opens with Enter and moves focus to Close",
+      "ok": true,
+      "detail": "{\"expanded\":\"true\",\"open\":true,\"visibility\":\"visible\",\"active\":\"guide-close\",\"bottom\":628,\"top\":154}"
+    },
+    {
+      "name": "ch1 360x640: open guide sheet stays inside the viewport",
+      "ok": true,
+      "detail": "top=154 bottom=628 viewport=640"
+    },
+    {
+      "name": "ch1 360x640: Escape closes the guide and returns focus to the toggle",
+      "ok": true,
+      "detail": "{\"expanded\":\"false\",\"open\":false,\"visibility\":\"hidden\",\"active\":\"guide-toggle\"}"
+    },
+    {
+      "name": "ch1 360x640: skip link moves focus to the reader",
+      "ok": true,
+      "detail": "activeElement=reader"
+    },
+    {
+      "name": "ch1 360x640: still no console/page errors after interactions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch1 360x640: still no external requests",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch1 768x1024: no horizontal overflow",
+      "ok": true,
+      "detail": "doc scrollWidth=768 viewport=768"
+    },
+    {
+      "name": "ch1 768x1024: no overflowing text containers",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch1 768x1024: all visible controls are at least 44px",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch1 768x1024: serif prose and mono labels applied",
+      "ok": true,
+      "detail": "ui-serif, \"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, \""
+    },
+    {
+      "name": "ch1 768x1024: mono labels use a mono stack",
+      "ok": true,
+      "detail": "ui-monospace, \"SF Mono\", \"Cascadia Mono\", \"Roboto Mono\", Menlo, Consol"
+    },
+    {
+      "name": "ch1 768x1024: rail is replaced by the chapter row below 1081px",
+      "ok": true,
+      "detail": "rail width=0"
+    },
+    {
+      "name": "ch1 768x1024: guide is a closed sheet below 1081px",
+      "ok": true,
+      "detail": "hidden, aria-expanded=false"
+    },
+    {
+      "name": "ch1 768x1024: reader stays within the viewport width",
+      "ok": true,
+      "detail": "reader=20+720 prose.w=720"
+    },
+    {
+      "name": "ch1 768x1024: no console/page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch1 768x1024: no external network requests",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch1 768x1024: rendered prose exactly matches the excerpt data",
+      "ok": true,
+      "detail": "13/13 paragraphs"
+    },
+    {
+      "name": "ch1 768x1024: no duplicate element IDs",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "ch1 768x1024: all buttons have accessible names",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "ch1 768x1024: article has an h1 and lang=\"en\"",
+      "ok": true,
+      "detail": "en/true"
+    },
+    {
+      "name": "ch1 768x1024: prose renders the excerpt paragraphs",
+      "ok": true,
+      "detail": "13/13"
+    },
+    {
+      "name": "ch1 768x1024: starts at cue 1 with the matching motif",
+      "ok": true,
+      "detail": "01 · steady, not loud / osc"
+    },
+    {
+      "name": "ch1 768x1024: scrolling produces paragraph-level cue changes",
+      "ok": true,
+      "detail": "5 distinct cues: 01 · steady, not loud | 02 · almost subsonic | 03 · architecture | 04 · machine sync"
+    },
+    {
+      "name": "ch1 768x1024: active motif matches the active cue throughout scrolling",
+      "ok": true,
+      "detail": "0 mismatch(es); first: null"
+    },
+    {
+      "name": "ch1 768x1024: scene palette is applied from data",
+      "ok": true,
+      "detail": "#0b0906 / #e8dcc8"
+    },
+    {
+      "name": "ch1 768x1024: ends on the final cue and 100% progress",
+      "ok": true,
+      "detail": "06 · aftertaste / progress 100"
+    },
+    {
+      "name": "ch1 768x1024: progress starts at 0%",
+      "ok": true,
+      "detail": "progress 0"
+    },
+    {
+      "name": "ch1 768x1024: line mode toggles on with Enter",
+      "ok": true,
+      "detail": "pressed=true proseHidden=true linesHidden=false"
+    },
+    {
+      "name": "ch1 768x1024: line mode renders one row per sentence",
+      "ok": true,
+      "detail": "27/27"
+    },
+    {
+      "name": "ch1 768x1024: line mode marks cue starts",
+      "ok": true,
+      "detail": "6 tagged rows / 6 cues"
+    },
+    {
+      "name": "ch1 768x1024: line mode has a single active row",
+      "ok": true,
+      "detail": "active=1"
+    },
+    {
+      "name": "ch1 768x1024: line mode preserves every sentence exactly",
+      "ok": true,
+      "detail": "2197/2197 characters"
+    },
+    {
+      "name": "ch1 768x1024: line mode toggles back to prose with Enter",
+      "ok": true,
+      "detail": "pressed=false paras=13"
+    },
+    {
+      "name": "ch1 768x1024: guide opens with Enter and moves focus to Close",
+      "ok": true,
+      "detail": "{\"expanded\":\"true\",\"open\":true,\"visibility\":\"visible\",\"active\":\"guide-close\",\"bottom\":1012,\"top\":372}"
+    },
+    {
+      "name": "ch1 768x1024: open guide sheet stays inside the viewport",
+      "ok": true,
+      "detail": "top=372 bottom=1012 viewport=1024"
+    },
+    {
+      "name": "ch1 768x1024: Escape closes the guide and returns focus to the toggle",
+      "ok": true,
+      "detail": "{\"expanded\":\"false\",\"open\":false,\"visibility\":\"hidden\",\"active\":\"guide-toggle\"}"
+    },
+    {
+      "name": "ch1 768x1024: skip link moves focus to the reader",
+      "ok": true,
+      "detail": "activeElement=reader"
+    },
+    {
+      "name": "ch1 768x1024: still no console/page errors after interactions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch1 768x1024: still no external requests",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch1 1440x900: no horizontal overflow",
+      "ok": true,
+      "detail": "doc scrollWidth=1440 viewport=1440"
+    },
+    {
+      "name": "ch1 1440x900: no overflowing text containers",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch1 1440x900: all visible controls are at least 44px",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch1 1440x900: serif prose and mono labels applied",
+      "ok": true,
+      "detail": "ui-serif, \"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, \""
+    },
+    {
+      "name": "ch1 1440x900: mono labels use a mono stack",
+      "ok": true,
+      "detail": "ui-monospace, \"SF Mono\", \"Cascadia Mono\", \"Roboto Mono\", Menlo, Consol"
+    },
+    {
+      "name": "ch1 1440x900: desktop keeps rail/reader/guide columns separate",
+      "ok": true,
+      "detail": "rail.right=282 reader.x=310 guide.x=1058 reader.right=1030"
+    },
+    {
+      "name": "ch1 1440x900: guide is visible on desktop",
+      "ok": true,
+      "detail": "visible, aria-expanded=true"
+    },
+    {
+      "name": "ch1 1440x900: motif is masked out of the reading column",
+      "ok": true,
+      "detail": "linear-gradient(90deg, rgb(0, 0, 0) 0px, rgb(0, 0, 0) 13%, rgba(0, 0, 0, 0) 29%,"
+    },
+    {
+      "name": "ch1 1440x900: no console/page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch1 1440x900: no external network requests",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch1 1440x900: rendered prose exactly matches the excerpt data",
+      "ok": true,
+      "detail": "13/13 paragraphs"
+    },
+    {
+      "name": "ch1 1440x900: no duplicate element IDs",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "ch1 1440x900: all buttons have accessible names",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "ch1 1440x900: article has an h1 and lang=\"en\"",
+      "ok": true,
+      "detail": "en/true"
+    },
+    {
+      "name": "ch1 1440x900: prose renders the excerpt paragraphs",
+      "ok": true,
+      "detail": "13/13"
+    },
+    {
+      "name": "ch1 1440x900: starts at cue 1 with the matching motif",
+      "ok": true,
+      "detail": "01 · steady, not loud / osc"
+    },
+    {
+      "name": "ch1 1440x900: scrolling produces paragraph-level cue changes",
+      "ok": true,
+      "detail": "6 distinct cues: 01 · steady, not loud | 02 · almost subsonic | 03 · architecture | 04 · machine sync"
+    },
+    {
+      "name": "ch1 1440x900: active motif matches the active cue throughout scrolling",
+      "ok": true,
+      "detail": "0 mismatch(es); first: null"
+    },
+    {
+      "name": "ch1 1440x900: scene palette is applied from data",
+      "ok": true,
+      "detail": "#0b0906 / #e8dcc8"
+    },
+    {
+      "name": "ch1 1440x900: ends on the final cue and 100% progress",
+      "ok": true,
+      "detail": "06 · aftertaste / progress 100"
+    },
+    {
+      "name": "ch1 1440x900: progress starts at 0%",
+      "ok": true,
+      "detail": "progress 0"
+    },
+    {
+      "name": "ch1 1440x900: line mode toggles on with Enter",
+      "ok": true,
+      "detail": "pressed=true proseHidden=true linesHidden=false"
+    },
+    {
+      "name": "ch1 1440x900: line mode renders one row per sentence",
+      "ok": true,
+      "detail": "27/27"
+    },
+    {
+      "name": "ch1 1440x900: line mode marks cue starts",
+      "ok": true,
+      "detail": "6 tagged rows / 6 cues"
+    },
+    {
+      "name": "ch1 1440x900: line mode has a single active row",
+      "ok": true,
+      "detail": "active=1"
+    },
+    {
+      "name": "ch1 1440x900: line mode preserves every sentence exactly",
+      "ok": true,
+      "detail": "2197/2197 characters"
+    },
+    {
+      "name": "ch1 1440x900: line mode toggles back to prose with Enter",
+      "ok": true,
+      "detail": "pressed=false paras=13"
+    },
+    {
+      "name": "ch1 1440x900: Guide toggle collapses the desktop panel",
+      "ok": true,
+      "detail": "{\"expanded\":\"false\",\"display\":\"none\"}"
+    },
+    {
+      "name": "ch1 1440x900: Guide toggle restores the desktop panel",
+      "ok": true,
+      "detail": "{\"expanded\":\"true\",\"visibility\":\"visible\"}"
+    },
+    {
+      "name": "ch1 1440x900: skip link moves focus to the reader",
+      "ok": true,
+      "detail": "activeElement=reader"
+    },
+    {
+      "name": "ch1 1440x900: cue map jumps to cue 4 and marks the paragraph",
+      "ok": true,
+      "detail": "04 · machine sync / current=1 / focused=P"
+    },
+    {
+      "name": "ch1 1440x900: still no console/page errors after interactions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch1 1440x900: still no external requests",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch4 360x640: no horizontal overflow",
+      "ok": true,
+      "detail": "doc scrollWidth=360 viewport=360"
+    },
+    {
+      "name": "ch4 360x640: no overflowing text containers",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch4 360x640: all visible controls are at least 44px",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch4 360x640: serif prose and mono labels applied",
+      "ok": true,
+      "detail": "ui-serif, \"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, \""
+    },
+    {
+      "name": "ch4 360x640: mono labels use a mono stack",
+      "ok": true,
+      "detail": "ui-monospace, \"SF Mono\", \"Cascadia Mono\", \"Roboto Mono\", Menlo, Consol"
+    },
+    {
+      "name": "ch4 360x640: rail is replaced by the chapter row below 1081px",
+      "ok": true,
+      "detail": "rail width=0"
+    },
+    {
+      "name": "ch4 360x640: guide is a closed sheet below 1081px",
+      "ok": true,
+      "detail": "hidden, aria-expanded=false"
+    },
+    {
+      "name": "ch4 360x640: reader stays within the viewport width",
+      "ok": true,
+      "detail": "reader=16+328 prose.w=328"
+    },
+    {
+      "name": "ch4 360x640: no console/page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch4 360x640: no external network requests",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch4 360x640: rendered prose exactly matches the excerpt data",
+      "ok": true,
+      "detail": "8/8 paragraphs"
+    },
+    {
+      "name": "ch4 360x640: no duplicate element IDs",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "ch4 360x640: all buttons have accessible names",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "ch4 360x640: article has an h1 and lang=\"en\"",
+      "ok": true,
+      "detail": "en/true"
+    },
+    {
+      "name": "ch4 360x640: prose renders the excerpt paragraphs",
+      "ok": true,
+      "detail": "8/8"
+    },
+    {
+      "name": "ch4 360x640: starts at cue 1 with the matching motif",
+      "ok": true,
+      "detail": "01 · the monster is inside / shimmer"
+    },
+    {
+      "name": "ch4 360x640: scrolling produces paragraph-level cue changes",
+      "ok": true,
+      "detail": "7 distinct cues: 01 · the monster is inside | 02 · poison pill | 03 · nightly audit | 04 · first sign"
+    },
+    {
+      "name": "ch4 360x640: active motif matches the active cue throughout scrolling",
+      "ok": true,
+      "detail": "0 mismatch(es); first: null"
+    },
+    {
+      "name": "ch4 360x640: scene palette is applied from data",
+      "ok": true,
+      "detail": "#100a08 / #f0d9cf"
+    },
+    {
+      "name": "ch4 360x640: ends on the final cue and 100% progress",
+      "ok": true,
+      "detail": "07 · calling card / progress 100"
+    },
+    {
+      "name": "ch4 360x640: progress starts at 0%",
+      "ok": true,
+      "detail": "progress 0"
+    },
+    {
+      "name": "ch4 360x640: line mode toggles on with Enter",
+      "ok": true,
+      "detail": "pressed=true proseHidden=true linesHidden=false"
+    },
+    {
+      "name": "ch4 360x640: line mode renders one row per sentence",
+      "ok": true,
+      "detail": "29/29"
+    },
+    {
+      "name": "ch4 360x640: line mode marks cue starts",
+      "ok": true,
+      "detail": "7 tagged rows / 7 cues"
+    },
+    {
+      "name": "ch4 360x640: line mode has a single active row",
+      "ok": true,
+      "detail": "active=1"
+    },
+    {
+      "name": "ch4 360x640: line mode preserves every sentence exactly",
+      "ok": true,
+      "detail": "2609/2609 characters"
+    },
+    {
+      "name": "ch4 360x640: line mode toggles back to prose with Enter",
+      "ok": true,
+      "detail": "pressed=false paras=8"
+    },
+    {
+      "name": "ch4 360x640: guide opens with Enter and moves focus to Close",
+      "ok": true,
+      "detail": "{\"expanded\":\"true\",\"open\":true,\"visibility\":\"visible\",\"active\":\"guide-close\",\"bottom\":628,\"top\":154}"
+    },
+    {
+      "name": "ch4 360x640: open guide sheet stays inside the viewport",
+      "ok": true,
+      "detail": "top=154 bottom=628 viewport=640"
+    },
+    {
+      "name": "ch4 360x640: Escape closes the guide and returns focus to the toggle",
+      "ok": true,
+      "detail": "{\"expanded\":\"false\",\"open\":false,\"visibility\":\"hidden\",\"active\":\"guide-toggle\"}"
+    },
+    {
+      "name": "ch4 360x640: skip link moves focus to the reader",
+      "ok": true,
+      "detail": "activeElement=reader"
+    },
+    {
+      "name": "ch4 360x640: still no console/page errors after interactions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch4 360x640: still no external requests",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch4 768x1024: no horizontal overflow",
+      "ok": true,
+      "detail": "doc scrollWidth=768 viewport=768"
+    },
+    {
+      "name": "ch4 768x1024: no overflowing text containers",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch4 768x1024: all visible controls are at least 44px",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch4 768x1024: serif prose and mono labels applied",
+      "ok": true,
+      "detail": "ui-serif, \"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, \""
+    },
+    {
+      "name": "ch4 768x1024: mono labels use a mono stack",
+      "ok": true,
+      "detail": "ui-monospace, \"SF Mono\", \"Cascadia Mono\", \"Roboto Mono\", Menlo, Consol"
+    },
+    {
+      "name": "ch4 768x1024: rail is replaced by the chapter row below 1081px",
+      "ok": true,
+      "detail": "rail width=0"
+    },
+    {
+      "name": "ch4 768x1024: guide is a closed sheet below 1081px",
+      "ok": true,
+      "detail": "hidden, aria-expanded=false"
+    },
+    {
+      "name": "ch4 768x1024: reader stays within the viewport width",
+      "ok": true,
+      "detail": "reader=20+720 prose.w=720"
+    },
+    {
+      "name": "ch4 768x1024: no console/page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch4 768x1024: no external network requests",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch4 768x1024: rendered prose exactly matches the excerpt data",
+      "ok": true,
+      "detail": "8/8 paragraphs"
+    },
+    {
+      "name": "ch4 768x1024: no duplicate element IDs",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "ch4 768x1024: all buttons have accessible names",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "ch4 768x1024: article has an h1 and lang=\"en\"",
+      "ok": true,
+      "detail": "en/true"
+    },
+    {
+      "name": "ch4 768x1024: prose renders the excerpt paragraphs",
+      "ok": true,
+      "detail": "8/8"
+    },
+    {
+      "name": "ch4 768x1024: starts at cue 1 with the matching motif",
+      "ok": true,
+      "detail": "01 · the monster is inside / shimmer"
+    },
+    {
+      "name": "ch4 768x1024: scrolling produces paragraph-level cue changes",
+      "ok": true,
+      "detail": "4 distinct cues: 01 · the monster is inside | 02 · poison pill | 03 · nightly audit | 07 · calling card"
+    },
+    {
+      "name": "ch4 768x1024: active motif matches the active cue throughout scrolling",
+      "ok": true,
+      "detail": "0 mismatch(es); first: null"
+    },
+    {
+      "name": "ch4 768x1024: scene palette is applied from data",
+      "ok": true,
+      "detail": "#100a08 / #f0d9cf"
+    },
+    {
+      "name": "ch4 768x1024: ends on the final cue and 100% progress",
+      "ok": true,
+      "detail": "07 · calling card / progress 100"
+    },
+    {
+      "name": "ch4 768x1024: progress starts at 0%",
+      "ok": true,
+      "detail": "progress 0"
+    },
+    {
+      "name": "ch4 768x1024: line mode toggles on with Enter",
+      "ok": true,
+      "detail": "pressed=true proseHidden=true linesHidden=false"
+    },
+    {
+      "name": "ch4 768x1024: line mode renders one row per sentence",
+      "ok": true,
+      "detail": "29/29"
+    },
+    {
+      "name": "ch4 768x1024: line mode marks cue starts",
+      "ok": true,
+      "detail": "7 tagged rows / 7 cues"
+    },
+    {
+      "name": "ch4 768x1024: line mode has a single active row",
+      "ok": true,
+      "detail": "active=1"
+    },
+    {
+      "name": "ch4 768x1024: line mode preserves every sentence exactly",
+      "ok": true,
+      "detail": "2609/2609 characters"
+    },
+    {
+      "name": "ch4 768x1024: line mode toggles back to prose with Enter",
+      "ok": true,
+      "detail": "pressed=false paras=8"
+    },
+    {
+      "name": "ch4 768x1024: guide opens with Enter and moves focus to Close",
+      "ok": true,
+      "detail": "{\"expanded\":\"true\",\"open\":true,\"visibility\":\"visible\",\"active\":\"guide-close\",\"bottom\":1012,\"top\":372}"
+    },
+    {
+      "name": "ch4 768x1024: open guide sheet stays inside the viewport",
+      "ok": true,
+      "detail": "top=372 bottom=1012 viewport=1024"
+    },
+    {
+      "name": "ch4 768x1024: Escape closes the guide and returns focus to the toggle",
+      "ok": true,
+      "detail": "{\"expanded\":\"false\",\"open\":false,\"visibility\":\"hidden\",\"active\":\"guide-toggle\"}"
+    },
+    {
+      "name": "ch4 768x1024: skip link moves focus to the reader",
+      "ok": true,
+      "detail": "activeElement=reader"
+    },
+    {
+      "name": "ch4 768x1024: still no console/page errors after interactions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch4 768x1024: still no external requests",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch4 1440x900: no horizontal overflow",
+      "ok": true,
+      "detail": "doc scrollWidth=1440 viewport=1440"
+    },
+    {
+      "name": "ch4 1440x900: no overflowing text containers",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch4 1440x900: all visible controls are at least 44px",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch4 1440x900: serif prose and mono labels applied",
+      "ok": true,
+      "detail": "ui-serif, \"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, \""
+    },
+    {
+      "name": "ch4 1440x900: mono labels use a mono stack",
+      "ok": true,
+      "detail": "ui-monospace, \"SF Mono\", \"Cascadia Mono\", \"Roboto Mono\", Menlo, Consol"
+    },
+    {
+      "name": "ch4 1440x900: desktop keeps rail/reader/guide columns separate",
+      "ok": true,
+      "detail": "rail.right=282 reader.x=310 guide.x=1058 reader.right=1030"
+    },
+    {
+      "name": "ch4 1440x900: guide is visible on desktop",
+      "ok": true,
+      "detail": "visible, aria-expanded=true"
+    },
+    {
+      "name": "ch4 1440x900: motif is masked out of the reading column",
+      "ok": true,
+      "detail": "linear-gradient(90deg, rgb(0, 0, 0) 0px, rgb(0, 0, 0) 13%, rgba(0, 0, 0, 0) 29%,"
+    },
+    {
+      "name": "ch4 1440x900: no console/page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch4 1440x900: no external network requests",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch4 1440x900: rendered prose exactly matches the excerpt data",
+      "ok": true,
+      "detail": "8/8 paragraphs"
+    },
+    {
+      "name": "ch4 1440x900: no duplicate element IDs",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "ch4 1440x900: all buttons have accessible names",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "ch4 1440x900: article has an h1 and lang=\"en\"",
+      "ok": true,
+      "detail": "en/true"
+    },
+    {
+      "name": "ch4 1440x900: prose renders the excerpt paragraphs",
+      "ok": true,
+      "detail": "8/8"
+    },
+    {
+      "name": "ch4 1440x900: starts at cue 1 with the matching motif",
+      "ok": true,
+      "detail": "01 · the monster is inside / shimmer"
+    },
+    {
+      "name": "ch4 1440x900: scrolling produces paragraph-level cue changes",
+      "ok": true,
+      "detail": "6 distinct cues: 01 · the monster is inside | 02 · poison pill | 03 · nightly audit | 04 · first sign"
+    },
+    {
+      "name": "ch4 1440x900: active motif matches the active cue throughout scrolling",
+      "ok": true,
+      "detail": "0 mismatch(es); first: null"
+    },
+    {
+      "name": "ch4 1440x900: scene palette is applied from data",
+      "ok": true,
+      "detail": "#100a08 / #f0d9cf"
+    },
+    {
+      "name": "ch4 1440x900: ends on the final cue and 100% progress",
+      "ok": true,
+      "detail": "07 · calling card / progress 100"
+    },
+    {
+      "name": "ch4 1440x900: progress starts at 0%",
+      "ok": true,
+      "detail": "progress 0"
+    },
+    {
+      "name": "ch4 1440x900: line mode toggles on with Enter",
+      "ok": true,
+      "detail": "pressed=true proseHidden=true linesHidden=false"
+    },
+    {
+      "name": "ch4 1440x900: line mode renders one row per sentence",
+      "ok": true,
+      "detail": "29/29"
+    },
+    {
+      "name": "ch4 1440x900: line mode marks cue starts",
+      "ok": true,
+      "detail": "7 tagged rows / 7 cues"
+    },
+    {
+      "name": "ch4 1440x900: line mode has a single active row",
+      "ok": true,
+      "detail": "active=1"
+    },
+    {
+      "name": "ch4 1440x900: line mode preserves every sentence exactly",
+      "ok": true,
+      "detail": "2609/2609 characters"
+    },
+    {
+      "name": "ch4 1440x900: line mode toggles back to prose with Enter",
+      "ok": true,
+      "detail": "pressed=false paras=8"
+    },
+    {
+      "name": "ch4 1440x900: Guide toggle collapses the desktop panel",
+      "ok": true,
+      "detail": "{\"expanded\":\"false\",\"display\":\"none\"}"
+    },
+    {
+      "name": "ch4 1440x900: Guide toggle restores the desktop panel",
+      "ok": true,
+      "detail": "{\"expanded\":\"true\",\"visibility\":\"visible\"}"
+    },
+    {
+      "name": "ch4 1440x900: skip link moves focus to the reader",
+      "ok": true,
+      "detail": "activeElement=reader"
+    },
+    {
+      "name": "ch4 1440x900: cue map jumps to cue 4 and marks the paragraph",
+      "ok": true,
+      "detail": "04 · first sign / current=1 / focused=P"
+    },
+    {
+      "name": "ch4 1440x900: still no console/page errors after interactions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch4 1440x900: still no external requests",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch12 360x640: no horizontal overflow",
+      "ok": true,
+      "detail": "doc scrollWidth=360 viewport=360"
+    },
+    {
+      "name": "ch12 360x640: no overflowing text containers",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch12 360x640: all visible controls are at least 44px",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch12 360x640: serif prose and mono labels applied",
+      "ok": true,
+      "detail": "ui-serif, \"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, \""
+    },
+    {
+      "name": "ch12 360x640: mono labels use a mono stack",
+      "ok": true,
+      "detail": "ui-monospace, \"SF Mono\", \"Cascadia Mono\", \"Roboto Mono\", Menlo, Consol"
+    },
+    {
+      "name": "ch12 360x640: rail is replaced by the chapter row below 1081px",
+      "ok": true,
+      "detail": "rail width=0"
+    },
+    {
+      "name": "ch12 360x640: guide is a closed sheet below 1081px",
+      "ok": true,
+      "detail": "hidden, aria-expanded=false"
+    },
+    {
+      "name": "ch12 360x640: reader stays within the viewport width",
+      "ok": true,
+      "detail": "reader=16+328 prose.w=328"
+    },
+    {
+      "name": "ch12 360x640: no console/page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch12 360x640: no external network requests",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch12 360x640: rendered prose exactly matches the excerpt data",
+      "ok": true,
+      "detail": "7/7 paragraphs"
+    },
+    {
+      "name": "ch12 360x640: no duplicate element IDs",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "ch12 360x640: all buttons have accessible names",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "ch12 360x640: article has an h1 and lang=\"en\"",
+      "ok": true,
+      "detail": "en/true"
+    },
+    {
+      "name": "ch12 360x640: prose renders the excerpt paragraphs",
+      "ok": true,
+      "detail": "7/7"
+    },
+    {
+      "name": "ch12 360x640: starts at cue 1 with the matching motif",
+      "ok": true,
+      "detail": "01 · two blocks / shards"
+    },
+    {
+      "name": "ch12 360x640: scrolling produces paragraph-level cue changes",
+      "ok": true,
+      "detail": "7 distinct cues: 01 · two blocks | 02 · copy without rules | 03 · gradient siphon | 04 · unseen victims"
+    },
+    {
+      "name": "ch12 360x640: active motif matches the active cue throughout scrolling",
+      "ok": true,
+      "detail": "0 mismatch(es); first: null"
+    },
+    {
+      "name": "ch12 360x640: scene palette is applied from data",
+      "ok": true,
+      "detail": "#061012 / #d8f4ef"
+    },
+    {
+      "name": "ch12 360x640: ends on the final cue and 100% progress",
+      "ok": true,
+      "detail": "07 · shell identity / progress 100"
+    },
+    {
+      "name": "ch12 360x640: progress starts at 0%",
+      "ok": true,
+      "detail": "progress 0"
+    },
+    {
+      "name": "ch12 360x640: line mode toggles on with Enter",
+      "ok": true,
+      "detail": "pressed=true proseHidden=true linesHidden=false"
+    },
+    {
+      "name": "ch12 360x640: line mode renders one row per sentence",
+      "ok": true,
+      "detail": "26/26"
+    },
+    {
+      "name": "ch12 360x640: line mode marks cue starts",
+      "ok": true,
+      "detail": "7 tagged rows / 7 cues"
+    },
+    {
+      "name": "ch12 360x640: line mode has a single active row",
+      "ok": true,
+      "detail": "active=1"
+    },
+    {
+      "name": "ch12 360x640: line mode preserves every sentence exactly",
+      "ok": true,
+      "detail": "2615/2615 characters"
+    },
+    {
+      "name": "ch12 360x640: line mode toggles back to prose with Enter",
+      "ok": true,
+      "detail": "pressed=false paras=7"
+    },
+    {
+      "name": "ch12 360x640: guide opens with Enter and moves focus to Close",
+      "ok": true,
+      "detail": "{\"expanded\":\"true\",\"open\":true,\"visibility\":\"visible\",\"active\":\"guide-close\",\"bottom\":628,\"top\":154}"
+    },
+    {
+      "name": "ch12 360x640: open guide sheet stays inside the viewport",
+      "ok": true,
+      "detail": "top=154 bottom=628 viewport=640"
+    },
+    {
+      "name": "ch12 360x640: Escape closes the guide and returns focus to the toggle",
+      "ok": true,
+      "detail": "{\"expanded\":\"false\",\"open\":false,\"visibility\":\"hidden\",\"active\":\"guide-toggle\"}"
+    },
+    {
+      "name": "ch12 360x640: skip link moves focus to the reader",
+      "ok": true,
+      "detail": "activeElement=reader"
+    },
+    {
+      "name": "ch12 360x640: still no console/page errors after interactions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch12 360x640: still no external requests",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch12 768x1024: no horizontal overflow",
+      "ok": true,
+      "detail": "doc scrollWidth=768 viewport=768"
+    },
+    {
+      "name": "ch12 768x1024: no overflowing text containers",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch12 768x1024: all visible controls are at least 44px",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch12 768x1024: serif prose and mono labels applied",
+      "ok": true,
+      "detail": "ui-serif, \"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, \""
+    },
+    {
+      "name": "ch12 768x1024: mono labels use a mono stack",
+      "ok": true,
+      "detail": "ui-monospace, \"SF Mono\", \"Cascadia Mono\", \"Roboto Mono\", Menlo, Consol"
+    },
+    {
+      "name": "ch12 768x1024: rail is replaced by the chapter row below 1081px",
+      "ok": true,
+      "detail": "rail width=0"
+    },
+    {
+      "name": "ch12 768x1024: guide is a closed sheet below 1081px",
+      "ok": true,
+      "detail": "hidden, aria-expanded=false"
+    },
+    {
+      "name": "ch12 768x1024: reader stays within the viewport width",
+      "ok": true,
+      "detail": "reader=20+720 prose.w=720"
+    },
+    {
+      "name": "ch12 768x1024: no console/page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch12 768x1024: no external network requests",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch12 768x1024: rendered prose exactly matches the excerpt data",
+      "ok": true,
+      "detail": "7/7 paragraphs"
+    },
+    {
+      "name": "ch12 768x1024: no duplicate element IDs",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "ch12 768x1024: all buttons have accessible names",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "ch12 768x1024: article has an h1 and lang=\"en\"",
+      "ok": true,
+      "detail": "en/true"
+    },
+    {
+      "name": "ch12 768x1024: prose renders the excerpt paragraphs",
+      "ok": true,
+      "detail": "7/7"
+    },
+    {
+      "name": "ch12 768x1024: starts at cue 1 with the matching motif",
+      "ok": true,
+      "detail": "01 · two blocks / shards"
+    },
+    {
+      "name": "ch12 768x1024: scrolling produces paragraph-level cue changes",
+      "ok": true,
+      "detail": "4 distinct cues: 01 · two blocks | 02 · copy without rules | 03 · gradient siphon | 07 · shell identity"
+    },
+    {
+      "name": "ch12 768x1024: active motif matches the active cue throughout scrolling",
+      "ok": true,
+      "detail": "0 mismatch(es); first: null"
+    },
+    {
+      "name": "ch12 768x1024: scene palette is applied from data",
+      "ok": true,
+      "detail": "#061012 / #d8f4ef"
+    },
+    {
+      "name": "ch12 768x1024: ends on the final cue and 100% progress",
+      "ok": true,
+      "detail": "07 · shell identity / progress 100"
+    },
+    {
+      "name": "ch12 768x1024: progress starts at 0%",
+      "ok": true,
+      "detail": "progress 0"
+    },
+    {
+      "name": "ch12 768x1024: line mode toggles on with Enter",
+      "ok": true,
+      "detail": "pressed=true proseHidden=true linesHidden=false"
+    },
+    {
+      "name": "ch12 768x1024: line mode renders one row per sentence",
+      "ok": true,
+      "detail": "26/26"
+    },
+    {
+      "name": "ch12 768x1024: line mode marks cue starts",
+      "ok": true,
+      "detail": "7 tagged rows / 7 cues"
+    },
+    {
+      "name": "ch12 768x1024: line mode has a single active row",
+      "ok": true,
+      "detail": "active=1"
+    },
+    {
+      "name": "ch12 768x1024: line mode preserves every sentence exactly",
+      "ok": true,
+      "detail": "2615/2615 characters"
+    },
+    {
+      "name": "ch12 768x1024: line mode toggles back to prose with Enter",
+      "ok": true,
+      "detail": "pressed=false paras=7"
+    },
+    {
+      "name": "ch12 768x1024: guide opens with Enter and moves focus to Close",
+      "ok": true,
+      "detail": "{\"expanded\":\"true\",\"open\":true,\"visibility\":\"visible\",\"active\":\"guide-close\",\"bottom\":1012,\"top\":372}"
+    },
+    {
+      "name": "ch12 768x1024: open guide sheet stays inside the viewport",
+      "ok": true,
+      "detail": "top=372 bottom=1012 viewport=1024"
+    },
+    {
+      "name": "ch12 768x1024: Escape closes the guide and returns focus to the toggle",
+      "ok": true,
+      "detail": "{\"expanded\":\"false\",\"open\":false,\"visibility\":\"hidden\",\"active\":\"guide-toggle\"}"
+    },
+    {
+      "name": "ch12 768x1024: skip link moves focus to the reader",
+      "ok": true,
+      "detail": "activeElement=reader"
+    },
+    {
+      "name": "ch12 768x1024: still no console/page errors after interactions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch12 768x1024: still no external requests",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch12 1440x900: no horizontal overflow",
+      "ok": true,
+      "detail": "doc scrollWidth=1440 viewport=1440"
+    },
+    {
+      "name": "ch12 1440x900: no overflowing text containers",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch12 1440x900: all visible controls are at least 44px",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch12 1440x900: serif prose and mono labels applied",
+      "ok": true,
+      "detail": "ui-serif, \"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, \""
+    },
+    {
+      "name": "ch12 1440x900: mono labels use a mono stack",
+      "ok": true,
+      "detail": "ui-monospace, \"SF Mono\", \"Cascadia Mono\", \"Roboto Mono\", Menlo, Consol"
+    },
+    {
+      "name": "ch12 1440x900: desktop keeps rail/reader/guide columns separate",
+      "ok": true,
+      "detail": "rail.right=282 reader.x=310 guide.x=1058 reader.right=1030"
+    },
+    {
+      "name": "ch12 1440x900: guide is visible on desktop",
+      "ok": true,
+      "detail": "visible, aria-expanded=true"
+    },
+    {
+      "name": "ch12 1440x900: motif is masked out of the reading column",
+      "ok": true,
+      "detail": "linear-gradient(90deg, rgb(0, 0, 0) 0px, rgb(0, 0, 0) 13%, rgba(0, 0, 0, 0) 29%,"
+    },
+    {
+      "name": "ch12 1440x900: no console/page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch12 1440x900: no external network requests",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch12 1440x900: rendered prose exactly matches the excerpt data",
+      "ok": true,
+      "detail": "7/7 paragraphs"
+    },
+    {
+      "name": "ch12 1440x900: no duplicate element IDs",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "ch12 1440x900: all buttons have accessible names",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "ch12 1440x900: article has an h1 and lang=\"en\"",
+      "ok": true,
+      "detail": "en/true"
+    },
+    {
+      "name": "ch12 1440x900: prose renders the excerpt paragraphs",
+      "ok": true,
+      "detail": "7/7"
+    },
+    {
+      "name": "ch12 1440x900: starts at cue 1 with the matching motif",
+      "ok": true,
+      "detail": "01 · two blocks / shards"
+    },
+    {
+      "name": "ch12 1440x900: scrolling produces paragraph-level cue changes",
+      "ok": true,
+      "detail": "5 distinct cues: 01 · two blocks | 02 · copy without rules | 03 · gradient siphon | 04 · unseen victims"
+    },
+    {
+      "name": "ch12 1440x900: active motif matches the active cue throughout scrolling",
+      "ok": true,
+      "detail": "0 mismatch(es); first: null"
+    },
+    {
+      "name": "ch12 1440x900: scene palette is applied from data",
+      "ok": true,
+      "detail": "#061012 / #d8f4ef"
+    },
+    {
+      "name": "ch12 1440x900: ends on the final cue and 100% progress",
+      "ok": true,
+      "detail": "07 · shell identity / progress 100"
+    },
+    {
+      "name": "ch12 1440x900: progress starts at 0%",
+      "ok": true,
+      "detail": "progress 0"
+    },
+    {
+      "name": "ch12 1440x900: line mode toggles on with Enter",
+      "ok": true,
+      "detail": "pressed=true proseHidden=true linesHidden=false"
+    },
+    {
+      "name": "ch12 1440x900: line mode renders one row per sentence",
+      "ok": true,
+      "detail": "26/26"
+    },
+    {
+      "name": "ch12 1440x900: line mode marks cue starts",
+      "ok": true,
+      "detail": "7 tagged rows / 7 cues"
+    },
+    {
+      "name": "ch12 1440x900: line mode has a single active row",
+      "ok": true,
+      "detail": "active=1"
+    },
+    {
+      "name": "ch12 1440x900: line mode preserves every sentence exactly",
+      "ok": true,
+      "detail": "2615/2615 characters"
+    },
+    {
+      "name": "ch12 1440x900: line mode toggles back to prose with Enter",
+      "ok": true,
+      "detail": "pressed=false paras=7"
+    },
+    {
+      "name": "ch12 1440x900: Guide toggle collapses the desktop panel",
+      "ok": true,
+      "detail": "{\"expanded\":\"false\",\"display\":\"none\"}"
+    },
+    {
+      "name": "ch12 1440x900: Guide toggle restores the desktop panel",
+      "ok": true,
+      "detail": "{\"expanded\":\"true\",\"visibility\":\"visible\"}"
+    },
+    {
+      "name": "ch12 1440x900: skip link moves focus to the reader",
+      "ok": true,
+      "detail": "activeElement=reader"
+    },
+    {
+      "name": "ch12 1440x900: cue map jumps to cue 4 and marks the paragraph",
+      "ok": true,
+      "detail": "04 · unseen victims / current=1 / focused=P"
+    },
+    {
+      "name": "ch12 1440x900: still no console/page errors after interactions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ch12 1440x900: still no external requests",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reduced motion: scene/wash transitions are instant",
+      "ok": true,
+      "detail": "0s / 0s"
+    },
+    {
+      "name": "reduced motion: no smooth scrolling",
+      "ok": true,
+      "detail": "auto"
+    },
+    {
+      "name": "reduced motion: hum trace does not drift",
+      "ok": true,
+      "detail": "stable"
+    },
+    {
+      "name": "reduced motion: page still renders cues and prose",
+      "ok": true,
+      "detail": "01 · steady, not loud"
+    },
+    {
+      "name": "reduced motion: no console/page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "file:// renders chapter 12 excerpt",
+      "ok": true,
+      "detail": "{\"paras\":7,\"cue\":\"01 · two blocks\",\"title\":\"The Hum — Immersive Reader Pilot\"}"
+    },
+    {
+      "name": "file:// has no page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "file:// makes no http(s) requests",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}
