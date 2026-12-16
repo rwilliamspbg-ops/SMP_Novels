@@ -32,6 +32,10 @@ npm run serve:walkthrough
 
 It binds `127.0.0.1` only (not reachable from other containers or hosts) and needs no database or `.env`. This is a dev/test helper; production uses Fastify (§4). Override the port with `PORT` if 4174 is taken.
 
+### README demo
+
+`npm run demo:walkthrough` starts an isolated dev server on `:4176`, captures a timed Playwright sequence (prose, scroll, line mode, CodeMirror Run/Check, close, completion), and writes `docs/walkthrough-chapter-1-demo.gif` (1100×688, ~6.3s, ~1.2MB). It requires ffmpeg and Playwright; the dev server is stopped automatically.
+
 Smoke check:
 
 ```bash

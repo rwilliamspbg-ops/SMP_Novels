@@ -73,6 +73,10 @@ npm test           # from backend; 82 tests across 9 suites
 
 The pilot added a separate, linear surface at `/walkthrough/`: the complete **40-entry manuscript** — Prologue, chapters 1–38, Epilogue — **19,674 words** with 118 cues, 12 scene families (F1–F12), reading progress, line mode, and a CodeMirror code studio. It is the canonical full story. The interactive **20-chapter Simulation** (3,545 words, 34 choices, four terminals: 4, 5, 14, 20) is unchanged and remains a separate branching experience, not the novel.
 
+![Chapter 1 walkthrough demo](docs/walkthrough-chapter-1-demo.gif)
+
+*Playwright capture of chapter 1: prose, line mode, CodeMirror Run/Check, and chapter completion.*
+
 | | Full walkthrough | Simulation |
 |---|---|---|
 | Content | 40 entries, 19,674 words, third person | 20 chapters, 3,545 words, second person |
@@ -86,6 +90,7 @@ npm run serve:walkthrough   # http://127.0.0.1:4174/walkthrough/
 npm run test:walkthrough    # Playwright E2E on :4175
 node content/walkthrough/validate.js
 npm run test:frontend       # 11 scene-engine/store unit tests
+npm run demo:walkthrough    # regenerate docs/walkthrough-chapter-1-demo.gif
 ```
 
 Chapter 1 is the only wired code beat: a CodeMirror 6 editor with a starter that passes 3/3, plus a read-only reference, output, console, draft autosave, Reset, wrap toggle, and plain-text fallback. The other 37 beats in `content/walkthrough/code-beats.json` are proposals with no lesson yet, and all 40 guides carry placeholder text pending editorial review.
