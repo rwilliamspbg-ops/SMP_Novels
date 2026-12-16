@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM node:20-alpine AS builder
+FROM mirror.gcr.io/library/node:20-alpine AS builder
 WORKDIR /app
 COPY backend/package*.json backend/
 RUN cd backend && npm ci --omit=dev
@@ -8,7 +8,7 @@ COPY frontend ./frontend
 COPY content/walkthrough ./content/walkthrough
 COPY THE_COGNOSCENT_ECHO.pdf ./
 
-FROM node:20-alpine AS production
+FROM mirror.gcr.io/library/node:20-alpine AS production
 RUN apk add --no-cache curl tini && apk upgrade --no-cache
 WORKDIR /app
 COPY --from=builder --chown=node:node /app ./

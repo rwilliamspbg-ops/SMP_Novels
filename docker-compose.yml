@@ -2,7 +2,7 @@ name: cognoscent-echo
 
 services:
   postgres:
-    image: postgres:15-alpine
+    image: mirror.gcr.io/library/postgres:15-alpine
     restart: unless-stopped
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-interactive_novel}
