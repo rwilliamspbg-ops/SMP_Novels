@@ -60,7 +60,7 @@ For tests, create a separate database and point `backend/.env.test` at it:
 createdb interactive_novel_test
 cp .env.example backend/.env.test
 # set DB_NAME=interactive_novel_test and your host/port
-npm test           # from backend; 73 tests across 8 suites
+npm test           # from backend; 82 tests across 9 suites
 ```
 
 `backend/.env.test` is gitignored. The test truncates the story/progress/governance tables at startup.
