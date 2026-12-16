@@ -1,0 +1,12 @@
+{
+  "name": "the-brass-protocol-unified-content",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Unified content for The Brass Protocol: prologue + chapters 1-5 prototype, canon map, schema, and validator.",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "validate": "node validate.cjs",
+    "check": "node tools/build.mjs && node validate.cjs"
+  }
+}

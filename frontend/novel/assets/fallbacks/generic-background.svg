@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="generic-background-title generic-background-desc">
+<title id="generic-background-title">Deterministic fallback scene</title>
+<desc id="generic-background-desc">A flat brass-and-oil gradient with a cyan gear mark and a dashed data ring, used when a scene background is missing or fails to load.</desc>
+<defs>
+    <linearGradient id="generic-background-base" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0B0E10" stop-opacity="1"/>
+      <stop offset="55%" stop-color="#0B0E10" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#B87333" stop-opacity="0.22"/>
+    </linearGradient>
+    <radialGradient id="generic-background-glowCyan" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#63E0D0" stop-opacity="0.38"/>
+      <stop offset="55%" stop-color="#63E0D0" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#63E0D0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="generic-background-glowAmber" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F0B36A" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#F0B36A" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#F0B36A" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="generic-background-glowViolet" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#A78BFA" stop-opacity="0.26"/>
+      <stop offset="55%" stop-color="#A78BFA" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="generic-background-scrim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="55%" stop-color="#0B0E10" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0B0E10" stop-opacity="0.88"/>
+    </linearGradient>
+    <filter id="generic-background-soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+    <filter id="generic-background-grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <pattern id="generic-background-scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="2" fill="#63E0D0" opacity="0.05"/>
+    </pattern>
+  </defs>
+<rect width="1920" height="1080" fill="#0B0E10"/>
+<g data-layer="back">
+  <rect width="1920" height="1080" fill="url(#generic-background-base)"/>
+  <ellipse cx="960" cy="520" rx="700" ry="460" fill="url(#generic-background-glowCyan)"/>
+</g>
+<g data-layer="mid">
+  <circle cx="960" cy="520" r="260" fill="none" stroke="#C9A227" stroke-width="14" opacity="0.8"/>
+  <circle cx="960" cy="520" r="200" fill="none" stroke="#63E0D0" stroke-width="4" stroke-dasharray="8 18" opacity="0.8"/>
+  <path d="M 1110 520 L 1065.4 543.56 L 1103.14 564.86 M 1089.9 595 L 1039.5 593.1 L 1061.53 630.41 M 1035 649.9 L 992.3 623.06 L 992.72 666.39 M 960 670 L 936.44 625.4 L 915.14 663.14 M 885 649.9 L 886.9 599.5 L 849.59 621.53 M 830.1 595 L 856.94 552.3 L 813.61 552.72 M 810 520 L 854.6 496.44 L 816.86 475.14 M 830.1 445 L 880.5 446.9 L 858.47 409.59 M 885 390.1 L 927.7 416.94 L 927.28 373.61 M 960 370 L 983.56 414.6 L 1004.86 376.86 M 1035 390.1 L 1033.1 440.5 L 1070.41 418.47 M 1089.9 445 L 1063.06 487.7 L 1106.39 487.28 Z" fill="#C9A227" stroke="#B87333" stroke-width="5" opacity="0.9" stroke-linejoin="round"/>
+  <circle cx="960" cy="520" r="70" fill="#0B0E10" stroke="#63E0D0" stroke-width="6"/>
+  <path d="M960 430 H1120 M1120 520 H960 M960 610 H800 M800 520 H960" stroke="#F0B36A" stroke-width="6" opacity="0.8"/>
+</g>
+<g data-layer="front">
+  <path d="M0 1080 L0 940 Q 960 840 1920 940 L1920 1080 Z" fill="#0B0E10"/>
+</g>
+<rect width="1920" height="1080" fill="url(#generic-background-scrim)"/>
+<rect width="1920" height="1080" filter="url(#generic-background-grain)" opacity="0.05"/>
+<rect width="1920" height="1080" fill="url(#generic-background-scan)"/>
+</svg>

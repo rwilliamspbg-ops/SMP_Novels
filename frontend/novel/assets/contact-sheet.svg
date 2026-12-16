@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1850" viewBox="0 0 1920 1850" role="img" aria-labelledby="cs-title cs-desc">
+<title id="cs-title">The Brass Protocol — unified art contact sheet</title>
+<desc id="cs-desc">Contact sheet of six prologue/F1-F5 backgrounds, sixteen character expressions including the neutral witness, and two deterministic fallbacks.</desc>
+<rect width="1920" height="1850" fill="#0B0E10"/>
+<text x="60" y="70" font-family="monospace" font-size="40" fill="#F0B36A">THE BRASS PROTOCOL — UNIFIED ART CONTACT SHEET</text>
+<text x="60" y="104" font-family="monospace" font-size="18" fill="#B87333">prologue + F1–F5 backgrounds · 5 characters × 3 expressions + neutral witness · 2 fallbacks</text>
+<rect x="60" y="120" width="150" height="34" fill="#C9A227" stroke="#C9A227" stroke-width="2"/>
+      <text x="75" y="142" font-family="monospace" font-size="14" fill="#0B0E10">brass</text><rect x="240" y="120" width="150" height="34" fill="#B87333" stroke="#C9A227" stroke-width="2"/>
+      <text x="255" y="142" font-family="monospace" font-size="14" fill="#0B0E10">copper</text><rect x="420" y="120" width="150" height="34" fill="#F0B36A" stroke="#C9A227" stroke-width="2"/>
+      <text x="435" y="142" font-family="monospace" font-size="14" fill="#0B0E10">amber</text><rect x="600" y="120" width="150" height="34" fill="#0B0E10" stroke="#C9A227" stroke-width="2"/>
+      <text x="615" y="142" font-family="monospace" font-size="14" fill="#C9A227">oil</text><rect x="780" y="120" width="150" height="34" fill="#63E0D0" stroke="#C9A227" stroke-width="2"/>
+      <text x="795" y="142" font-family="monospace" font-size="14" fill="#0B0E10">cyan</text><rect x="960" y="120" width="150" height="34" fill="#FF6B57" stroke="#C9A227" stroke-width="2"/>
+      <text x="975" y="142" font-family="monospace" font-size="14" fill="#0B0E10">red</text><rect x="1140" y="120" width="150" height="34" fill="#A78BFA" stroke="#C9A227" stroke-width="2"/>
+      <text x="1155" y="142" font-family="monospace" font-size="14" fill="#0B0E10">violet</text>
+<text x="60" y="196" font-family="monospace" font-size="18" fill="#63E0D0">BACKGROUNDS · PROLOGUE + F1–F5</text>
+<g>
+      <rect x="60" y="210" width="560" height="315" fill="#0B0E10" stroke="#C9A227" stroke-width="3"/>
+      <image href="backgrounds/prologue.svg" x="72" y="222" width="536" height="291" preserveAspectRatio="xMidYMid slice"/>
+      <text x="60" y="551" font-family="monospace" font-size="20" fill="#F0B36A">prologue</text>
+      <text x="60" y="575" font-family="monospace" font-size="15" fill="#B87333">prologue · rain-hum</text>
+    </g><g>
+      <rect x="680" y="210" width="560" height="315" fill="#0B0E10" stroke="#C9A227" stroke-width="3"/>
+      <image href="backgrounds/f1-machine-hall.svg" x="692" y="222" width="536" height="291" preserveAspectRatio="xMidYMid slice"/>
+      <text x="680" y="551" font-family="monospace" font-size="20" fill="#F0B36A">f1-machine-hall</text>
+      <text x="680" y="575" font-family="monospace" font-size="15" fill="#B87333">F1 · steam-hum</text>
+    </g><g>
+      <rect x="1300" y="210" width="560" height="315" fill="#0B0E10" stroke="#C9A227" stroke-width="3"/>
+      <image href="backgrounds/f2-quorum-chamber.svg" x="1312" y="222" width="536" height="291" preserveAspectRatio="xMidYMid slice"/>
+      <text x="1300" y="551" font-family="monospace" font-size="20" fill="#F0B36A">f2-quorum-chamber</text>
+      <text x="1300" y="575" font-family="monospace" font-size="15" fill="#B87333">F2 · hum-rumble</text>
+    </g><g>
+      <rect x="60" y="560" width="560" height="315" fill="#0B0E10" stroke="#C9A227" stroke-width="3"/>
+      <image href="backgrounds/f3-null-sink-relay.svg" x="72" y="572" width="536" height="291" preserveAspectRatio="xMidYMid slice"/>
+      <text x="60" y="901" font-family="monospace" font-size="20" fill="#F0B36A">f3-null-sink-relay</text>
+      <text x="60" y="925" font-family="monospace" font-size="15" fill="#B87333">F3 · relay-hum</text>
+    </g><g>
+      <rect x="680" y="560" width="560" height="315" fill="#0B0E10" stroke="#C9A227" stroke-width="3"/>
+      <image href="backgrounds/f4-glass-office.svg" x="692" y="572" width="536" height="291" preserveAspectRatio="xMidYMid slice"/>
+      <text x="680" y="901" font-family="monospace" font-size="20" fill="#F0B36A">f4-glass-office</text>
+      <text x="680" y="925" font-family="monospace" font-size="15" fill="#B87333">F4 · office-hum</text>
+    </g><g>
+      <rect x="1300" y="560" width="560" height="315" fill="#0B0E10" stroke="#C9A227" stroke-width="3"/>
+      <image href="backgrounds/f5-green-engine-room.svg" x="1312" y="572" width="536" height="291" preserveAspectRatio="xMidYMid slice"/>
+      <text x="1300" y="901" font-family="monospace" font-size="20" fill="#F0B36A">f5-green-engine-room</text>
+      <text x="1300" y="925" font-family="monospace" font-size="15" fill="#B87333">F5 · engine-roar</text>
+    </g>
+<text x="60" y="962" font-family="monospace" font-size="18" fill="#63E0D0">CHARACTERS · 5 × 3 EXPRESSIONS + NEUTRAL WITNESS</text>
+<g>
+      <rect x="60" y="980" width="160" height="200" fill="#0B0E10" stroke="#B87333" stroke-width="2"/>
+      <image href="portraits/elias-neutral.svg" x="66" y="986" width="148" height="188" preserveAspectRatio="xMidYMid meet"/>
+      <text x="60" y="1206" font-family="monospace" font-size="15" fill="#F0B36A">elias-neutral</text>
+    </g><g>
+      <rect x="244" y="980" width="160" height="200" fill="#0B0E10" stroke="#B87333" stroke-width="2"/>
+      <image href="portraits/elias-focused.svg" x="250" y="986" width="148" height="188" preserveAspectRatio="xMidYMid meet"/>
+      <text x="244" y="1206" font-family="monospace" font-size="15" fill="#F0B36A">elias-focused</text>
+    </g><g>
+      <rect x="428" y="980" width="160" height="200" fill="#0B0E10" stroke="#B87333" stroke-width="2"/>
+      <image href="portraits/elias-alert.svg" x="434" y="986" width="148" height="188" preserveAspectRatio="xMidYMid meet"/>
+      <text x="428" y="1206" font-family="monospace" font-size="15" fill="#F0B36A">elias-alert</text>
+    </g><g>
+      <rect x="612" y="980" width="160" height="200" fill="#0B0E10" stroke="#B87333" stroke-width="2"/>
+      <image href="portraits/priya-neutral.svg" x="618" y="986" width="148" height="188" preserveAspectRatio="xMidYMid meet"/>
+      <text x="612" y="1206" font-family="monospace" font-size="15" fill="#F0B36A">priya-neutral</text>
+    </g><g>
+      <rect x="796" y="980" width="160" height="200" fill="#0B0E10" stroke="#B87333" stroke-width="2"/>
+      <image href="portraits/priya-holo.svg" x="802" y="986" width="148" height="188" preserveAspectRatio="xMidYMid meet"/>
+      <text x="796" y="1206" font-family="monospace" font-size="15" fill="#F0B36A">priya-holo</text>
+    </g><g>
+      <rect x="980" y="980" width="160" height="200" fill="#0B0E10" stroke="#B87333" stroke-width="2"/>
+      <image href="portraits/priya-glitch.svg" x="986" y="986" width="148" height="188" preserveAspectRatio="xMidYMid meet"/>
+      <text x="980" y="1206" font-family="monospace" font-size="15" fill="#F0B36A">priya-glitch</text>
+    </g><g>
+      <rect x="1164" y="980" width="160" height="200" fill="#0B0E10" stroke="#B87333" stroke-width="2"/>
+      <image href="portraits/marcus-neutral.svg" x="1170" y="986" width="148" height="188" preserveAspectRatio="xMidYMid meet"/>
+      <text x="1164" y="1206" font-family="monospace" font-size="15" fill="#F0B36A">marcus-neutral</text>
+    </g><g>
+      <rect x="1348" y="980" width="160" height="200" fill="#0B0E10" stroke="#B87333" stroke-width="2"/>
+      <image href="portraits/marcus-helm.svg" x="1354" y="986" width="148" height="188" preserveAspectRatio="xMidYMid meet"/>
+      <text x="1348" y="1206" font-family="monospace" font-size="15" fill="#F0B36A">marcus-helm</text>
+    </g><g>
+      <rect x="60" y="1254" width="160" height="200" fill="#0B0E10" stroke="#B87333" stroke-width="2"/>
+      <image href="portraits/marcus-grit.svg" x="66" y="1260" width="148" height="188" preserveAspectRatio="xMidYMid meet"/>
+      <text x="60" y="1480" font-family="monospace" font-size="15" fill="#F0B36A">marcus-grit</text>
+    </g><g>
+      <rect x="244" y="1254" width="160" height="200" fill="#0B0E10" stroke="#B87333" stroke-width="2"/>
+      <image href="portraits/echo-neutral.svg" x="250" y="1260" width="148" height="188" preserveAspectRatio="xMidYMid meet"/>
+      <text x="244" y="1480" font-family="monospace" font-size="15" fill="#F0B36A">echo-neutral</text>
+    </g><g>
+      <rect x="428" y="1254" width="160" height="200" fill="#0B0E10" stroke="#B87333" stroke-width="2"/>
+      <image href="portraits/echo-murmur.svg" x="434" y="1260" width="148" height="188" preserveAspectRatio="xMidYMid meet"/>
+      <text x="428" y="1480" font-family="monospace" font-size="15" fill="#F0B36A">echo-murmur</text>
+    </g><g>
+      <rect x="612" y="1254" width="160" height="200" fill="#0B0E10" stroke="#B87333" stroke-width="2"/>
+      <image href="portraits/echo-cascade.svg" x="618" y="1260" width="148" height="188" preserveAspectRatio="xMidYMid meet"/>
+      <text x="612" y="1480" font-family="monospace" font-size="15" fill="#F0B36A">echo-cascade</text>
+    </g><g>
+      <rect x="796" y="1254" width="160" height="200" fill="#0B0E10" stroke="#B87333" stroke-width="2"/>
+      <image href="portraits/thorne-neutral.svg" x="802" y="1260" width="148" height="188" preserveAspectRatio="xMidYMid meet"/>
+      <text x="796" y="1480" font-family="monospace" font-size="15" fill="#F0B36A">thorne-neutral</text>
+    </g><g>
+      <rect x="980" y="1254" width="160" height="200" fill="#0B0E10" stroke="#B87333" stroke-width="2"/>
+      <image href="portraits/thorne-coat.svg" x="986" y="1260" width="148" height="188" preserveAspectRatio="xMidYMid meet"/>
+      <text x="980" y="1480" font-family="monospace" font-size="15" fill="#F0B36A">thorne-coat</text>
+    </g><g>
+      <rect x="1164" y="1254" width="160" height="200" fill="#0B0E10" stroke="#B87333" stroke-width="2"/>
+      <image href="portraits/thorne-offer.svg" x="1170" y="1260" width="148" height="188" preserveAspectRatio="xMidYMid meet"/>
+      <text x="1164" y="1480" font-family="monospace" font-size="15" fill="#F0B36A">thorne-offer</text>
+    </g><g>
+      <rect x="1348" y="1254" width="160" height="200" fill="#0B0E10" stroke="#B87333" stroke-width="2"/>
+      <image href="portraits/witness-neutral.svg" x="1354" y="1260" width="148" height="188" preserveAspectRatio="xMidYMid meet"/>
+      <text x="1348" y="1480" font-family="monospace" font-size="15" fill="#F0B36A">witness-neutral</text>
+    </g>
+<text x="60" y="1512" font-family="monospace" font-size="16" fill="#FF6B57">FALLBACKS · DETERMINISTIC PLACEHOLDERS</text>
+<g>
+      <rect x="60" y="1528" width="160" height="200" fill="#0B0E10" stroke="#FF6B57" stroke-width="2" stroke-dasharray="8 6"/>
+      <image href="fallbacks/generic-background.svg" x="66" y="1534" width="148" height="188" preserveAspectRatio="xMidYMid meet"/>
+      <text x="60" y="1754" font-family="monospace" font-size="15" fill="#FF6B57">generic-background</text>
+    </g><g>
+      <rect x="244" y="1528" width="160" height="200" fill="#0B0E10" stroke="#FF6B57" stroke-width="2" stroke-dasharray="8 6"/>
+      <image href="fallbacks/generic-portrait.svg" x="250" y="1534" width="148" height="188" preserveAspectRatio="xMidYMid meet"/>
+      <text x="244" y="1754" font-family="monospace" font-size="15" fill="#FF6B57">generic-portrait</text>
+    </g>
+<text x="60" y="1810" font-family="monospace" font-size="16" fill="#63E0D0">Generated by scripts/novel-assets/generate.mjs · manifest: manifest.json · review artifact, not a runtime asset</text>
+</svg>

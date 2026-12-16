@@ -1,0 +1,3578 @@
+{
+  "schemaVersion": 1,
+  "novelId": "the-brass-protocol",
+  "title": "The Brass Protocol",
+  "perspective": "third-person",
+  "startEntry": "prologue",
+  "startScene": "prologue",
+  "entries": [
+    {
+      "id": "prologue",
+      "kind": "prologue",
+      "number": "Prologue",
+      "chapterNumber": "Prologue",
+      "title": "Prologue: The First Success",
+      "chapterTitle": "Prologue: The First Success",
+      "sceneLabel": "Cold open",
+      "sceneFamily": "F1",
+      "prototypeSceneFamily": "F1",
+      "body": {
+        "ref": "content/unified/bodies/prologue.json",
+        "sha256": "8c3884751d6c8aab4220f97fa4feedc0c27644bd447af1704660b76a4a4113fc"
+      },
+      "source": {
+        "path": "content/walkthrough/manifest.json",
+        "entryId": "prologue",
+        "sha256": "ed0fbd5c8dde6f0a09c7aa5a47b7bddc7a184909030480f6976c868fa4974098"
+      },
+      "art": {
+        "background": "assets/novel/backgrounds/prologue.svg",
+        "backgroundKey": "prologue",
+        "portrait": "assets/novel/portraits/elias-neutral.svg",
+        "portraitKey": "elias-neutral",
+        "mood": "amber-cyan",
+        "ambient": "rain-hum"
+      },
+      "audio": {
+        "music": "sub-drone",
+        "ambient": "rain-hum",
+        "sfx": null,
+        "enabled": false,
+        "mute": true
+      },
+      "choices": [
+        {
+          "id": "enter-core",
+          "text": "Enter the Aegis Core",
+          "next": "ch-01-open",
+          "targetKind": "scene",
+          "targetId": "ch-01-open",
+          "flags": [
+            "prologue-complete"
+          ],
+          "voteOption": null,
+          "graphChoice": null,
+          "graphChapter": null,
+          "prototypeOnly": false,
+          "mappingNote": "Canonical manuscript prologue cold open; hands off to the VN prototype scene ch-01-open.",
+          "scene": "prologue",
+          "sceneChapter": 0,
+          "layer": "canonical-prologue"
+        }
+      ],
+      "choiceIds": [
+        "enter-core"
+      ],
+      "codeBeat": null,
+      "manuscriptCodeBeat": null,
+      "vote": null,
+      "ending": null,
+      "prototypeOnly": false,
+      "anchorEntry": null,
+      "relation": "canonical-cold-open",
+      "prototypeOnlyReason": null,
+      "normalization": {
+        "from": "third-person",
+        "to": "third-person",
+        "exception": null,
+        "notes": "Canonical manuscript prose, already third person."
+      },
+      "mappingNote": "Canonical prologue cold open; hands off to the VN prototype scene ch-01-open.",
+      "journal": {
+        "entry": "The first success: the hum is heard before it is understood, in a basement beneath the frost line.",
+        "clues": [
+          "the hum",
+          "the Aegis Core",
+          "Elias Vance"
+        ],
+        "terms": [
+          "hum",
+          "Aegis Core",
+          "Byzantine consensus"
+        ],
+        "characters": [
+          "Elias Vance"
+        ]
+      },
+      "alt": "A rain-lit brass-and-glass Aegis Core on a ridge at night, searchlight beams and a distant city.",
+      "prototypeStatus": "in-prototype",
+      "layer": "canonical-prologue"
+    },
+    {
+      "id": "ch-01-open",
+      "kind": "scene",
+      "number": 1,
+      "chapterNumber": 1,
+      "title": "The Waking",
+      "chapterTitle": "The Waking",
+      "sceneLabel": "Chapter 1 · The Waking",
+      "sceneFamily": "F1",
+      "prototypeSceneFamily": "F1",
+      "body": {
+        "ref": "content/unified/bodies/scenes/ch-01-open.json",
+        "sha256": "001272a237228480ff71126ab15bca36f23aa3dda0393d0d6f5883e1fa496033"
+      },
+      "source": {
+        "path": "content/visual-novel/scenes/ch-01.json",
+        "sceneId": "ch-01-open",
+        "sha256": "87faed5afae74a945ad8d9ecd5f0de2eb126365f1c674cc9f801d5f7b36522f3"
+      },
+      "art": {
+        "background": "assets/novel/backgrounds/f1-machine-hall.svg",
+        "backgroundKey": "f1-machine-hall",
+        "portrait": "assets/novel/portraits/elias-neutral.svg",
+        "portraitKey": "elias-neutral",
+        "mood": "amber-cyan",
+        "ambient": "steam-hum"
+      },
+      "audio": {
+        "music": "sub-drone",
+        "ambient": "steam-hum",
+        "sfx": null,
+        "enabled": false,
+        "mute": true
+      },
+      "choices": [
+        {
+          "id": "ask-elias",
+          "text": "Ask Elias about the leak",
+          "next": "ch-01-elias",
+          "targetKind": "scene",
+          "targetId": "ch-01-elias",
+          "flags": [
+            "elias-trust"
+          ],
+          "voteOption": null,
+          "graphChoice": "g-ch-01-c0",
+          "graphChapter": 1,
+          "prototypeOnly": false,
+          "mappingNote": "Same text as graph ch1 c0; the prototype retargets the beat to scene ch-01-elias.",
+          "scene": "ch-01-open",
+          "sceneChapter": 1
+        },
+        {
+          "id": "examine-terminal",
+          "text": "Examine the terminal yourself",
+          "next": "ch-01-console",
+          "targetKind": "scene",
+          "targetId": "ch-01-console",
+          "flags": [],
+          "voteOption": null,
+          "graphChoice": "g-ch-01-c1",
+          "graphChapter": 1,
+          "prototypeOnly": false,
+          "mappingNote": "Same text as graph ch1 c1; the prototype retargets the beat to scene ch-01-console.",
+          "scene": "ch-01-open",
+          "sceneChapter": 1
+        }
+      ],
+      "choiceIds": [
+        "ask-elias",
+        "examine-terminal"
+      ],
+      "codeBeat": "chapter1_framepool",
+      "manuscriptCodeBeat": null,
+      "vote": null,
+      "ending": null,
+      "prototypeOnly": false,
+      "anchorEntry": "prologue",
+      "relation": "cold-open",
+      "prototypeOnlyReason": null,
+      "normalization": {
+        "from": "second-person",
+        "to": "third-person",
+        "exception": "DS-1",
+        "notes": "Cold open. Narration third person; Elias's dialogue retains quoted second-person address."
+      },
+      "mappingNote": "Atmospheric cold open; shares the hum, the terminal and the waking motif with the prologue.",
+      "journal": {
+        "entry": "You wake inside the Aegis Core rather than your apartment. Elias is already at the terminal; the FramePool is leaking and the memory allocation may not stabilize. The hall is warm, brass, and humming with a held-breath tension.",
+        "clues": [
+          "The FramePool is leaking",
+          "memory allocation must stabilize",
+          "the Cognoscent Echo may collapse into noise"
+        ],
+        "terms": [
+          "FramePool",
+          "memory allocation"
+        ],
+        "characters": [
+          "Elias Vance"
+        ]
+      },
+      "alt": "A vast brass-and-glass machine hall at night. Elias Vance, in a coat and brass goggles, stands before a towering terminal while a forest of memory frames scrolls across the screen.",
+      "sourcePortrait": "elias-neutral",
+      "artPortrait": "elias-neutral",
+      "prototypeStatus": "in-prototype",
+      "layer": "vn-prototype"
+    },
+    {
+      "id": "ch-01-elias",
+      "kind": "scene",
+      "number": 1,
+      "chapterNumber": 1,
+      "title": "Elias Explains",
+      "chapterTitle": "The Waking",
+      "sceneLabel": "Chapter 1 · Elias Explains",
+      "sceneFamily": "F1",
+      "prototypeSceneFamily": "F1",
+      "body": {
+        "ref": "content/unified/bodies/scenes/ch-01-elias.json",
+        "sha256": "bb3b7c9812ba0389361a2e03370fe78e1f80e484c9ad40dfdc222f35c26a0467"
+      },
+      "source": {
+        "path": "content/visual-novel/scenes/ch-01.json",
+        "sceneId": "ch-01-elias",
+        "sha256": "87faed5afae74a945ad8d9ecd5f0de2eb126365f1c674cc9f801d5f7b36522f3"
+      },
+      "art": {
+        "background": "assets/novel/backgrounds/f1-machine-hall.svg",
+        "backgroundKey": "f1-machine-hall",
+        "portrait": "assets/novel/portraits/elias-focused.svg",
+        "portraitKey": "elias-focused",
+        "mood": "amber-cyan",
+        "ambient": "steam-hum"
+      },
+      "audio": {
+        "music": "sub-drone",
+        "ambient": "steam-hum",
+        "sfx": null,
+        "enabled": false,
+        "mute": true
+      },
+      "choices": [
+        {
+          "id": "ask-mechanism",
+          "text": "Ask how the FramePool lost its buffers",
+          "next": "ch-01-console",
+          "targetKind": "scene",
+          "targetId": "ch-01-console",
+          "flags": [
+            "elias-trust"
+          ],
+          "voteOption": null,
+          "graphChoice": null,
+          "graphChapter": null,
+          "prototypeOnly": false,
+          "mappingNote": "VN-only exposition beat; no graph equivalent in prototype scope.",
+          "scene": "ch-01-elias",
+          "sceneChapter": 1
+        },
+        {
+          "id": "ask-risk",
+          "text": "Ask what happens if the leak is not stopped",
+          "next": "ch-01-console",
+          "targetKind": "scene",
+          "targetId": "ch-01-console",
+          "flags": [
+            "elias-worry"
+          ],
+          "voteOption": null,
+          "graphChoice": null,
+          "graphChapter": null,
+          "prototypeOnly": false,
+          "mappingNote": "VN-only exposition beat; no graph equivalent in prototype scope.",
+          "scene": "ch-01-elias",
+          "sceneChapter": 1
+        }
+      ],
+      "choiceIds": [
+        "ask-mechanism",
+        "ask-risk"
+      ],
+      "codeBeat": null,
+      "manuscriptCodeBeat": null,
+      "vote": null,
+      "ending": null,
+      "prototypeOnly": false,
+      "anchorEntry": "ch-01",
+      "relation": "character-beat",
+      "prototypeOnlyReason": null,
+      "normalization": {
+        "from": "second-person",
+        "to": "third-person",
+        "exception": "DS-1",
+        "notes": "Character beat. Narration third person; two direct-speech passages retain quoted address."
+      },
+      "mappingNote": "Elias explains the FramePool; manuscript ch1 is the hum/terminal chapter.",
+      "journal": {
+        "entry": "Elias explains the FramePool as a buffer that forgot it was borrowed. Frames are handed out twice while the allocator counts the second hand as new. Patching the symptom only makes the leak wait; following it reveals what it feeds on.",
+        "clues": [
+          "a buffer that forgot it was borrowed",
+          "frames handed out twice",
+          "the allocator counts the second hand as new"
+        ],
+        "terms": [
+          "FramePool",
+          "buffer",
+          "allocator"
+        ],
+        "characters": [
+          "Elias Vance"
+        ]
+      },
+      "alt": "Elias Vance leaned over a terminal, brass goggles lowered, his coat reaching toward a collapsing stack of memory blocks that resolves into one bright line.",
+      "sourcePortrait": "elias-focused",
+      "artPortrait": "elias-focused",
+      "prototypeStatus": "in-prototype",
+      "layer": "vn-prototype"
+    },
+    {
+      "id": "ch-01-console",
+      "kind": "scene",
+      "number": 1,
+      "chapterNumber": 1,
+      "title": "The Console",
+      "chapterTitle": "The Waking",
+      "sceneLabel": "Chapter 1 · The Console",
+      "sceneFamily": "F1",
+      "prototypeSceneFamily": "F1",
+      "body": {
+        "ref": "content/unified/bodies/scenes/ch-01-console.json",
+        "sha256": "8a6d796c8cad6f0f431271be8ed01ccd54c3c3e75882b969da8ef9dbe3aedc1a"
+      },
+      "source": {
+        "path": "content/visual-novel/scenes/ch-01.json",
+        "sceneId": "ch-01-console",
+        "sha256": "87faed5afae74a945ad8d9ecd5f0de2eb126365f1c674cc9f801d5f7b36522f3"
+      },
+      "art": {
+        "background": "assets/novel/backgrounds/f1-machine-hall.svg",
+        "backgroundKey": "f1-machine-hall",
+        "portrait": "assets/novel/portraits/elias-focused.svg",
+        "portraitKey": "elias-focused",
+        "mood": "amber-cyan",
+        "ambient": "steam-hum"
+      },
+      "audio": {
+        "music": "sub-drone",
+        "ambient": "steam-hum",
+        "sfx": "terminal-boot",
+        "enabled": false,
+        "mute": true
+      },
+      "choices": [
+        {
+          "id": "follow-leak",
+          "text": "Follow the leak to the consensus layer",
+          "next": "ch-02-warning",
+          "targetKind": "scene",
+          "targetId": "ch-02-warning",
+          "flags": [
+            "followed-leak"
+          ],
+          "voteOption": null,
+          "graphChoice": null,
+          "graphChapter": null,
+          "prototypeOnly": false,
+          "mappingNote": "VN-only exposition beat; no graph equivalent in prototype scope.",
+          "scene": "ch-01-console",
+          "sceneChapter": 1
+        },
+        {
+          "id": "seal-pool",
+          "text": "Seal the FramePool and restart the service",
+          "next": "ch-01-seal",
+          "targetKind": "scene",
+          "targetId": "ch-01-seal",
+          "flags": [
+            "sealed-pool"
+          ],
+          "voteOption": null,
+          "graphChoice": null,
+          "graphChapter": null,
+          "prototypeOnly": false,
+          "mappingNote": "VN-only consequence beat; no graph equivalent in prototype scope.",
+          "scene": "ch-01-console",
+          "sceneChapter": 1
+        },
+        {
+          "id": "console-trace-null-sink",
+          "text": "Trace the leak to the null-sink",
+          "next": "ch-03-alert",
+          "targetKind": "scene",
+          "targetId": "ch-03-alert",
+          "flags": [
+            "traced-null-sink"
+          ],
+          "voteOption": null,
+          "graphChoice": null,
+          "graphChapter": null,
+          "prototypeOnly": false,
+          "mappingNote": "VN-only trace beat; the graph equivalent is the ch3 insertion, already mapped above.",
+          "scene": "ch-01-console",
+          "sceneChapter": 1
+        }
+      ],
+      "choiceIds": [
+        "follow-leak",
+        "seal-pool",
+        "console-trace-null-sink"
+      ],
+      "codeBeat": null,
+      "manuscriptCodeBeat": null,
+      "vote": null,
+      "ending": null,
+      "prototypeOnly": false,
+      "anchorEntry": "ch-01",
+      "relation": "code-beat",
+      "prototypeOnlyReason": null,
+      "normalization": {
+        "from": "second-person",
+        "to": "third-person",
+        "exception": null,
+        "notes": "Code-beat scene. No direct speech; fully third person."
+      },
+      "mappingNote": "FramePool challenge; maps to manuscript cb-01 and prototype chapter1_framepool.",
+      "journal": {
+        "entry": "The FramePool diagnostic shows healthy frames beside REUSED frames still checked out. The leak lives in the memory fabric, not the network. The FramePool lesson asks for a reusable buffer with no double-borrow; the first compile passes, the second does not.",
+        "clues": [
+          "REUSED but still checked out",
+          "reference counts stuck at one",
+          "the leak is in the memory fabric"
+        ],
+        "terms": [
+          "FramePool",
+          "zero-copy",
+          "reference count"
+        ],
+        "characters": [
+          "Elias Vance"
+        ]
+      },
+      "alt": "A close view of a terminal console listing memory frames in monospace, with one REUSED frame still checked out and a red warning blinking beside the code editor.",
+      "sourcePortrait": "elias-focused",
+      "artPortrait": "elias-focused",
+      "prototypeStatus": "in-prototype",
+      "layer": "vn-prototype"
+    },
+    {
+      "id": "ch-01-seal",
+      "kind": "scene",
+      "number": 1,
+      "chapterNumber": 1,
+      "title": "The Seal",
+      "chapterTitle": "The Waking",
+      "sceneLabel": "Chapter 1 · The Seal",
+      "sceneFamily": "F1",
+      "prototypeSceneFamily": "F1",
+      "body": {
+        "ref": "content/unified/bodies/scenes/ch-01-seal.json",
+        "sha256": "b2c60488ccea3aa05b1b23a35a069e8c84febaf29a3bb9e69382eba93840a91c"
+      },
+      "source": {
+        "path": "content/visual-novel/scenes/ch-01.json",
+        "sceneId": "ch-01-seal",
+        "sha256": "87faed5afae74a945ad8d9ecd5f0de2eb126365f1c674cc9f801d5f7b36522f3"
+      },
+      "art": {
+        "background": "assets/novel/backgrounds/f1-machine-hall.svg",
+        "backgroundKey": "f1-machine-hall",
+        "portrait": "assets/novel/portraits/witness-neutral.svg",
+        "portraitKey": "witness-neutral",
+        "mood": "amber-cyan",
+        "ambient": "steam-hum"
+      },
+      "audio": {
+        "music": "sub-drone",
+        "ambient": "steam-hum",
+        "sfx": null,
+        "enabled": false,
+        "mute": true
+      },
+      "choices": [
+        {
+          "id": "report-seal",
+          "text": "Tell Elias what you found before you sealed it",
+          "next": "ch-02-warning",
+          "targetKind": "scene",
+          "targetId": "ch-02-warning",
+          "flags": [
+            "elias-trust"
+          ],
+          "voteOption": null,
+          "graphChoice": null,
+          "graphChapter": null,
+          "prototypeOnly": false,
+          "mappingNote": "VN-only consequence beat; no graph equivalent in prototype scope.",
+          "scene": "ch-01-seal",
+          "sceneChapter": 1
+        },
+        {
+          "id": "inspect-seal",
+          "text": "Stay and inspect the seal yourself",
+          "next": "ch-01-console",
+          "targetKind": "scene",
+          "targetId": "ch-01-console",
+          "flags": [
+            "sealed-inspected"
+          ],
+          "voteOption": null,
+          "graphChoice": null,
+          "graphChapter": null,
+          "prototypeOnly": false,
+          "mappingNote": "VN-only consequence beat; no graph equivalent in prototype scope.",
+          "scene": "ch-01-seal",
+          "sceneChapter": 1
+        }
+      ],
+      "choiceIds": [
+        "report-seal",
+        "inspect-seal"
+      ],
+      "codeBeat": null,
+      "manuscriptCodeBeat": null,
+      "vote": null,
+      "ending": null,
+      "prototypeOnly": false,
+      "anchorEntry": "ch-01",
+      "relation": "consequence-beat",
+      "prototypeOnlyReason": null,
+      "normalization": {
+        "from": "second-person",
+        "to": "third-person",
+        "exception": "DS-1",
+        "notes": "Consequence beat. Narration third person; Elias's line is quoted speech."
+      },
+      "mappingNote": "Sealing the pool closes the hum/protocol arc in manuscript ch1.",
+      "journal": {
+        "entry": "Sealing the FramePool stops the doubling and steadies the Core, but it cuts the trace. Elias confirms the leak is gone while the origin remains unknown. The seal is stable; the unanswered question is not.",
+        "clues": [
+          "the leak is gone",
+          "the origin remains unknown",
+          "the seal holds"
+        ],
+        "terms": [
+          "FramePool",
+          "trace",
+          "seal"
+        ],
+        "characters": [
+          "Elias Vance"
+        ]
+      },
+      "alt": "A sealed brass frame pool behind a glass panel, the hall’s emergency lights dimming in the background, a quiet machine no longer doubling its frames.",
+      "sourcePortrait": "neutral-witness",
+      "artPortrait": "witness-neutral",
+      "prototypeStatus": "in-prototype",
+      "layer": "vn-prototype"
+    },
+    {
+      "id": "ch-02-warning",
+      "kind": "scene",
+      "number": 2,
+      "chapterNumber": 2,
+      "title": "The Quorum Chamber",
+      "chapterTitle": "The Quorum Chamber",
+      "sceneLabel": "Chapter 2 · The Quorum Chamber",
+      "sceneFamily": "F2",
+      "prototypeSceneFamily": "F2",
+      "body": {
+        "ref": "content/unified/bodies/scenes/ch-02-warning.json",
+        "sha256": "a95de7c64366d1d95124d24250b4e4d8ae9e21874874c618824415d0757b07cc"
+      },
+      "source": {
+        "path": "content/visual-novel/scenes/ch-02.json",
+        "sceneId": "ch-02-warning",
+        "sha256": "87faed5afae74a945ad8d9ecd5f0de2eb126365f1c674cc9f801d5f7b36522f3"
+      },
+      "art": {
+        "background": "assets/novel/backgrounds/f2-quorum-chamber.svg",
+        "backgroundKey": "f2-quorum-chamber",
+        "portrait": "assets/novel/portraits/elias-focused.svg",
+        "portraitKey": "elias-focused",
+        "mood": "amber-violet",
+        "ambient": "hum-rumble"
+      },
+      "audio": {
+        "music": "charter-pulse",
+        "ambient": "hum-rumble",
+        "sfx": null,
+        "enabled": false,
+        "mute": true
+      },
+      "choices": [
+        {
+          "id": "ask-bft",
+          "text": "Ask what a Byzantine failure is",
+          "next": "ch-02-quorum",
+          "targetKind": "scene",
+          "targetId": "ch-02-quorum",
+          "flags": [
+            "bft-explained"
+          ],
+          "voteOption": null,
+          "graphChoice": null,
+          "graphChapter": null,
+          "prototypeOnly": false,
+          "mappingNote": "VN-only exposition beat; no graph equivalent in prototype scope.",
+          "scene": "ch-02-warning",
+          "sceneChapter": 2
+        },
+        {
+          "id": "ask-threshold",
+          "text": "Ask what happens if the threshold is too tight",
+          "next": "ch-02-quorum",
+          "targetKind": "scene",
+          "targetId": "ch-02-quorum",
+          "flags": [
+            "threshold-risk"
+          ],
+          "voteOption": null,
+          "graphChoice": null,
+          "graphChapter": null,
+          "prototypeOnly": false,
+          "mappingNote": "VN-only exposition beat; no graph equivalent in prototype scope.",
+          "scene": "ch-02-warning",
+          "sceneChapter": 2
+        }
+      ],
+      "choiceIds": [
+        "ask-bft",
+        "ask-threshold"
+      ],
+      "codeBeat": null,
+      "manuscriptCodeBeat": null,
+      "vote": null,
+      "ending": null,
+      "prototypeOnly": false,
+      "anchorEntry": "ch-02",
+      "relation": "governance-setup",
+      "prototypeOnlyReason": null,
+      "normalization": {
+        "from": "second-person",
+        "to": "third-person",
+        "exception": "DS-1",
+        "notes": "Governance setup. Narration third person; Elias's line is quoted speech."
+      },
+      "mappingNote": "Byzantine failure and BFT threshold; manuscript ch2 is the OmniCorp offer.",
+      "journal": {
+        "entry": "The quorum chamber holds six nodes in disagreeing colors. Elias calls it a Byzantine failure in the consensus layer: the nodes disagree about the memory pool’s state, and a tighter BFT threshold is the only way to keep the Echo from losing everything. The risk of a too-tight threshold is left hanging.",
+        "clues": [
+          "Byzantine failure in the consensus layer",
+          "nodes disagree about the memory pool state",
+          "a tighter BFT threshold or we lose everything"
+        ],
+        "terms": [
+          "BFT",
+          "quorum",
+          "Byzantine failure"
+        ],
+        "characters": [
+          "Elias Vance"
+        ]
+      },
+      "alt": "A round brass quorum chamber with amber holographic voting rings and six nodes flickering in mismatched colors, Elias Vance at a console beside the voting plinth.",
+      "sourcePortrait": "elias-focused",
+      "artPortrait": "elias-focused",
+      "prototypeStatus": "in-prototype",
+      "layer": "vn-prototype"
+    },
+    {
+      "id": "ch-02-quorum",
+      "kind": "scene",
+      "number": 2,
+      "chapterNumber": 2,
+      "title": "The Vote",
+      "chapterTitle": "The Quorum Chamber",
+      "sceneLabel": "Chapter 2 · The Vote",
+      "sceneFamily": "F2",
+      "prototypeSceneFamily": "F2",
+      "body": {
+        "ref": "content/unified/bodies/scenes/ch-02-quorum.json",
+        "sha256": "c0fa266f71d6ef1b8e470c1654f925e815fbfd6bb9425b0834f96614293939bd"
+      },
+      "source": {
+        "path": "content/visual-novel/scenes/ch-02.json",
+        "sceneId": "ch-02-quorum",
+        "sha256": "87faed5afae74a945ad8d9ecd5f0de2eb126365f1c674cc9f801d5f7b36522f3"
+      },
+      "art": {
+        "background": "assets/novel/backgrounds/f2-quorum-chamber.svg",
+        "backgroundKey": "f2-quorum-chamber",
+        "portrait": "assets/novel/portraits/elias-focused.svg",
+        "portraitKey": "elias-focused",
+        "mood": "amber-violet",
+        "ambient": "hum-rumble"
+      },
+      "audio": {
+        "music": "charter-pulse",
+        "ambient": "hum-rumble",
+        "sfx": "vote-chime",
+        "enabled": false,
+        "mute": true
+      },
+      "choices": [
+        {
+          "id": "lower-threshold",
+          "text": "Lower to 40% for speed",
+          "next": "ch-04-office",
+          "targetKind": "scene",
+          "targetId": "ch-04-office",
+          "flags": [
+            "lowered-threshold"
+          ],
+          "voteOption": 1,
+          "graphChoice": "g-ch-02-c0",
+          "graphChapter": 2,
+          "prototypeOnly": false,
+          "mappingNote": "Graph ch2 c0 is the lower-threshold branch; the prototype realizes it as vote option 1.",
+          "scene": "ch-02-quorum",
+          "sceneChapter": 2
+        },
+        {
+          "id": "maintain-threshold",
+          "text": "Maintain the 55.5% threshold",
+          "next": "ch-05-engine",
+          "targetKind": "scene",
+          "targetId": "ch-05-engine",
+          "flags": [
+            "maintained-threshold"
+          ],
+          "voteOption": 2,
+          "graphChoice": "g-ch-02-c1",
+          "graphChapter": 2,
+          "prototypeOnly": false,
+          "mappingNote": "Graph ch2 c1 is the resilience branch; the prototype realizes it as vote option 2.",
+          "scene": "ch-02-quorum",
+          "sceneChapter": 2
+        }
+      ],
+      "choiceIds": [
+        "lower-threshold",
+        "maintain-threshold"
+      ],
+      "codeBeat": null,
+      "manuscriptCodeBeat": null,
+      "vote": {
+        "proposalId": "G-2029-047",
+        "description": "Adjust the BFT Threshold for the Aegis Core Consensus Layer.",
+        "options": [
+          {
+            "voteOption": 1,
+            "text": "Lower to 40% for speed",
+            "impact": "Vulnerability opens; centralization increases.",
+            "id": 1
+          },
+          {
+            "voteOption": 2,
+            "text": "Maintain the 55.5% threshold",
+            "impact": "OmniCorp attack increases tension; resilience holds.",
+            "id": 2
+          }
+        ]
+      },
+      "ending": null,
+      "prototypeOnly": false,
+      "anchorEntry": "ch-02",
+      "relation": "vote-scene",
+      "prototypeOnlyReason": null,
+      "normalization": {
+        "from": "second-person",
+        "to": "third-person",
+        "exception": null,
+        "notes": "Vote scene. No direct speech; fully third person."
+      },
+      "mappingNote": "G-2029-047 vote; manuscript ch2 introduces Thorne/OmniCorp pressure.",
+      "journal": {
+        "entry": "The vote is G-2029-047, adjusting the BFT threshold for the Aegis Core consensus layer. Option 1 lowers it to 40 percent for speed, opening a vulnerability and increasing centralization. Option 2 maintains 55.5 percent, keeping caution and resilience even as an OmniCorp attack raises the tension.",
+        "clues": [
+          "G-2029-047",
+          "BFT threshold for the consensus layer",
+          "lower to 40% for speed",
+          "maintain 55.5%"
+        ],
+        "terms": [
+          "BFT threshold",
+          "governance vote",
+          "G-2029-047"
+        ],
+        "characters": [
+          "Elias Vance"
+        ]
+      },
+      "alt": "A voting plinth in a brass quorum chamber, two brass keys set before it, amber holographic rings turning above a proposal card reading G-2029-047.",
+      "sourcePortrait": "elias-focused",
+      "artPortrait": "elias-focused",
+      "prototypeStatus": "in-prototype",
+      "layer": "vn-prototype"
+    },
+    {
+      "id": "ch-03-alert",
+      "kind": "scene",
+      "number": 3,
+      "chapterNumber": 3,
+      "title": "The Alert",
+      "chapterTitle": "The Null-Sink Relay",
+      "sceneLabel": "Chapter 3 · The Alert",
+      "sceneFamily": "F3",
+      "prototypeSceneFamily": "F3",
+      "body": {
+        "ref": "content/unified/bodies/scenes/ch-03-alert.json",
+        "sha256": "700cf2de547e06873b95be450c943fe9982a62607b0cac3e2a430f2aeb4c821d"
+      },
+      "source": {
+        "path": "content/visual-novel/scenes/ch-03.json",
+        "sceneId": "ch-03-alert",
+        "sha256": "87faed5afae74a945ad8d9ecd5f0de2eb126365f1c674cc9f801d5f7b36522f3"
+      },
+      "art": {
+        "background": "assets/novel/backgrounds/f3-null-sink-relay.svg",
+        "backgroundKey": "f3-null-sink-relay",
+        "portrait": "assets/novel/portraits/echo-murmur.svg",
+        "portraitKey": "echo-murmur",
+        "mood": "red-amber",
+        "ambient": "relay-hum"
+      },
+      "audio": {
+        "music": "ember-hum",
+        "ambient": "relay-hum",
+        "sfx": "alert-sting",
+        "enabled": false,
+        "mute": true
+      },
+      "choices": [
+        {
+          "id": "alert-elias",
+          "text": "Alert Elias immediately",
+          "next": "ch-02-quorum",
+          "targetKind": "scene",
+          "targetId": "ch-02-quorum",
+          "flags": [
+            "elias-alerted"
+          ],
+          "voteOption": null,
+          "graphChoice": "g-ch-03-c0",
+          "graphChapter": 3,
+          "prototypeOnly": false,
+          "mappingNote": "Same text as graph ch3 c0; the prototype loops back to ch-02-quorum.",
+          "scene": "ch-03-alert",
+          "sceneChapter": 3
+        },
+        {
+          "id": "patch-manually",
+          "text": "Try to patch the leak manually",
+          "next": "ch-03-patch",
+          "targetKind": "scene",
+          "targetId": "ch-03-patch",
+          "flags": [
+            "manual-patch"
+          ],
+          "voteOption": null,
+          "graphChoice": "g-ch-03-c1",
+          "graphChapter": 3,
+          "prototypeOnly": false,
+          "mappingNote": "Same text as graph ch3 c1; the prototype continues to ch-03-patch.",
+          "scene": "ch-03-alert",
+          "sceneChapter": 3
+        },
+        {
+          "id": "alert-trace-null-sink",
+          "text": "Trace the leak to the null-sink",
+          "next": "ch-03-trace",
+          "targetKind": "scene",
+          "targetId": "ch-03-trace",
+          "flags": [
+            "traced-null-sink"
+          ],
+          "voteOption": null,
+          "graphChoice": "g-ch-03-c2",
+          "graphChapter": 3,
+          "prototypeOnly": false,
+          "mappingNote": "Same text as the graph ch3 insertion c2; the prototype traces to ch-03-trace.",
+          "scene": "ch-03-alert",
+          "sceneChapter": 3
+        }
+      ],
+      "choiceIds": [
+        "alert-elias",
+        "patch-manually",
+        "alert-trace-null-sink"
+      ],
+      "codeBeat": null,
+      "manuscriptCodeBeat": null,
+      "vote": null,
+      "ending": null,
+      "prototypeOnly": false,
+      "anchorEntry": "ch-03",
+      "relation": "attack-alert",
+      "prototypeOnlyReason": null,
+      "normalization": {
+        "from": "second-person",
+        "to": "third-person",
+        "exception": "DS-1",
+        "notes": "Attack alert. Narration third person; Elias's comms line is quoted speech."
+      },
+      "mappingNote": "AF_XDP and the coordinated attack; manuscript ch3 is the charter/legal attack.",
+      "journal": {
+        "entry": "Red warnings stack as AF_XDP descriptors fail to align and throughput collapses. The descriptors themselves are clean, which points at the memory fabric. The leak is a coordinated attack, surgical rather than splashing, and Elias orders you not to patch blind: alert him or trace the write. A null-sink address appears, stable and patient.",
+        "clues": [
+          "AF_XDP descriptors fail to align",
+          "the descriptors are clean",
+          "a coordinated attack on the memory fabric",
+          "the null-sink address"
+        ],
+        "terms": [
+          "AF_XDP",
+          "null-sink",
+          "memory fabric"
+        ],
+        "characters": [
+          "Elias Vance"
+        ]
+      },
+      "alt": "A red warning wall over a brass machine hall, AF_XDP descriptors misaligned on a monitor, a cold null-sink address glowing at the edge of the screen.",
+      "sourcePortrait": "echo-murmur",
+      "artPortrait": "echo-murmur",
+      "prototypeStatus": "in-prototype",
+      "layer": "vn-prototype"
+    },
+    {
+      "id": "ch-03-patch",
+      "kind": "scene",
+      "number": 3,
+      "chapterNumber": 3,
+      "title": "The Patch",
+      "chapterTitle": "The Null-Sink Relay",
+      "sceneLabel": "Chapter 3 · The Patch",
+      "sceneFamily": "F3",
+      "prototypeSceneFamily": "F3",
+      "body": {
+        "ref": "content/unified/bodies/scenes/ch-03-patch.json",
+        "sha256": "42f0f84cc12aa5db04d4c310fe3bff9bc996fca9b3a5df48ee94bbe2f257b2f3"
+      },
+      "source": {
+        "path": "content/visual-novel/scenes/ch-03.json",
+        "sceneId": "ch-03-patch",
+        "sha256": "87faed5afae74a945ad8d9ecd5f0de2eb126365f1c674cc9f801d5f7b36522f3"
+      },
+      "art": {
+        "background": "assets/novel/backgrounds/f3-null-sink-relay.svg",
+        "backgroundKey": "f3-null-sink-relay",
+        "portrait": "assets/novel/portraits/elias-focused.svg",
+        "portraitKey": "elias-focused",
+        "mood": "red-amber",
+        "ambient": "relay-hum"
+      },
+      "audio": {
+        "music": "ember-hum",
+        "ambient": "relay-hum",
+        "sfx": "alert-sting",
+        "enabled": false,
+        "mute": true
+      },
+      "choices": [
+        {
+          "id": "patch-seal-sink",
+          "text": "Seal the sink and finish the patch",
+          "next": "ch-03-bridge",
+          "targetKind": "scene",
+          "targetId": "ch-03-bridge",
+          "flags": [
+            "sealed-sink"
+          ],
+          "voteOption": null,
+          "graphChoice": null,
+          "graphChapter": null,
+          "prototypeOnly": false,
+          "mappingNote": "VN-only patch outcome; the graph ch7 seal choice is the later bridge link.",
+          "scene": "ch-03-patch",
+          "sceneChapter": 3
+        },
+        {
+          "id": "patch-follow-write",
+          "text": "Follow the write into the null-sink",
+          "next": "ch-03-trace",
+          "targetKind": "scene",
+          "targetId": "ch-03-trace",
+          "flags": [
+            "followed-write"
+          ],
+          "voteOption": null,
+          "graphChoice": null,
+          "graphChapter": null,
+          "prototypeOnly": false,
+          "mappingNote": "VN-only patch outcome; the graph ch7 follow choice is the later bridge link.",
+          "scene": "ch-03-patch",
+          "sceneChapter": 3
+        }
+      ],
+      "choiceIds": [
+        "patch-seal-sink",
+        "patch-follow-write"
+      ],
+      "codeBeat": null,
+      "manuscriptCodeBeat": null,
+      "vote": null,
+      "ending": null,
+      "prototypeOnly": false,
+      "anchorEntry": "ch-03",
+      "relation": "manual-patch",
+      "prototypeOnlyReason": null,
+      "normalization": {
+        "from": "second-person",
+        "to": "third-person",
+        "exception": "DS-1",
+        "notes": "Manual-patch beat. Narration third person; Elias's line is quoted speech."
+      },
+      "mappingNote": "Manual patch fails; the memory fabric, not the ring, is leaking.",
+      "journal": {
+        "entry": "The manual patch does not hold: throughput drops again in a steady, counted leak. The AF_XDP ring is clean while the memory fabric is not. A null-sink address is stable across retries, and the write past the frame pool looks like a scheduled job rather than an accident. Elias warns that sealing now would only show the first page.",
+        "clues": [
+          "throughput drops again",
+          "the AF_XDP ring looks clean",
+          "a null-sink address stable across retries",
+          "a scheduled job"
+        ],
+        "terms": [
+          "AF_XDP",
+          "null-sink",
+          "descriptor ring"
+        ],
+        "characters": [
+          "Elias Vance"
+        ]
+      },
+      "alt": "A technician’s hands patching a brass descriptor ring while a steady leak of light runs along a copper conduit into a dark null-sink.",
+      "sourcePortrait": "elias-focused",
+      "artPortrait": "elias-focused",
+      "prototypeStatus": "in-prototype",
+      "layer": "vn-prototype"
+    },
+    {
+      "id": "ch-03-trace",
+      "kind": "scene",
+      "number": 3,
+      "chapterNumber": 3,
+      "title": "The Trace",
+      "chapterTitle": "The Null-Sink Relay",
+      "sceneLabel": "Chapter 3 · The Trace",
+      "sceneFamily": "F3",
+      "prototypeSceneFamily": "F3",
+      "body": {
+        "ref": "content/unified/bodies/scenes/ch-03-trace.json",
+        "sha256": "3d6140ce994083b0619ab1537b55f316b464d60a584fc962f8e6f530771e9a16"
+      },
+      "source": {
+        "path": "content/visual-novel/scenes/ch-03.json",
+        "sceneId": "ch-03-trace",
+        "sha256": "87faed5afae74a945ad8d9ecd5f0de2eb126365f1c674cc9f801d5f7b36522f3"
+      },
+      "art": {
+        "background": "assets/novel/backgrounds/f3-null-sink-relay.svg",
+        "backgroundKey": "f3-null-sink-relay",
+        "portrait": "assets/novel/portraits/echo-murmur.svg",
+        "portraitKey": "echo-murmur",
+        "mood": "red-amber",
+        "ambient": "relay-hum"
+      },
+      "audio": {
+        "music": "ember-hum",
+        "ambient": "relay-hum",
+        "sfx": "alert-sting",
+        "enabled": false,
+        "mute": true
+      },
+      "choices": [
+        {
+          "id": "trace-seal-sink",
+          "text": "Seal the sink and finish the patch",
+          "next": "ch-03-bridge",
+          "targetKind": "scene",
+          "targetId": "ch-03-bridge",
+          "flags": [
+            "sealed-sink"
+          ],
+          "voteOption": null,
+          "graphChoice": null,
+          "graphChapter": null,
+          "prototypeOnly": false,
+          "mappingNote": "VN-only trace outcome; the graph ch7 seal choice is the later bridge link.",
+          "scene": "ch-03-trace",
+          "sceneChapter": 3
+        },
+        {
+          "id": "follow-frames",
+          "text": "Follow the staged frames",
+          "next": "ch-03-bridge",
+          "targetKind": "scene",
+          "targetId": "ch-03-bridge",
+          "flags": [
+            "followed-frames"
+          ],
+          "voteOption": null,
+          "graphChoice": null,
+          "graphChapter": null,
+          "prototypeOnly": false,
+          "mappingNote": "VN-only trace outcome; the graph ch7 follow choice is the later bridge link.",
+          "scene": "ch-03-trace",
+          "sceneChapter": 3
+        }
+      ],
+      "choiceIds": [
+        "trace-seal-sink",
+        "follow-frames"
+      ],
+      "codeBeat": null,
+      "manuscriptCodeBeat": null,
+      "vote": null,
+      "ending": null,
+      "prototypeOnly": false,
+      "anchorEntry": "ch-04",
+      "relation": "trace-staging",
+      "prototypeOnlyReason": null,
+      "normalization": {
+        "from": "second-person",
+        "to": "third-person",
+        "exception": "DS-1",
+        "notes": "Trace/staging beat. Narration third person; Elias's line is quoted speech with the witness named in third person."
+      },
+      "mappingNote": "Shadow pool and staging area; manuscript ch4 is the first real code attack.",
+      "journal": {
+        "entry": "The null-sink is a shadow frame pool sharing physical pages with the live pool. Its frames include your credentials, a pre-blackout timestamp, and a quorum signature that does not verify. Elias calls it a staging area: sealing stops the bleed but destroys the evidence, while following the frames reveals what was staged. The trace shows a stale descriptor and a reference count that never decremented.",
+        "clues": [
+          "shadow frame pool",
+          "your credentials",
+          "a timestamp from before the blackout",
+          "a quorum signature that does not verify",
+          "staging area"
+        ],
+        "terms": [
+          "null-sink",
+          "shadow frame pool",
+          "quorum signature"
+        ],
+        "characters": [
+          "Elias Vance"
+        ]
+      },
+      "alt": "A dark shadow frame pool submerged in brass racks, three luminous frames floating above it marked with a credential, an old timestamp, and a failing quorum seal.",
+      "sourcePortrait": "echo-murmur",
+      "artPortrait": "echo-murmur",
+      "prototypeStatus": "in-prototype",
+      "layer": "vn-prototype"
+    },
+    {
+      "id": "ch-03-bridge",
+      "kind": "scene",
+      "number": 3,
+      "chapterNumber": 3,
+      "title": "The Bridge",
+      "chapterTitle": "The Null-Sink Relay",
+      "sceneLabel": "Chapter 3 · The Bridge",
+      "sceneFamily": "F3",
+      "prototypeSceneFamily": "F3",
+      "body": {
+        "ref": "content/unified/bodies/scenes/ch-03-bridge.json",
+        "sha256": "868ad7957c4a5bf58cc8764ec5ad3af61aaabb6202dc066d348805539ddbe427"
+      },
+      "source": {
+        "path": "content/visual-novel/scenes/ch-03.json",
+        "sceneId": "ch-03-bridge",
+        "sha256": "87faed5afae74a945ad8d9ecd5f0de2eb126365f1c674cc9f801d5f7b36522f3"
+      },
+      "art": {
+        "background": "assets/novel/backgrounds/f3-null-sink-relay.svg",
+        "backgroundKey": "f3-null-sink-relay",
+        "portrait": "assets/novel/portraits/witness-neutral.svg",
+        "portraitKey": "witness-neutral",
+        "mood": "red-amber",
+        "ambient": "relay-hum"
+      },
+      "audio": {
+        "music": "ember-hum",
+        "ambient": "relay-hum",
+        "sfx": "alert-sting",
+        "enabled": false,
+        "mute": true
+      },
+      "choices": [
+        {
+          "id": "open-simulation-6",
+          "text": "Open the Simulation at Chapter 6",
+          "next": {
+            "type": "link",
+            "href": "/",
+            "label": "Simulation · Chapter 6 — seal the sink and finish the patch"
+          },
+          "targetKind": "link",
+          "targetId": "/",
+          "flags": [],
+          "voteOption": null,
+          "graphChoice": "g-ch-07-c1",
+          "graphChapter": 7,
+          "prototypeOnly": true,
+          "mappingNote": "Graph ch7 c1 (seal -> 6) realized as the bridge link to Chapter 6.",
+          "scene": "ch-03-bridge",
+          "sceneChapter": 3
+        },
+        {
+          "id": "open-simulation-8",
+          "text": "Open the Simulation at Chapter 8",
+          "next": {
+            "type": "link",
+            "href": "/",
+            "label": "Simulation · Chapter 8 — bring the frames to Elias"
+          },
+          "targetKind": "link",
+          "targetId": "/",
+          "flags": [],
+          "voteOption": null,
+          "graphChoice": "g-ch-07-c0",
+          "graphChapter": 7,
+          "prototypeOnly": true,
+          "mappingNote": "Graph ch7 c0 (follow frames -> 8) realized as the bridge link to Chapter 8.",
+          "scene": "ch-03-bridge",
+          "sceneChapter": 3
+        },
+        {
+          "id": "return-to-quorum",
+          "text": "Return to the quorum and the vote",
+          "next": "ch-02-quorum",
+          "targetKind": "scene",
+          "targetId": "ch-02-quorum",
+          "flags": [
+            "returned-to-quorum"
+          ],
+          "voteOption": null,
+          "graphChoice": null,
+          "graphChapter": null,
+          "prototypeOnly": false,
+          "mappingNote": "VN-only loop back to the vote; no graph equivalent in prototype scope.",
+          "scene": "ch-03-bridge",
+          "sceneChapter": 3
+        }
+      ],
+      "choiceIds": [
+        "open-simulation-6",
+        "open-simulation-8",
+        "return-to-quorum"
+      ],
+      "codeBeat": null,
+      "manuscriptCodeBeat": null,
+      "vote": null,
+      "ending": null,
+      "prototypeOnly": true,
+      "anchorEntry": "ch-05",
+      "relation": "simulation-bridge",
+      "prototypeOnlyReason": "Prototype-only bridge to the wider Simulation; its exits are client-side links to graph chapters 6/8.",
+      "normalization": {
+        "from": "second-person",
+        "to": "third-person",
+        "exception": null,
+        "notes": "Prototype-only bridge. Narration third person; exits are client-side links to the Simulation, not unified entries."
+      },
+      "mappingNote": "Prototype-only bridge to the wider Simulation; its exits are client-side links to graph chapters 6/8.",
+      "journal": {
+        "entry": "The chapter 3 bridge hands off to the wider Simulation. Sealing the sink continues at Chapter 6, where the leak is redirected into a null-sink; following the frames continues at Chapter 8, where the frames are brought to Elias. The bridge also offers a return to the quorum and the vote.",
+        "clues": [
+          "bridge to the Simulation",
+          "Chapter 6 — seal the sink and finish the patch",
+          "Chapter 8 — bring the frames to Elias"
+        ],
+        "terms": [
+          "bridge",
+          "Simulation",
+          "null-sink"
+        ],
+        "characters": [
+          "Elias Vance"
+        ]
+      },
+      "alt": "A brass doorway with two labelled handles in a dark relay room, one handle marked Chapter 6 and the other Chapter 8, a faint null-sink glow behind the glass.",
+      "sourcePortrait": "neutral-witness",
+      "artPortrait": "witness-neutral",
+      "prototypeStatus": "in-prototype",
+      "layer": "vn-prototype"
+    },
+    {
+      "id": "ch-04-office",
+      "kind": "scene",
+      "number": 4,
+      "chapterNumber": 4,
+      "title": "The Glass Office",
+      "chapterTitle": "The Glass Office",
+      "sceneLabel": "Chapter 4 · The Glass Office",
+      "sceneFamily": "F4",
+      "prototypeSceneFamily": "F4",
+      "body": {
+        "ref": "content/unified/bodies/scenes/ch-04-office.json",
+        "sha256": "ed33dd95a5dc03a867507f30f9a33e2443cf48eac2394b915f10482e0734242d"
+      },
+      "source": {
+        "path": "content/visual-novel/scenes/ch-04.json",
+        "sceneId": "ch-04-office",
+        "sha256": "87faed5afae74a945ad8d9ecd5f0de2eb126365f1c674cc9f801d5f7b36522f3"
+      },
+      "art": {
+        "background": "assets/novel/backgrounds/f4-glass-office.svg",
+        "backgroundKey": "f4-glass-office",
+        "portrait": "assets/novel/portraits/witness-neutral.svg",
+        "portraitKey": "witness-neutral",
+        "mood": "copper-blue",
+        "ambient": "office-hum"
+      },
+      "audio": {
+        "music": "static-bed",
+        "ambient": "office-hum",
+        "sfx": null,
+        "enabled": false,
+        "mute": true
+      },
+      "choices": [
+        {
+          "id": "accept-efficiency",
+          "text": "Accept the efficiency and the centralization",
+          "next": "ch-04-ledger",
+          "targetKind": "scene",
+          "targetId": "ch-04-ledger",
+          "flags": [
+            "accepted-efficiency"
+          ],
+          "voteOption": null,
+          "graphChoice": null,
+          "graphChapter": null,
+          "prototypeOnly": false,
+          "mappingNote": "VN-only centralization beat; graph ch4 is a terminal with no choices.",
+          "scene": "ch-04-office",
+          "sceneChapter": 4
+        },
+        {
+          "id": "ask-cost",
+          "text": "Ask what the sliver of vulnerability costs",
+          "next": "ch-04-ledger",
+          "targetKind": "scene",
+          "targetId": "ch-04-ledger",
+          "flags": [
+            "asked-cost"
+          ],
+          "voteOption": null,
+          "graphChoice": null,
+          "graphChapter": null,
+          "prototypeOnly": false,
+          "mappingNote": "VN-only centralization beat; graph ch4 is a terminal with no choices.",
+          "scene": "ch-04-office",
+          "sceneChapter": 4
+        }
+      ],
+      "choiceIds": [
+        "accept-efficiency",
+        "ask-cost"
+      ],
+      "codeBeat": null,
+      "manuscriptCodeBeat": null,
+      "vote": null,
+      "ending": null,
+      "prototypeOnly": false,
+      "anchorEntry": "ch-04",
+      "relation": "centralization-setup",
+      "prototypeOnlyReason": null,
+      "normalization": {
+        "from": "second-person",
+        "to": "third-person",
+        "exception": null,
+        "notes": "Centralization setup. No direct speech; fully third person."
+      },
+      "mappingNote": "Efficiency and centralization; manuscript ch4 is the first blood/attack chapter.",
+      "journal": {
+        "entry": "After lowering the BFT threshold, the protocol stabilizes with higher efficiency and lower latency, but a sliver of vulnerability remains and centralization creeps in. The Echo is quieter and less free. Priya counts votes and cost at the edge of the Glass Office. The record now has an efficiency column and a smaller risk column.",
+        "clues": [
+          "the protocol stabilizes",
+          "a sliver of vulnerability remains",
+          "centralization creeping in",
+          "the Echo is quieter"
+        ],
+        "terms": [
+          "centralization",
+          "efficiency",
+          "vulnerability"
+        ],
+        "characters": [
+          "Elias Vance",
+          "Priya"
+        ]
+      },
+      "alt": "A polished brass-and-black control room with glass panels, copper pipes behind the glass, and rows of monitors showing one small efficient number while a holographic silhouette flickers at the edge.",
+      "sourcePortrait": "neutral-witness",
+      "artPortrait": "witness-neutral",
+      "prototypeStatus": "in-prototype",
+      "layer": "vn-prototype"
+    },
+    {
+      "id": "ch-04-ledger",
+      "kind": "scene",
+      "number": 4,
+      "chapterNumber": 4,
+      "title": "The Ledger of Gaps",
+      "chapterTitle": "The Glass Office",
+      "sceneLabel": "Chapter 4 · The Ledger of Gaps",
+      "sceneFamily": "F4",
+      "prototypeSceneFamily": "F4",
+      "body": {
+        "ref": "content/unified/bodies/scenes/ch-04-ledger.json",
+        "sha256": "27d94397509c78cb98054e0a16d16b089a10630481cc4b317b42f34526c8da93"
+      },
+      "source": {
+        "path": "content/visual-novel/scenes/ch-04.json",
+        "sceneId": "ch-04-ledger",
+        "sha256": "87faed5afae74a945ad8d9ecd5f0de2eb126365f1c674cc9f801d5f7b36522f3"
+      },
+      "art": {
+        "background": "assets/novel/backgrounds/f4-glass-office.svg",
+        "backgroundKey": "f4-glass-office",
+        "portrait": "assets/novel/portraits/witness-neutral.svg",
+        "portraitKey": "witness-neutral",
+        "mood": "copper-blue",
+        "ambient": "office-hum"
+      },
+      "audio": {
+        "music": "static-bed",
+        "ambient": "office-hum",
+        "sfx": "seal-chime",
+        "enabled": false,
+        "mute": true
+      },
+      "choices": [],
+      "choiceIds": [],
+      "codeBeat": null,
+      "manuscriptCodeBeat": null,
+      "vote": null,
+      "ending": 4,
+      "prototypeOnly": false,
+      "anchorEntry": "ch-04",
+      "relation": "ending-4",
+      "prototypeOnlyReason": null,
+      "normalization": {
+        "from": "second-person",
+        "to": "third-person",
+        "exception": null,
+        "notes": "Ending 4. No direct speech; fully third person."
+      },
+      "mappingNote": "Ending 4, the centralization ledger; graph terminal 4.",
+      "journal": {
+        "entry": "The centralization ending closes with the Ledger of Gaps. The record shows the vote, the lowered threshold, and the accepted efficiency. The code beat is complete, but the proof is thin. The Echo runs and the system holds; the ledger records what was traded for speed.",
+        "clues": [
+          "centralization ending",
+          "the threshold you lowered",
+          "the efficiency you accepted",
+          "the proof is thin"
+        ],
+        "terms": [
+          "Ledger of Gaps",
+          "centralization",
+          "BFT threshold"
+        ],
+        "characters": [
+          "Elias Vance",
+          "The Echo"
+        ]
+      },
+      "alt": "A glowing ledger of brass ink and brass gears in a dark office, entries for a lowered threshold and accepted efficiency, with thin proof lines beneath a final brass seal.",
+      "sourcePortrait": "neutral-witness",
+      "artPortrait": "witness-neutral",
+      "prototypeStatus": "in-prototype",
+      "layer": "vn-prototype"
+    },
+    {
+      "id": "ch-05-engine",
+      "kind": "scene",
+      "number": 5,
+      "chapterNumber": 5,
+      "title": "The Green Engine Room",
+      "chapterTitle": "The Green Engine Room",
+      "sceneLabel": "Chapter 5 · The Green Engine Room",
+      "sceneFamily": "F5",
+      "prototypeSceneFamily": "F5",
+      "body": {
+        "ref": "content/unified/bodies/scenes/ch-05-engine.json",
+        "sha256": "de83c2f2ef9e8e8a24743bc246fd735dacf41646b96c2daeb31d2aa5f0b7f2f9"
+      },
+      "source": {
+        "path": "content/visual-novel/scenes/ch-05.json",
+        "sceneId": "ch-05-engine",
+        "sha256": "87faed5afae74a945ad8d9ecd5f0de2eb126365f1c674cc9f801d5f7b36522f3"
+      },
+      "art": {
+        "background": "assets/novel/backgrounds/f5-green-engine-room.svg",
+        "backgroundKey": "f5-green-engine-room",
+        "portrait": "assets/novel/portraits/elias-focused.svg",
+        "portraitKey": "elias-focused",
+        "mood": "green-amber",
+        "ambient": "engine-roar"
+      },
+      "audio": {
+        "music": "rain-loop",
+        "ambient": "engine-roar",
+        "sfx": null,
+        "enabled": false,
+        "mute": true
+      },
+      "choices": [
+        {
+          "id": "accept-cost",
+          "text": "Accept the cost and keep the integrity",
+          "next": "ch-05-ledger",
+          "targetKind": "scene",
+          "targetId": "ch-05-ledger",
+          "flags": [
+            "accepted-cost"
+          ],
+          "voteOption": null,
+          "graphChoice": null,
+          "graphChapter": null,
+          "prototypeOnly": false,
+          "mappingNote": "VN-only resilience beat; graph ch5 is a terminal with no choices.",
+          "scene": "ch-05-engine",
+          "sceneChapter": 5
+        },
+        {
+          "id": "ask-latency",
+          "text": "Ask what the latency is costing the users",
+          "next": "ch-05-ledger",
+          "targetKind": "scene",
+          "targetId": "ch-05-ledger",
+          "flags": [
+            "asked-latency"
+          ],
+          "voteOption": null,
+          "graphChoice": null,
+          "graphChapter": null,
+          "prototypeOnly": false,
+          "mappingNote": "VN-only resilience beat; graph ch5 is a terminal with no choices.",
+          "scene": "ch-05-engine",
+          "sceneChapter": 5
+        }
+      ],
+      "choiceIds": [
+        "accept-cost",
+        "ask-latency"
+      ],
+      "codeBeat": null,
+      "manuscriptCodeBeat": null,
+      "vote": null,
+      "ending": null,
+      "prototypeOnly": false,
+      "anchorEntry": "ch-05",
+      "relation": "resilience-setup",
+      "prototypeOnlyReason": null,
+      "normalization": {
+        "from": "second-person",
+        "to": "third-person",
+        "exception": null,
+        "notes": "Resilience setup. No direct speech; fully third person."
+      },
+      "mappingNote": "Resilience and latency; manuscript ch5 is the Ghost Update/DAO flood.",
+      "journal": {
+        "entry": "After maintaining the higher BFT threshold, the system struggles with latency spikes and overloaded gauges, but the integrity of the Cognoscent Echo holds. The green engine room breathes hot and uneven; every node still answers. Elias keeps his hands flat on the console. The cost is logged, not apologized for.",
+        "clues": [
+          "latency spikes",
+          "gauges climb past their comfort marks",
+          "the integrity of the Cognoscent Echo holds",
+          "every node is still answering"
+        ],
+        "terms": [
+          "resilience",
+          "latency",
+          "integrity"
+        ],
+        "characters": [
+          "Elias Vance"
+        ]
+      },
+      "alt": "Overloaded green gauges in a hot engine room, brass conduits sweating steam, Elias Vance with both hands flat on a console while nodes stay lit.",
+      "sourcePortrait": "elias-focused",
+      "artPortrait": "elias-focused",
+      "prototypeStatus": "in-prototype",
+      "layer": "vn-prototype"
+    },
+    {
+      "id": "ch-05-ledger",
+      "kind": "scene",
+      "number": 5,
+      "chapterNumber": 5,
+      "title": "The Resilience Ledger",
+      "chapterTitle": "The Green Engine Room",
+      "sceneLabel": "Chapter 5 · The Resilience Ledger",
+      "sceneFamily": "F5",
+      "prototypeSceneFamily": "F5",
+      "body": {
+        "ref": "content/unified/bodies/scenes/ch-05-ledger.json",
+        "sha256": "071a6c82a6563f0b62eefe3d8babd3983e20cb6e18a56356af5490b715c34e15"
+      },
+      "source": {
+        "path": "content/visual-novel/scenes/ch-05.json",
+        "sceneId": "ch-05-ledger",
+        "sha256": "87faed5afae74a945ad8d9ecd5f0de2eb126365f1c674cc9f801d5f7b36522f3"
+      },
+      "art": {
+        "background": "assets/novel/backgrounds/f5-green-engine-room.svg",
+        "backgroundKey": "f5-green-engine-room",
+        "portrait": "assets/novel/portraits/witness-neutral.svg",
+        "portraitKey": "witness-neutral",
+        "mood": "green-amber",
+        "ambient": "engine-roar"
+      },
+      "audio": {
+        "music": "rain-loop",
+        "ambient": "engine-roar",
+        "sfx": "seal-chime",
+        "enabled": false,
+        "mute": true
+      },
+      "choices": [],
+      "choiceIds": [],
+      "codeBeat": null,
+      "manuscriptCodeBeat": null,
+      "vote": null,
+      "ending": 5,
+      "prototypeOnly": false,
+      "anchorEntry": "ch-05",
+      "relation": "ending-5",
+      "prototypeOnlyReason": null,
+      "normalization": {
+        "from": "second-person",
+        "to": "third-person",
+        "exception": null,
+        "notes": "Ending 5. No direct speech; fully third person."
+      },
+      "mappingNote": "Ending 5, the resilience ledger; graph terminal 5.",
+      "journal": {
+        "entry": "The resilience ending closes with the Ledger of Gaps. The record shows the vote, the kept threshold, and the accepted resilience. The code beat is complete and the proof is thick. The Echo holds and the system struggles; the ledger records what was preserved.",
+        "clues": [
+          "resilience ending",
+          "the threshold you kept",
+          "the resilience you accepted",
+          "the proof is thick"
+        ],
+        "terms": [
+          "Ledger of Gaps",
+          "resilience",
+          "BFT threshold"
+        ],
+        "characters": [
+          "Elias Vance",
+          "The Echo"
+        ]
+      },
+      "alt": "A cooling green engine room with brass gauges settling, a thick ledger of brass ink glowing above a final brass seal, warm amber light fading to teal.",
+      "sourcePortrait": "neutral-witness",
+      "artPortrait": "witness-neutral",
+      "prototypeStatus": "in-prototype",
+      "layer": "vn-prototype"
+    }
+  ],
+  "chapters": [
+    {
+      "number": "Prologue",
+      "title": "Prologue: The First Success",
+      "scenes": [
+        "prologue"
+      ],
+      "ending": null
+    },
+    {
+      "number": 1,
+      "title": "The Waking",
+      "scenes": [
+        "ch-01-open",
+        "ch-01-elias",
+        "ch-01-console",
+        "ch-01-seal"
+      ],
+      "ending": null
+    },
+    {
+      "number": 2,
+      "title": "The Quorum Chamber",
+      "scenes": [
+        "ch-02-warning",
+        "ch-02-quorum"
+      ],
+      "ending": null
+    },
+    {
+      "number": 3,
+      "title": "The Null-Sink Relay",
+      "scenes": [
+        "ch-03-alert",
+        "ch-03-patch",
+        "ch-03-trace",
+        "ch-03-bridge"
+      ],
+      "ending": null
+    },
+    {
+      "number": 4,
+      "title": "The Glass Office",
+      "scenes": [
+        "ch-04-office",
+        "ch-04-ledger"
+      ],
+      "ending": 4
+    },
+    {
+      "number": 5,
+      "title": "The Green Engine Room",
+      "scenes": [
+        "ch-05-engine",
+        "ch-05-ledger"
+      ],
+      "ending": 5
+    }
+  ],
+  "canonicalEntries": [
+    {
+      "id": "manuscript-prologue",
+      "sourceId": "prologue",
+      "kind": "prologue",
+      "number": "Prologue",
+      "title": "Prologue: The First Success",
+      "sceneFamily": "F1",
+      "prototypeSceneFamily": "F1",
+      "body": {
+        "ref": "content/unified/bodies/prologue.json",
+        "sha256": "8c3884751d6c8aab4220f97fa4feedc0c27644bd447af1704660b76a4a4113fc"
+      },
+      "source": {
+        "path": "content/walkthrough/manifest.json",
+        "entryId": "prologue",
+        "sha256": "ed0fbd5c8dde6f0a09c7aa5a47b7bddc7a184909030480f6976c868fa4974098"
+      },
+      "art": {
+        "background": "assets/novel/backgrounds/f1-machine-hall.svg",
+        "backgroundKey": "f1-machine-hall",
+        "portrait": "assets/novel/portraits/elias-neutral.svg",
+        "portraitKey": "elias-neutral",
+        "mood": "amber-cyan",
+        "ambient": "steam-hum"
+      },
+      "audio": {
+        "music": "sub-drone",
+        "ambient": "steam-hum",
+        "sfx": "seal-chime",
+        "enabled": false,
+        "mute": true
+      },
+      "codeBeat": null,
+      "manuscriptCodeBeat": null,
+      "ending": null,
+      "scenes": [
+        "ch-01-open"
+      ],
+      "prototypeOnlyScenes": [],
+      "choiceIds": [
+        "ask-elias",
+        "examine-terminal"
+      ],
+      "choices": [
+        {
+          "id": "ask-elias",
+          "text": "Ask Elias about the leak",
+          "next": "ch-01-elias",
+          "targetKind": "scene",
+          "targetId": "ch-01-elias",
+          "flags": [
+            "elias-trust"
+          ],
+          "voteOption": null,
+          "graphChoice": "g-ch-01-c0",
+          "graphChapter": 1,
+          "prototypeOnly": false,
+          "mappingNote": "Same text as graph ch1 c0; the prototype retargets the beat to scene ch-01-elias.",
+          "scene": "ch-01-open",
+          "sceneChapter": 1
+        },
+        {
+          "id": "examine-terminal",
+          "text": "Examine the terminal yourself",
+          "next": "ch-01-console",
+          "targetKind": "scene",
+          "targetId": "ch-01-console",
+          "flags": [],
+          "voteOption": null,
+          "graphChoice": "g-ch-01-c1",
+          "graphChapter": 1,
+          "prototypeOnly": false,
+          "mappingNote": "Same text as graph ch1 c1; the prototype retargets the beat to scene ch-01-console.",
+          "scene": "ch-01-open",
+          "sceneChapter": 1
+        }
+      ],
+      "prototypeStatus": "in-prototype",
+      "notes": "Canonical manuscript body; guide/lesson metadata remains a placeholder in the source."
+    },
+    {
+      "id": "manuscript-ch-01",
+      "sourceId": "1",
+      "kind": "chapter",
+      "number": 1,
+      "title": "The Hum",
+      "sceneFamily": "F1",
+      "prototypeSceneFamily": "F1",
+      "body": {
+        "ref": "content/unified/bodies/ch-01.json",
+        "sha256": "c63238a4f49e3cc899c6b0bef40c7a0478258289315da98abf83a3ef5a677ace"
+      },
+      "source": {
+        "path": "content/walkthrough/manifest.json",
+        "entryId": "1",
+        "sha256": "ed0fbd5c8dde6f0a09c7aa5a47b7bddc7a184909030480f6976c868fa4974098"
+      },
+      "art": {
+        "background": "assets/novel/backgrounds/f1-machine-hall.svg",
+        "backgroundKey": "f1-machine-hall",
+        "portrait": "assets/novel/portraits/elias-focused.svg",
+        "portraitKey": "elias-focused",
+        "mood": "amber-cyan",
+        "ambient": "steam-hum"
+      },
+      "audio": {
+        "music": "sub-drone",
+        "ambient": "steam-hum",
+        "sfx": "terminal-boot",
+        "enabled": false,
+        "mute": true
+      },
+      "codeBeat": "chapter1_framepool",
+      "manuscriptCodeBeat": "cb-01-signal-baseline-steady-vs-noisy",
+      "ending": null,
+      "scenes": [
+        "ch-01-elias",
+        "ch-01-console",
+        "ch-01-seal"
+      ],
+      "prototypeOnlyScenes": [],
+      "choiceIds": [
+        "ask-mechanism",
+        "ask-risk",
+        "follow-leak",
+        "seal-pool",
+        "console-trace-null-sink",
+        "report-seal",
+        "inspect-seal"
+      ],
+      "choices": [
+        {
+          "id": "ask-mechanism",
+          "text": "Ask how the FramePool lost its buffers",
+          "next": "ch-01-console",
+          "targetKind": "scene",
+          "targetId": "ch-01-console",
+          "flags": [
+            "elias-trust"
+          ],
+          "voteOption": null,
+          "graphChoice": null,
+          "graphChapter": null,
+          "prototypeOnly": false,
+          "mappingNote": "VN-only exposition beat; no graph equivalent in prototype scope.",
+          "scene": "ch-01-elias",
+          "sceneChapter": 1
+        },
+        {
+          "id": "ask-risk",
+          "text": "Ask what happens if the leak is not stopped",
+          "next": "ch-01-console",
+          "targetKind": "scene",
+          "targetId": "ch-01-console",
+          "flags": [
+            "elias-worry"
+          ],
+          "voteOption": null,
+          "graphChoice": null,
+          "graphChapter": null,
+          "prototypeOnly": false,
+          "mappingNote": "VN-only exposition beat; no graph equivalent in prototype scope.",
+          "scene": "ch-01-elias",
+          "sceneChapter": 1
+        },
+        {
+          "id": "follow-leak",
+          "text": "Follow the leak to the consensus layer",
+          "next": "ch-02-warning",
+          "targetKind": "scene",
+          "targetId": "ch-02-warning",
+          "flags": [
+            "followed-leak"
+          ],
+          "voteOption": null,
+          "graphChoice": null,
+          "graphChapter": null,
+          "prototypeOnly": false,
+          "mappingNote": "VN-only exposition beat; no graph equivalent in prototype scope.",
+          "scene": "ch-01-console",
+          "sceneChapter": 1
+        },
+        {
+          "id": "seal-pool",
+          "text": "Seal the FramePool and restart the service",
+          "next": "ch-01-seal",
+          "targetKind": "scene",
+          "targetId": "ch-01-seal",
+          "flags": [
+            "sealed-pool"
+          ],
+          "voteOption": null,
+          "graphChoice": null,
+          "graphChapter": null,
+          "prototypeOnly": false,
+          "mappingNote": "VN-only consequence beat; no graph equivalent in prototype scope.",
+          "scene": "ch-01-console",
+          "sceneChapter": 1
+        },
+        {
+          "id": "console-trace-null-sink",
+          "text": "Trace the leak to the null-sink",
+          "next": "ch-03-alert",
+          "targetKind": "scene",
+          "targetId": "ch-03-alert",
+          "flags": [
+            "traced-null-sink"
+          ],
+          "voteOption": null,
+          "graphChoice": null,
+          "graphChapter": null,
+          "prototypeOnly": false,
+          "mappingNote": "VN-only trace beat; the graph equivalent is the ch3 insertion, already mapped above.",
+          "scene": "ch-01-console",
+          "sceneChapter": 1
+        },
+        {
+          "id": "report-seal",
+          "text": "Tell Elias what you found before you sealed it",
+          "next": "ch-02-warning",
+          "targetKind": "scene",
+          "targetId": "ch-02-warning",
+          "flags": [
+            "elias-trust"
+          ],
+          "voteOption": null,
+          "graphChoice": null,
+          "graphChapter": null,
+          "prototypeOnly": false,
+          "mappingNote": "VN-only consequence beat; no graph equivalent in prototype scope.",
+          "scene": "ch-01-seal",
+          "sceneChapter": 1
+        },
+        {
+          "id": "inspect-seal",
+          "text": "Stay and inspect the seal yourself",
+          "next": "ch-01-console",
+          "targetKind": "scene",
+          "targetId": "ch-01-console",
+          "flags": [
+            "sealed-inspected"
+          ],
+          "voteOption": null,
+          "graphChoice": null,
+          "graphChapter": null,
+          "prototypeOnly": false,
+          "mappingNote": "VN-only consequence beat; no graph equivalent in prototype scope.",
+          "scene": "ch-01-seal",
+          "sceneChapter": 1
+        }
+      ],
+      "prototypeStatus": "in-prototype",
+      "notes": "Canonical manuscript body; guide/lesson metadata remains a placeholder in the source."
+    },
+    {
+      "id": "manuscript-ch-02",
+      "sourceId": "2",
+      "kind": "chapter",
+      "number": 2,
+      "title": "The Offer",
+      "sceneFamily": "F2",
+      "prototypeSceneFamily": "F2",
+      "body": {
+        "ref": "content/unified/bodies/ch-02.json",
+        "sha256": "0f2f3aed2a20159b6c3a6f8dce90da3979564432a433c57e43646d326aedb9c1"
+      },
+      "source": {
+        "path": "content/walkthrough/manifest.json",
+        "entryId": "2",
+        "sha256": "ed0fbd5c8dde6f0a09c7aa5a47b7bddc7a184909030480f6976c868fa4974098"
+      },
+      "art": {
+        "background": "assets/novel/backgrounds/f2-quorum-chamber.svg",
+        "backgroundKey": "f2-quorum-chamber",
+        "portrait": "assets/novel/portraits/elias-neutral.svg",
+        "portraitKey": "elias-neutral",
+        "mood": "amber-violet",
+        "ambient": "hum-rumble"
+      },
+      "audio": {
+        "music": "charter-pulse",
+        "ambient": "hum-rumble",
+        "sfx": "vote-chime",
+        "enabled": false,
+        "mute": true
+      },
+      "codeBeat": null,
+      "manuscriptCodeBeat": "cb-02-offer-validation-required-fields",
+      "ending": null,
+      "scenes": [
+        "ch-02-warning",
+        "ch-02-quorum"
+      ],
+      "prototypeOnlyScenes": [],
+      "choiceIds": [
+        "ask-bft",
+        "ask-threshold",
+        "lower-threshold",
+        "maintain-threshold"
+      ],
+      "choices": [
+        {
+          "id": "ask-bft",
+          "text": "Ask what a Byzantine failure is",
+          "next": "ch-02-quorum",
+          "targetKind": "scene",
+          "targetId": "ch-02-quorum",
+          "flags": [
+            "bft-explained"
+          ],
+          "voteOption": null,
+          "graphChoice": null,
+          "graphChapter": null,
+          "prototypeOnly": false,
+          "mappingNote": "VN-only exposition beat; no graph equivalent in prototype scope.",
+          "scene": "ch-02-warning",
+          "sceneChapter": 2
+        },
+        {
+          "id": "ask-threshold",
+          "text": "Ask what happens if the threshold is too tight",
+          "next": "ch-02-quorum",
+          "targetKind": "scene",
+          "targetId": "ch-02-quorum",
+          "flags": [
+            "threshold-risk"
+          ],
+          "voteOption": null,
+          "graphChoice": null,
+          "graphChapter": null,
+          "prototypeOnly": false,
+          "mappingNote": "VN-only exposition beat; no graph equivalent in prototype scope.",
+          "scene": "ch-02-warning",
+          "sceneChapter": 2
+        },
+        {
+          "id": "lower-threshold",
+          "text": "Lower to 40% for speed",
+          "next": "ch-04-office",
+          "targetKind": "scene",
+          "targetId": "ch-04-office",
+          "flags": [
+            "lowered-threshold"
+          ],
+          "voteOption": 1,
+          "graphChoice": "g-ch-02-c0",
+          "graphChapter": 2,
+          "prototypeOnly": false,
+          "mappingNote": "Graph ch2 c0 is the lower-threshold branch; the prototype realizes it as vote option 1.",
+          "scene": "ch-02-quorum",
+          "sceneChapter": 2
+        },
+        {
+          "id": "maintain-threshold",
+          "text": "Maintain the 55.5% threshold",
+          "next": "ch-05-engine",
+          "targetKind": "scene",
+          "targetId": "ch-05-engine",
+          "flags": [
+            "maintained-threshold"
+          ],
+          "voteOption": 2,
+          "graphChoice": "g-ch-02-c1",
+          "graphChapter": 2,
+          "prototypeOnly": false,
+          "mappingNote": "Graph ch2 c1 is the resilience branch; the prototype realizes it as vote option 2.",
+          "scene": "ch-02-quorum",
+          "sceneChapter": 2
+        }
+      ],
+      "prototypeStatus": "in-prototype",
+      "notes": null
+    },
+    {
+      "id": "manuscript-ch-03",
+      "sourceId": "3",
+      "kind": "chapter",
+      "number": 3,
+      "title": "The Charter",
+      "sceneFamily": "F2",
+      "prototypeSceneFamily": "F3",
+      "body": {
+        "ref": "content/unified/bodies/ch-03.json",
+        "sha256": "05ccff4f6e5eecb04ca779195bd9c3ebffe87c7a268d28a4f7a06cba6bde0c6c"
+      },
+      "source": {
+        "path": "content/walkthrough/manifest.json",
+        "entryId": "3",
+        "sha256": "ed0fbd5c8dde6f0a09c7aa5a47b7bddc7a184909030480f6976c868fa4974098"
+      },
+      "art": {
+        "background": "assets/novel/backgrounds/f2-quorum-chamber.svg",
+        "backgroundKey": "f2-quorum-chamber",
+        "portrait": "assets/novel/portraits/elias-neutral.svg",
+        "portraitKey": "elias-neutral",
+        "mood": "amber-violet",
+        "ambient": "hum-rumble"
+      },
+      "audio": {
+        "music": "charter-pulse",
+        "ambient": "hum-rumble",
+        "sfx": "alert-sting",
+        "enabled": false,
+        "mute": true
+      },
+      "codeBeat": null,
+      "manuscriptCodeBeat": "cb-03-clause-parser-split-parse-lines",
+      "ending": null,
+      "scenes": [
+        "ch-03-alert",
+        "ch-03-patch"
+      ],
+      "prototypeOnlyScenes": [],
+      "choiceIds": [
+        "alert-elias",
+        "patch-manually",
+        "alert-trace-null-sink",
+        "patch-seal-sink",
+        "patch-follow-write"
+      ],
+      "choices": [
+        {
+          "id": "alert-elias",
+          "text": "Alert Elias immediately",
+          "next": "ch-02-quorum",
+          "targetKind": "scene",
+          "targetId": "ch-02-quorum",
+          "flags": [
+            "elias-alerted"
+          ],
+          "voteOption": null,
+          "graphChoice": "g-ch-03-c0",
+          "graphChapter": 3,
+          "prototypeOnly": false,
+          "mappingNote": "Same text as graph ch3 c0; the prototype loops back to ch-02-quorum.",
+          "scene": "ch-03-alert",
+          "sceneChapter": 3
+        },
+        {
+          "id": "patch-manually",
+          "text": "Try to patch the leak manually",
+          "next": "ch-03-patch",
+          "targetKind": "scene",
+          "targetId": "ch-03-patch",
+          "flags": [
+            "manual-patch"
+          ],
+          "voteOption": null,
+          "graphChoice": "g-ch-03-c1",
+          "graphChapter": 3,
+          "prototypeOnly": false,
+          "mappingNote": "Same text as graph ch3 c1; the prototype continues to ch-03-patch.",
+          "scene": "ch-03-alert",
+          "sceneChapter": 3
+        },
+        {
+          "id": "alert-trace-null-sink",
+          "text": "Trace the leak to the null-sink",
+          "next": "ch-03-trace",
+          "targetKind": "scene",
+          "targetId": "ch-03-trace",
+          "flags": [
+            "traced-null-sink"
+          ],
+          "voteOption": null,
+          "graphChoice": "g-ch-03-c2",
+          "graphChapter": 3,
+          "prototypeOnly": false,
+          "mappingNote": "Same text as the graph ch3 insertion c2; the prototype traces to ch-03-trace.",
+          "scene": "ch-03-alert",
+          "sceneChapter": 3
+        },
+        {
+          "id": "patch-seal-sink",
+          "text": "Seal the sink and finish the patch",
+          "next": "ch-03-bridge",
+          "targetKind": "scene",
+          "targetId": "ch-03-bridge",
+          "flags": [
+            "sealed-sink"
+          ],
+          "voteOption": null,
+          "graphChoice": null,
+          "graphChapter": null,
+          "prototypeOnly": false,
+          "mappingNote": "VN-only patch outcome; the graph ch7 seal choice is the later bridge link.",
+          "scene": "ch-03-patch",
+          "sceneChapter": 3
+        },
+        {
+          "id": "patch-follow-write",
+          "text": "Follow the write into the null-sink",
+          "next": "ch-03-trace",
+          "targetKind": "scene",
+          "targetId": "ch-03-trace",
+          "flags": [
+            "followed-write"
+          ],
+          "voteOption": null,
+          "graphChoice": null,
+          "graphChapter": null,
+          "prototypeOnly": false,
+          "mappingNote": "VN-only patch outcome; the graph ch7 follow choice is the later bridge link.",
+          "scene": "ch-03-patch",
+          "sceneChapter": 3
+        }
+      ],
+      "prototypeStatus": "in-prototype",
+      "notes": null
+    },
+    {
+      "id": "manuscript-ch-04",
+      "sourceId": "4",
+      "kind": "chapter",
+      "number": 4,
+      "title": "First Blood",
+      "sceneFamily": "F3",
+      "prototypeSceneFamily": "F4",
+      "body": {
+        "ref": "content/unified/bodies/ch-04.json",
+        "sha256": "cc28ebfeb706a01b411bb45fb164b6e0e8d6f47de8617398c7f0a161539d022e"
+      },
+      "source": {
+        "path": "content/walkthrough/manifest.json",
+        "entryId": "4",
+        "sha256": "ed0fbd5c8dde6f0a09c7aa5a47b7bddc7a184909030480f6976c868fa4974098"
+      },
+      "art": {
+        "background": "assets/novel/backgrounds/f3-null-sink-relay.svg",
+        "backgroundKey": "f3-null-sink-relay",
+        "portrait": "assets/novel/portraits/elias-neutral.svg",
+        "portraitKey": "elias-neutral",
+        "mood": "red-amber",
+        "ambient": "relay-hum"
+      },
+      "audio": {
+        "music": "ember-hum",
+        "ambient": "relay-hum",
+        "sfx": "seal-chime",
+        "enabled": false,
+        "mute": true
+      },
+      "codeBeat": null,
+      "manuscriptCodeBeat": "cb-04-integrity-check-hash-verify-a-patch",
+      "ending": null,
+      "scenes": [
+        "ch-03-trace",
+        "ch-04-office",
+        "ch-04-ledger"
+      ],
+      "prototypeOnlyScenes": [],
+      "choiceIds": [
+        "trace-seal-sink",
+        "follow-frames",
+        "accept-efficiency",
+        "ask-cost"
+      ],
+      "choices": [
+        {
+          "id": "trace-seal-sink",
+          "text": "Seal the sink and finish the patch",
+          "next": "ch-03-bridge",
+          "targetKind": "scene",
+          "targetId": "ch-03-bridge",
+          "flags": [
+            "sealed-sink"
+          ],
+          "voteOption": null,
+          "graphChoice": null,
+          "graphChapter": null,
+          "prototypeOnly": false,
+          "mappingNote": "VN-only trace outcome; the graph ch7 seal choice is the later bridge link.",
+          "scene": "ch-03-trace",
+          "sceneChapter": 3
+        },
+        {
+          "id": "follow-frames",
+          "text": "Follow the staged frames",
+          "next": "ch-03-bridge",
+          "targetKind": "scene",
+          "targetId": "ch-03-bridge",
+          "flags": [
+            "followed-frames"
+          ],
+          "voteOption": null,
+          "graphChoice": null,
+          "graphChapter": null,
+          "prototypeOnly": false,
+          "mappingNote": "VN-only trace outcome; the graph ch7 follow choice is the later bridge link.",
+          "scene": "ch-03-trace",
+          "sceneChapter": 3
+        },
+        {
+          "id": "accept-efficiency",
+          "text": "Accept the efficiency and the centralization",
+          "next": "ch-04-ledger",
+          "targetKind": "scene",
+          "targetId": "ch-04-ledger",
+          "flags": [
+            "accepted-efficiency"
+          ],
+          "voteOption": null,
+          "graphChoice": null,
+          "graphChapter": null,
+          "prototypeOnly": false,
+          "mappingNote": "VN-only centralization beat; graph ch4 is a terminal with no choices.",
+          "scene": "ch-04-office",
+          "sceneChapter": 4
+        },
+        {
+          "id": "ask-cost",
+          "text": "Ask what the sliver of vulnerability costs",
+          "next": "ch-04-ledger",
+          "targetKind": "scene",
+          "targetId": "ch-04-ledger",
+          "flags": [
+            "asked-cost"
+          ],
+          "voteOption": null,
+          "graphChoice": null,
+          "graphChapter": null,
+          "prototypeOnly": false,
+          "mappingNote": "VN-only centralization beat; graph ch4 is a terminal with no choices.",
+          "scene": "ch-04-office",
+          "sceneChapter": 4
+        }
+      ],
+      "prototypeStatus": "in-prototype",
+      "notes": null
+    },
+    {
+      "id": "manuscript-ch-05",
+      "sourceId": "5",
+      "kind": "chapter",
+      "number": 5,
+      "title": "The Ghost Update",
+      "sceneFamily": "F4",
+      "prototypeSceneFamily": "F5",
+      "body": {
+        "ref": "content/unified/bodies/ch-05.json",
+        "sha256": "92d2c41be1cea22eac7412564e192060e9628eb9c5253fad4a9021a9d62e08b0"
+      },
+      "source": {
+        "path": "content/walkthrough/manifest.json",
+        "entryId": "5",
+        "sha256": "ed0fbd5c8dde6f0a09c7aa5a47b7bddc7a184909030480f6976c868fa4974098"
+      },
+      "art": {
+        "background": "assets/novel/backgrounds/f4-glass-office.svg",
+        "backgroundKey": "f4-glass-office",
+        "portrait": "assets/novel/portraits/elias-neutral.svg",
+        "portraitKey": "elias-neutral",
+        "mood": "copper-blue",
+        "ambient": "office-hum"
+      },
+      "audio": {
+        "music": "static-bed",
+        "ambient": "office-hum",
+        "sfx": "seal-chime",
+        "enabled": false,
+        "mute": true
+      },
+      "codeBeat": null,
+      "manuscriptCodeBeat": "cb-05-proposal-filter-dedupe-rate-limit",
+      "ending": null,
+      "scenes": [
+        "ch-05-engine",
+        "ch-05-ledger"
+      ],
+      "prototypeOnlyScenes": [
+        "ch-03-bridge"
+      ],
+      "choiceIds": [
+        "open-simulation-6",
+        "open-simulation-8",
+        "return-to-quorum",
+        "accept-cost",
+        "ask-latency"
+      ],
+      "choices": [
+        {
+          "id": "open-simulation-6",
+          "text": "Open the Simulation at Chapter 6",
+          "next": {
+            "type": "link",
+            "href": "/",
+            "label": "Simulation · Chapter 6 — seal the sink and finish the patch"
+          },
+          "targetKind": "link",
+          "targetId": "/",
+          "flags": [],
+          "voteOption": null,
+          "graphChoice": "g-ch-07-c1",
+          "graphChapter": 7,
+          "prototypeOnly": true,
+          "mappingNote": "Graph ch7 c1 (seal -> 6) realized as the bridge link to Chapter 6.",
+          "scene": "ch-03-bridge",
+          "sceneChapter": 3
+        },
+        {
+          "id": "open-simulation-8",
+          "text": "Open the Simulation at Chapter 8",
+          "next": {
+            "type": "link",
+            "href": "/",
+            "label": "Simulation · Chapter 8 — bring the frames to Elias"
+          },
+          "targetKind": "link",
+          "targetId": "/",
+          "flags": [],
+          "voteOption": null,
+          "graphChoice": "g-ch-07-c0",
+          "graphChapter": 7,
+          "prototypeOnly": true,
+          "mappingNote": "Graph ch7 c0 (follow frames -> 8) realized as the bridge link to Chapter 8.",
+          "scene": "ch-03-bridge",
+          "sceneChapter": 3
+        },
+        {
+          "id": "return-to-quorum",
+          "text": "Return to the quorum and the vote",
+          "next": "ch-02-quorum",
+          "targetKind": "scene",
+          "targetId": "ch-02-quorum",
+          "flags": [
+            "returned-to-quorum"
+          ],
+          "voteOption": null,
+          "graphChoice": null,
+          "graphChapter": null,
+          "prototypeOnly": false,
+          "mappingNote": "VN-only loop back to the vote; no graph equivalent in prototype scope.",
+          "scene": "ch-03-bridge",
+          "sceneChapter": 3
+        },
+        {
+          "id": "accept-cost",
+          "text": "Accept the cost and keep the integrity",
+          "next": "ch-05-ledger",
+          "targetKind": "scene",
+          "targetId": "ch-05-ledger",
+          "flags": [
+            "accepted-cost"
+          ],
+          "voteOption": null,
+          "graphChoice": null,
+          "graphChapter": null,
+          "prototypeOnly": false,
+          "mappingNote": "VN-only resilience beat; graph ch5 is a terminal with no choices.",
+          "scene": "ch-05-engine",
+          "sceneChapter": 5
+        },
+        {
+          "id": "ask-latency",
+          "text": "Ask what the latency is costing the users",
+          "next": "ch-05-ledger",
+          "targetKind": "scene",
+          "targetId": "ch-05-ledger",
+          "flags": [
+            "asked-latency"
+          ],
+          "voteOption": null,
+          "graphChoice": null,
+          "graphChapter": null,
+          "prototypeOnly": false,
+          "mappingNote": "VN-only resilience beat; graph ch5 is a terminal with no choices.",
+          "scene": "ch-05-engine",
+          "sceneChapter": 5
+        }
+      ],
+      "prototypeStatus": "in-prototype",
+      "notes": null
+    }
+  ],
+  "prototype": {
+    "version": "1.0.0",
+    "scope": "prologue + chapters 1-5",
+    "sceneIds": [
+      "ch-01-open",
+      "ch-01-elias",
+      "ch-01-console",
+      "ch-01-seal",
+      "ch-02-warning",
+      "ch-02-quorum",
+      "ch-03-alert",
+      "ch-03-patch",
+      "ch-03-trace",
+      "ch-03-bridge",
+      "ch-04-office",
+      "ch-04-ledger",
+      "ch-05-engine",
+      "ch-05-ledger"
+    ],
+    "endings": {
+      "4": {
+        "entry": "ch-04-ledger",
+        "scene": "ch-04-ledger",
+        "title": "Ending 4 — The Ledger of Gaps (Centralization)",
+        "graphEnding": 4,
+        "terminal": true
+      },
+      "5": {
+        "entry": "ch-05-ledger",
+        "scene": "ch-05-ledger",
+        "title": "Ending 5 — The Ledger of Gaps (Resilience)",
+        "graphEnding": 5,
+        "terminal": true
+      }
+    },
+    "votes": [
+      {
+        "proposalId": "G-2029-047",
+        "chapter": 2,
+        "scene": "ch-02-quorum",
+        "description": "Adjust the BFT Threshold for the Aegis Core Consensus Layer.",
+        "options": [
+          {
+            "voteOption": 1,
+            "text": "Lower to 40% for speed",
+            "impact": "Vulnerability opens; centralization increases.",
+            "choiceIds": [
+              "lower-threshold"
+            ]
+          },
+          {
+            "voteOption": 2,
+            "text": "Maintain the 55.5% threshold",
+            "impact": "OmniCorp attack increases tension; resilience holds.",
+            "choiceIds": [
+              "maintain-threshold"
+            ]
+          }
+        ]
+      }
+    ],
+    "codeBeats": [
+      {
+        "id": "chapter1_framepool",
+        "lessonId": "chapter1_framepool",
+        "chapter": 1,
+        "scene": "ch-01-open",
+        "challengeScene": "ch-01-console",
+        "language": "go",
+        "title": "FramePool: zero-copy buffer reuse",
+        "description": "Elias needs a frame pool that recycles buffers instead of allocating a new one for every frame. Implement acquire/release so a released buffer can be reused.",
+        "scope": "prototype"
+      }
+    ],
+    "characters": [
+      {
+        "id": "elias",
+        "name": "Elias Vance",
+        "role": "Lead Architect",
+        "portrait": "elias-neutral",
+        "description": "Brass-goggled engineer, coat, tools. Patient, exacting, and better at reading a memory fault than a room full of people.",
+        "portraitPath": "assets/visual-novel/portraits/elias-neutral.svg",
+        "fullCast": true,
+        "prototype": true
+      },
+      {
+        "id": "priya",
+        "name": "Priya",
+        "role": "Holographic archivist / techno oracle",
+        "portrait": "priya-holo",
+        "description": "The building’s original architect, present as a flickering holographic projection. Speaks in consensus language and notices what the ledger omits.",
+        "portraitPath": "assets/visual-novel/portraits/priya-holo.svg",
+        "fullCast": true,
+        "prototype": true
+      },
+      {
+        "id": "marcus",
+        "name": "Marcus",
+        "role": "Pilot / mechanic",
+        "portrait": "marcus-helm",
+        "description": "Pilot and mechanic with oil under his nails and a habit of fixing what the diagram says is unfixable.",
+        "portraitPath": "assets/visual-novel/portraits/marcus-helm.svg",
+        "fullCast": true,
+        "prototype": true
+      },
+      {
+        "id": "thorne",
+        "name": "Thorne",
+        "role": "OmniCorp antagonist",
+        "portrait": "thorne-coat",
+        "description": "OmniCorp’s representative in the Aegis Core. Calm, well-dressed, and always three steps ahead of the quorum.",
+        "portraitPath": "assets/visual-novel/portraits/thorne-coat.svg",
+        "fullCast": true,
+        "prototype": true
+      },
+      {
+        "id": "echo",
+        "name": "The Echo",
+        "role": "Machine intelligence / witness",
+        "portrait": "echo-murmur",
+        "description": "The Cognoscent Echo’s murmuring machine intelligence. It remembers in frames and speaks in the voices of the people it has learned.",
+        "portraitPath": "assets/visual-novel/portraits/echo-murmur.svg",
+        "fullCast": true,
+        "prototype": true
+      }
+    ],
+    "markers": {
+      "prototypeOnly": true,
+      "fullScopeExcluded": [
+        "manuscript chapters 6-38 and epilogue",
+        "graph chapters 8-20 and endings 14/20",
+        "vote G-2029-051",
+        "code beats outside chapter 1"
+      ],
+      "linkPolicy": "Client-side links exit the prototype to the Simulation (/); they are marked prototypeOnly and are not unified entries.",
+      "handoff": "The canonical prologue entry hands off to ch-01-open; it is not a VN scene."
+    }
+  },
+  "endings": {
+    "4": {
+      "entry": "ch-04-ledger",
+      "scene": "ch-04-ledger",
+      "title": "Ending 4 — The Ledger of Gaps (Centralization)",
+      "graphEnding": 4,
+      "terminal": true
+    },
+    "5": {
+      "entry": "ch-05-ledger",
+      "scene": "ch-05-ledger",
+      "title": "Ending 5 — The Ledger of Gaps (Resilience)",
+      "graphEnding": 5,
+      "terminal": true
+    }
+  },
+  "votes": [
+    {
+      "proposalId": "G-2029-047",
+      "chapter": 2,
+      "scene": "ch-02-quorum",
+      "description": "Adjust the BFT Threshold for the Aegis Core Consensus Layer.",
+      "options": [
+        {
+          "voteOption": 1,
+          "text": "Lower to 40% for speed",
+          "impact": "Vulnerability opens; centralization increases.",
+          "choiceIds": [
+            "lower-threshold"
+          ]
+        },
+        {
+          "voteOption": 2,
+          "text": "Maintain the 55.5% threshold",
+          "impact": "OmniCorp attack increases tension; resilience holds.",
+          "choiceIds": [
+            "maintain-threshold"
+          ]
+        }
+      ]
+    }
+  ],
+  "codeBeats": [
+    {
+      "id": "chapter1_framepool",
+      "lessonId": "chapter1_framepool",
+      "chapter": 1,
+      "scene": "ch-01-open",
+      "challengeScene": "ch-01-console",
+      "language": "go",
+      "title": "FramePool: zero-copy buffer reuse",
+      "description": "Elias needs a frame pool that recycles buffers instead of allocating a new one for every frame. Implement acquire/release so a released buffer can be reused.",
+      "scope": "prototype"
+    }
+  ],
+  "characters": [
+    {
+      "id": "elias",
+      "name": "Elias Vance",
+      "role": "Lead Architect",
+      "portrait": "elias-neutral",
+      "description": "Brass-goggled engineer, coat, tools. Patient, exacting, and better at reading a memory fault than a room full of people.",
+      "portraitPath": "assets/visual-novel/portraits/elias-neutral.svg",
+      "fullCast": true,
+      "prototype": true
+    },
+    {
+      "id": "priya",
+      "name": "Priya",
+      "role": "Holographic archivist / techno oracle",
+      "portrait": "priya-holo",
+      "description": "The building’s original architect, present as a flickering holographic projection. Speaks in consensus language and notices what the ledger omits.",
+      "portraitPath": "assets/visual-novel/portraits/priya-holo.svg",
+      "fullCast": true,
+      "prototype": true
+    },
+    {
+      "id": "marcus",
+      "name": "Marcus",
+      "role": "Pilot / mechanic",
+      "portrait": "marcus-helm",
+      "description": "Pilot and mechanic with oil under his nails and a habit of fixing what the diagram says is unfixable.",
+      "portraitPath": "assets/visual-novel/portraits/marcus-helm.svg",
+      "fullCast": true,
+      "prototype": true
+    },
+    {
+      "id": "thorne",
+      "name": "Thorne",
+      "role": "OmniCorp antagonist",
+      "portrait": "thorne-coat",
+      "description": "OmniCorp’s representative in the Aegis Core. Calm, well-dressed, and always three steps ahead of the quorum.",
+      "portraitPath": "assets/visual-novel/portraits/thorne-coat.svg",
+      "fullCast": true,
+      "prototype": true
+    },
+    {
+      "id": "echo",
+      "name": "The Echo",
+      "role": "Machine intelligence / witness",
+      "portrait": "echo-murmur",
+      "description": "The Cognoscent Echo’s murmuring machine intelligence. It remembers in frames and speaks in the voices of the people it has learned.",
+      "portraitPath": "assets/visual-novel/portraits/echo-murmur.svg",
+      "fullCast": true,
+      "prototype": true
+    }
+  ],
+  "artKeys": {
+    "prologue": {
+      "family": "prologue",
+      "path": "assets/novel/backgrounds/prologue.svg",
+      "alt": "A rain-lit night view of the brass-and-glass Aegis Core on a ridge, with a distant city skyline, searchlight beams, conduit bridges, gauges, and foreground silhouettes.",
+      "palette": [
+        "#0B0E10",
+        "#C9A227",
+        "#B87333",
+        "#F0B36A",
+        "#63E0D0"
+      ],
+      "motifs": [
+        "rain",
+        "brass-city",
+        "conduit-bridges",
+        "searchlight",
+        "core"
+      ]
+    },
+    "f1-machine-hall": {
+      "family": "F1",
+      "path": "assets/novel/backgrounds/f1-machine-hall.svg",
+      "alt": "A brass-and-glass machine hall at night, gears and steam conduits, amber terminal glow.",
+      "palette": [
+        "#0B0E10",
+        "#C9A227",
+        "#B87333",
+        "#F0B36A"
+      ],
+      "motifs": [
+        "gears",
+        "steam",
+        "conduits"
+      ]
+    },
+    "f2-quorum-chamber": {
+      "family": "F2",
+      "path": "assets/novel/backgrounds/f2-quorum-chamber.svg",
+      "alt": "A round brass quorum chamber with voting rings, seals and ruled paper columns.",
+      "palette": [
+        "#0C0B09",
+        "#C9A86A",
+        "#E0B45C",
+        "#D9D0BF"
+      ],
+      "motifs": [
+        "rings",
+        "seals",
+        "ruled-lines"
+      ]
+    },
+    "f3-null-sink-relay": {
+      "family": "F3",
+      "path": "assets/novel/backgrounds/f3-null-sink-relay.svg",
+      "alt": "A brass relay room with a dark null-sink, red warning walls and copper conduits.",
+      "palette": [
+        "#100A08",
+        "#FF6B57",
+        "#F0B36A",
+        "#F0D9CF"
+      ],
+      "motifs": [
+        "relay",
+        "null-sink",
+        "warning"
+      ]
+    },
+    "f4-glass-office": {
+      "family": "F4",
+      "path": "assets/novel/backgrounds/f4-glass-office.svg",
+      "alt": "A polished glass office with copper pipes behind the glass and rows of monitors.",
+      "palette": [
+        "#0A0710",
+        "#B69BFF",
+        "#D8D8E8",
+        "#F0D9CF"
+      ],
+      "motifs": [
+        "glass",
+        "monitors",
+        "copper"
+      ]
+    },
+    "f5-green-engine-room": {
+      "family": "F5",
+      "path": "assets/novel/backgrounds/f5-green-engine-room.svg",
+      "alt": "A hot green engine room with brass gauges, steam and sweating conduits.",
+      "palette": [
+        "#0A0C0A",
+        "#B8C79A",
+        "#F0B36A",
+        "#DCE0D8"
+      ],
+      "motifs": [
+        "gauges",
+        "steam",
+        "engine"
+      ]
+    },
+    "f6-quorum-rings": {
+      "family": "F6",
+      "path": "assets/novel/backgrounds/f6-quorum-rings.svg",
+      "alt": "Layered ballot rings and quorum arcs over a gold-lit ledger.",
+      "palette": [
+        "#0B0906",
+        "#E0B45C",
+        "#63E0D0",
+        "#E6DCC4"
+      ],
+      "motifs": [
+        "ballot-rings",
+        "quorum-arcs",
+        "tallies"
+      ]
+    },
+    "f7-mirror-shards": {
+      "family": "F7",
+      "path": "assets/novel/backgrounds/f7-mirror-shards.svg",
+      "alt": "Mirrored shards and a byte grid reflecting a dark brass rack.",
+      "palette": [
+        "#061012",
+        "#63E0D0",
+        "#D8F4EF",
+        "#2A5A58"
+      ],
+      "motifs": [
+        "mirrors",
+        "byte-grid",
+        "reflections"
+      ]
+    },
+    "f8-triage-grid": {
+      "family": "F8",
+      "path": "assets/novel/backgrounds/f8-triage-grid.svg",
+      "alt": "Hospital grids, firewall patterns and a scanning audit beam.",
+      "palette": [
+        "#07100A",
+        "#9AD08A",
+        "#DCE8D8",
+        "#3A5A3A"
+      ],
+      "motifs": [
+        "triage-grid",
+        "firewall",
+        "scan"
+      ]
+    },
+    "f9-audit-stack": {
+      "family": "F9",
+      "path": "assets/novel/backgrounds/f9-audit-stack.svg",
+      "alt": "Stacked certification pages, seals and an audit trail under sage light.",
+      "palette": [
+        "#0A0C0A",
+        "#B8C79A",
+        "#DCE0D8",
+        "#4A5A4A"
+      ],
+      "motifs": [
+        "audit-stack",
+        "seals",
+        "trail"
+      ]
+    },
+    "f10-ledger-graph": {
+      "family": "F10",
+      "path": "assets/novel/backgrounds/f10-ledger-graph.svg",
+      "alt": "Brass ledger pages, hash chains and a blue node graph in a dark room.",
+      "palette": [
+        "#070A14",
+        "#7C9CFF",
+        "#DCE3FF",
+        "#2B3A6B"
+      ],
+      "motifs": [
+        "ledger",
+        "hash-chain",
+        "node-graph"
+      ]
+    },
+    "f11-quantum-fringe": {
+      "family": "F11",
+      "path": "assets/novel/backgrounds/f11-quantum-fringe.svg",
+      "alt": "Interference fringes and a violet bit grid over a dark brass horizon.",
+      "palette": [
+        "#0B0710",
+        "#A78BFA",
+        "#E2D9FF",
+        "#4A3A7A"
+      ],
+      "motifs": [
+        "fringes",
+        "bit-grid",
+        "interference"
+      ]
+    },
+    "f12-court-sunrise": {
+      "family": "F12",
+      "path": "assets/novel/backgrounds/f12-court-sunrise.svg",
+      "alt": "Wood paneling, columns and a harbor sunrise at court height.",
+      "palette": [
+        "#0D0B08",
+        "#C8B08A",
+        "#E8DFCC",
+        "#5A4A38"
+      ],
+      "motifs": [
+        "columns",
+        "wood",
+        "sunrise"
+      ]
+    }
+  },
+  "portraitKeys": {
+    "elias-neutral": {
+      "path": "assets/novel/portraits/elias-neutral.svg",
+      "family": "F1",
+      "palette": [
+        "#0B0E10",
+        "#C9A227",
+        "#B87333",
+        "#F0B36A",
+        "#63E0D0"
+      ],
+      "motifs": [
+        "face",
+        "goggles",
+        "brass"
+      ],
+      "alt": "Elias Vance in neutral profile, brass goggles pushed up, coat and tools."
+    },
+    "elias-focused": {
+      "path": "assets/novel/portraits/elias-focused.svg",
+      "family": "F1",
+      "palette": [
+        "#0B0E10",
+        "#C9A227",
+        "#B87333",
+        "#F0B36A",
+        "#63E0D0"
+      ],
+      "motifs": [
+        "face",
+        "goggles",
+        "terminal"
+      ],
+      "alt": "Elias Vance focused over a terminal, goggles lowered, hands precise."
+    },
+    "elias-alert": {
+      "path": "assets/novel/portraits/elias-alert.svg",
+      "family": "F1",
+      "palette": [
+        "#0B0E10",
+        "#C9A227",
+        "#B87333",
+        "#F0B36A",
+        "#63E0D0"
+      ],
+      "motifs": [
+        "face",
+        "alert-light",
+        "brass"
+      ],
+      "alt": "Elias Vance alert, brass goggles down, warning light reflected in the lenses."
+    },
+    "priya-holo": {
+      "path": "assets/novel/portraits/priya-holo.svg",
+      "family": "F2",
+      "palette": [
+        "#0C0B09",
+        "#C9A86A",
+        "#E0B45C",
+        "#A78BFA",
+        "#D9D0BF"
+      ],
+      "motifs": [
+        "hologram",
+        "violet-light"
+      ],
+      "alt": "Priya as a flickering holographic archivist, silver-violet light."
+    },
+    "priya-glitch": {
+      "path": "assets/novel/portraits/priya-glitch.svg",
+      "family": "F2",
+      "palette": [
+        "#0C0B09",
+        "#C9A86A",
+        "#E0B45C",
+        "#A78BFA",
+        "#D9D0BF"
+      ],
+      "motifs": [
+        "hologram",
+        "glitch"
+      ],
+      "alt": "Priya as a glitching holographic archivist, fragmented light."
+    },
+    "marcus-helm": {
+      "path": "assets/novel/portraits/marcus-helm.svg",
+      "family": "F5",
+      "palette": [
+        "#0A0C0A",
+        "#B8C79A",
+        "#F0B36A",
+        "#DCE0D8"
+      ],
+      "motifs": [
+        "helm",
+        "mechanic"
+      ],
+      "alt": "Marcus in a pilot helm, oil under his nails, mechanic silhouette."
+    },
+    "marcus-grit": {
+      "path": "assets/novel/portraits/marcus-grit.svg",
+      "family": "F5",
+      "palette": [
+        "#0A0C0A",
+        "#B8C79A",
+        "#F0B36A",
+        "#DCE0D8"
+      ],
+      "motifs": [
+        "helm",
+        "grit"
+      ],
+      "alt": "Marcus with grease and grit, mechanic silhouette."
+    },
+    "thorne-coat": {
+      "path": "assets/novel/portraits/thorne-coat.svg",
+      "family": "F4",
+      "palette": [
+        "#0A0710",
+        "#B87333",
+        "#7C9CFF",
+        "#D8D8E8"
+      ],
+      "motifs": [
+        "coat",
+        "profile"
+      ],
+      "alt": "Alistair Thorne in a dark coat, calm and well-dressed."
+    },
+    "thorne-offer": {
+      "path": "assets/novel/portraits/thorne-offer.svg",
+      "family": "F4",
+      "palette": [
+        "#0A0710",
+        "#B87333",
+        "#7C9CFF",
+        "#D8D8E8"
+      ],
+      "motifs": [
+        "coat",
+        "offer"
+      ],
+      "alt": "Alistair Thorne extending an offer, calm and well-dressed."
+    },
+    "echo-murmur": {
+      "path": "assets/novel/portraits/echo-murmur.svg",
+      "family": "F3",
+      "palette": [
+        "#100A08",
+        "#FF6B57",
+        "#F0B36A",
+        "#7A2B22"
+      ],
+      "motifs": [
+        "echo",
+        "frames"
+      ],
+      "alt": "The Echo as a murmuring machine intelligence, layered voices and frame traces."
+    },
+    "echo-cascade": {
+      "path": "assets/novel/portraits/echo-cascade.svg",
+      "family": "F3",
+      "palette": [
+        "#100A08",
+        "#FF6B57",
+        "#F0B36A",
+        "#7A2B22"
+      ],
+      "motifs": [
+        "echo",
+        "cascade"
+      ],
+      "alt": "The Echo in cascade, layered voices and frame traces breaking apart."
+    },
+    "witness-neutral": {
+      "path": "assets/novel/portraits/witness-neutral.svg",
+      "family": "F1",
+      "palette": [
+        "#0B0E10",
+        "#C9A227",
+        "#B87333",
+        "#F0B36A",
+        "#63E0D0"
+      ],
+      "motifs": [
+        "witness",
+        "profile"
+      ],
+      "alt": "The witness in neutral profile, no identifying insignia, hands ready."
+    }
+  },
+  "moods": {
+    "amber-cyan": {
+      "family": "F1",
+      "accent": "#F0B36A",
+      "secondary": "#63E0D0",
+      "palette": [
+        "#0B0E10",
+        "#C9A227",
+        "#B87333",
+        "#F0B36A",
+        "#63E0D0"
+      ]
+    },
+    "amber-violet": {
+      "family": "F2",
+      "accent": "#E0B45C",
+      "secondary": "#A78BFA",
+      "palette": [
+        "#0C0B09",
+        "#C9A86A",
+        "#E0B45C",
+        "#A78BFA",
+        "#D9D0BF"
+      ]
+    },
+    "red-amber": {
+      "family": "F3",
+      "accent": "#FF6B57",
+      "secondary": "#F0B36A",
+      "palette": [
+        "#100A08",
+        "#FF6B57",
+        "#F0B36A",
+        "#7A2B22"
+      ]
+    },
+    "copper-blue": {
+      "family": "F4",
+      "accent": "#B87333",
+      "secondary": "#7C9CFF",
+      "palette": [
+        "#0A0710",
+        "#B87333",
+        "#7C9CFF",
+        "#D8D8E8"
+      ]
+    },
+    "green-amber": {
+      "family": "F5",
+      "accent": "#B8C79A",
+      "secondary": "#F0B36A",
+      "palette": [
+        "#0A0C0A",
+        "#B8C79A",
+        "#F0B36A",
+        "#DCE0D8"
+      ]
+    },
+    "gold-cyan": {
+      "family": "F6",
+      "accent": "#E0B45C",
+      "secondary": "#63E0D0",
+      "palette": [
+        "#0B0906",
+        "#E0B45C",
+        "#63E0D0",
+        "#E6DCC4"
+      ]
+    },
+    "cyan-violet": {
+      "family": "F7",
+      "accent": "#63E0D0",
+      "secondary": "#A78BFA",
+      "palette": [
+        "#061012",
+        "#63E0D0",
+        "#A78BFA",
+        "#D8F4EF"
+      ]
+    },
+    "green-cyan": {
+      "family": "F8",
+      "accent": "#9AD08A",
+      "secondary": "#63E0D0",
+      "palette": [
+        "#07100A",
+        "#9AD08A",
+        "#63E0D0",
+        "#DCE8D8"
+      ]
+    },
+    "sage-amber": {
+      "family": "F9",
+      "accent": "#B8C79A",
+      "secondary": "#F0B36A",
+      "palette": [
+        "#0A0C0A",
+        "#B8C79A",
+        "#F0B36A",
+        "#DCE0D8"
+      ]
+    },
+    "blue-violet": {
+      "family": "F10",
+      "accent": "#7C9CFF",
+      "secondary": "#A78BFA",
+      "palette": [
+        "#070A14",
+        "#7C9CFF",
+        "#A78BFA",
+        "#DCE3FF"
+      ]
+    },
+    "violet-cyan": {
+      "family": "F11",
+      "accent": "#A78BFA",
+      "secondary": "#63E0D0",
+      "palette": [
+        "#0B0710",
+        "#A78BFA",
+        "#63E0D0",
+        "#E2D9FF"
+      ]
+    },
+    "amber-brown": {
+      "family": "F12",
+      "accent": "#C8B08A",
+      "secondary": "#F0B36A",
+      "palette": [
+        "#0D0B08",
+        "#C8B08A",
+        "#F0B36A",
+        "#E8DFCC"
+      ]
+    }
+  },
+  "audioKeys": {
+    "sub-drone": {
+      "kind": "music",
+      "defaultEnabled": false,
+      "mute": true,
+      "gainDb": -22,
+      "loop": true
+    },
+    "charter-pulse": {
+      "kind": "music",
+      "defaultEnabled": false,
+      "mute": true,
+      "gainDb": -22,
+      "loop": true
+    },
+    "ember-hum": {
+      "kind": "music",
+      "defaultEnabled": false,
+      "mute": true,
+      "gainDb": -22,
+      "loop": true
+    },
+    "static-bed": {
+      "kind": "music",
+      "defaultEnabled": false,
+      "mute": true,
+      "gainDb": -24,
+      "loop": true
+    },
+    "rain-loop": {
+      "kind": "music",
+      "defaultEnabled": false,
+      "mute": true,
+      "gainDb": -24,
+      "loop": true
+    },
+    "quorum-choir": {
+      "kind": "music",
+      "defaultEnabled": false,
+      "mute": true,
+      "gainDb": -22,
+      "loop": true
+    },
+    "mirror-tone": {
+      "kind": "music",
+      "defaultEnabled": false,
+      "mute": true,
+      "gainDb": -24,
+      "loop": true
+    },
+    "triage-tone": {
+      "kind": "music",
+      "defaultEnabled": false,
+      "mute": true,
+      "gainDb": -24,
+      "loop": true
+    },
+    "audit-chime": {
+      "kind": "music",
+      "defaultEnabled": false,
+      "mute": true,
+      "gainDb": -22,
+      "loop": true
+    },
+    "ledger-pulse": {
+      "kind": "music",
+      "defaultEnabled": false,
+      "mute": true,
+      "gainDb": -22,
+      "loop": true
+    },
+    "quantum-drone": {
+      "kind": "music",
+      "defaultEnabled": false,
+      "mute": true,
+      "gainDb": -24,
+      "loop": true
+    },
+    "court-amber": {
+      "kind": "music",
+      "defaultEnabled": false,
+      "mute": true,
+      "gainDb": -22,
+      "loop": true
+    },
+    "rain-hum": {
+      "kind": "ambient",
+      "defaultEnabled": false,
+      "mute": true,
+      "gainDb": -20,
+      "loop": true
+    },
+    "steam-hum": {
+      "kind": "ambient",
+      "defaultEnabled": false,
+      "mute": true,
+      "gainDb": -20,
+      "loop": true
+    },
+    "hum-rumble": {
+      "kind": "ambient",
+      "defaultEnabled": false,
+      "mute": true,
+      "gainDb": -20,
+      "loop": true
+    },
+    "relay-hum": {
+      "kind": "ambient",
+      "defaultEnabled": false,
+      "mute": true,
+      "gainDb": -22,
+      "loop": true
+    },
+    "office-hum": {
+      "kind": "ambient",
+      "defaultEnabled": false,
+      "mute": true,
+      "gainDb": -22,
+      "loop": true
+    },
+    "engine-roar": {
+      "kind": "ambient",
+      "defaultEnabled": false,
+      "mute": true,
+      "gainDb": -20,
+      "loop": true
+    },
+    "quorum-hum": {
+      "kind": "ambient",
+      "defaultEnabled": false,
+      "mute": true,
+      "gainDb": -22,
+      "loop": true
+    },
+    "mirror-hum": {
+      "kind": "ambient",
+      "defaultEnabled": false,
+      "mute": true,
+      "gainDb": -24,
+      "loop": true
+    },
+    "triage-hum": {
+      "kind": "ambient",
+      "defaultEnabled": false,
+      "mute": true,
+      "gainDb": -24,
+      "loop": true
+    },
+    "audit-hum": {
+      "kind": "ambient",
+      "defaultEnabled": false,
+      "mute": true,
+      "gainDb": -22,
+      "loop": true
+    },
+    "ledger-hum": {
+      "kind": "ambient",
+      "defaultEnabled": false,
+      "mute": true,
+      "gainDb": -22,
+      "loop": true
+    },
+    "quantum-hum": {
+      "kind": "ambient",
+      "defaultEnabled": false,
+      "mute": true,
+      "gainDb": -24,
+      "loop": true
+    },
+    "court-hum": {
+      "kind": "ambient",
+      "defaultEnabled": false,
+      "mute": true,
+      "gainDb": -22,
+      "loop": true
+    },
+    "terminal-boot": {
+      "kind": "sfx",
+      "defaultEnabled": false,
+      "mute": true,
+      "gainDb": -14,
+      "loop": false
+    },
+    "vote-chime": {
+      "kind": "sfx",
+      "defaultEnabled": false,
+      "mute": true,
+      "gainDb": -14,
+      "loop": false
+    },
+    "alert-sting": {
+      "kind": "sfx",
+      "defaultEnabled": false,
+      "mute": true,
+      "gainDb": -12,
+      "loop": false
+    },
+    "seal-chime": {
+      "kind": "sfx",
+      "defaultEnabled": false,
+      "mute": true,
+      "gainDb": -14,
+      "loop": false
+    }
+  },
+  "assets": {
+    "root": "frontend/novel/assets",
+    "manifest": "frontend/novel/assets/manifest.json",
+    "fallbacks": "frontend/novel/assets/fallbacks",
+    "note": "Art keys resolve under frontend/novel/assets; missing files use the deterministic procedural fallback."
+  },
+  "counts": {
+    "entries": 15,
+    "scenes": 14,
+    "choices": 28,
+    "prototypeChoices": 27,
+    "canonicalHandoffChoices": 1,
+    "canonicalEntries": 6,
+    "endings": 2,
+    "votes": 1,
+    "codeBeats": 1,
+    "characters": 5,
+    "prototypeOnlyScenes": 1,
+    "prototypeOnlyChoices": 2
+  },
+  "hashes": {
+    "bodies": {
+      "manuscript-prologue": "8c3884751d6c8aab4220f97fa4feedc0c27644bd447af1704660b76a4a4113fc",
+      "manuscript-ch-01": "c63238a4f49e3cc899c6b0bef40c7a0478258289315da98abf83a3ef5a677ace",
+      "manuscript-ch-02": "0f2f3aed2a20159b6c3a6f8dce90da3979564432a433c57e43646d326aedb9c1",
+      "manuscript-ch-03": "05ccff4f6e5eecb04ca779195bd9c3ebffe87c7a268d28a4f7a06cba6bde0c6c",
+      "manuscript-ch-04": "cc28ebfeb706a01b411bb45fb164b6e0e8d6f47de8617398c7f0a161539d022e",
+      "manuscript-ch-05": "92d2c41be1cea22eac7412564e192060e9628eb9c5253fad4a9021a9d62e08b0"
+    },
+    "prose": {
+      "ch-01-open": "001272a237228480ff71126ab15bca36f23aa3dda0393d0d6f5883e1fa496033",
+      "ch-01-elias": "bb3b7c9812ba0389361a2e03370fe78e1f80e484c9ad40dfdc222f35c26a0467",
+      "ch-01-console": "8a6d796c8cad6f0f431271be8ed01ccd54c3c3e75882b969da8ef9dbe3aedc1a",
+      "ch-01-seal": "b2c60488ccea3aa05b1b23a35a069e8c84febaf29a3bb9e69382eba93840a91c",
+      "ch-02-warning": "a95de7c64366d1d95124d24250b4e4d8ae9e21874874c618824415d0757b07cc",
+      "ch-02-quorum": "c0fa266f71d6ef1b8e470c1654f925e815fbfd6bb9425b0834f96614293939bd",
+      "ch-03-alert": "700cf2de547e06873b95be450c943fe9982a62607b0cac3e2a430f2aeb4c821d",
+      "ch-03-patch": "42f0f84cc12aa5db04d4c310fe3bff9bc996fca9b3a5df48ee94bbe2f257b2f3",
+      "ch-03-trace": "3d6140ce994083b0619ab1537b55f316b464d60a584fc962f8e6f530771e9a16",
+      "ch-03-bridge": "868ad7957c4a5bf58cc8764ec5ad3af61aaabb6202dc066d348805539ddbe427",
+      "ch-04-office": "ed33dd95a5dc03a867507f30f9a33e2443cf48eac2394b915f10482e0734242d",
+      "ch-04-ledger": "27d94397509c78cb98054e0a16d16b089a10630481cc4b317b42f34526c8da93",
+      "ch-05-engine": "de83c2f2ef9e8e8a24743bc246fd735dacf41646b96c2daeb31d2aa5f0b7f2f9",
+      "ch-05-ledger": "071a6c82a6563f0b62eefe3d8babd3983e20cb6e18a56356af5490b715c34e15"
+    },
+    "sceneBodies": {
+      "ch-01-open": "001272a237228480ff71126ab15bca36f23aa3dda0393d0d6f5883e1fa496033",
+      "ch-01-elias": "bb3b7c9812ba0389361a2e03370fe78e1f80e484c9ad40dfdc222f35c26a0467",
+      "ch-01-console": "8a6d796c8cad6f0f431271be8ed01ccd54c3c3e75882b969da8ef9dbe3aedc1a",
+      "ch-01-seal": "b2c60488ccea3aa05b1b23a35a069e8c84febaf29a3bb9e69382eba93840a91c",
+      "ch-02-warning": "a95de7c64366d1d95124d24250b4e4d8ae9e21874874c618824415d0757b07cc",
+      "ch-02-quorum": "c0fa266f71d6ef1b8e470c1654f925e815fbfd6bb9425b0834f96614293939bd",
+      "ch-03-alert": "700cf2de547e06873b95be450c943fe9982a62607b0cac3e2a430f2aeb4c821d",
+      "ch-03-patch": "42f0f84cc12aa5db04d4c310fe3bff9bc996fca9b3a5df48ee94bbe2f257b2f3",
+      "ch-03-trace": "3d6140ce994083b0619ab1537b55f316b464d60a584fc962f8e6f530771e9a16",
+      "ch-03-bridge": "868ad7957c4a5bf58cc8764ec5ad3af61aaabb6202dc066d348805539ddbe427",
+      "ch-04-office": "ed33dd95a5dc03a867507f30f9a33e2443cf48eac2394b915f10482e0734242d",
+      "ch-04-ledger": "27d94397509c78cb98054e0a16d16b089a10630481cc4b317b42f34526c8da93",
+      "ch-05-engine": "de83c2f2ef9e8e8a24743bc246fd735dacf41646b96c2daeb31d2aa5f0b7f2f9",
+      "ch-05-ledger": "071a6c82a6563f0b62eefe3d8babd3983e20cb6e18a56356af5490b715c34e15"
+    },
+    "sources": {
+      "walkthroughManifest": "2ad146c8cdd07d924ed93047c7b52876760d6943ebbffff68343c11b667613a3",
+      "manuscript": "ed0fbd5c8dde6f0a09c7aa5a47b7bddc7a184909030480f6976c868fa4974098",
+      "vnManifest": "87faed5afae74a945ad8d9ecd5f0de2eb126365f1c674cc9f801d5f7b36522f3",
+      "narrativeData": "89862239669f9191a4938eb673e45f581648f5a82080cab826fe0cfdab93529a",
+      "expansionsPackage": "411f67ecff92bb41da199eb05c7a01c0d520d0f3ae480f17594645007c543cb7",
+      "artManifest": "333110eb16bd0891c54e538019d659acfdd3712cc24393ae850b0aab61379ff7",
+      "expansionsChapters": {
+        "7": "6c2bd57354eba3a9ae638068cd463153e018799d41eb66244fd97346d1061cfc",
+        "8": "9e94f9220c193fdec239fff38d06d4a69acd43f146bcfcad1b47ab11676c942e",
+        "9": "7da3a01868d4a40d3317f314483ff7a7483c5903ef5fe1c79ec15e4651c92749",
+        "10": "47ead9f927d27a3797d129ba308361a5c4ae0c9741079926c5c875adafe14ef5",
+        "11": "726efed8c187a0e785f85d11a781f4580bcc3e28cc092ef6895a40d891cc3380",
+        "12": "a1b22e090a0946c9bccb4ca72dc93c60920d9646914a009a604c7d36b6644116",
+        "13": "c186b5ff76359b7e14578bf99817b232d758833f7640e47ccfa8d1b4285023f9",
+        "14": "1f36366ca94119d419c373cb1b2ca55403c3857530089fa045de3bd9362cee3f",
+        "15": "36e55a0211d5e0653e9ecb67d8164d2c0b4fc7ea84cab4ee5f0a4222d5bd8b20",
+        "16": "018c5384a739e70677c294d860b926bdad2d0fbd6e9ab0669ba3e82a69346a51",
+        "17": "f90bd1533018717f01f15491b70ddc6d728bcbe86f4b9683df945f1133520086",
+        "18": "8b69dc15eb046877a065a3e7e962b61ed89b9e346a63312c41ce0f124663421e",
+        "19": "fddb4a3ffdcfe9043ccae214da881bf84ce5da7c8105a906b13e8d4e19ef9f85",
+        "20": "57f657e6d318f02868f92e0cd405d6a774a107662c80387d2ecbc81537e66fea"
+      }
+    }
+  },
+  "canonMap": {
+    "ref": "canon-map.json",
+    "note": "Complete 40-entry / 20-chapter / 14-scene canon map, hash pins, edges, orphans and scope markers."
+  }
+}

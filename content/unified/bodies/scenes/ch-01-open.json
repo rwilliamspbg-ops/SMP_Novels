@@ -1,0 +1,6 @@
+{
+  "id": "ch-01-open",
+  "sha256": "001272a237228480ff71126ab15bca36f23aa3dda0393d0d6f5883e1fa496033",
+  "text": "The Aegis Core wakes the witness before the witness's eyes do. A brass ceiling of pipes ticks overhead, and the floor is warm through the witness's soles, as if the building has been running all night. The witness is in the machine hall, not the apartment. Elias Vance stands at a terminal the size of a door, his brass goggles pushed up into his hair, his coat smelling of ozone and cold oil.\n\n‘The FramePool is leaking,’ he says, not looking up. ‘If we cannot stabilize the memory allocation, the entire Cognoscent Echo will collapse into noise.’\n\nOn the screen, a forest of frames scrolls past. One is missing. The hum under the floor changes pitch, just slightly, like a held breath. Somewhere above, a gear turns with a sound like a key in a lock. The witness remembers the blackout from last night, the building block gone dark and the emergency lights stuttering. Now the Core is awake, and it is asking the witness to help it remember. A diagnostic pane lowers over the terminal, patient and bright, waiting for a FramePool implementation.",
+  "sourceTextSha256": "9ff03d7eae1e9a77aa30d07ac608387818aba169f46fab8dfbcb41412ef5be6e"
+}

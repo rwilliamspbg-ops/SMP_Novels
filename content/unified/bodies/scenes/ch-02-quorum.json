@@ -1,0 +1,6 @@
+{
+  "id": "ch-02-quorum",
+  "sha256": "c0fa266f71d6ef1b8e470c1654f925e815fbfd6bb9425b0834f96614293939bd",
+  "text": "The witness stands at the voting plinth. The proposal reads: G-2029-047 — Adjust the BFT Threshold for the Aegis Core Consensus Layer.\n\nMaintain 55.5 percent and the quorum stays cautious; an OmniCorp attack would increase the tension, but the nodes would keep arguing. Lower it to 40 percent and the vote moves faster, but the vulnerability opens and centralization creeps in.\n\nThe rings turn. The witness's choice is the story state. The chamber holds its breath, and the brass keys under the witness's fingers feel warm.",
+  "sourceTextSha256": "f5f6bc43aa99e8228d275a49684bf5142d66a5adda8fc9ce43bbdf34bc1ad249"
+}

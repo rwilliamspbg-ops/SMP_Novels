@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="800" viewBox="0 0 640 800" role="img" aria-labelledby="witness-neutral-title witness-neutral-desc">
+<title id="witness-neutral-title">Neutral witness</title>
+<desc id="witness-neutral-desc">Portrait of a neutral witness in a dark coat: a shadowed face with minimal features, a brass gear badge, and a ledger with cyan, violet, and amber ledger lines. Transparent background.</desc>
+<defs>
+    <filter id="witness-neutral-soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+    <radialGradient id="witness-neutral-glowCyan" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#63E0D0" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#63E0D0" stop-opacity="0"/>
+    </radialGradient>
+    
+  </defs>
+
+    <ellipse cx="320" cy="720" rx="330" ry="330" fill="url(#witness-neutral-glowCyan)"/>
+    <path d="M110 800 C130 650 215 585 320 585 C425 585 510 650 530 800 Z" fill="#0B0E10" stroke="#B87333" stroke-width="6"/>
+    <path d="M240 610 Q320 660 400 610 L424 800 L216 800 Z" fill="#0B0E10" stroke="#C9A227" stroke-width="4"/>
+    <path d="M250 590 L320 700 L390 590" fill="none" stroke="#B87333" stroke-width="10"/>
+    <path d="M286 450 L354 450 L366 600 L274 600 Z" fill="#F0B36A"/>
+    <path d="M330 454 L366 600 L330 600 Z" fill="#B87333" opacity="0.5"/>
+    <path d="M214 318 C214 236 256 182 320 182 C384 182 426 236 426 318 C426 392 384 462 320 470 C256 462 214 392 214 318 Z" fill="#F0B36A"/>
+    <path d="M218 330 C220 396 262 452 320 454 C292 420 276 364 280 316 C258 300 236 310 218 330 Z" fill="#B87333" opacity="0.35"/>
+    <path d="M214 330 C208 230 254 172 320 172 C386 172 432 230 426 330 C420 248 388 214 320 214 C252 214 220 248 214 330 Z" fill="#0B0E10"/>
+    <path d="M236 340 C240 402 276 452 320 454 C292 420 278 368 282 322 C262 308 244 318 236 340 Z" fill="#B87333" opacity="0.25"/>
+    <ellipse cx="268" cy="342" rx="17" ry="9" fill="#0B0E10" opacity="0.9"/>
+    <ellipse cx="372" cy="342" rx="17" ry="9" fill="#0B0E10" opacity="0.9"/>
+    <path d="M244 372 Q272 360 300 372" fill="none" stroke="#B87333" stroke-width="4" opacity="0.8"/>
+    <path d="M340 372 Q368 360 396 372" fill="none" stroke="#B87333" stroke-width="4" opacity="0.8"/>
+    <path d="M296 420 Q320 432 344 420" fill="none" stroke="#B87333" stroke-width="5" stroke-linecap="round" opacity="0.9"/>
+    <path d="M250 560 Q320 620 390 560 L400 600 L240 600 Z" fill="#0B0E10" stroke="#C9A227" stroke-width="5"/>
+    <g transform="rotate(-4 320 700)">
+      <rect x="260" y="640" width="130" height="120" rx="8" fill="#0B0E10" stroke="#C9A227" stroke-width="6"/>
+      <rect x="300" y="622" width="56" height="26" rx="6" fill="#C9A227" stroke="#B87333" stroke-width="3"/>
+      <line x1="282" y1="682" x2="358" y2="682" stroke="#63E0D0" stroke-width="3" opacity="0.8"/>
+      <line x1="282" y1="712" x2="342" y2="712" stroke="#A78BFA" stroke-width="3" opacity="0.7"/>
+      <line x1="282" y1="742" x2="356" y2="742" stroke="#F0B36A" stroke-width="3" opacity="0.7"/>
+    </g>
+    <path d="M 350 610 L 340.44 617 L 346.94 623.2 M 341.21 631.21 L 329.5 629.4 L 329.72 638.38 M 320 640 L 313 630.44 L 306.8 636.94 M 298.79 631.21 L 300.6 619.5 L 291.62 619.72 M 290 610 L 299.56 603 L 293.06 596.8 M 298.79 588.79 L 310.5 590.6 L 310.28 581.62 M 320 580 L 327 589.56 L 333.2 583.06 M 341.21 588.79 L 339.4 600.5 L 348.38 600.28 Z" fill="#C9A227" stroke="#B87333" stroke-width="3" opacity="0.95" stroke-linejoin="round"/>
+  
+</svg>

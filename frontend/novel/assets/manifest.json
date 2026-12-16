@@ -1,0 +1,851 @@
+{
+  "schemaVersion": "2.0.0",
+  "project": "The Brass Protocol — unified novel art",
+  "mode": "novel",
+  "generatedAt": "2026-12-16T20:24:03.206Z",
+  "generator": "scripts/novel-assets/generate.mjs",
+  "palette": {
+    "brass": "#C9A227",
+    "copper": "#B87333",
+    "amber": "#F0B36A",
+    "oil": "#0B0E10",
+    "cyan": "#63E0D0",
+    "red": "#FF6B57",
+    "violet": "#A78BFA"
+  },
+  "canonicalPalette": [
+    "#C9A227",
+    "#B87333",
+    "#F0B36A",
+    "#0B0E10",
+    "#63E0D0",
+    "#FF6B57",
+    "#A78BFA"
+  ],
+  "families": {
+    "prologue": {
+      "type": "background",
+      "file": "backgrounds/prologue.svg",
+      "sceneFamily": "prologue",
+      "motif": "rain, brass city, conduit bridges, searchlight, giant core",
+      "ambient": "rain-hum",
+      "accent": "#63E0D0"
+    },
+    "f1-machine-hall": {
+      "type": "background",
+      "file": "backgrounds/f1-machine-hall.svg",
+      "sceneFamily": "F1",
+      "motif": "quantum core, brass ribs, copper pipes, gauges, oscilloscope traces",
+      "ambient": "steam-hum",
+      "accent": "#63E0D0"
+    },
+    "f2-quorum-chamber": {
+      "type": "background",
+      "file": "backgrounds/f2-quorum-chamber.svg",
+      "sceneFamily": "F2",
+      "motif": "voting rings, holographic arcs, brass windows, dais, red beacon",
+      "ambient": "hum-rumble",
+      "accent": "#A78BFA"
+    },
+    "f3-null-sink-relay": {
+      "type": "background",
+      "file": "backgrounds/f3-null-sink-relay.svg",
+      "sceneFamily": "F3",
+      "motif": "null-sink ring, relay units, packet streams, conduits, warning stripes",
+      "ambient": "relay-hum",
+      "accent": "#A78BFA"
+    },
+    "f4-glass-office": {
+      "type": "background",
+      "file": "backgrounds/f4-glass-office.svg",
+      "sceneFamily": "F4",
+      "motif": "glass windows, monitor hierarchy, red alert panel, desk, reflective floor",
+      "ambient": "office-hum",
+      "accent": "#F0B36A"
+    },
+    "f5-green-engine-room": {
+      "type": "background",
+      "file": "backgrounds/f5-green-engine-room.svg",
+      "sceneFamily": "F5",
+      "motif": "turbine, twelve blades, green-energy core, heat shimmer, grated floor",
+      "ambient": "engine-roar",
+      "accent": "#F0B36A"
+    }
+  },
+  "characters": {
+    "elias": {
+      "name": "Elias Vance",
+      "role": "Lead Architect",
+      "expressions": [
+        "neutral",
+        "focused",
+        "alert"
+      ]
+    },
+    "priya": {
+      "name": "Priya",
+      "role": "Holographic archivist / techno oracle",
+      "expressions": [
+        "neutral",
+        "holo",
+        "glitch"
+      ]
+    },
+    "marcus": {
+      "name": "Marcus",
+      "role": "Pilot / mechanic",
+      "expressions": [
+        "neutral",
+        "helm",
+        "grit"
+      ]
+    },
+    "echo": {
+      "name": "The Echo",
+      "role": "Machine intelligence / witness",
+      "expressions": [
+        "neutral",
+        "murmur",
+        "cascade"
+      ]
+    },
+    "thorne": {
+      "name": "Thorne / OmniCorp",
+      "role": "Antagonist / OmniCorp representative",
+      "expressions": [
+        "neutral",
+        "coat",
+        "offer"
+      ]
+    },
+    "witness": {
+      "name": "Neutral witness",
+      "role": "Stand-in / ledger avatar",
+      "expressions": [
+        "neutral"
+      ]
+    }
+  },
+  "assets": {
+    "prologue": {
+      "key": "prologue",
+      "type": "background",
+      "file": "backgrounds/prologue.svg",
+      "alt": "A rain-lit night view of the brass-and-glass Aegis Core on a ridge, with a distant city skyline, searchlight beams, conduit bridges, gauges, and foreground silhouettes. Cold cyan rain against warm amber windows.",
+      "motif": "rain, brass city, conduit bridges, searchlight, giant core",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "viewBox": "0 0 1920 1080",
+      "aspectRatio": "16:9",
+      "format": "image/svg+xml",
+      "bytes": 48653,
+      "sha256": "f77c4611e5ceb7ff6e4dd081eb232c6fd7f2a18a58883dd510b69f6d3ef97955",
+      "palette": [
+        "#C9A227",
+        "#B87333",
+        "#F0B36A",
+        "#0B0E10",
+        "#63E0D0",
+        "#A78BFA"
+      ],
+      "transparent": false,
+      "reducedMotionSafe": true,
+      "animatedLayers": 3,
+      "sceneFamily": "prologue",
+      "ambient": "rain-hum",
+      "accent": "#63E0D0"
+    },
+    "f1-machine-hall": {
+      "key": "f1-machine-hall",
+      "type": "background",
+      "file": "backgrounds/f1-machine-hall.svg",
+      "alt": "A vast brass machine hall with a glowing cyan-and-amber quantum core, arched ceiling ribs, copper pipe runs, valves, gauges, oscilloscope benches, and a perspective floor.",
+      "motif": "quantum core, brass ribs, copper pipes, gauges, oscilloscope traces",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "viewBox": "0 0 1920 1080",
+      "aspectRatio": "16:9",
+      "format": "image/svg+xml",
+      "bytes": 32026,
+      "sha256": "a59ace224dad1dbc5977d8c8fa82e510b13e5689a1e2760b376d2a0e0bd00ed2",
+      "palette": [
+        "#C9A227",
+        "#B87333",
+        "#F0B36A",
+        "#0B0E10",
+        "#63E0D0",
+        "#A78BFA"
+      ],
+      "transparent": false,
+      "reducedMotionSafe": true,
+      "animatedLayers": 3,
+      "sceneFamily": "F1",
+      "ambient": "steam-hum",
+      "accent": "#63E0D0"
+    },
+    "f2-quorum-chamber": {
+      "key": "f2-quorum-chamber",
+      "type": "background",
+      "file": "backgrounds/f2-quorum-chamber.svg",
+      "alt": "A brass quorum chamber with tall arched windows, a ring chandelier, three floating voting rings tied by cyan and violet holographic arcs, a central dais, seated rows, and a red beacon.",
+      "motif": "voting rings, holographic arcs, brass windows, dais, red beacon",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "viewBox": "0 0 1920 1080",
+      "aspectRatio": "16:9",
+      "format": "image/svg+xml",
+      "bytes": 22229,
+      "sha256": "81c00201c7832e25a924e91b48991f51ec8710e01f59dcc3e23cee86396b87f0",
+      "palette": [
+        "#C9A227",
+        "#B87333",
+        "#F0B36A",
+        "#0B0E10",
+        "#63E0D0",
+        "#FF6B57",
+        "#A78BFA"
+      ],
+      "transparent": false,
+      "reducedMotionSafe": true,
+      "animatedLayers": 3,
+      "sceneFamily": "F2",
+      "ambient": "hum-rumble",
+      "accent": "#A78BFA"
+    },
+    "f3-null-sink-relay": {
+      "key": "f3-null-sink-relay",
+      "type": "background",
+      "file": "backgrounds/f3-null-sink-relay.svg",
+      "alt": "A dark relay chamber with overhead copper conduits, two relay units, a large brass-ringed null-sink with a violet-cyan spiral, packet streams, particles, warning stripes, and a red beacon.",
+      "motif": "null-sink ring, relay units, packet streams, conduits, warning stripes",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "viewBox": "0 0 1920 1080",
+      "aspectRatio": "16:9",
+      "format": "image/svg+xml",
+      "bytes": 28851,
+      "sha256": "9624f601b1dc488307c4255cc09dc4054a7e64d0bc59c05354ca855ea1a3519a",
+      "palette": [
+        "#C9A227",
+        "#B87333",
+        "#F0B36A",
+        "#0B0E10",
+        "#63E0D0",
+        "#FF6B57",
+        "#A78BFA"
+      ],
+      "transparent": false,
+      "reducedMotionSafe": true,
+      "animatedLayers": 3,
+      "sceneFamily": "F3",
+      "ambient": "relay-hum",
+      "accent": "#A78BFA"
+    },
+    "f4-glass-office": {
+      "key": "f4-glass-office",
+      "type": "background",
+      "file": "backgrounds/f4-glass-office.svg",
+      "alt": "A polished brass-and-black control room with a truss ceiling, floor-to-ceiling windows showing a city grid, a hierarchy of brass-framed monitors, a red alert panel, a foreground desk, and reflective floor lines.",
+      "motif": "glass windows, monitor hierarchy, red alert panel, desk, reflective floor",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "viewBox": "0 0 1920 1080",
+      "aspectRatio": "16:9",
+      "format": "image/svg+xml",
+      "bytes": 15007,
+      "sha256": "ce8e30f3ad0001e4380d02a80016c77891c56fa634a616ee0387d44a9b6ae611",
+      "palette": [
+        "#C9A227",
+        "#B87333",
+        "#F0B36A",
+        "#0B0E10",
+        "#63E0D0",
+        "#FF6B57",
+        "#A78BFA"
+      ],
+      "transparent": false,
+      "reducedMotionSafe": true,
+      "animatedLayers": 3,
+      "sceneFamily": "F4",
+      "ambient": "office-hum",
+      "accent": "#F0B36A"
+    },
+    "f5-green-engine-room": {
+      "key": "f5-green-engine-room",
+      "type": "background",
+      "file": "backgrounds/f5-green-engine-room.svg",
+      "alt": "An overloaded engine room with a large brass-and-copper turbine and twelve blades, an amber-cyan green-energy core, overhead pipes and struts, gauges with red needles, heat-shimmer bands, steam vents, and a grated floor.",
+      "motif": "turbine, twelve blades, green-energy core, heat shimmer, grated floor",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "viewBox": "0 0 1920 1080",
+      "aspectRatio": "16:9",
+      "format": "image/svg+xml",
+      "bytes": 27301,
+      "sha256": "6ad1f9d7223c2c91e11182102beaaa8d1b583f5351f3569e5fc2f6c24badf7cf",
+      "palette": [
+        "#C9A227",
+        "#B87333",
+        "#F0B36A",
+        "#0B0E10",
+        "#63E0D0",
+        "#FF6B57",
+        "#A78BFA"
+      ],
+      "transparent": false,
+      "reducedMotionSafe": true,
+      "animatedLayers": 3,
+      "sceneFamily": "F5",
+      "ambient": "engine-roar",
+      "accent": "#F0B36A"
+    },
+    "elias-neutral": {
+      "key": "elias-neutral",
+      "type": "portrait",
+      "file": "portraits/elias-neutral.svg",
+      "alt": "Elias Vance — neutral expression. Portrait of Elias Vance, a brass-goggled engineer in a dark coat. Goggles pushed up on his forehead, calm neutral expression, brass gear badge on his coat. Transparent background.",
+      "motif": "elias / neutral",
+      "dimensions": {
+        "width": 640,
+        "height": 800
+      },
+      "viewBox": "0 0 640 800",
+      "aspectRatio": "4:5",
+      "format": "image/svg+xml",
+      "bytes": 5046,
+      "sha256": "a3fc5c6cc5350888f7707ff958e5d504e2066acf6fcdd3aeca71f9d987884a3d",
+      "palette": [
+        "#C9A227",
+        "#B87333",
+        "#F0B36A",
+        "#0B0E10",
+        "#63E0D0"
+      ],
+      "transparent": true,
+      "reducedMotionSafe": true,
+      "animatedLayers": 0,
+      "character": "elias",
+      "characterName": "Elias Vance",
+      "expression": "neutral"
+    },
+    "elias-focused": {
+      "key": "elias-focused",
+      "type": "portrait",
+      "file": "portraits/elias-focused.svg",
+      "alt": "Elias Vance — focused expression. Portrait of Elias Vance, a brass-goggled engineer in a dark coat. Goggles lowered over his eyes, brows drawn, mouth set in a flat determined line, brass gear badge on his coat. Transparent background.",
+      "motif": "elias / focused",
+      "dimensions": {
+        "width": 640,
+        "height": 800
+      },
+      "viewBox": "0 0 640 800",
+      "aspectRatio": "4:5",
+      "format": "image/svg+xml",
+      "bytes": 5047,
+      "sha256": "87b5d6a4d3cb7afefc0b763baea0559afb5260450b0644ec4791f330eca41987",
+      "palette": [
+        "#C9A227",
+        "#B87333",
+        "#F0B36A",
+        "#0B0E10",
+        "#63E0D0"
+      ],
+      "transparent": true,
+      "reducedMotionSafe": true,
+      "animatedLayers": 0,
+      "character": "elias",
+      "characterName": "Elias Vance",
+      "expression": "focused"
+    },
+    "elias-alert": {
+      "key": "elias-alert",
+      "type": "portrait",
+      "file": "portraits/elias-alert.svg",
+      "alt": "Elias Vance — alert expression. Portrait of Elias Vance, a brass-goggled engineer in a dark coat. Goggles pushed up, brows raised, eyes wide, mouth open in alert tension, a red glow at his collar, brass gear badge on his coat. Transparent background.",
+      "motif": "elias / alert",
+      "dimensions": {
+        "width": 640,
+        "height": 800
+      },
+      "viewBox": "0 0 640 800",
+      "aspectRatio": "4:5",
+      "format": "image/svg+xml",
+      "bytes": 5428,
+      "sha256": "6818fda3386f138da4e33b9dcd45ac9758a02ac4ed16cf8128e883b7912f2354",
+      "palette": [
+        "#C9A227",
+        "#B87333",
+        "#F0B36A",
+        "#0B0E10",
+        "#63E0D0",
+        "#FF6B57"
+      ],
+      "transparent": true,
+      "reducedMotionSafe": true,
+      "animatedLayers": 0,
+      "character": "elias",
+      "characterName": "Elias Vance",
+      "expression": "alert"
+    },
+    "priya-neutral": {
+      "key": "priya-neutral",
+      "type": "portrait",
+      "file": "portraits/priya-neutral.svg",
+      "alt": "Priya — neutral expression. Portrait of Priya, a holographic archivist and techno oracle: dark hair in a high bun, a high-collared dark coat with brass trim, a warm copper-hued face, calm cyan-lit eyes, translucent cyan and violet data arcs, and a floating page. Transparent background.",
+      "motif": "priya / neutral",
+      "dimensions": {
+        "width": 640,
+        "height": 800
+      },
+      "viewBox": "0 0 640 800",
+      "aspectRatio": "4:5",
+      "format": "image/svg+xml",
+      "bytes": 5230,
+      "sha256": "3806fb941f5cb8bd66f4a683f6bfbf752ca0324b76d9e2c4441157fc7dc5636a",
+      "palette": [
+        "#C9A227",
+        "#B87333",
+        "#F0B36A",
+        "#0B0E10",
+        "#63E0D0",
+        "#A78BFA"
+      ],
+      "transparent": true,
+      "reducedMotionSafe": true,
+      "animatedLayers": 0,
+      "character": "priya",
+      "characterName": "Priya",
+      "expression": "neutral"
+    },
+    "priya-holo": {
+      "key": "priya-holo",
+      "type": "portrait",
+      "file": "portraits/priya-holo.svg",
+      "alt": "Priya — holo expression. Portrait of Priya as a brighter, more translucent holographic projection: high bun, high collar, cyan-lit eyes, strong data arcs, and a floating ledger page, with a faint cyan rim. Transparent background.",
+      "motif": "priya / holo",
+      "dimensions": {
+        "width": 640,
+        "height": 800
+      },
+      "viewBox": "0 0 640 800",
+      "aspectRatio": "4:5",
+      "format": "image/svg+xml",
+      "bytes": 5133,
+      "sha256": "a4410ef7457648751a69b0203c0c62899308c4fb6740642c376885cd4538ae72",
+      "palette": [
+        "#C9A227",
+        "#B87333",
+        "#F0B36A",
+        "#0B0E10",
+        "#63E0D0",
+        "#A78BFA"
+      ],
+      "transparent": true,
+      "reducedMotionSafe": true,
+      "animatedLayers": 0,
+      "character": "priya",
+      "characterName": "Priya",
+      "expression": "holo"
+    },
+    "priya-glitch": {
+      "key": "priya-glitch",
+      "type": "portrait",
+      "file": "portraits/priya-glitch.svg",
+      "alt": "Priya — glitch expression. Portrait of Priya in a glitch state: high bun and high collar, cyan-lit eyes, offset cyan/violet head duplicates, a red warning frame, and horizontal scan bands over her data arcs. Transparent background.",
+      "motif": "priya / glitch",
+      "dimensions": {
+        "width": 640,
+        "height": 800
+      },
+      "viewBox": "0 0 640 800",
+      "aspectRatio": "4:5",
+      "format": "image/svg+xml",
+      "bytes": 5829,
+      "sha256": "b9d1ed763b881edd55df1801bc7832eecd76d90669946a9bb98d18f3acde3f66",
+      "palette": [
+        "#C9A227",
+        "#B87333",
+        "#F0B36A",
+        "#0B0E10",
+        "#63E0D0",
+        "#FF6B57",
+        "#A78BFA"
+      ],
+      "transparent": true,
+      "reducedMotionSafe": true,
+      "animatedLayers": 0,
+      "character": "priya",
+      "characterName": "Priya",
+      "expression": "glitch"
+    },
+    "marcus-neutral": {
+      "key": "marcus-neutral",
+      "type": "portrait",
+      "file": "portraits/marcus-neutral.svg",
+      "alt": "Marcus — neutral expression. Portrait of Marcus, a pilot and mechanic with a broad build, dark cropped hair, a copper-hued face, a small red cheek scar, stubble, a dark flight jacket with copper trim and brass buttons, brass goggles hanging at his chest, and a gear badge. Transparent background.",
+      "motif": "marcus / neutral",
+      "dimensions": {
+        "width": 640,
+        "height": 800
+      },
+      "viewBox": "0 0 640 800",
+      "aspectRatio": "4:5",
+      "format": "image/svg+xml",
+      "bytes": 7967,
+      "sha256": "7451f5364bc111fbabbe85fdc4f0c2edf915ce1cda029cc2407335a39cdd0bb1",
+      "palette": [
+        "#C9A227",
+        "#B87333",
+        "#F0B36A",
+        "#0B0E10",
+        "#63E0D0",
+        "#FF6B57"
+      ],
+      "transparent": true,
+      "reducedMotionSafe": true,
+      "animatedLayers": 0,
+      "character": "marcus",
+      "characterName": "Marcus",
+      "expression": "neutral"
+    },
+    "marcus-helm": {
+      "key": "marcus-helm",
+      "type": "portrait",
+      "file": "portraits/marcus-helm.svg",
+      "alt": "Marcus — helm expression. Portrait of Marcus with his brass goggles pushed up on his forehead, focused brows and a flat determined mouth, oil-stained flight jacket and gear badge. Transparent background.",
+      "motif": "marcus / helm",
+      "dimensions": {
+        "width": 640,
+        "height": 800
+      },
+      "viewBox": "0 0 640 800",
+      "aspectRatio": "4:5",
+      "format": "image/svg+xml",
+      "bytes": 7818,
+      "sha256": "4dc69b5992feb3609f0aeec2bf0dc6ab1e72e83c47438bc68b73c15780ba374d",
+      "palette": [
+        "#C9A227",
+        "#B87333",
+        "#F0B36A",
+        "#0B0E10",
+        "#63E0D0",
+        "#FF6B57"
+      ],
+      "transparent": true,
+      "reducedMotionSafe": true,
+      "animatedLayers": 0,
+      "character": "marcus",
+      "characterName": "Marcus",
+      "expression": "helm"
+    },
+    "marcus-grit": {
+      "key": "marcus-grit",
+      "type": "portrait",
+      "file": "portraits/marcus-grit.svg",
+      "alt": "Marcus — grit expression. Portrait of Marcus in a gritted state: narrowed goggles on his chest, angled brows, a frown, a cyan sweat drop at his temple, visible stubble and cheek scar, oil-stained jacket. Transparent background.",
+      "motif": "marcus / grit",
+      "dimensions": {
+        "width": 640,
+        "height": 800
+      },
+      "viewBox": "0 0 640 800",
+      "aspectRatio": "4:5",
+      "format": "image/svg+xml",
+      "bytes": 7933,
+      "sha256": "10aedad9988e24fcd47cd77b968fe8a5ff828c356adcae5d57b3ac4bb0a2e0f2",
+      "palette": [
+        "#C9A227",
+        "#B87333",
+        "#F0B36A",
+        "#0B0E10",
+        "#63E0D0",
+        "#FF6B57"
+      ],
+      "transparent": true,
+      "reducedMotionSafe": true,
+      "animatedLayers": 0,
+      "character": "marcus",
+      "characterName": "Marcus",
+      "expression": "grit"
+    },
+    "echo-neutral": {
+      "key": "echo-neutral",
+      "type": "portrait",
+      "file": "portraits/echo-neutral.svg",
+      "alt": "The Echo — neutral expression. Portrait of the Echo, a murmuring machine intelligence: a dark faceted core inside a large brass ring with twelve gear teeth, a bright cyan vertical aperture and a violet secondary aperture, floating data shards, dotted tendrils, and two orbiting small gears. Transparent background.",
+      "motif": "echo / neutral",
+      "dimensions": {
+        "width": 640,
+        "height": 800
+      },
+      "viewBox": "0 0 640 800",
+      "aspectRatio": "4:5",
+      "format": "image/svg+xml",
+      "bytes": 7349,
+      "sha256": "b17f19dd724ab46a93821344649a43df2a364e71860dd2a34071bd049d705caf",
+      "palette": [
+        "#C9A227",
+        "#B87333",
+        "#0B0E10",
+        "#63E0D0",
+        "#FF6B57",
+        "#A78BFA"
+      ],
+      "transparent": true,
+      "reducedMotionSafe": true,
+      "animatedLayers": 0,
+      "character": "echo",
+      "characterName": "The Echo",
+      "expression": "neutral"
+    },
+    "echo-murmur": {
+      "key": "echo-murmur",
+      "type": "portrait",
+      "file": "portraits/echo-murmur.svg",
+      "alt": "The Echo — murmur expression. Portrait of the Echo in a murmur state: the brass ring and cyan aperture remain, with three expanding ripple rings, more data shards, dotted tendrils, and a softer violet secondary aperture. Transparent background.",
+      "motif": "echo / murmur",
+      "dimensions": {
+        "width": 640,
+        "height": 800
+      },
+      "viewBox": "0 0 640 800",
+      "aspectRatio": "4:5",
+      "format": "image/svg+xml",
+      "bytes": 7581,
+      "sha256": "5166bd21f7873b662ac11c9d9aa13ac5a19ac3da61075961a5483466b2db8257",
+      "palette": [
+        "#C9A227",
+        "#B87333",
+        "#0B0E10",
+        "#63E0D0",
+        "#FF6B57",
+        "#A78BFA"
+      ],
+      "transparent": true,
+      "reducedMotionSafe": true,
+      "animatedLayers": 0,
+      "character": "echo",
+      "characterName": "The Echo",
+      "expression": "murmur"
+    },
+    "echo-cascade": {
+      "key": "echo-cascade",
+      "type": "portrait",
+      "file": "portraits/echo-cascade.svg",
+      "alt": "The Echo — cascade expression. Portrait of the Echo in a cascade state: the brass ring fills with twelve radial spokes, bright cyan and violet shards, orbiting gears, and a wider scanning aperture, suggesting a full diagnostic sweep. Transparent background.",
+      "motif": "echo / cascade",
+      "dimensions": {
+        "width": 640,
+        "height": 800
+      },
+      "viewBox": "0 0 640 800",
+      "aspectRatio": "4:5",
+      "format": "image/svg+xml",
+      "bytes": 8760,
+      "sha256": "ebc9d71eb6c873083830dbf706afa4f9c02caeba2b1ed959225c61549d366293",
+      "palette": [
+        "#C9A227",
+        "#B87333",
+        "#0B0E10",
+        "#63E0D0",
+        "#FF6B57",
+        "#A78BFA"
+      ],
+      "transparent": true,
+      "reducedMotionSafe": true,
+      "animatedLayers": 0,
+      "character": "echo",
+      "characterName": "The Echo",
+      "expression": "cascade"
+    },
+    "thorne-neutral": {
+      "key": "thorne-neutral",
+      "type": "portrait",
+      "file": "portraits/thorne-neutral.svg",
+      "alt": "Thorne / OmniCorp — neutral expression. Portrait of Thorne, OmniCorp’s representative: a long dark coat with a wide-brim hat, brass-rimmed glasses, a calm expression, and a brass gear badge, against a transparent background.",
+      "motif": "thorne / neutral",
+      "dimensions": {
+        "width": 640,
+        "height": 800
+      },
+      "viewBox": "0 0 640 800",
+      "aspectRatio": "4:5",
+      "format": "image/svg+xml",
+      "bytes": 3966,
+      "sha256": "9342756bf0175da17d1efe2274a93306139a745f2a6c37ce4bec7ce8160fe18d",
+      "palette": [
+        "#C9A227",
+        "#B87333",
+        "#F0B36A",
+        "#0B0E10",
+        "#63E0D0"
+      ],
+      "transparent": true,
+      "reducedMotionSafe": true,
+      "animatedLayers": 0,
+      "character": "thorne",
+      "characterName": "Thorne / OmniCorp",
+      "expression": "neutral"
+    },
+    "thorne-coat": {
+      "key": "thorne-coat",
+      "type": "portrait",
+      "file": "portraits/thorne-coat.svg",
+      "alt": "Thorne / OmniCorp — coat expression. Portrait of Thorne in a commanding stance: long dark coat with a visible front panel and button line, wide-brim hat, brass-rimmed glasses, level brows, and a flat calm mouth.",
+      "motif": "thorne / coat",
+      "dimensions": {
+        "width": 640,
+        "height": 800
+      },
+      "viewBox": "0 0 640 800",
+      "aspectRatio": "4:5",
+      "format": "image/svg+xml",
+      "bytes": 4688,
+      "sha256": "9b68e955c79f9f3ee5439ac791bedd2cf50dc0bafa75d52e907480e26e27a00d",
+      "palette": [
+        "#C9A227",
+        "#B87333",
+        "#F0B36A",
+        "#0B0E10",
+        "#63E0D0"
+      ],
+      "transparent": true,
+      "reducedMotionSafe": true,
+      "animatedLayers": 0,
+      "character": "thorne",
+      "characterName": "Thorne / OmniCorp",
+      "expression": "coat"
+    },
+    "thorne-offer": {
+      "key": "thorne-offer",
+      "type": "portrait",
+      "file": "portraits/thorne-offer.svg",
+      "alt": "Thorne / OmniCorp — offer expression. Portrait of Thorne making an offer: a smile, one extended arm with an open hand, a long coat, a wide-brim hat, and brass-rimmed glasses.",
+      "motif": "thorne / offer",
+      "dimensions": {
+        "width": 640,
+        "height": 800
+      },
+      "viewBox": "0 0 640 800",
+      "aspectRatio": "4:5",
+      "format": "image/svg+xml",
+      "bytes": 5083,
+      "sha256": "26c8a4a37119e73443d2e2c19dfea78f5ed848c84067a54a42d30a83543394b6",
+      "palette": [
+        "#C9A227",
+        "#B87333",
+        "#F0B36A",
+        "#0B0E10",
+        "#63E0D0"
+      ],
+      "transparent": true,
+      "reducedMotionSafe": true,
+      "animatedLayers": 0,
+      "character": "thorne",
+      "characterName": "Thorne / OmniCorp",
+      "expression": "offer"
+    },
+    "witness-neutral": {
+      "key": "witness-neutral",
+      "type": "portrait",
+      "file": "portraits/witness-neutral.svg",
+      "alt": "Neutral witness — neutral expression. Portrait of a neutral witness in a dark coat: a shadowed face with minimal features, a brass gear badge, and a ledger with cyan, violet, and amber ledger lines. Transparent background.",
+      "motif": "witness / neutral",
+      "dimensions": {
+        "width": 640,
+        "height": 800
+      },
+      "viewBox": "0 0 640 800",
+      "aspectRatio": "4:5",
+      "format": "image/svg+xml",
+      "bytes": 3551,
+      "sha256": "8bbe47bd7878e41a160a3f81d8311d9abbe53a76a3c176bb4c74ca4becce1c78",
+      "palette": [
+        "#C9A227",
+        "#B87333",
+        "#F0B36A",
+        "#0B0E10",
+        "#63E0D0",
+        "#A78BFA"
+      ],
+      "transparent": true,
+      "reducedMotionSafe": true,
+      "animatedLayers": 0,
+      "character": "witness",
+      "characterName": "Neutral witness",
+      "expression": "neutral"
+    },
+    "generic-background": {
+      "key": "generic-background",
+      "type": "fallback",
+      "file": "fallbacks/generic-background.svg",
+      "alt": "A flat brass-and-oil gradient with a cyan gear mark and a dashed data ring, used when a scene background is missing or fails to load.",
+      "motif": "fallback gear and data ring",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "viewBox": "0 0 1920 1080",
+      "aspectRatio": "16:9",
+      "format": "image/svg+xml",
+      "bytes": 4101,
+      "sha256": "b6ddea94d6e67ae2a7cbbe65b5be75e32db310f093c46565304bea97157b9e2d",
+      "palette": [
+        "#C9A227",
+        "#B87333",
+        "#F0B36A",
+        "#0B0E10",
+        "#63E0D0",
+        "#A78BFA"
+      ],
+      "transparent": false,
+      "reducedMotionSafe": true,
+      "animatedLayers": 3
+    },
+    "generic-portrait": {
+      "key": "generic-portrait",
+      "type": "fallback",
+      "file": "fallbacks/generic-portrait.svg",
+      "alt": "A neutral brass gear and dark coat silhouette on a transparent background, used when a character portrait is missing or fails to load.",
+      "motif": "fallback gear and data ring",
+      "dimensions": {
+        "width": 640,
+        "height": 800
+      },
+      "viewBox": "0 0 640 800",
+      "aspectRatio": "4:5",
+      "format": "image/svg+xml",
+      "bytes": 1598,
+      "sha256": "1d9e6240bb27ea67bb70826d8106a5c866b5a1ff2c50368702d8478e422daa7c",
+      "palette": [
+        "#C9A227",
+        "#B87333",
+        "#F0B36A",
+        "#0B0E10",
+        "#63E0D0"
+      ],
+      "transparent": true,
+      "reducedMotionSafe": true,
+      "animatedLayers": 0
+    }
+  },
+  "review": {
+    "contactSheet": {
+      "file": "contact-sheet.svg",
+      "bytes": 11725,
+      "sha256": "24ff01fab1004305e4a74a0b8884cd1aaf733f4f8026a059d2975c5253716c09"
+    }
+  }
+}

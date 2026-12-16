@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0e10">
+  <title>The Brass Protocol — Unified Novel</title>
+  <meta name="description" content="One immersive, art-directed techno-thriller novel: prologue and chapters 1–5, with a diegetic FramePool terminal, a G-2029-047 vote, journal/codex/chapter map, and local save/load/export.">
+  <link rel="stylesheet" href="./styles/novel.css">
+</head>
+<body>
+  <a class="skip-link" href="#novel-root">Skip to the novel</a>
+
+  <div id="novel-boot" class="novel-boot" role="status" aria-live="polite">
+    <div class="novel-boot-panel">
+      <p class="novel-eyebrow">Interactive novel · The Brass Protocol</p>
+      <h1 class="novel-boot-title">The Brass Protocol</h1>
+      <p class="novel-boot-status" id="novel-boot-status">Loading the novel…</p>
+    </div>
+  </div>
+
+  <main id="novel-root" aria-label="The Brass Protocol"></main>
+  <div id="novel-live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <noscript>
+    <p class="noscript">This novel needs JavaScript enabled. The content and terminal run locally in the browser.</p>
+  </noscript>
+
+  <script type="module" src="./src/novel/main.js"></script>
+</body>
+</html>

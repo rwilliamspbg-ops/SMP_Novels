@@ -1,0 +1,425 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://invalids.example/the-brass-protocol/unified-content.schema.json",
+  "title": "The Brass Protocol — unified content schema",
+  "description": "Contract for content/unified/manifest.json. Stable ids, body hashes, resolvable targets, prototype-only markers, and deterministic art fallbacks.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "novelId",
+    "title",
+    "perspective",
+    "startEntry",
+    "startScene",
+    "entries",
+    "prototype",
+    "endings",
+    "votes",
+    "codeBeats",
+    "characters",
+    "artKeys",
+    "portraitKeys",
+    "moods",
+    "audioKeys",
+    "counts",
+    "hashes"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "novelId": { "type": "string", "minLength": 1 },
+    "title": { "type": "string", "minLength": 1 },
+    "perspective": { "enum": ["third-person", "second-person"] },
+    "startEntry": { "type": "string", "minLength": 1 },
+    "startScene": { "type": "string", "minLength": 1 },
+    "entries": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/playableEntry" } },
+    "chapters": { "type": "array", "items": { "$ref": "#/definitions/chapter" } },
+    "canonicalEntries": { "type": "array", "items": { "$ref": "#/definitions/canonicalEntry" } },
+    "assets": { "type": "object" },
+    "prototype": { "$ref": "#/definitions/prototype" },
+    "endings": { "type": "object", "additionalProperties": { "$ref": "#/definitions/ending" } },
+    "votes": { "type": "array", "items": { "$ref": "#/definitions/vote" } },
+    "codeBeats": { "type": "array", "items": { "$ref": "#/definitions/codeBeat" } },
+    "characters": { "type": "array", "items": { "$ref": "#/definitions/character" } },
+    "artKeys": { "type": "object", "additionalProperties": { "$ref": "#/definitions/artKey" } },
+    "portraitKeys": { "type": "object", "additionalProperties": { "$ref": "#/definitions/artKey" } },
+    "moods": { "type": "object", "additionalProperties": { "$ref": "#/definitions/mood" } },
+    "audioKeys": { "type": "object", "additionalProperties": { "$ref": "#/definitions/audioKey" } },
+    "counts": { "$ref": "#/definitions/counts" },
+    "hashes": { "$ref": "#/definitions/hashes" },
+    "canonMap": { "type": "object" }
+  },
+  "definitions": {
+    "playableEntry": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "number",
+        "chapterNumber",
+        "title",
+        "chapterTitle",
+        "sceneLabel",
+        "sceneFamily",
+        "prototypeSceneFamily",
+        "body",
+        "source",
+        "art",
+        "audio",
+        "choices",
+        "choiceIds",
+        "codeBeat",
+        "manuscriptCodeBeat",
+        "vote",
+        "ending",
+        "prototypeOnly",
+        "anchorEntry",
+        "relation",
+        "prototypeOnlyReason",
+        "normalization",
+        "mappingNote",
+        "journal",
+        "alt",
+        "prototypeStatus",
+        "layer"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+        "kind": { "enum": ["prologue", "scene", "chapter", "epilogue"] },
+        "number": { "type": ["string", "integer"] },
+        "title": { "type": "string", "minLength": 1 },
+        "sceneFamily": { "type": "string", "pattern": "^(prologue|F(1[0-2]|[1-9]))$" },
+        "prototypeSceneFamily": { "type": "string", "pattern": "^F[1-5]$" },
+        "body": { "$ref": "#/definitions/bodyRef" },
+        "source": { "type": "object" },
+        "art": { "$ref": "#/definitions/artRef" },
+        "audio": { "type": "object" },
+        "codeBeat": { "type": ["string", "null"] },
+        "manuscriptCodeBeat": { "type": ["string", "null"] },
+        "ending": { "type": ["integer", "null"] },
+        "scenes": { "type": "array", "items": { "type": "string" } },
+        "prototypeOnlyScenes": { "type": "array", "items": { "type": "string" } },
+        "choiceIds": { "type": "array", "items": { "type": "string" } },
+        "choices": { "type": "array", "items": { "$ref": "#/definitions/choice" } },
+        "prototypeStatus": { "enum": ["in-prototype", "full-only"] },
+        "notes": { "type": ["string", "null"] }
+      },
+      "additionalProperties": true
+    },
+    "canonicalEntry": {
+      "type": "object",
+      "required": [
+        "id",
+        "sourceId",
+        "kind",
+        "number",
+        "title",
+        "sceneFamily",
+        "prototypeSceneFamily",
+        "body",
+        "source",
+        "art",
+        "audio",
+        "codeBeat",
+        "manuscriptCodeBeat",
+        "ending",
+        "scenes",
+        "prototypeOnlyScenes",
+        "choiceIds",
+        "choices",
+        "prototypeStatus"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^manuscript-[a-z0-9-]+$" },
+        "sourceId": { "type": "string", "minLength": 1 },
+        "kind": { "enum": ["prologue", "chapter", "epilogue"] },
+        "number": { "type": ["string", "integer"] },
+        "title": { "type": "string", "minLength": 1 },
+        "sceneFamily": { "type": "string", "pattern": "^(prologue|F(1[0-2]|[1-9]))$" },
+        "prototypeSceneFamily": { "type": "string", "pattern": "^F[1-5]$" },
+        "body": { "$ref": "#/definitions/bodyRef" },
+        "source": { "type": "object" },
+        "art": { "$ref": "#/definitions/artRef" },
+        "audio": { "type": "object" },
+        "codeBeat": { "type": ["string", "null"] },
+        "manuscriptCodeBeat": { "type": ["string", "null"] },
+        "ending": { "type": ["integer", "null"] },
+        "scenes": { "type": "array", "items": { "type": "string" } },
+        "prototypeOnlyScenes": { "type": "array", "items": { "type": "string" } },
+        "choiceIds": { "type": "array", "items": { "type": "string" } },
+        "choices": { "type": "array", "items": { "$ref": "#/definitions/choice" } },
+        "prototypeStatus": { "enum": ["in-prototype", "full-only"] },
+        "notes": { "type": ["string", "null"] }
+      },
+      "additionalProperties": true
+    },
+    "chapter": {
+      "type": "object",
+      "required": ["number", "title", "scenes"],
+      "properties": {
+        "number": { "type": ["string", "integer"] },
+        "title": { "type": "string", "minLength": 1 },
+        "scenes": { "type": "array", "items": { "type": "string" } },
+        "ending": { "type": ["integer", "null"] }
+      },
+      "additionalProperties": true
+    },
+    "choice": {
+      "type": "object",
+      "required": ["id", "text", "next", "targetKind", "targetId", "flags", "prototypeOnly"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+        "text": { "type": "string", "minLength": 1 },
+        "next": {
+          "oneOf": [
+            { "type": "string", "minLength": 1 },
+            {
+              "type": "object",
+              "required": ["type", "href", "label"],
+              "properties": {
+                "type": { "const": "link" },
+                "href": { "type": "string", "minLength": 1 },
+                "label": { "type": "string", "minLength": 1 }
+              },
+              "additionalProperties": true
+            }
+          ]
+        },
+        "targetKind": { "enum": ["scene", "link"] },
+        "targetId": { "type": "string", "minLength": 1 },
+        "flags": { "type": "array", "items": { "type": "string" } },
+        "voteOption": { "type": ["integer", "null"], "enum": [1, 2, null] },
+        "graphChoice": { "type": ["string", "null"] },
+        "graphChapter": { "type": ["integer", "null"] },
+        "prototypeOnly": { "type": "boolean" },
+        "mappingNote": { "type": "string" },
+        "scene": { "type": "string" },
+        "sceneChapter": { "type": "integer" }
+      },
+      "additionalProperties": true
+    },
+    "bodyRef": {
+      "type": "object",
+      "required": ["ref", "sha256"],
+      "properties": {
+        "ref": { "type": "string", "pattern": "^content/unified/(bodies/)?(scenes/)?[a-z0-9-]+\\.json$" },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      },
+      "additionalProperties": true
+    },
+    "artRef": {
+      "type": "object",
+      "required": ["background", "portrait", "mood", "ambient"],
+      "properties": {
+        "background": { "type": "string", "minLength": 1 },
+        "portrait": { "type": "string", "minLength": 1 },
+        "mood": { "type": "string", "minLength": 1 },
+        "ambient": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": true
+    },
+    "prototype": {
+      "type": "object",
+      "required": ["version", "scope", "sceneIds", "endings", "votes", "codeBeats", "characters", "markers"],
+      "properties": {
+        "version": { "type": "string" },
+        "scope": { "type": "string" },
+        "sceneIds": { "type": "array", "items": { "type": "string" } },
+        "endings": { "type": "object", "additionalProperties": { "$ref": "#/definitions/ending" } },
+        "votes": { "type": "array", "items": { "$ref": "#/definitions/vote" } },
+        "codeBeats": { "type": "array", "items": { "$ref": "#/definitions/codeBeat" } },
+        "characters": { "type": "array", "items": { "$ref": "#/definitions/character" } },
+        "markers": { "type": "object" }
+      },
+      "additionalProperties": true
+    },
+    "scene": {
+      "type": "object",
+      "required": [
+        "id",
+        "chapter",
+        "title",
+        "sceneFamily",
+        "prototypeSceneFamily",
+        "entry",
+        "anchorEntry",
+        "relation",
+        "prototypeOnly",
+        "prototypeOnlyReason",
+        "prose",
+        "proseSha256",
+        "sourceTextSha256",
+        "source",
+        "alt",
+        "journal",
+        "art",
+        "audio",
+        "choiceIds",
+        "codeBeat",
+        "vote",
+        "ending",
+        "normalization",
+        "mappingNote"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^ch-\\d{2}-[a-z0-9-]+$" },
+        "chapter": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "title": { "type": "string", "minLength": 1 },
+        "sceneFamily": { "type": "string", "pattern": "^(prologue|F(1[0-2]|[1-9]))$" },
+        "prototypeSceneFamily": { "type": "string", "pattern": "^F[1-5]$" },
+        "entry": { "type": ["string", "null"] },
+        "anchorEntry": { "type": ["string", "null"] },
+        "relation": { "type": "string", "minLength": 1 },
+        "prototypeOnly": { "type": "boolean" },
+        "prototypeOnlyReason": { "type": ["string", "null"] },
+        "prose": { "type": "string", "minLength": 1 },
+        "proseSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "sourceTextSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "source": { "type": "object" },
+        "alt": { "type": "string", "minLength": 40 },
+        "journal": { "type": "object" },
+        "art": { "$ref": "#/definitions/artRef" },
+        "audio": { "type": "object" },
+        "choiceIds": { "type": "array", "items": { "type": "string" } },
+        "codeBeat": { "type": ["string", "null"] },
+        "vote": { "type": ["object", "null"] },
+        "ending": { "type": ["integer", "null"], "enum": [4, 5, null] },
+        "normalization": { "type": "object" },
+        "mappingNote": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "vote": {
+      "type": "object",
+      "required": ["proposalId", "chapter", "scene", "description", "options"],
+      "properties": {
+        "proposalId": { "type": "string", "pattern": "^G-[0-9]{4}-[0-9]{3}$" },
+        "chapter": { "type": "integer", "minimum": 1, "maximum": 20 },
+        "scene": { "type": ["string", "null"] },
+        "description": { "type": "string", "minLength": 1 },
+        "options": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": ["voteOption", "text", "impact"],
+            "properties": {
+              "voteOption": { "type": "integer", "minimum": 1, "maximum": 9 },
+              "text": { "type": "string", "minLength": 1 },
+              "impact": { "type": "string", "minLength": 1 },
+              "choiceIds": { "type": "array", "items": { "type": "string" } }
+            },
+            "additionalProperties": true
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "codeBeat": {
+      "type": "object",
+      "required": ["id", "lessonId", "chapter", "language", "title", "description", "scope"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "lessonId": { "type": "string", "minLength": 1 },
+        "chapter": { "type": "integer", "minimum": 1, "maximum": 20 },
+        "scene": { "type": ["string", "null"] },
+        "challengeScene": { "type": ["string", "null"] },
+        "language": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "description": { "type": "string", "minLength": 1 },
+        "scope": { "enum": ["prototype", "full-only"] }
+      },
+      "additionalProperties": true
+    },
+    "character": {
+      "type": "object",
+      "required": ["id", "name", "role", "portrait", "description", "fullCast"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "role": { "type": "string", "minLength": 1 },
+        "portrait": { "type": "string", "minLength": 1 },
+        "description": { "type": "string", "minLength": 1 },
+        "fullCast": { "type": "boolean" },
+        "prototype": { "type": "boolean" }
+      },
+      "additionalProperties": true
+    },
+    "ending": {
+      "type": "object",
+      "required": ["entry", "scene", "title", "graphEnding", "terminal"],
+      "properties": {
+        "entry": { "type": "string", "minLength": 1 },
+        "scene": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "graphEnding": { "type": "integer", "minimum": 4, "maximum": 20 },
+        "terminal": { "type": "boolean" }
+      },
+      "additionalProperties": true
+    },
+    "artKey": {
+      "type": "object",
+      "required": ["family", "path", "alt", "palette", "motifs"],
+      "properties": {
+        "family": { "type": "string", "pattern": "^(prologue|F(1[0-2]|[1-9]))$" },
+        "path": { "type": "string", "minLength": 1 },
+        "alt": { "type": "string", "minLength": 1 },
+        "palette": { "type": "array", "minItems": 3, "items": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" } },
+        "motifs": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }
+      },
+      "additionalProperties": true
+    },
+    "audioKey": {
+      "type": "object",
+      "required": ["kind", "defaultEnabled", "mute", "gainDb", "loop"],
+      "properties": {
+        "kind": { "enum": ["music", "ambient", "sfx"] },
+        "defaultEnabled": { "const": false },
+        "mute": { "const": true },
+        "gainDb": { "type": "number" },
+        "loop": { "type": "boolean" }
+      },
+      "additionalProperties": true
+    },
+    "mood": {
+      "type": "object",
+      "required": ["family", "accent", "secondary", "palette"],
+      "properties": {
+        "family": { "type": "string", "pattern": "^(prologue|F(1[0-2]|[1-9]))$" },
+        "accent": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "secondary": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "palette": { "type": "array", "minItems": 3, "items": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" } }
+      },
+      "additionalProperties": true
+    },
+    "counts": {
+      "type": "object",
+      "required": ["entries", "scenes", "choices", "prototypeChoices", "canonicalHandoffChoices", "canonicalEntries", "endings", "votes", "codeBeats", "characters"],
+      "properties": {
+        "entries": { "type": "integer", "minimum": 1 },
+        "scenes": { "type": "integer", "minimum": 1 },
+        "choices": { "type": "integer", "minimum": 0 },
+        "prototypeChoices": { "type": "integer", "minimum": 0 },
+        "canonicalHandoffChoices": { "type": "integer", "minimum": 0 },
+        "canonicalEntries": { "type": "integer", "minimum": 0 },
+        "endings": { "type": "integer", "minimum": 0 },
+        "votes": { "type": "integer", "minimum": 0 },
+        "codeBeats": { "type": "integer", "minimum": 0 },
+        "characters": { "type": "integer", "minimum": 0 },
+        "prototypeOnlyScenes": { "type": "integer", "minimum": 0 },
+        "prototypeOnlyChoices": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": true
+    },
+    "hashes": {
+      "type": "object",
+      "required": ["bodies", "prose", "sources"],
+      "properties": {
+        "bodies": { "type": "object", "additionalProperties": { "type": "string", "pattern": "^[a-f0-9]{64}$" } },
+        "prose": { "type": "object", "additionalProperties": { "type": "string", "pattern": "^[a-f0-9]{64}$" } },
+        "sceneBodies": { "type": "object", "additionalProperties": { "type": "string", "pattern": "^[a-f0-9]{64}$" } },
+        "sources": { "type": "object" }
+      },
+      "additionalProperties": true
+    }
+  }
+}

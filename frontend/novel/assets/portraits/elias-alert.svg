@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="800" viewBox="0 0 640 800" role="img" aria-labelledby="elias-alert-alert-title elias-alert-alert-desc">
+<title id="elias-alert-alert-title">Elias Vance — alert</title>
+<desc id="elias-alert-alert-desc">Portrait of Elias Vance, a brass-goggled engineer in a dark coat. Goggles pushed up, brows raised, eyes wide, mouth open in alert tension, a red glow at his collar, brass gear badge on his coat. Transparent background.</desc>
+<defs>
+    <filter id="elias-alert-alert-soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+    <radialGradient id="elias-alert-alert-glowCyan" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#63E0D0" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#63E0D0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="elias-alert-alert-glowRed" cx="50%" cy="75%" r="55%"><stop offset="0%" stop-color="#FF6B57" stop-opacity="0.26"/><stop offset="100%" stop-color="#FF6B57" stop-opacity="0"/></radialGradient>
+  </defs>
+
+    <ellipse cx="320" cy="700" rx="330" ry="330" fill="url(#elias-alert-alert-glowCyan)" opacity="0.6"/>
+    <ellipse cx="320" cy="760" rx="420" ry="330" fill="url(#elias-alert-alert-glowRed)"/>
+    
+    <path d="M108 800 C128 646 214 578 320 578 C426 578 512 646 532 800 Z" fill="#0B0E10" stroke="#B87333" stroke-width="6"/>
+    <path d="M236 606 C270 640 370 640 404 606 L424 800 L216 800 Z" fill="#0B0E10" stroke="#C9A227" stroke-width="4" opacity="0.9"/>
+    <path d="M320 600 L320 800" stroke="#B87333" stroke-width="5" opacity="0.7"/>
+    <path d="M250 596 Q320 636 390 596" fill="none" stroke="#C9A227" stroke-width="8" opacity="0.9"/>
+  
+    <path d="M 360 700 L 347.25 709.33 L 355.92 717.6 M 348.28 728.28 L 332.67 725.86 L 332.96 737.84 M 320 740 L 310.67 727.25 L 302.4 735.92 M 291.72 728.28 L 294.14 712.67 L 282.16 712.96 M 280 700 L 292.75 690.67 L 284.08 682.4 M 291.72 671.72 L 307.33 674.14 L 307.04 662.16 M 320 660 L 329.33 672.75 L 337.6 664.08 M 348.28 671.72 L 345.86 687.33 L 357.84 687.04 Z" fill="#C9A227" stroke="#B87333" stroke-width="3" opacity="0.95" stroke-linejoin="round"/>
+    <circle cx="320" cy="700" r="18" fill="#0B0E10" stroke="#F0B36A" stroke-width="3"/>
+    <circle cx="320" cy="700" r="6.4" fill="#63E0D0"/>
+    <path d="M214 330 C206 220 254 158 320 158 C386 158 434 220 428 330 C420 250 388 214 320 214 C252 214 220 250 214 330 Z" fill="#0B0E10"/>
+    <path d="M224 292 C240 212 278 182 320 182 C362 182 400 212 416 292" fill="none" stroke="#C9A227" stroke-width="8" opacity="0.55"/>
+    
+    <path d="M286 438 L354 438 L366 566 L274 566 Z" fill="#F0B36A"/>
+    <path d="M330 440 L366 566 L330 566 Z" fill="#B87333" opacity="0.55"/>
+    <path d="M214 318 C214 236 256 172 320 172 C384 172 426 236 426 318 C426 400 384 468 320 470 C256 468 214 400 214 318 Z" fill="#F0B36A"/>
+    <path d="M218 330 C220 404 262 462 320 464 C292 430 276 372 280 316 C258 300 236 310 218 330 Z" fill="#B87333" opacity="0.35"/>
+    <circle cx="214" cy="342" r="18" fill="#F0B36A" stroke="#B87333" stroke-width="4"/>
+    <circle cx="426" cy="342" r="18" fill="#F0B36A" stroke="#B87333" stroke-width="4"/>
+    <path d="M214 342 q-14 6 -18 20" fill="none" stroke="#B87333" stroke-width="4" opacity="0.8"/>
+    <path d="M426 342 q14 6 18 20" fill="none" stroke="#B87333" stroke-width="4" opacity="0.8"/>
+  
+    <path d="M 242 314 Q 268 288 294 314 Q 268 328.3 242 314 Z" fill="#F0B36A" stroke="#B87333" stroke-width="2"/>
+    <circle cx="268" cy="316.6" r="8.32" fill="#0B0E10"/>
+    <circle cx="261.76" cy="306.72" r="2.86" fill="#63E0D0" opacity="0.9"/>
+    <path d="M 346 314 Q 372 288 398 314 Q 372 328.3 346 314 Z" fill="#F0B36A" stroke="#B87333" stroke-width="2"/>
+    <circle cx="372" cy="316.6" r="8.32" fill="#0B0E10"/>
+    <circle cx="365.76" cy="306.72" r="2.86" fill="#63E0D0" opacity="0.9"/>
+    <line x1="236" y1="258" x2="300" y2="266" stroke="#C9A227" stroke-width="8" stroke-linecap="round" opacity="0.95"/>
+    <line x1="340" y1="266" x2="404" y2="258" stroke="#C9A227" stroke-width="8" stroke-linecap="round" opacity="0.95"/>
+    <ellipse cx="320" cy="420" rx="18" ry="16" fill="#0B0E10" stroke="#C9A227" stroke-width="4"/>
+      <path d="M 308 432 q 12 10 24 0" fill="none" stroke="#B87333" stroke-width="4" opacity="0.8"/>
+    <g>
+      <path d="M 214 224 Q 320 166 426 224" fill="none" stroke="#C9A227" stroke-width="14" stroke-linecap="round"/>
+      <circle cx="268" cy="250" r="42" fill="#0B0E10" stroke="#C9A227" stroke-width="14"/>
+      <circle cx="268" cy="250" r="30" fill="#F0B36A" opacity="0.55" stroke="#B87333" stroke-width="4"/>
+      <path d="M 250 238 Q 266 228 284 240" fill="none" stroke="#63E0D0" stroke-width="5" opacity="0.9"/>
+      <circle cx="372" cy="250" r="42" fill="#0B0E10" stroke="#C9A227" stroke-width="14"/>
+      <circle cx="372" cy="250" r="30" fill="#F0B36A" opacity="0.55" stroke="#B87333" stroke-width="4"/>
+      <path d="M 354 238 Q 370 228 388 240" fill="none" stroke="#63E0D0" stroke-width="5" opacity="0.9"/>
+      <path d="M 310 250 Q 320 234 330 250" fill="none" stroke="#C9A227" stroke-width="12"/>
+      <path d="M 224 248 L 206 244 M 416 248 L 434 244" stroke="#C9A227" stroke-width="12" stroke-linecap="round"/>
+    </g>
+    <path d="M292 470 Q320 486 348 470" fill="none" stroke="#0B0E10" stroke-width="7" stroke-linecap="round"/>
+  
+</svg>
