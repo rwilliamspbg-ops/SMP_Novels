@@ -19,6 +19,7 @@ const crypto = require('node:crypto');
 const ROOT = path.resolve(__dirname, '..', '..');
 const MANIFEST_PATH = path.join(__dirname, 'manifest.json');
 const BEATS_PATH = path.join(__dirname, 'code-beats.json');
+const LESSONS_DIR = path.join(__dirname, 'lessons');
 const BACKEND_MANIFEST_PATH = path.join(ROOT, 'backend/src/content/manuscript.manifest.json');
 const BACKEND_SOURCE_PATH = path.join(ROOT, 'backend/src/content/manuscript.json');
 const MANUSCRIPT_DIR = path.join(ROOT, 'backend/src/content/manuscript');
@@ -165,6 +166,15 @@ const beats = beatsDoc.beats;
 const backendById = new Map(backendManifest.chapters.map((chapter) => [String(chapter.id), chapter]));
 const sourceById = new Map(backendSource.chapters.map((chapter) => [String(chapter.id), chapter]));
 const beatsById = new Map(beats.map((beat) => [beat.id, beat]));
+
+const lessonFiles = fs.readdirSync(LESSONS_DIR).filter((file) => /^ch-\d{2}\.json$/.test(file)).sort();
+const lessons = [];
+for (const file of lessonFiles) {
+  const data = readJson(path.join(LESSONS_DIR, file), `content/walkthrough/lessons/${file}`);
+  if (data && data.lesson) lessons.push(data.lesson);
+}
+const lessonByChapter = new Map(lessons.map((lesson) => [String(lesson.chapterId), lesson]));
+const lessonById = new Map(lessons.map((lesson) => [lesson.id, lesson]));
 const expectedIds = ['prologue', ...Array.from({ length: 38 }, (_, index) => String(index + 1)), 'epilogue'];
 const expectedBeatChapters = Array.from({ length: 38 }, (_, index) => String(index + 1));
 const allCueIds = new Set();
@@ -208,7 +218,8 @@ let backendFieldMatches = 0;
 let bodyVerified = 0;
 let sceneOk = 0;
 let cueOk = 0;
-let guideOk = 0;
+let authoredGuides = 0;
+let placeholderGuides = 0;
 let codeBeatRefOk = 0;
 
 for (const entry of entries) {
@@ -335,24 +346,34 @@ for (const entry of entries) {
     errors.push(`${label}: prologue/epilogue must not have a codeBeatId`);
   }
 
-  if (!entry.guide || typeof entry.guide !== 'object') {
-    errors.push(`${label}: guide must be an object with summary, why, and terms`);
-  } else if (
-    typeof entry.guide.summary !== 'string' ||
-    typeof entry.guide.why !== 'string' ||
-    !Array.isArray(entry.guide.terms) ||
-    !entry.guide.terms.every((term) => typeof term === 'string')
-  ) {
+  const guide = entry.guide || {};
+  const guideShapeOk =
+    guide &&
+    typeof guide.summary === 'string' &&
+    typeof guide.why === 'string' &&
+    Array.isArray(guide.terms) &&
+    guide.terms.every((term) => typeof term === 'string');
+  if (!guideShapeOk) {
     errors.push(`${label}: guide must contain string summary/why and a terms array of strings`);
+  } else if (entry.kind !== 'chapter' || Number(entry.number) < 2 || Number(entry.number) > 38) {
+    if (guide.status === 'authored' || guide.summary.trim() || guide.why.trim() || guide.terms.length > 0) {
+      errors.push(`${label}: non-expansion guide should remain placeholder`);
+    } else {
+      placeholderGuides += 1;
+    }
+  } else if (guide.status === 'authored' && guide.summary.trim() && guide.why.trim() && guide.terms.length > 0) {
+    authoredGuides += 1;
   } else {
-    guideOk += 1;
+    errors.push(`${label}: expansion guide must be authored with non-empty summary/why/terms and status "authored"`);
   }
 }
 
 // --- Code beats ---
 
-check(beatsDoc.status === 'proposed', 'code-beats.json top-level status is "proposed"');
-check(beatsDoc.lessonDependency === 'none', 'code-beats.json declares no backend lesson dependency');
+check(beatsDoc.status === 'mixed', 'code-beats.json top-level status is "mixed"');
+check(beatsDoc.lessonDependency === 'per-beat', 'code-beats.json declares a per-beat lesson dependency');
+check(beatsDoc.wired === 37, 'code-beats.json declares 37 wired beats');
+check(beatsDoc.proposed === 1, 'code-beats.json declares 1 proposed pilot beat');
 
 const beatChapterIds = beats.map((beat) => String(beat.chapterId));
 check(
@@ -366,9 +387,22 @@ check(new Set(beats.map((beat) => beat.id)).size === beats.length, 'code beat id
 let beatFieldsOk = 0;
 for (const beat of beats) {
   const problems = [];
-  if (beat.status !== 'proposed') problems.push('status is not "proposed"');
-  if (beat.lessonId != null) problems.push('lessonId must be null (no backend lesson dependency)');
-  if (beat.backendLessonDependency !== false) problems.push('backendLessonDependency must be false');
+  const chapterNumber = Number(beat.chapterId);
+  const lesson = chapterNumber >= 2 ? lessonByChapter.get(String(chapterNumber)) : null;
+
+  if (chapterNumber === 1) {
+    if (beat.status !== 'proposed') problems.push('chapter 1 beat should remain proposed');
+    if (beat.lessonId != null) problems.push('chapter 1 beat.lessonId must be null');
+    if (beat.backendLessonDependency !== false) problems.push('chapter 1 beat.backendLessonDependency must be false');
+  } else {
+    if (beat.status !== 'wired') problems.push('status is not "wired"');
+    if (!lesson) problems.push('no authored lesson for this chapter');
+    else {
+      if (beat.lessonId !== lesson.id) problems.push('lessonId does not match the chapter lesson');
+      if (beat.backendLessonDependency !== true) problems.push('backendLessonDependency must be true');
+    }
+  }
+
   if (typeof beat.title !== 'string' || beat.title === '') problems.push('title is missing');
   if (typeof beat.topic !== 'string' || beat.topic !== beat.title) problems.push('topic must equal the plan title');
   if (!/^F(?:[1-9]|1[0-2])$/.test(beat.scene)) problems.push('scene is not one of F1-F12');
@@ -378,7 +412,7 @@ for (const beat of beats) {
   if (problems.length > 0) errors.push(`code beat ${beat.id}: ${problems.join('; ')}`);
   else beatFieldsOk += 1;
 }
-check(beatFieldsOk === 38, '38/38 code beats are proposed, lesson-independent, and scene-matched');
+check(beatFieldsOk === 38, '38/38 code beats are scene-matched, with 1 proposed pilot and 37 wired lessons');
 
 check(beatsDoc.count === beats.length, 'code-beats.json count matches the beats array');
 
@@ -407,7 +441,7 @@ console.log(`  PASS  bodies: 40/40 body hashes and re-normalized source hashes m
 console.log(`  PASS  source hashes: 40/40 per-entry sourceSha256 values match the raw source text`);
 console.log(`  PASS  scenes: 40/40 scene ids are in F1-F12`);
 console.log(`  PASS  cues: ${cueCount} objects; >=3 per numbered chapter and >=2 for prologue/epilogue; unique ids; indices in range`);
-console.log(`  PASS  code beats: 38/38 proposed, one per numbered chapter, no backend lesson dependency, scene-matched`);
-console.log('  PASS  guides: 40/40 entries carry placeholder summary/why/terms fields');
+console.log(`  PASS  code beats: 38/38 scene-matched, 1 proposed pilot + 37 wired lessons`);
+console.log(`  PASS  lessons/guides: ${lessons.length} lessons; ${authoredGuides} authored guides + ${placeholderGuides} pilot/prologue/epilogue placeholders`);
 console.log(`  PASS  metadata: entryCount/wordCount/beat count consistent (${entries.length} entries, ${totalWords} words, ${beats.length} beats)`);
-console.log(`\nResult: PASS (${entries.length} entries, ${totalWords} words, ${cueCount} cues, ${beats.length} code beats)`);
+console.log(`\nResult: PASS (${entries.length} entries, ${totalWords} words, ${cueCount} cues, ${beats.length} code beats, ${lessons.length} lessons, ${authoredGuides} authored guides)`);

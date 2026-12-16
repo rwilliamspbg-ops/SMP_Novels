@@ -1,0 +1,74 @@
+{
+  "chapter": {
+    "id": "30",
+    "number": 30,
+    "title": "Thorne's Last Stand",
+    "scene": "F3",
+    "codeBeatId": "cb-30-final-exchange-state-machine"
+  },
+  "lesson": {
+    "id": "walkthrough-chapter-30-state-machine",
+    "kind": "story",
+    "chapterId": 30,
+    "title": "Final exchange: state machine",
+    "description": "Advance a negotiation through an explicit state table, rejecting events that do not apply in the current state.",
+    "difficulty": "advanced",
+    "tags": [
+      "javascript",
+      "state-machine",
+      "transitions",
+      "exchange",
+      "chapter-30"
+    ],
+    "objectives": [
+      "Advance a negotiation through accepted transitions.",
+      "Reject events that do not apply in the current state.",
+      "Keep terminal states fixed after completion or cancellation.",
+      "Record each event with its from and to state.",
+      "Handle an invalid starting state safely."
+    ],
+    "referenceLanguage": "javascript",
+    "referenceCode": "const TRANSITIONS = {\n  idle: { offer: 'negotiating' },\n  negotiating: { accept: 'accepted', decline: 'cancelled' },\n  accepted: { complete: 'completed', cancel: 'cancelled' },\n  completed: {},\n  cancelled: {},\n};\n\nfunction solution(state, events) {\n  const log = [];\n  let current = state;\n  if (!Object.prototype.hasOwnProperty.call(TRANSITIONS, current)) {\n    return { state: current, log: [{ event: 'start', from: current, to: current, applied: false }] };\n  }\n  for (const event of events) {\n    const next = TRANSITIONS[current][event];\n    if (next === undefined) {\n      log.push({ event, from: current, to: current, applied: false });\n      continue;\n    }\n    log.push({ event, from: current, to: next, applied: true });\n    current = next;\n  }\n  return { state: current, log };\n}",
+    "practiceLanguage": "javascript",
+    "practiceStarter": "function solution(state, events) {\n  const log = [];\n  let current = state;\n\n  // TODO: define the allowed transition table for idle, negotiating, accepted, completed, and cancelled.\n  // TODO: look up the next state for the current state and event.\n  // TODO: leave the state unchanged and mark the event not applied when there is no transition.\n  // TODO: record every event in the log and return the final state.\n\n  return { state: current, log };\n}",
+    "tests": [
+      {
+        "name": "Advances through offer, accept, and complete",
+        "code": "const result = solution('idle', ['offer', 'accept', 'complete']);\nassert.equal(result.state, 'completed');\nassert.equal(result.log.length, 3);\nassert.equal(result.log[2].to, 'completed');\nassert.equal(result.log[2].applied, true);"
+      },
+      {
+        "name": "Ignores an event invalid in the current state",
+        "code": "const result = solution('accepted', ['settle']);\nassert.equal(result.state, 'accepted');\nassert.equal(result.log[0].applied, false);\nassert.equal(result.log[0].to, 'accepted');"
+      },
+      {
+        "name": "Keeps a terminal state unchanged",
+        "code": "const result = solution('completed', ['offer', 'accept']);\nassert.equal(result.state, 'completed');\nassert.equal(result.log.length, 2);\nassert.ok(result.log.every((entry) => entry.applied === false));"
+      },
+      {
+        "name": "Rejects an unknown starting state",
+        "code": "const result = solution('paused', ['offer']);\nassert.equal(result.state, 'paused');\nassert.equal(result.log[0].applied, false);"
+      },
+      {
+        "name": "Handles an empty event list",
+        "code": "const result = solution('idle', []);\nassert.equal(result.state, 'idle');\nassert.deepEqual(result.log, []);"
+      }
+    ],
+    "hints": [
+      "Define the transition table before the loop so the rules live in one readable place.",
+      "Look up the next state with the current state as the key and the event as the sub-key.",
+      "A missing key means the event is invalid: keep the state and record applied false.",
+      "Terminal states naturally reject every event because their transition table is empty."
+    ]
+  },
+  "guide": {
+    "summary": "Alistair Thorne met Elias in a Geneva coffee shop to accept defeat, retirement, and the spinning off of OmniCorp's protocol division. The conversation was less a battle than an admission: the idea of something unownable had offended him, and the difference between failure and success was smaller than either believed. The lesson encodes that final exchange as a small state machine.",
+    "why": "Negotiations and transfers move through states, and states must not be skipped. An explicit transition table makes every accepted move traceable and every impossible move visible, which is how an exchange can remain fair when one party is tired, wounded, or trying to leave.",
+    "terms": [
+      "state machine",
+      "transition",
+      "exchange",
+      "negotiation",
+      "terminal state"
+    ]
+  }
+}

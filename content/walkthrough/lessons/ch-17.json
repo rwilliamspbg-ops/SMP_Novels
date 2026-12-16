@@ -1,0 +1,75 @@
+{
+  "chapter": {
+    "id": "17",
+    "number": 17,
+    "title": "Memory Wars",
+    "scene": "F7",
+    "codeBeatId": "cb-17-bounds-typed-arrays-overflow"
+  },
+  "lesson": {
+    "id": "walkthrough-chapter-17-typed-array-bounds",
+    "kind": "story",
+    "chapterId": 17,
+    "title": "Bounds: typed arrays/overflow",
+    "description": "A gradient sum must know the difference between a large number and a corrupted one. Accumulate integer inputs, track the true total, and report the 32-bit wrapped value whenever the arithmetic leaves the signed 32-bit range instead of silently wrapping.",
+    "difficulty": "intermediate",
+    "tags": [
+      "javascript",
+      "bounds",
+      "typed-arrays",
+      "overflow",
+      "chapter-17"
+    ],
+    "objectives": [
+      "Return the exact total, the wrapped 32-bit value, and an overflow flag.",
+      "Reject inputs that are not arrays or contain non-integers.",
+      "Detect overflow at the signed 32-bit boundary, not just at Number.MAX_SAFE_INTEGER.",
+      "Wrap only the reported accumulator, never the authoritative total.",
+      "Handle empty input and values at the extreme boundaries of the range."
+    ],
+    "referenceLanguage": "javascript",
+    "referenceCode": "function addInt32(a, b) {\n  if (!Number.isInteger(a) || !Number.isInteger(b)) return { value: 0, overflow: false, invalid: true };\n  const sum = a + b;\n  if (!Number.isSafeInteger(sum)) return { value: sum | 0, overflow: true, invalid: false };\n  if (sum > 2147483647 || sum < -2147483648) return { value: sum | 0, overflow: true, invalid: false };\n  return { value: sum, overflow: false, invalid: false };\n}\n\nfunction solution(values) {\n  if (!Array.isArray(values)) return { valid: false, error: 'invalid-input', total: 0, wrapped: 0, overflow: false };\n  let total = 0;\n  let wrapped = 0;\n  let overflow = false;\n  for (const value of values) {\n    if (!Number.isInteger(value)) return { valid: false, error: 'non-integer', total, wrapped, overflow };\n    total += value;\n    const step = addInt32(wrapped, value);\n    wrapped = step.value;\n    if (step.overflow || !Number.isSafeInteger(total) || total > 2147483647 || total < -2147483648) overflow = true;\n  }\n  return { valid: !overflow, total, wrapped, overflow };\n}",
+    "practiceLanguage": "javascript",
+    "practiceStarter": "function solution(values) {\n  let total = 0;\n  let wrapped = 0;\n  let overflow = false;\n\n  // TODO: reject a non-array input with valid false, error 'invalid-input', and zeroed totals.\n  // TODO: reject any non-integer value with valid false and error 'non-integer'.\n  // TODO: add each value to the exact total.\n  // TODO: add each value to the 32-bit accumulator and report when it leaves the signed range.\n  // TODO: return valid false whenever overflow is true.\n\n  return { valid: !overflow, total, wrapped, overflow };\n}",
+    "tests": [
+      {
+        "name": "Sums small integers without overflow",
+        "code": "const result = solution([1, 2, 3, 4]); assert.equal(result.valid, true); assert.equal(result.total, 10); assert.equal(result.wrapped, 10); assert.equal(result.overflow, false);"
+      },
+      {
+        "name": "Detects int32 overflow and reports the wrapped value",
+        "code": "const result = solution([2000000000, 2000000000]); assert.equal(result.valid, false); assert.equal(result.overflow, true); assert.equal(result.total, 4000000000); assert.equal(result.wrapped, -294967296);"
+      },
+      {
+        "name": "Handles an empty array",
+        "code": "const result = solution([]); assert.equal(result.valid, true); assert.equal(result.total, 0); assert.equal(result.wrapped, 0); assert.equal(result.overflow, false);"
+      },
+      {
+        "name": "Rejects a non-integer value",
+        "code": "const result = solution([1, 2.5]); assert.equal(result.valid, false); assert.equal(result.error, 'non-integer'); assert.equal(result.total, 1); assert.equal(result.wrapped, 1);"
+      },
+      {
+        "name": "Keeps opposing int32 extremes without overflow",
+        "code": "const result = solution([-2147483648, 2147483647]); assert.equal(result.valid, true); assert.equal(result.total, -1); assert.equal(result.wrapped, -1); assert.equal(result.overflow, false);"
+      }
+    ],
+    "hints": [
+      "A JavaScript number does not overflow at 32 bits, so the code has to ask whether a value is outside that range.",
+      "Compare against 2147483647 and -2147483648, not merely against Number.MAX_SAFE_INTEGER.",
+      "Use the bitwise OR to produce the wrapped 32-bit view, but never let it replace the exact total.",
+      "Return early on a non-integer so a fraction cannot quietly truncate in the accumulator.",
+      "Track two accumulators: the exact sum and the wrapped view, and set overflow from either check."
+    ]
+  },
+  "guide": {
+    "summary": "Rowhammering flipped bits in DRAM and corrupted gradients that looked almost right. The committee's answer was a memory-hard redesign, and the price was a protocol that was slower, heavier, and less open to cheap hardware.",
+    "why": "Elias's redesign traded accessibility for survival, and the same trade appears in arithmetic: a wrapped number is not a wrong number, it is a number that has left the range the caller promised. Reporting the overflow explicitly lets the protocol reject bad input instead of computing on a value that means something else.",
+    "terms": [
+      "signed 32-bit range",
+      "integer overflow",
+      "two's complement wrap",
+      "typed array",
+      "memory-hard function"
+    ]
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "chapter": {
+    "id": "32",
+    "number": 32,
+    "title": "The Echo Protocol",
+    "scene": "F11",
+    "codeBeatId": "cb-32-derivatives-plugin-extension"
+  },
+  "lesson": {
+    "id": "walkthrough-chapter-32-plugin-extension",
+    "kind": "story",
+    "chapterId": 32,
+    "title": "Derivatives: plugin/extension",
+    "description": "Apply plugins in registration order to a starting value, skipping invalid plugins and recording every result.",
+    "difficulty": "foundation",
+    "tags": [
+      "javascript",
+      "plugins",
+      "extension",
+      "pipeline",
+      "chapter-32"
+    ],
+    "objectives": [
+      "Apply plugins in registration order to a starting value.",
+      "Skip plugins that do not expose an apply function.",
+      "Report skipped plugin names without stopping the pipeline.",
+      "Return the final value and every intermediate result.",
+      "Handle non-array plugin input with an empty pipeline."
+    ],
+    "referenceLanguage": "javascript",
+    "referenceCode": "function solution(plugins, value) {\n  if (!Array.isArray(plugins)) return { applied: [], results: [], final: value, errors: ['plugins'] };\n  const applied = [];\n  const results = [];\n  const errors = [];\n  let current = value;\n  for (const plugin of plugins) {\n    if (!plugin || typeof plugin.apply !== 'function') {\n      errors.push(plugin && plugin.name ? plugin.name : 'plugin');\n      continue;\n    }\n    applied.push(plugin.name);\n    const next = plugin.apply(current);\n    results.push(next);\n    current = next;\n  }\n  return { applied, results, final: current, errors };\n}",
+    "practiceLanguage": "javascript",
+    "practiceStarter": "function solution(plugins, value) {\n  const applied = [];\n  const results = [];\n  const errors = [];\n  let current = value;\n\n  // TODO: handle non-array plugin input with an empty results array.\n  // TODO: skip any plugin that does not expose an apply function and record its name.\n  // TODO: pass the current value into each valid plugin and keep the returned value.\n  // TODO: return applied, results, final, and errors.\n\n  return { applied, results, final: current, errors };\n}",
+    "tests": [
+      {
+        "name": "Applies plugins in order",
+        "code": "const plugins = [{ name: 'double', apply: (v) => v * 2 }, { name: 'label', apply: (v) => `${v}!` }];\nconst result = solution(plugins, 3);\nassert.deepEqual(result.applied, ['double', 'label']);\nassert.deepEqual(result.results, [6, '6!']);\nassert.equal(result.final, '6!');"
+      },
+      {
+        "name": "Skips a plugin without apply",
+        "code": "const plugins = [{ name: 'ok', apply: (v) => v + 1 }, { name: 'broken' }, { name: 'again', apply: (v) => v * 10 }];\nconst result = solution(plugins, 5);\nassert.deepEqual(result.applied, ['ok', 'again']);\nassert.deepEqual(result.results, [6, 60]);\nassert.deepEqual(result.errors, ['broken']);"
+      },
+      {
+        "name": "Returns the value unchanged with no plugins",
+        "code": "const result = solution([], 7);\nassert.equal(result.final, 7);\nassert.deepEqual(result.results, []);\nassert.deepEqual(result.errors, []);"
+      },
+      {
+        "name": "Returns an empty pipeline for non-array input",
+        "code": "const result = solution(null, 7);\nassert.equal(result.final, 7);\nassert.deepEqual(result.results, []);\nassert.deepEqual(result.errors, ['plugins']);"
+      },
+      {
+        "name": "Preserves the value when all plugins are invalid",
+        "code": "const result = solution([{ name: 'bad' }], 9);\nassert.equal(result.final, 9);\nassert.deepEqual(result.results, []);\nassert.deepEqual(result.errors, ['bad']);"
+      }
+    ],
+    "hints": [
+      "Treat a plugin as valid only when it is an object with a function named apply.",
+      "Keep a current value and assign it from each plugin's return value.",
+      "Record skipped names in errors so the caller can see what did not run.",
+      "Check the plugins array once and return the empty-pipeline shape for non-array input."
+    ]
+  },
+  "guide": {
+    "summary": "A new generation of developers built Echo Protocols on the surviving code, some faster, some more anonymous, some more democratic, and all of them reflections of the original. Elias wrote The Architecture of Sovereignty as a community text rather than a product. The lesson treats those derivatives as plugins applied in order to a shared value.",
+    "why": "Extensions are only useful when their order and their failures are visible. A deterministic plugin pipeline lets a community add behavior, skip what is broken, and still know exactly what the final result was, which matters when the derivatives are meant to be more than the sum of their parts.",
+    "terms": [
+      "plugin",
+      "extension",
+      "pipeline",
+      "derivative",
+      "architecture"
+    ]
+  }
+}

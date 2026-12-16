@@ -1,0 +1,78 @@
+{
+  "chapter": {
+    "id": "33",
+    "number": 33,
+    "title": "The Green Award",
+    "scene": "F9",
+    "codeBeatId": "cb-33-certification-schema-validation"
+  },
+  "lesson": {
+    "id": "walkthrough-chapter-33-schema-validation",
+    "kind": "story",
+    "chapterId": 33,
+    "title": "Certification: schema validation",
+    "description": "Validate a certification record against required fields, allowed levels, score bounds, and an expiry date.",
+    "difficulty": "foundation",
+    "tags": [
+      "javascript",
+      "schema",
+      "certification",
+      "validation",
+      "chapter-33"
+    ],
+    "objectives": [
+      "Validate a certification record's required fields.",
+      "Accept only the allowed certification levels.",
+      "Require an integer score from 0 to 100.",
+      "Reject certificates that expire before a supplied date.",
+      "Return a stable error list and a valid flag."
+    ],
+    "referenceLanguage": "javascript",
+    "referenceCode": "function solution(record, today) {\n  if (!record || typeof record !== 'object') return { valid: false, errors: ['record'] };\n  const errors = [];\n  if (typeof record.certId !== 'string' || record.certId.trim() === '') errors.push('certId');\n  if (typeof record.holder !== 'string' || record.holder.trim() === '') errors.push('holder');\n  if (!['associate', 'professional', 'expert'].includes(record.level)) errors.push('level');\n  if (!Number.isInteger(record.score) || record.score < 0 || record.score > 100) errors.push('score');\n  if (typeof record.expiresOn !== 'string' || Number.isNaN(Date.parse(record.expiresOn))) {\n    errors.push('expiresOn');\n  } else if (Date.parse(record.expiresOn) < Date.parse(today)) {\n    errors.push('expiresOn');\n  }\n  return { valid: errors.length === 0, errors };\n}",
+    "practiceLanguage": "javascript",
+    "practiceStarter": "function solution(record, today) {\n  if (!record || typeof record !== 'object') return { valid: false, errors: ['record'] };\n\n  // TODO: require a non-empty string certId and holder.\n  // TODO: allow only associate, professional, or expert levels.\n  // TODO: require an integer score between 0 and 100.\n  // TODO: require a parseable expiresOn that is not before today.\n\n  return { valid: true, errors: [] };\n}",
+    "tests": [
+      {
+        "name": "Accepts a current expert certification",
+        "code": "const record = { certId: 'GC-1', holder: 'Ada Lovelace', level: 'expert', score: 95, expiresOn: '2027-06-30' };\nconst result = solution(record, '2026-12-15');\nassert.equal(result.valid, true);\nassert.deepEqual(result.errors, []);"
+      },
+      {
+        "name": "Reports every missing required field",
+        "code": "const result = solution({}, '2026-12-15');\nassert.equal(result.valid, false);\nassert.deepEqual(result.errors, ['certId', 'holder', 'level', 'score', 'expiresOn']);"
+      },
+      {
+        "name": "Rejects an unknown level",
+        "code": "const record = { certId: 'GC-2', holder: 'Grace Hopper', level: 'master', score: 80, expiresOn: '2027-01-31' };\nconst result = solution(record, '2026-12-15');\nassert.equal(result.valid, false);\nassert.deepEqual(result.errors, ['level']);"
+      },
+      {
+        "name": "Rejects a non-integer score",
+        "code": "const record = { certId: 'GC-3', holder: 'Alan Turing', level: 'professional', score: 88.5, expiresOn: '2027-02-28' };\nconst result = solution(record, '2026-12-15');\nassert.equal(result.valid, false);\nassert.deepEqual(result.errors, ['score']);"
+      },
+      {
+        "name": "Rejects an expired certificate",
+        "code": "const record = { certId: 'GC-4', holder: 'Katherine Johnson', level: 'associate', score: 70, expiresOn: '2026-12-14' };\nconst result = solution(record, '2026-12-15');\nassert.equal(result.valid, false);\nassert.deepEqual(result.errors, ['expiresOn']);"
+      },
+      {
+        "name": "Rejects non-object input",
+        "code": "const result = solution(null, '2026-12-15');\nassert.equal(result.valid, false);\nassert.deepEqual(result.errors, ['record']);"
+      }
+    ],
+    "hints": [
+      "Check certId and holder with typeof string and a non-empty trimmed value.",
+      "Compare the level against an explicit allow-list rather than a pattern.",
+      "Use Number.isInteger for the score and test both bounds.",
+      "Parse expiresOn and compare it with today, reporting the same error code for unparseable or expired dates."
+    ]
+  },
+  "guide": {
+    "summary": "The Green AI Certification program became the standard for sovereign compute, measuring energy efficiency, data sovereignty, carbon footprint, and privacy protection. Elias received a heavy crystal statue in Berlin and escaped backstage, saying the award belonged to the operators and the people who trusted the math. The lesson validates a certification record against strict schema rules.",
+    "why": "Certification is only as good as the record behind it. Validating required fields, allowed levels, score ranges, and expiry dates catches fraudulent or incomplete claims before an institution is judged green, which is the difference between a real program and the fraudulent one OmniCorp once ran.",
+    "terms": [
+      "certification",
+      "schema",
+      "validation",
+      "audit",
+      "expiry"
+    ]
+  }
+}

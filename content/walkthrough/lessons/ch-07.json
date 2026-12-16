@@ -1,0 +1,79 @@
+{
+  "chapter": {
+    "id": "7",
+    "number": 7,
+    "title": "Sleepless",
+    "scene": "F3",
+    "codeBeatId": "cb-07-steady-state-async-timeout"
+  },
+  "lesson": {
+    "id": "walkthrough-chapter-07-queue-budget",
+    "kind": "story",
+    "chapterId": 7,
+    "title": "Steady state: async/timeout",
+    "description": "A nightly batch must finish inside a hard budget or the rest of the pipeline stalls. Simulate the job queue in order, completing work until the next job would overrun, and report what finished, what did not, and the time actually used.",
+    "difficulty": "intermediate",
+    "tags": [
+      "javascript",
+      "chapter-7",
+      "timeouts",
+      "scheduling",
+      "backpressure"
+    ],
+    "objectives": [
+      "Return completed ids, incomplete ids, and elapsed milliseconds.",
+      "Accept jobs with a non-negative finite duration.",
+      "Stop before a job that would push the total past the budget.",
+      "Treat a non-positive or non-finite budget as an immediate timeout.",
+      "Skip jobs with invalid durations without counting them as finished.",
+      "Return empty arrays and zero elapsed time for an empty job list."
+    ],
+    "referenceLanguage": "javascript",
+    "referenceCode": "function solution(jobs, budgetMs) {\n  const list = Array.isArray(jobs) ? jobs : [];\n  const validBudget = typeof budgetMs === 'number' && Number.isFinite(budgetMs) && budgetMs > 0;\n  if (!validBudget) {\n    return {\n      completed: [],\n      incomplete: list.map((job) => (job && job.id) || 'unknown'),\n      elapsed: 0\n    };\n  }\n  const completed = [];\n  const incomplete = [];\n  let elapsed = 0;\n  for (const job of list) {\n    if (!job || typeof job !== 'object' || typeof job.duration !== 'number' || !Number.isFinite(job.duration) || job.duration < 0) {\n      incomplete.push((job && job.id) || 'unknown');\n      continue;\n    }\n    if (elapsed + job.duration > budgetMs) {\n      incomplete.push(job.id);\n      continue;\n    }\n    elapsed += job.duration;\n    completed.push(job.id);\n  }\n  return { completed, incomplete, elapsed };\n}",
+    "practiceLanguage": "javascript",
+    "practiceStarter": "function solution(jobs, budgetMs) {\n  const list = Array.isArray(jobs) ? jobs : [];\n  const completed = [];\n  const incomplete = [];\n  let elapsed = 0;\n  // TODO: reject a non-positive or non-finite budget before starting any work.\n  for (const job of list) {\n    if (!job || typeof job !== 'object') {\n      incomplete.push('unknown');\n      continue;\n    }\n    // TODO: stop before a job whose duration would cross budgetMs.\n    elapsed += job.duration;\n    completed.push(job.id);\n  }\n  return { completed, incomplete, elapsed };\n}",
+    "tests": [
+      {
+        "name": "Completes every job inside the budget",
+        "code": "const result = solution([{ id: 'a', duration: 10 }, { id: 'b', duration: 20 }], 100);\nassert.deepEqual(result.completed, ['a', 'b']);\nassert.deepEqual(result.incomplete, []);\nassert.equal(result.elapsed, 30);"
+      },
+      {
+        "name": "Stops before a job that would cross the budget",
+        "code": "const result = solution([{ id: 'a', duration: 40 }, { id: 'b', duration: 40 }, { id: 'c', duration: 40 }], 100);\nassert.deepEqual(result.completed, ['a', 'b']);\nassert.deepEqual(result.incomplete, ['c']);\nassert.equal(result.elapsed, 80);"
+      },
+      {
+        "name": "Accepts a zero-duration job",
+        "code": "const result = solution([{ id: 'a', duration: 0 }, { id: 'b', duration: 50 }], 100);\nassert.deepEqual(result.completed, ['a', 'b']);\nassert.deepEqual(result.incomplete, []);\nassert.equal(result.elapsed, 50);"
+      },
+      {
+        "name": "Returns empty results for an empty job list",
+        "code": "assert.deepEqual(solution([], 100), { completed: [], incomplete: [], elapsed: 0 });"
+      },
+      {
+        "name": "Treats a non-positive budget as an immediate timeout",
+        "code": "const result = solution([{ id: 'a', duration: 10 }, { id: 'b', duration: 20 }], 0);\nassert.deepEqual(result.completed, []);\nassert.deepEqual(result.incomplete, ['a', 'b']);\nassert.equal(result.elapsed, 0);"
+      },
+      {
+        "name": "Skips jobs with negative or non-finite durations",
+        "code": "const result = solution([{ id: 'a', duration: -1 }, { id: 'b', duration: Infinity }, { id: 'c', duration: 5 }], 100);\nassert.deepEqual(result.completed, ['c']);\nassert.deepEqual(result.incomplete, ['a', 'b']);\nassert.equal(result.elapsed, 5);"
+      }
+    ],
+    "hints": [
+      "Validate the budget once at the top; an invalid budget means nothing runs and everything is incomplete.",
+      "Track elapsed time as you go and compare before adding a job, not after.",
+      "A job with a negative or non-finite duration can never be scheduled, so report it as incomplete.",
+      "Return elapsed as the sum of completed durations so a caller can see how much budget was used."
+    ]
+  },
+  "guide": {
+    "summary": "Week five of the acquisition push turned Elias's basement into a monitoring station: he woke every two hours to check memory and traffic, convinced the hum was a signal he had invited. The batch jobs that ran overnight were now the thing standing between a quiet night and a corrupted ledger.",
+    "why": "A timeout is a contract about time, not a preference. When a batch can overrun, the pipeline must decide early which work to keep and which to defer, otherwise a slow job hides a failing one and the system reports success while the ledger drifts. Bounding the run makes the failure visible at the moment it happens.",
+    "terms": [
+      "timeout budget",
+      "job queue",
+      "backpressure",
+      "elapsed time",
+      "steady state"
+    ]
+  }
+}

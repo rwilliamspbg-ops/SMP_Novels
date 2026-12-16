@@ -1,0 +1,74 @@
+{
+  "chapter": {
+    "id": "35",
+    "number": 35,
+    "title": "The Next Frontier",
+    "scene": "F10",
+    "codeBeatId": "cb-35-scaling-load-balancer-queue"
+  },
+  "lesson": {
+    "id": "walkthrough-chapter-35-load-balancing",
+    "kind": "story",
+    "chapterId": 35,
+    "title": "Scaling: load balancer/queue",
+    "description": "Assign requests to servers in proportion to positive integer weights using a deterministic weighted cycle.",
+    "difficulty": "intermediate",
+    "tags": [
+      "javascript",
+      "load-balancing",
+      "scalability",
+      "queues",
+      "chapter-35"
+    ],
+    "objectives": [
+      "Assign requests to servers in proportion to positive integer weights.",
+      "Build a deterministic weighted cycle so repeated runs agree.",
+      "Handle remainders without losing requests.",
+      "Reject empty or invalid server lists with empty assignments.",
+      "Return counts that sum to the number of requests."
+    ],
+    "referenceLanguage": "javascript",
+    "referenceCode": "function solution(servers, requests) {\n  if (!Array.isArray(servers) || !Number.isInteger(requests) || requests < 0) {\n    return { assignments: [], counts: {} };\n  }\n  const valid = [];\n  for (const server of servers) {\n    if (server && typeof server.name === 'string' && Number.isInteger(server.weight) && server.weight > 0) {\n      valid.push({ name: server.name, weight: server.weight });\n    }\n  }\n  const counts = {};\n  for (const server of valid) counts[server.name] = 0;\n  if (valid.length === 0) return { assignments: [], counts };\n\n  const cycle = [];\n  for (const server of valid) {\n    for (let index = 0; index < server.weight; index += 1) cycle.push(server.name);\n  }\n  const assignments = [];\n  const fullCycles = Math.floor(requests / cycle.length);\n  for (let cycleIndex = 0; cycleIndex < fullCycles; cycleIndex += 1) {\n    for (const name of cycle) assignments.push(name);\n  }\n  const remainder = requests - fullCycles * cycle.length;\n  for (let index = 0; index < remainder; index += 1) assignments.push(cycle[index]);\n\n  for (const name of assignments) counts[name] += 1;\n  return { assignments, counts };\n}",
+    "practiceLanguage": "javascript",
+    "practiceStarter": "function solution(servers, requests) {\n  const assignments = [];\n  const counts = {};\n\n  // TODO: handle non-array servers or a negative/non-integer request count with empty results.\n  // TODO: keep only servers with a positive integer weight and build their weighted cycle.\n  // TODO: repeat the cycle and add the remainder so every request is assigned.\n  // TODO: count assignments per server and return both arrays.\n\n  return { assignments, counts };\n}",
+    "tests": [
+      {
+        "name": "Balances equal weights",
+        "code": "const result = solution([{ name: 'a', weight: 1 }, { name: 'b', weight: 1 }], 10);\nassert.equal(result.assignments.length, 10);\nassert.equal(result.counts.a, 5);\nassert.equal(result.counts.b, 5);"
+      },
+      {
+        "name": "Respects a 3:1 weight ratio",
+        "code": "const result = solution([{ name: 'a', weight: 3 }, { name: 'b', weight: 1 }], 100);\nassert.equal(result.counts.a, 75);\nassert.equal(result.counts.b, 25);"
+      },
+      {
+        "name": "Splits a remainder across the cycle",
+        "code": "const result = solution([{ name: 'a', weight: 2 }, { name: 'b', weight: 1 }], 5);\nassert.equal(result.counts.a, 4);\nassert.equal(result.counts.b, 1);\nassert.equal(result.assignments.length, 5);"
+      },
+      {
+        "name": "Handles zero requests",
+        "code": "const result = solution([{ name: 'a', weight: 1 }, { name: 'b', weight: 1 }], 0);\nassert.deepEqual(result.assignments, []);\nassert.deepEqual(result.counts, { a: 0, b: 0 });"
+      },
+      {
+        "name": "Rejects invalid input",
+        "code": "const negative = solution([{ name: 'a', weight: 1 }], -1);\nassert.deepEqual(negative.assignments, []);\nassert.deepEqual(negative.counts, {});\nconst empty = solution([], 3);\nassert.deepEqual(empty.assignments, []);\nassert.deepEqual(empty.counts, {});"
+      }
+    ],
+    "hints": [
+      "Validate the request count and server array before building anything.",
+      "Keep only servers whose name is a string and whose weight is a positive integer.",
+      "Build one cycle containing each server's name repeated by its weight.",
+      "Repeat whole cycles and then append the remaining cycle slice so no request is lost."
+    ]
+  },
+  "guide": {
+    "summary": "The protocol had scaled globally, but the question became whether sovereignty could scale without becoming centralized again. The Echo Protocols answered with a federation of smaller sovereign networks and narrow bridges, while others proposed hierarchy, delegation, and representative consensus. Elias began stepping back from the debate. The lesson allocates work across weighted servers, the arithmetic of that scaling question.",
+    "why": "Growth and integrity pull in opposite directions, and any allocation policy makes that trade explicit. Weighted distribution shows how a fixed body of work spreads across unequal capacity, so a community can argue about fairness with numbers instead of grievances.",
+    "terms": [
+      "load balancing",
+      "weighted distribution",
+      "scalability",
+      "centralization",
+      "federation"
+    ]
+  }
+}

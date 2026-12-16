@@ -1,0 +1,75 @@
+{
+  "chapter": {
+    "id": "15",
+    "number": 15,
+    "title": "The Green AI Trap",
+    "scene": "F9",
+    "codeBeatId": "cb-15-certification-check-metadata-rules"
+  },
+  "lesson": {
+    "id": "walkthrough-chapter-15-certification-metadata",
+    "kind": "story",
+    "chapterId": 15,
+    "title": "Certification check: metadata rules",
+    "description": "A Green AI Certification is a data record, not a slogan. Check that every required field is present and well formed, that the claimed and measured savings are numbers in range, that the sample is large enough to mean anything, and that the claim is not overstated beyond measurement tolerance.",
+    "difficulty": "foundation",
+    "tags": [
+      "javascript",
+      "certification",
+      "metadata",
+      "claims",
+      "chapter-15"
+    ],
+    "objectives": [
+      "Return an object with a boolean valid and an array of error codes.",
+      "Require non-empty string id, standard, provider, and version values.",
+      "Require claimed and measured savings to be finite numbers between 0 and 100.",
+      "Require a sample size of at least 30 and a non-empty evidence list.",
+      "Flag a claim that outruns the measurement by more than five percentage points."
+    ],
+    "referenceLanguage": "javascript",
+    "referenceCode": "function solution(cert) {\n  const errors = [];\n  if (!cert || typeof cert !== 'object') return { valid: false, errors: ['certification'] };\n  if (typeof cert.id !== 'string' || cert.id.trim() === '') errors.push('id');\n  if (typeof cert.standard !== 'string' || cert.standard.trim() === '') errors.push('standard');\n  if (typeof cert.provider !== 'string' || cert.provider.trim() === '') errors.push('provider');\n  if (typeof cert.version !== 'string' || cert.version.trim() === '') errors.push('version');\n  if (typeof cert.claimed !== 'number' || !Number.isFinite(cert.claimed) || cert.claimed < 0 || cert.claimed > 100) errors.push('claimed');\n  if (typeof cert.measured !== 'number' || !Number.isFinite(cert.measured) || cert.measured < 0 || cert.measured > 100) errors.push('measured');\n  if (!Number.isInteger(cert.sampleSize) || cert.sampleSize < 30) errors.push('sampleSize');\n  if (!Array.isArray(cert.evidence) || cert.evidence.length === 0 || cert.evidence.some((ref) => typeof ref !== 'string' || ref.trim() === '')) errors.push('evidence');\n  if (errors.length === 0 && cert.measured < cert.claimed - 5) errors.push('claimOverstated');\n  return { valid: errors.length === 0, errors };\n}",
+    "practiceLanguage": "javascript",
+    "practiceStarter": "function solution(cert) {\n  const errors = [];\n\n  // TODO: reject a missing or non-object certification with the 'certification' error.\n  // TODO: require a non-empty string id, standard, provider, and version.\n  // TODO: require claimed and measured to be finite numbers from 0 to 100.\n  // TODO: require an integer sampleSize of at least 30.\n  // TODO: require a non-empty evidence array whose entries are non-empty strings.\n  // TODO: flag a claim more than five points above the measurement.\n\n  return { valid: errors.length === 0, errors };\n}",
+    "tests": [
+      {
+        "name": "Accepts a certification with supporting measurements",
+        "code": "const result = solution({id:'cert-2028-03',standard:'GreenAI 1.0',provider:'OmniCorp',version:'2',claimed:40,measured:41,sampleSize:1200,evidence:['audit-2028-03','model-card-7']}); assert.equal(result.valid, true); assert.deepEqual(result.errors, []);"
+      },
+      {
+        "name": "Reports every missing metadata field in order",
+        "code": "const result = solution({}); assert.equal(result.valid, false); assert.deepEqual(result.errors, ['id','standard','provider','version','claimed','measured','sampleSize','evidence']);"
+      },
+      {
+        "name": "Flags a claim that outruns the measurement by more than five points",
+        "code": "const result = solution({id:'cert-1',standard:'GreenAI 1.0',provider:'OmniCorp',version:'1',claimed:50,measured:30,sampleSize:1000,evidence:['audit-1']}); assert.equal(result.valid, false); assert.deepEqual(result.errors, ['claimOverstated']);"
+      },
+      {
+        "name": "Rejects a blank provider, an undersized sample, and empty evidence",
+        "code": "const result = solution({id:'cert-2',standard:'GreenAI 1.0',provider:'   ',version:'2',claimed:20,measured:21,sampleSize:29,evidence:[]}); assert.equal(result.valid, false); assert.deepEqual(result.errors, ['provider','sampleSize','evidence']);"
+      },
+      {
+        "name": "Rejects percentage values outside the 0 to 100 range",
+        "code": "const result = solution({id:'cert-3',standard:'GreenAI 1.0',provider:'OmniCorp',version:'3',claimed:140,measured:120,sampleSize:500,evidence:['audit-3']}); assert.equal(result.valid, false); assert.deepEqual(result.errors, ['claimed','measured']);"
+      }
+    ],
+    "hints": [
+      "Guard the top of the function first: a null or primitive certification cannot have fields, so return the single 'certification' error.",
+      "Check string fields with typeof === 'string' and trim() !== ''; an array or number is not a name.",
+      "Use Number.isFinite plus 0 <= value <= 100 for the two percentage fields, and Number.isInteger for the sample size.",
+      "Validate evidence as an array, require at least one entry, and reject any entry that is not a non-empty string.",
+      "Only run the tolerance check when every earlier rule passed, so an overstated claim does not drown the field errors."
+    ]
+  },
+  "guide": {
+    "summary": "OmniCorp's Green AI Certification looked like a clean data record: a standard, a provider, a version, a measured saving, and evidence. EcoGrid adopted it because the numbers were plausible, and the protocol accepted it because nobody checked whether the measurement supported the claim.",
+    "why": "Elias's exposé worked because it treated the certification as data with rules rather than as marketing copy. A record that claims forty percent savings while showing thirty, from a sample too small to bear the weight, is not a green achievement; it is a broken contract. Checking metadata before adoption keeps the protocol from inheriting another party's arithmetic.",
+    "terms": [
+      "certification record",
+      "measurement tolerance",
+      "sample size",
+      "evidence chain",
+      "claim overstatement"
+    ]
+  }
+}

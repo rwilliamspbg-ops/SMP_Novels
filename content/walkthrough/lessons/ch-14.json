@@ -1,0 +1,79 @@
+{
+  "chapter": {
+    "id": "14",
+    "number": 14,
+    "title": "The Leak Protocol",
+    "scene": "F8",
+    "codeBeatId": "cb-14-edge-cases-fuzz-property-test"
+  },
+  "lesson": {
+    "id": "walkthrough-chapter-14-edge-cases",
+    "kind": "story",
+    "chapterId": 14,
+    "title": "Edge cases: fuzz/property test",
+    "description": "Weighted contributions must never produce a silently broken total. Aggregate valid value and weight pairs, skip malformed records with a reason, and return a null total when the running sum would overflow.",
+    "difficulty": "advanced",
+    "tags": [
+      "javascript",
+      "chapter-14",
+      "edge-cases",
+      "aggregation",
+      "robustness"
+    ],
+    "objectives": [
+      "Return a total, counted count, and a skipped reason list.",
+      "Accept only finite numeric values with finite positive weights.",
+      "Skip records whose value or weight is missing or invalid.",
+      "Skip contributions whose product overflows to infinity.",
+      "Return a null total when the running sum overflows.",
+      "Handle empty and fully invalid input without throwing."
+    ],
+    "referenceLanguage": "javascript",
+    "referenceCode": "function solution(records) {\n  const list = Array.isArray(records) ? records : [];\n  let total = 0;\n  let counted = 0;\n  const skipped = [];\n  for (const record of list) {\n    const value = record && typeof record === 'object' ? record.value : undefined;\n    const weight = record && typeof record === 'object' ? record.weight : undefined;\n    if (typeof value !== 'number' || !Number.isFinite(value)) {\n      skipped.push('value');\n      continue;\n    }\n    if (typeof weight !== 'number' || !Number.isFinite(weight) || weight <= 0) {\n      skipped.push('weight');\n      continue;\n    }\n    const contribution = value * weight;\n    if (!Number.isFinite(contribution)) {\n      skipped.push('overflow');\n      continue;\n    }\n    total += contribution;\n    counted += 1;\n  }\n  if (!Number.isFinite(total)) return { total: null, counted, skipped: skipped.concat('total') };\n  return { total, counted, skipped };\n}",
+    "practiceLanguage": "javascript",
+    "practiceStarter": "function solution(records) {\n  let total = 0;\n  let counted = 0;\n  const skipped = [];\n  // TODO: skip records whose value or weight is not a finite positive number.\n  // TODO: skip a contribution whose product overflows instead of poisoning the total.\n  for (const record of records || []) {\n    total += record.value * record.weight;\n    counted += 1;\n  }\n  return { total, counted, skipped };\n}",
+    "tests": [
+      {
+        "name": "Returns zero for an empty list",
+        "code": "assert.deepEqual(solution([]), { total: 0, counted: 0, skipped: [] });"
+      },
+      {
+        "name": "Reports the codes for invalid entries in order",
+        "code": "const result = solution([\n  { value: 'x', weight: 1 },\n  { value: 1, weight: 0 },\n  { value: Infinity, weight: 1 }\n]);\nassert.deepEqual(result.skipped, ['value', 'weight', 'value']);\nassert.equal(result.total, 0);\nassert.equal(result.counted, 0);"
+      },
+      {
+        "name": "Skips non-finite values and weights",
+        "code": "const result = solution([\n  { value: 1, weight: 1 },\n  { value: NaN, weight: 1 },\n  { value: 2, weight: Infinity }\n]);\nassert.equal(result.total, 1);\nassert.equal(result.counted, 1);\nassert.deepEqual(result.skipped, ['value', 'weight']);"
+      },
+      {
+        "name": "Skips contributions that overflow to infinity",
+        "code": "const result = solution([{ value: 1e308, weight: 2 }]);\nassert.deepEqual(result.skipped, ['overflow']);\nassert.equal(result.total, 0);\nassert.equal(result.counted, 0);"
+      },
+      {
+        "name": "Returns a null total when the running sum overflows",
+        "code": "const result = solution([{ value: 1e308, weight: 1 }, { value: 1e308, weight: 1 }]);\nassert.equal(result.total, null);\nassert.equal(result.counted, 2);\nassert.deepEqual(result.skipped, ['total']);"
+      },
+      {
+        "name": "Sums valid contributions and reports the count",
+        "code": "const records = [{ value: 2, weight: 3 }, { value: 4, weight: 5 }];\nconst result = solution(records);\nconst expected = records.reduce((sum, record) => sum + record.value * record.weight, 0);\nassert.equal(result.total, expected);\nassert.equal(result.counted, 2);\nassert.deepEqual(result.skipped, []);"
+      }
+    ],
+    "hints": [
+      "Check the value and weight types before multiplying; a string weight would produce a string total.",
+      "Test the product itself for finiteness, not only the inputs, because two finite numbers can overflow.",
+      "Check the running total after every addition and report null rather than Infinity when it escapes.",
+      "Return the skip codes in encounter order so a failing corpus can be reproduced exactly."
+    ]
+  },
+  "guide": {
+    "summary": "Optimized code bypassed post-quantum checks one commit at a time, and the audits kept failing on edge cases that no one had written down. Elias spent a week reverting changes and rebuilding the cryptographic stack, unsure how many other quiet gaps were forming while he worked.",
+    "why": "Edge cases decide whether a security control holds in production. A total that silently becomes Infinity, or a contribution that is counted after it overflowed, turns a clean ledger into a lie. Testing boundaries, empty input, invalid types, and overflow is how a team proves the function behaves the same way for every input, not just the friendly ones.",
+    "terms": [
+      "edge case",
+      "overflow",
+      "fuzz testing",
+      "property test",
+      "invalid input"
+    ]
+  }
+}

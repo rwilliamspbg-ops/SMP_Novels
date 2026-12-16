@@ -1,0 +1,79 @@
+{
+  "chapter": {
+    "id": "23",
+    "number": 23,
+    "title": "The Human Appeal Path",
+    "scene": "F12",
+    "codeBeatId": "cb-23-appeal-workflow-state-machine"
+  },
+  "lesson": {
+    "id": "walkthrough-chapter-23-appeal-state-machine",
+    "kind": "story",
+    "chapterId": 23,
+    "title": "Appeal workflow: state machine",
+    "description": "An appeal moves through draft, filed, under review, and decided states, and every transition must be explicit. Implement a small state machine that accepts only legal actions, requires an outcome and evidence for an overturn, and refuses moves out of a terminal case.",
+    "difficulty": "advanced",
+    "tags": [
+      "javascript",
+      "state-machine",
+      "workflow",
+      "appeals",
+      "chapter-23"
+    ],
+    "objectives": [
+      "Return ok, the next status, and the case id for a legal transition.",
+      "Reject an unknown starting status with error 'invalid-state'.",
+      "Reject an unknown action type with error 'invalid-transition'.",
+      "Require an outcome on decide and evidence on an overturn.",
+      "Keep decided and withdrawn cases terminal rather than reopening them."
+    ],
+    "referenceLanguage": "javascript",
+    "referenceCode": "const STATES = ['draft', 'filed', 'under_review', 'decided', 'withdrawn'];\n\nconst TRANSITIONS = {\n  draft: { file: 'filed' },\n  filed: { review: 'under_review' },\n  under_review: { decide: 'decided', withdraw: 'withdrawn' },\n  decided: {},\n  withdrawn: {},\n};\n\nfunction solution(current, action) {\n  if (!current || typeof current !== 'object' || !STATES.includes(current.status)) {\n    return { ok: false, error: 'invalid-state', status: null };\n  }\n  if (!action || typeof action !== 'object' || typeof action.type !== 'string') {\n    return { ok: false, error: 'invalid-action', status: current.status };\n  }\n  const next = TRANSITIONS[current.status][action.type];\n  if (!next) return { ok: false, error: 'invalid-transition', status: current.status };\n  if (action.type === 'decide') {\n    if (action.outcome !== 'upheld' && action.outcome !== 'overturned') {\n      return { ok: false, error: 'missing-outcome', status: current.status };\n    }\n    if (action.outcome === 'overturned' && (!Array.isArray(action.evidence) || action.evidence.length === 0)) {\n      return { ok: false, error: 'missing-evidence', status: current.status };\n    }\n  }\n  return { ok: true, status: next, caseId: current.caseId === undefined ? null : current.caseId };\n}",
+    "practiceLanguage": "javascript",
+    "practiceStarter": "const TRANSITIONS = {\n  draft: { file: 'filed' },\n  filed: { review: 'under_review' },\n  under_review: { decide: 'decided', withdraw: 'withdrawn' },\n  decided: {},\n  withdrawn: {},\n};\n\nfunction solution(current, action) {\n  if (!current || typeof current !== 'object') return { ok: false, error: 'invalid-state', status: null };\n\n  // TODO: reject a starting status outside the known states with error 'invalid-state'.\n  // TODO: reject an action that is not an object with a string type.\n  // TODO: look up the next status and reject unknown transitions.\n  // TODO: require an outcome of 'upheld' or 'overturned' when deciding.\n  // TODO: require non-empty evidence when the outcome is 'overturned'.\n\n  return { ok: true, status: current.status, caseId: null };\n}",
+    "tests": [
+      {
+        "name": "Moves a case through the full workflow",
+        "code": "const filed = solution({status:'draft',caseId:'liisa'}, {type:'file'}); assert.equal(filed.ok, true); assert.equal(filed.status, 'filed'); const reviewed = solution(filed, {type:'review'}); assert.equal(reviewed.status, 'under_review'); const decided = solution(reviewed, {type:'decide', outcome:'upheld'}); assert.equal(decided.ok, true); assert.equal(decided.status, 'decided'); assert.equal(decided.caseId, 'liisa');"
+      },
+      {
+        "name": "Rejects a transition out of a decided case",
+        "code": "const result = solution({status:'decided',caseId:'x'}, {type:'review'}); assert.equal(result.ok, false); assert.equal(result.error, 'invalid-transition'); assert.equal(result.status, 'decided');"
+      },
+      {
+        "name": "Requires an outcome when deciding",
+        "code": "const result = solution({status:'under_review',caseId:'x'}, {type:'decide'}); assert.equal(result.ok, false); assert.equal(result.error, 'missing-outcome');"
+      },
+      {
+        "name": "Requires evidence for an overturn",
+        "code": "const result = solution({status:'under_review',caseId:'x'}, {type:'decide', outcome:'overturned'}); assert.equal(result.ok, false); assert.equal(result.error, 'missing-evidence');"
+      },
+      {
+        "name": "Rejects an unknown action type",
+        "code": "const result = solution({status:'filed',caseId:'x'}, {type:'appeal'}); assert.equal(result.ok, false); assert.equal(result.error, 'invalid-transition');"
+      },
+      {
+        "name": "Rejects an unknown starting state",
+        "code": "const result = solution({status:'unknown',caseId:'x'}, {type:'file'}); assert.equal(result.ok, false); assert.equal(result.error, 'invalid-state'); assert.equal(result.status, null);"
+      }
+    ],
+    "hints": [
+      "Keep the transition table as data so adding a state never requires rewriting the guard.",
+      "Check the starting state before the action so a nonsense case cannot produce a nonsense next state.",
+      "Treat decided and withdrawn as terminal by leaving their transition tables empty.",
+      "Validate the decide payload only after confirming the transition itself is legal.",
+      "Return the current status on failure so a caller can see where the case actually is."
+    ]
+  },
+  "guide": {
+    "summary": "The appeals committee sat in a room built to look like a courtroom, and the case was Liisa Korhonen's: her node had been slashed for anomalous data that was actually OmniCorp's poisoning, using her node as a weapon against itself.",
+    "why": "Elias testified that nothing would prevent the appeals process from becoming a bottleneck, and the committee overturned the slashing anyway because math serves humanity rather than the reverse. The state machine encodes that compromise: judgment can be corrected, but only through explicit steps, evidence, and a record of why.",
+    "terms": [
+      "state machine",
+      "terminal state",
+      "appeal",
+      "evidence",
+      "due process"
+    ]
+  }
+}

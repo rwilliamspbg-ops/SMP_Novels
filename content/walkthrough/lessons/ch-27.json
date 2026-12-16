@@ -1,0 +1,74 @@
+{
+  "chapter": {
+    "id": "27",
+    "number": 27,
+    "title": "The Final Audit Trail",
+    "scene": "F9",
+    "codeBeatId": "cb-27-pagination-aggregate-847-pages"
+  },
+  "lesson": {
+    "id": "walkthrough-chapter-27-pagination-aggregate",
+    "kind": "story",
+    "chapterId": 27,
+    "title": "Pagination/aggregate 847 pages",
+    "description": "Split a collection of audit entries into fixed pages and return the page count, total, and each page in order.",
+    "difficulty": "foundation",
+    "tags": [
+      "javascript",
+      "pagination",
+      "aggregation",
+      "audit-trails",
+      "chapter-27"
+    ],
+    "objectives": [
+      "Paginate an array into fixed-size pages without losing order.",
+      "Report the number of pages and the total number of items.",
+      "Reject a page size that is not a positive integer.",
+      "Handle an empty input without inventing a page.",
+      "Return one plain object the caller can inspect."
+    ],
+    "referenceLanguage": "javascript",
+    "referenceCode": "function solution(items, pageSize) {\n  if (!Array.isArray(items)) return { pages: [], pageCount: 0, total: 0, invalid: 'items' };\n  if (!Number.isInteger(pageSize) || pageSize <= 0) {\n    return { pages: [], pageCount: 0, total: 0, invalid: 'pageSize' };\n  }\n  const pages = [];\n  for (let index = 0; index < items.length; index += pageSize) {\n    pages.push(items.slice(index, index + pageSize));\n  }\n  return { pages, pageCount: pages.length, total: items.length };\n}",
+    "practiceLanguage": "javascript",
+    "practiceStarter": "function solution(items, pageSize) {\n  const pages = [];\n  const total = Array.isArray(items) ? items.length : 0;\n\n  // TODO: validate that items is an array and return the empty shape otherwise.\n  // TODO: validate that pageSize is a positive integer.\n  // TODO: slice items into pages of exactly pageSize elements.\n  // TODO: return the page count and total alongside the pages.\n\n  return { pages, pageCount: pages.length, total };\n}",
+    "tests": [
+      {
+        "name": "Splits items into fixed-size pages",
+        "code": "const result = solution([1, 2, 3, 4, 5], 2);\nassert.deepEqual(result.pages, [[1, 2], [3, 4], [5]]);\nassert.equal(result.pageCount, 3);\nassert.equal(result.total, 5);"
+      },
+      {
+        "name": "Reports an empty result for an empty input",
+        "code": "const result = solution([], 3);\nassert.deepEqual(result.pages, []);\nassert.equal(result.pageCount, 0);\nassert.equal(result.total, 0);"
+      },
+      {
+        "name": "Returns one page when the page size covers the input",
+        "code": "const result = solution([7, 8], 10);\nassert.deepEqual(result.pages, [[7, 8]]);\nassert.equal(result.pageCount, 1);"
+      },
+      {
+        "name": "Rejects a zero or negative page size",
+        "code": "const zero = solution([1, 2, 3], 0);\nassert.equal(zero.invalid, 'pageSize');\nassert.deepEqual(zero.pages, []);\nconst negative = solution([1, 2, 3], -2);\nassert.equal(negative.invalid, 'pageSize');"
+      },
+      {
+        "name": "Rejects a non-array input",
+        "code": "const result = solution(null, 2);\nassert.equal(result.invalid, 'items');\nassert.deepEqual(result.pages, []);\nassert.equal(result.total, 0);"
+      }
+    ],
+    "hints": [
+      "Start with a slice-based loop from index 0, stepping by pageSize.",
+      "Validate pageSize before looping; return an empty pages array for invalid input.",
+      "An empty array produces zero pages, not one empty page.",
+      "Build the result object once and return it without mutating the input."
+    ]
+  },
+  "guide": {
+    "summary": "The public forensic report ran to 847 pages, tracing every attack, every compromised node, and every safeguard that held. Elias read it in one sitting, then published a short response to the community that had made the protocol possible. The lesson turns that volume into something a system can work with: pages, page counts, and aggregates.",
+    "why": "A report is only useful if its structure survives handling. Paginating entries deterministically and aggregating page counts keeps an audit trail reviewable, lets reviewers verify totals, and gives the protocol a concrete way to say how much evidence it has examined instead of arguing about adjectives.",
+    "terms": [
+      "audit trail",
+      "pagination",
+      "aggregate",
+      "forensic report",
+      "page count"
+    ]
+  }
+}

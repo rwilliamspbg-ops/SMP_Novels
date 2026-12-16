@@ -1,0 +1,75 @@
+{
+  "chapter": {
+    "id": "20",
+    "number": 20,
+    "title": "Global Consensus",
+    "scene": "F10",
+    "codeBeatId": "cb-20-consensus-merge-partial-lists"
+  },
+  "lesson": {
+    "id": "walkthrough-chapter-20-merge-partitions",
+    "kind": "story",
+    "chapterId": 20,
+    "title": "Consensus merge: partial lists",
+    "description": "Each node reports only the records it holds, so the ledger has to merge partial lists without losing or double-counting anything. Union the partitions into one sorted list of unique finite numbers, count the duplicates removed, and reject malformed partitions instead of guessing.",
+    "difficulty": "intermediate",
+    "tags": [
+      "javascript",
+      "consensus",
+      "merge",
+      "deduplication",
+      "chapter-20"
+    ],
+    "objectives": [
+      "Return a single ascending list of unique finite numbers.",
+      "Count duplicates removed without dropping the first copy.",
+      "Reject a non-array partition or a non-finite value with a stable error code.",
+      "Handle an empty input and single-value partitions correctly.",
+      "Keep the result deterministic regardless of partition order."
+    ],
+    "referenceLanguage": "javascript",
+    "referenceCode": "function solution(partitions) {\n  if (!Array.isArray(partitions)) return { valid: false, error: 'invalid-input', values: [], duplicates: 0 };\n  const seen = new Set();\n  const values = [];\n  let duplicates = 0;\n  for (const partition of partitions) {\n    if (!Array.isArray(partition)) return { valid: false, error: 'invalid-partition', values, duplicates };\n    for (const value of partition) {\n      if (typeof value !== 'number' || !Number.isFinite(value)) {\n        return { valid: false, error: 'non-finite-value', values, duplicates };\n      }\n      if (seen.has(value)) duplicates += 1;\n      else {\n        seen.add(value);\n        values.push(value);\n      }\n    }\n  }\n  values.sort((a, b) => a - b);\n  return { valid: true, values, duplicates, count: values.length };\n}",
+    "practiceLanguage": "javascript",
+    "practiceStarter": "function solution(partitions) {\n  const seen = new Set();\n  const values = [];\n  let duplicates = 0;\n\n  // TODO: reject a non-array partitions argument with valid false and error 'invalid-input'.\n  // TODO: reject any partition that is not an array with error 'invalid-partition'.\n  // TODO: reject any non-finite number with error 'non-finite-value'.\n  // TODO: collect each number once and count the duplicates you skip.\n  // TODO: sort the collected values ascending and return the count.\n\n  return { valid: true, values, duplicates, count: values.length };\n}",
+    "tests": [
+      {
+        "name": "Merges partitions into one sorted unique list",
+        "code": "const result = solution([[3, 1], [2, 1], [4]]); assert.equal(result.valid, true); assert.deepEqual(result.values, [1, 2, 3, 4]); assert.equal(result.duplicates, 1); assert.equal(result.count, 4);"
+      },
+      {
+        "name": "Handles empty partitions",
+        "code": "const result = solution([]); assert.equal(result.valid, true); assert.deepEqual(result.values, []); assert.equal(result.duplicates, 0); assert.equal(result.count, 0);"
+      },
+      {
+        "name": "Keeps negative and zero values in order",
+        "code": "const result = solution([[-5, 0], [5, -5]]); assert.deepEqual(result.values, [-5, 0, 5]); assert.equal(result.duplicates, 1); assert.equal(result.valid, true);"
+      },
+      {
+        "name": "Rejects a non-array partition",
+        "code": "const result = solution([[1], 'two']); assert.equal(result.valid, false); assert.equal(result.error, 'invalid-partition');"
+      },
+      {
+        "name": "Rejects non-finite values",
+        "code": "const result = solution([[1, NaN]]); assert.equal(result.valid, false); assert.equal(result.error, 'non-finite-value'); assert.deepEqual(result.values, [1]);"
+      }
+    ],
+    "hints": [
+      "A Set gives you O(1) duplicate checks while you preserve discovery order.",
+      "Sort with an explicit numeric comparator; the default string order is wrong for numbers.",
+      "Validate each partition before iterating it so one bad slice does not produce a partial success.",
+      "Return the values collected so far on failure so a caller can see what was already merged.",
+      "An empty input is a valid empty result, not an error."
+    ]
+  },
+  "guide": {
+    "summary": "The Geneva coalition demanded transparency as the price of continued use, and OmniCorp refused. Within six months SMIP was banned in five major markets because it could not meet minimum transparency requirements.",
+    "why": "No single node held the whole ledger, so agreement meant merging partial views without inventing records or losing them. A merge that silently dropped duplicates or reordered values would look like consensus while quietly rewriting the evidence, which is exactly the failure the protocol existed to prevent.",
+    "terms": [
+      "partial list",
+      "union merge",
+      "deduplication",
+      "consensus",
+      "deterministic sort"
+    ]
+  }
+}

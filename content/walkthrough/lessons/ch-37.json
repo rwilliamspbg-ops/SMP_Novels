@@ -1,0 +1,74 @@
+{
+  "chapter": {
+    "id": "37",
+    "number": 37,
+    "title": "The DAO of Tomorrow",
+    "scene": "F6",
+    "codeBeatId": "cb-37-new-governance-election-weighted-vote"
+  },
+  "lesson": {
+    "id": "walkthrough-chapter-37-weighted-vote",
+    "kind": "story",
+    "chapterId": 37,
+    "title": "New governance: election/weighted vote",
+    "description": "Tally weighted ballots, check quorum, and reject ballots with invalid choices or weights.",
+    "difficulty": "intermediate",
+    "tags": [
+      "javascript",
+      "governance",
+      "voting",
+      "weighted-vote",
+      "chapter-37"
+    ],
+    "objectives": [
+      "Tally weighted ballots by choice.",
+      "Check whether the total weight meets the quorum.",
+      "Reject ballots with blank choices or non-positive weights.",
+      "Report rejected ballot ids so the result is auditable.",
+      "Return a stable empty shape for non-array input."
+    ],
+    "referenceLanguage": "javascript",
+    "referenceCode": "function solution(ballots, quorum) {\n  if (!Array.isArray(ballots)) return { tallies: {}, totalWeight: 0, quorumMet: false, rejected: ['ballots'] };\n  const tallies = {};\n  let totalWeight = 0;\n  const rejected = [];\n  for (const ballot of ballots) {\n    if (!ballot || typeof ballot.choice !== 'string' || ballot.choice.trim() === '' ||\n        !Number.isInteger(ballot.weight) || ballot.weight <= 0) {\n      rejected.push(ballot && ballot.id ? ballot.id : 'ballot');\n      continue;\n    }\n    tallies[ballot.choice] = (tallies[ballot.choice] || 0) + ballot.weight;\n    totalWeight += ballot.weight;\n  }\n  return { tallies, totalWeight, quorumMet: totalWeight >= quorum, rejected };\n}",
+    "practiceLanguage": "javascript",
+    "practiceStarter": "function solution(ballots, quorum) {\n  const tallies = {};\n  let totalWeight = 0;\n  const rejected = [];\n\n  // TODO: handle non-array ballot input with a rejected 'ballots' entry.\n  // TODO: reject ballots with a blank choice or a non-positive/non-integer weight.\n  // TODO: add each valid ballot weight to its choice tally and the total.\n  // TODO: report whether the total meets the quorum.\n\n  return { tallies, totalWeight, quorumMet: false, rejected };\n}",
+    "tests": [
+      {
+        "name": "Tallies weighted choices",
+        "code": "const ballots = [\n  { id: 'a', choice: 'yes', weight: 3 },\n  { id: 'b', choice: 'no', weight: 2 },\n  { id: 'c', choice: 'yes', weight: 5 },\n];\nconst result = solution(ballots, 8);\nassert.deepEqual(result.tallies, { yes: 8, no: 2 });\nassert.equal(result.totalWeight, 10);\nassert.equal(result.quorumMet, true);\nassert.deepEqual(result.rejected, []);"
+      },
+      {
+        "name": "Reports when quorum is not met",
+        "code": "const result = solution([{ id: 'a', choice: 'yes', weight: 3 }], 100);\nassert.deepEqual(result.tallies, { yes: 3 });\nassert.equal(result.quorumMet, false);"
+      },
+      {
+        "name": "Rejects invalid ballots",
+        "code": "const ballots = [\n  { id: 'x', choice: 'yes', weight: 0 },\n  { id: 'y', choice: '', weight: 2 },\n  { id: 'z', choice: 'no', weight: 4 },\n];\nconst result = solution(ballots, 4);\nassert.deepEqual(result.tallies, { no: 4 });\nassert.equal(result.totalWeight, 4);\nassert.deepEqual(result.rejected, ['x', 'y']);"
+      },
+      {
+        "name": "Handles empty ballots",
+        "code": "const result = solution([], 1);\nassert.deepEqual(result.tallies, {});\nassert.equal(result.totalWeight, 0);\nassert.equal(result.quorumMet, false);\nassert.deepEqual(result.rejected, []);"
+      },
+      {
+        "name": "Returns an empty shape for non-array input",
+        "code": "const result = solution(null, 1);\nassert.deepEqual(result.tallies, {});\nassert.equal(result.totalWeight, 0);\nassert.equal(result.quorumMet, false);\nassert.deepEqual(result.rejected, ['ballots']);"
+      }
+    ],
+    "hints": [
+      "Check the ballots array once and return the empty shape for non-array input.",
+      "Require a non-blank string choice and a positive integer weight before counting.",
+      "Use an object keyed by choice and add each weight to both the tally and the total.",
+      "Compare the total with quorum once after the loop, not inside it."
+    ]
+  },
+  "guide": {
+    "summary": "A new generation took over the governance: young, idealistic, sometimes naive, often brilliant, with no history of compromise. Amina Oduya told Elias the future was theirs to build, not his. He listened and said goodbye. The lesson tallies weighted votes and checks quorum, the arithmetic of a decision made by people who were not there when the protocol began.",
+    "why": "Governance decisions are only legitimate when the vote can be audited. Weighted ballots and a quorum threshold let a community record who decided and how strongly, while rejecting bad ballots so that a single typo or an empty entry cannot silently change an outcome.",
+    "terms": [
+      "weighted vote",
+      "quorum",
+      "governance",
+      "ballot",
+      "tally"
+    ]
+  }
+}

@@ -1,9 +1,9 @@
 {
   "schemaVersion": "1.0.0",
   "kind": "walkthrough-code-beats",
-  "status": "proposed",
+  "status": "mixed",
   "count": 38,
-  "lessonDependency": "none",
+  "lessonDependency": "per-beat",
   "beats": [
     {
       "id": "cb-01-signal-baseline-steady-vs-noisy",
@@ -24,10 +24,10 @@
       "title": "Offer validation: required fields",
       "topic": "Offer validation: required fields",
       "scene": "F2",
-      "status": "proposed",
-      "lessonId": null,
-      "backendLessonDependency": false,
-      "notes": "Proposed from the plan table; lesson authoring, hints, tests, and reference code are a later phase."
+      "status": "wired",
+      "lessonId": "walkthrough-chapter-02-offer-validation",
+      "backendLessonDependency": true,
+      "notes": "Wired to walkthrough lesson walkthrough-chapter-02-offer-validation; guide authored."
     },
     {
       "id": "cb-03-clause-parser-split-parse-lines",
@@ -36,10 +36,10 @@
       "title": "Clause parser: split/parse lines",
       "topic": "Clause parser: split/parse lines",
       "scene": "F2",
-      "status": "proposed",
-      "lessonId": null,
-      "backendLessonDependency": false,
-      "notes": "Proposed from the plan table; lesson authoring, hints, tests, and reference code are a later phase."
+      "status": "wired",
+      "lessonId": "walkthrough-chapter-03-clause-parser",
+      "backendLessonDependency": true,
+      "notes": "Wired to walkthrough lesson walkthrough-chapter-03-clause-parser; guide authored."
     },
     {
       "id": "cb-04-integrity-check-hash-verify-a-patch",
@@ -48,10 +48,10 @@
       "title": "Integrity check: hash/verify a patch",
       "topic": "Integrity check: hash/verify a patch",
       "scene": "F3",
-      "status": "proposed",
-      "lessonId": null,
-      "backendLessonDependency": false,
-      "notes": "Proposed from the plan table; lesson authoring, hints, tests, and reference code are a later phase."
+      "status": "wired",
+      "lessonId": "walkthrough-chapter-04-patch-integrity",
+      "backendLessonDependency": true,
+      "notes": "Wired to walkthrough lesson walkthrough-chapter-04-patch-integrity; guide authored."
     },
     {
       "id": "cb-05-proposal-filter-dedupe-rate-limit",
@@ -60,10 +60,10 @@
       "title": "Proposal filter: dedupe/rate limit",
       "topic": "Proposal filter: dedupe/rate limit",
       "scene": "F4",
-      "status": "proposed",
-      "lessonId": null,
-      "backendLessonDependency": false,
-      "notes": "Proposed from the plan table; lesson authoring, hints, tests, and reference code are a later phase."
+      "status": "wired",
+      "lessonId": "walkthrough-chapter-05-proposal-filter",
+      "backendLessonDependency": true,
+      "notes": "Wired to walkthrough lesson walkthrough-chapter-05-proposal-filter; guide authored."
     },
     {
       "id": "cb-06-merge-timelines-coalesce-unique-records",
@@ -72,10 +72,10 @@
       "title": "Merge timelines: coalesce/unique records",
       "topic": "Merge timelines: coalesce/unique records",
       "scene": "F5",
-      "status": "proposed",
-      "lessonId": null,
-      "backendLessonDependency": false,
-      "notes": "Proposed from the plan table; lesson authoring, hints, tests, and reference code are a later phase."
+      "status": "wired",
+      "lessonId": "walkthrough-chapter-06-merge-timelines",
+      "backendLessonDependency": true,
+      "notes": "Wired to walkthrough lesson walkthrough-chapter-06-merge-timelines; guide authored."
     },
     {
       "id": "cb-07-steady-state-async-timeout",
@@ -84,10 +84,10 @@
       "title": "Steady state: async/timeout",
       "topic": "Steady state: async/timeout",
       "scene": "F3",
-      "status": "proposed",
-      "lessonId": null,
-      "backendLessonDependency": false,
-      "notes": "Proposed from the plan table; lesson authoring, hints, tests, and reference code are a later phase."
+      "status": "wired",
+      "lessonId": "walkthrough-chapter-07-queue-budget",
+      "backendLessonDependency": true,
+      "notes": "Wired to walkthrough lesson walkthrough-chapter-07-queue-budget; guide authored."
     },
     {
       "id": "cb-08-quorum-majority-verify-nodes",
@@ -96,10 +96,10 @@
       "title": "Quorum: majority/verify nodes",
       "topic": "Quorum: majority/verify nodes",
       "scene": "F6",
-      "status": "proposed",
-      "lessonId": null,
-      "backendLessonDependency": false,
-      "notes": "Proposed from the plan table; lesson authoring, hints, tests, and reference code are a later phase."
+      "status": "wired",
+      "lessonId": "walkthrough-chapter-08-quorum-verify",
+      "backendLessonDependency": true,
+      "notes": "Wired to walkthrough lesson walkthrough-chapter-08-quorum-verify; guide authored."
     },
     {
       "id": "cb-09-tamper-evidence-hash-chain",
@@ -108,10 +108,10 @@
       "title": "Tamper evidence: hash chain",
       "topic": "Tamper evidence: hash chain",
       "scene": "F4",
-      "status": "proposed",
-      "lessonId": null,
-      "backendLessonDependency": false,
-      "notes": "Proposed from the plan table; lesson authoring, hints, tests, and reference code are a later phase."
+      "status": "wired",
+      "lessonId": "walkthrough-chapter-09-hash-chain",
+      "backendLessonDependency": true,
+      "notes": "Wired to walkthrough lesson walkthrough-chapter-09-hash-chain; guide authored."
     },
     {
       "id": "cb-10-vote-tally-weighted-majority",
@@ -120,10 +120,10 @@
       "title": "Vote tally: weighted majority",
       "topic": "Vote tally: weighted majority",
       "scene": "F6",
-      "status": "proposed",
-      "lessonId": null,
-      "backendLessonDependency": false,
-      "notes": "Proposed from the plan table; lesson authoring, hints, tests, and reference code are a later phase."
+      "status": "wired",
+      "lessonId": "walkthrough-chapter-10-weighted-tally",
+      "backendLessonDependency": true,
+      "notes": "Wired to walkthrough lesson walkthrough-chapter-10-weighted-tally; guide authored."
     },
     {
       "id": "cb-11-backpressure-bounded-queue",
@@ -132,10 +132,10 @@
       "title": "Backpressure: bounded queue",
       "topic": "Backpressure: bounded queue",
       "scene": "F5",
-      "status": "proposed",
-      "lessonId": null,
-      "backendLessonDependency": false,
-      "notes": "Proposed from the plan table; lesson authoring, hints, tests, and reference code are a later phase."
+      "status": "wired",
+      "lessonId": "walkthrough-chapter-11-bounded-queue",
+      "backendLessonDependency": true,
+      "notes": "Wired to walkthrough lesson walkthrough-chapter-11-bounded-queue; guide authored."
     },
     {
       "id": "cb-12-mirror-diff-dedupe-align-streams",
@@ -144,10 +144,10 @@
       "title": "Mirror diff: dedupe/align streams",
       "topic": "Mirror diff: dedupe/align streams",
       "scene": "F7",
-      "status": "proposed",
-      "lessonId": null,
-      "backendLessonDependency": false,
-      "notes": "Proposed from the plan table; lesson authoring, hints, tests, and reference code are a later phase."
+      "status": "wired",
+      "lessonId": "walkthrough-chapter-12-mirror-diff",
+      "backendLessonDependency": true,
+      "notes": "Wired to walkthrough lesson walkthrough-chapter-12-mirror-diff; guide authored."
     },
     {
       "id": "cb-13-redaction-mask-sensitive-fields",
@@ -156,10 +156,10 @@
       "title": "Redaction: mask sensitive fields",
       "topic": "Redaction: mask sensitive fields",
       "scene": "F8",
-      "status": "proposed",
-      "lessonId": null,
-      "backendLessonDependency": false,
-      "notes": "Proposed from the plan table; lesson authoring, hints, tests, and reference code are a later phase."
+      "status": "wired",
+      "lessonId": "walkthrough-chapter-13-redaction",
+      "backendLessonDependency": true,
+      "notes": "Wired to walkthrough lesson walkthrough-chapter-13-redaction; guide authored."
     },
     {
       "id": "cb-14-edge-cases-fuzz-property-test",
@@ -168,10 +168,10 @@
       "title": "Edge cases: fuzz/property test",
       "topic": "Edge cases: fuzz/property test",
       "scene": "F8",
-      "status": "proposed",
-      "lessonId": null,
-      "backendLessonDependency": false,
-      "notes": "Proposed from the plan table; lesson authoring, hints, tests, and reference code are a later phase."
+      "status": "wired",
+      "lessonId": "walkthrough-chapter-14-edge-cases",
+      "backendLessonDependency": true,
+      "notes": "Wired to walkthrough lesson walkthrough-chapter-14-edge-cases; guide authored."
     },
     {
       "id": "cb-15-certification-check-metadata-rules",
@@ -180,10 +180,10 @@
       "title": "Certification check: metadata rules",
       "topic": "Certification check: metadata rules",
       "scene": "F9",
-      "status": "proposed",
-      "lessonId": null,
-      "backendLessonDependency": false,
-      "notes": "Proposed from the plan table; lesson authoring, hints, tests, and reference code are a later phase."
+      "status": "wired",
+      "lessonId": "walkthrough-chapter-15-certification-metadata",
+      "backendLessonDependency": true,
+      "notes": "Wired to walkthrough lesson walkthrough-chapter-15-certification-metadata; guide authored."
     },
     {
       "id": "cb-16-audit-anomaly-detection",
@@ -192,10 +192,10 @@
       "title": "Audit: anomaly detection",
       "topic": "Audit: anomaly detection",
       "scene": "F9",
-      "status": "proposed",
-      "lessonId": null,
-      "backendLessonDependency": false,
-      "notes": "Proposed from the plan table; lesson authoring, hints, tests, and reference code are a later phase."
+      "status": "wired",
+      "lessonId": "walkthrough-chapter-16-anomaly-detection",
+      "backendLessonDependency": true,
+      "notes": "Wired to walkthrough lesson walkthrough-chapter-16-anomaly-detection; guide authored."
     },
     {
       "id": "cb-17-bounds-typed-arrays-overflow",
@@ -204,10 +204,10 @@
       "title": "Bounds: typed arrays/overflow",
       "topic": "Bounds: typed arrays/overflow",
       "scene": "F7",
-      "status": "proposed",
-      "lessonId": null,
-      "backendLessonDependency": false,
-      "notes": "Proposed from the plan table; lesson authoring, hints, tests, and reference code are a later phase."
+      "status": "wired",
+      "lessonId": "walkthrough-chapter-17-typed-array-bounds",
+      "backendLessonDependency": true,
+      "notes": "Wired to walkthrough lesson walkthrough-chapter-17-typed-array-bounds; guide authored."
     },
     {
       "id": "cb-18-proof-hash-verify-attestation",
@@ -216,10 +216,10 @@
       "title": "Proof: hash/verify attestation",
       "topic": "Proof: hash/verify attestation",
       "scene": "F8",
-      "status": "proposed",
-      "lessonId": null,
-      "backendLessonDependency": false,
-      "notes": "Proposed from the plan table; lesson authoring, hints, tests, and reference code are a later phase."
+      "status": "wired",
+      "lessonId": "walkthrough-chapter-18-attestation-proof",
+      "backendLessonDependency": true,
+      "notes": "Wired to walkthrough lesson walkthrough-chapter-18-attestation-proof; guide authored."
     },
     {
       "id": "cb-19-append-only-log-commit-censor",
@@ -228,10 +228,10 @@
       "title": "Append-only log: commit/censor",
       "topic": "Append-only log: commit/censor",
       "scene": "F10",
-      "status": "proposed",
-      "lessonId": null,
-      "backendLessonDependency": false,
-      "notes": "Proposed from the plan table; lesson authoring, hints, tests, and reference code are a later phase."
+      "status": "wired",
+      "lessonId": "walkthrough-chapter-19-append-only-log",
+      "backendLessonDependency": true,
+      "notes": "Wired to walkthrough lesson walkthrough-chapter-19-append-only-log; guide authored."
     },
     {
       "id": "cb-20-consensus-merge-partial-lists",
@@ -240,10 +240,10 @@
       "title": "Consensus merge: partial lists",
       "topic": "Consensus merge: partial lists",
       "scene": "F10",
-      "status": "proposed",
-      "lessonId": null,
-      "backendLessonDependency": false,
-      "notes": "Proposed from the plan table; lesson authoring, hints, tests, and reference code are a later phase."
+      "status": "wired",
+      "lessonId": "walkthrough-chapter-20-merge-partitions",
+      "backendLessonDependency": true,
+      "notes": "Wired to walkthrough lesson walkthrough-chapter-20-merge-partitions; guide authored."
     },
     {
       "id": "cb-21-bit-manipulation-quantum-mimic-key",
@@ -252,10 +252,10 @@
       "title": "Bit manipulation: quantum-mimic key",
       "topic": "Bit manipulation: quantum-mimic key",
       "scene": "F11",
-      "status": "proposed",
-      "lessonId": null,
-      "backendLessonDependency": false,
-      "notes": "Proposed from the plan table; lesson authoring, hints, tests, and reference code are a later phase."
+      "status": "wired",
+      "lessonId": "walkthrough-chapter-21-quantum-mimic-key",
+      "backendLessonDependency": true,
+      "notes": "Wired to walkthrough lesson walkthrough-chapter-21-quantum-mimic-key; guide authored."
     },
     {
       "id": "cb-22-registry-filter-outliers-flag",
@@ -264,10 +264,10 @@
       "title": "Registry: filter outliers/flag",
       "topic": "Registry: filter outliers/flag",
       "scene": "F4",
-      "status": "proposed",
-      "lessonId": null,
-      "backendLessonDependency": false,
-      "notes": "Proposed from the plan table; lesson authoring, hints, tests, and reference code are a later phase."
+      "status": "wired",
+      "lessonId": "walkthrough-chapter-22-registry-outliers",
+      "backendLessonDependency": true,
+      "notes": "Wired to walkthrough lesson walkthrough-chapter-22-registry-outliers; guide authored."
     },
     {
       "id": "cb-23-appeal-workflow-state-machine",
@@ -276,10 +276,10 @@
       "title": "Appeal workflow: state machine",
       "topic": "Appeal workflow: state machine",
       "scene": "F12",
-      "status": "proposed",
-      "lessonId": null,
-      "backendLessonDependency": false,
-      "notes": "Proposed from the plan table; lesson authoring, hints, tests, and reference code are a later phase."
+      "status": "wired",
+      "lessonId": "walkthrough-chapter-23-appeal-state-machine",
+      "backendLessonDependency": true,
+      "notes": "Wired to walkthrough lesson walkthrough-chapter-23-appeal-state-machine; guide authored."
     },
     {
       "id": "cb-24-re-verify-loop-every-node",
@@ -288,10 +288,10 @@
       "title": "Re-verify: loop every node",
       "topic": "Re-verify: loop every node",
       "scene": "F8",
-      "status": "proposed",
-      "lessonId": null,
-      "backendLessonDependency": false,
-      "notes": "Proposed from the plan table; lesson authoring, hints, tests, and reference code are a later phase."
+      "status": "wired",
+      "lessonId": "walkthrough-chapter-24-node-reverification",
+      "backendLessonDependency": true,
+      "notes": "Wired to walkthrough lesson walkthrough-chapter-24-node-reverification; guide authored."
     },
     {
       "id": "cb-25-live-demo-event-stream",
@@ -300,10 +300,10 @@
       "title": "Live demo: event stream",
       "topic": "Live demo: event stream",
       "scene": "F12",
-      "status": "proposed",
-      "lessonId": null,
-      "backendLessonDependency": false,
-      "notes": "Proposed from the plan table; lesson authoring, hints, tests, and reference code are a later phase."
+      "status": "wired",
+      "lessonId": "walkthrough-chapter-25-live-event-stream",
+      "backendLessonDependency": true,
+      "notes": "Wired to walkthrough lesson walkthrough-chapter-25-live-event-stream; guide authored."
     },
     {
       "id": "cb-26-global-vote-weighted-threshold",
@@ -312,10 +312,10 @@
       "title": "Global vote: weighted threshold",
       "topic": "Global vote: weighted threshold",
       "scene": "F6",
-      "status": "proposed",
-      "lessonId": null,
-      "backendLessonDependency": false,
-      "notes": "Proposed from the plan table; lesson authoring, hints, tests, and reference code are a later phase."
+      "status": "wired",
+      "lessonId": "walkthrough-chapter-26-weighted-threshold",
+      "backendLessonDependency": true,
+      "notes": "Wired to walkthrough lesson walkthrough-chapter-26-weighted-threshold; guide authored."
     },
     {
       "id": "cb-27-pagination-aggregate-847-pages",
@@ -324,10 +324,10 @@
       "title": "Pagination/aggregate 847 pages",
       "topic": "Pagination/aggregate 847 pages",
       "scene": "F9",
-      "status": "proposed",
-      "lessonId": null,
-      "backendLessonDependency": false,
-      "notes": "Proposed from the plan table; lesson authoring, hints, tests, and reference code are a later phase."
+      "status": "wired",
+      "lessonId": "walkthrough-chapter-27-pagination-aggregate",
+      "backendLessonDependency": true,
+      "notes": "Wired to walkthrough lesson walkthrough-chapter-27-pagination-aggregate; guide authored."
     },
     {
       "id": "cb-28-statute-regex-legal-text",
@@ -336,10 +336,10 @@
       "title": "Statute: regex/legal text",
       "topic": "Statute: regex/legal text",
       "scene": "F2",
-      "status": "proposed",
-      "lessonId": null,
-      "backendLessonDependency": false,
-      "notes": "Proposed from the plan table; lesson authoring, hints, tests, and reference code are a later phase."
+      "status": "wired",
+      "lessonId": "walkthrough-chapter-28-statute-regex",
+      "backendLessonDependency": true,
+      "notes": "Wired to walkthrough lesson walkthrough-chapter-28-statute-regex; guide authored."
     },
     {
       "id": "cb-29-distributed-compute-task-queue",
@@ -348,10 +348,10 @@
       "title": "Distributed compute: task queue",
       "topic": "Distributed compute: task queue",
       "scene": "F10",
-      "status": "proposed",
-      "lessonId": null,
-      "backendLessonDependency": false,
-      "notes": "Proposed from the plan table; lesson authoring, hints, tests, and reference code are a later phase."
+      "status": "wired",
+      "lessonId": "walkthrough-chapter-29-task-queue",
+      "backendLessonDependency": true,
+      "notes": "Wired to walkthrough lesson walkthrough-chapter-29-task-queue; guide authored."
     },
     {
       "id": "cb-30-final-exchange-state-machine",
@@ -360,10 +360,10 @@
       "title": "Final exchange: state machine",
       "topic": "Final exchange: state machine",
       "scene": "F3",
-      "status": "proposed",
-      "lessonId": null,
-      "backendLessonDependency": false,
-      "notes": "Proposed from the plan table; lesson authoring, hints, tests, and reference code are a later phase."
+      "status": "wired",
+      "lessonId": "walkthrough-chapter-30-state-machine",
+      "backendLessonDependency": true,
+      "notes": "Wired to walkthrough lesson walkthrough-chapter-30-state-machine; guide authored."
     },
     {
       "id": "cb-31-markets-simulate-volatility",
@@ -372,10 +372,10 @@
       "title": "Markets: simulate volatility",
       "topic": "Markets: simulate volatility",
       "scene": "F5",
-      "status": "proposed",
-      "lessonId": null,
-      "backendLessonDependency": false,
-      "notes": "Proposed from the plan table; lesson authoring, hints, tests, and reference code are a later phase."
+      "status": "wired",
+      "lessonId": "walkthrough-chapter-31-volatility",
+      "backendLessonDependency": true,
+      "notes": "Wired to walkthrough lesson walkthrough-chapter-31-volatility; guide authored."
     },
     {
       "id": "cb-32-derivatives-plugin-extension",
@@ -384,10 +384,10 @@
       "title": "Derivatives: plugin/extension",
       "topic": "Derivatives: plugin/extension",
       "scene": "F11",
-      "status": "proposed",
-      "lessonId": null,
-      "backendLessonDependency": false,
-      "notes": "Proposed from the plan table; lesson authoring, hints, tests, and reference code are a later phase."
+      "status": "wired",
+      "lessonId": "walkthrough-chapter-32-plugin-extension",
+      "backendLessonDependency": true,
+      "notes": "Wired to walkthrough lesson walkthrough-chapter-32-plugin-extension; guide authored."
     },
     {
       "id": "cb-33-certification-schema-validation",
@@ -396,10 +396,10 @@
       "title": "Certification: schema validation",
       "topic": "Certification: schema validation",
       "scene": "F9",
-      "status": "proposed",
-      "lessonId": null,
-      "backendLessonDependency": false,
-      "notes": "Proposed from the plan table; lesson authoring, hints, tests, and reference code are a later phase."
+      "status": "wired",
+      "lessonId": "walkthrough-chapter-33-schema-validation",
+      "backendLessonDependency": true,
+      "notes": "Wired to walkthrough lesson walkthrough-chapter-33-schema-validation; guide authored."
     },
     {
       "id": "cb-34-archive-parse-logs",
@@ -408,10 +408,10 @@
       "title": "Archive: parse logs",
       "topic": "Archive: parse logs",
       "scene": "F7",
-      "status": "proposed",
-      "lessonId": null,
-      "backendLessonDependency": false,
-      "notes": "Proposed from the plan table; lesson authoring, hints, tests, and reference code are a later phase."
+      "status": "wired",
+      "lessonId": "walkthrough-chapter-34-log-parsing",
+      "backendLessonDependency": true,
+      "notes": "Wired to walkthrough lesson walkthrough-chapter-34-log-parsing; guide authored."
     },
     {
       "id": "cb-35-scaling-load-balancer-queue",
@@ -420,10 +420,10 @@
       "title": "Scaling: load balancer/queue",
       "topic": "Scaling: load balancer/queue",
       "scene": "F10",
-      "status": "proposed",
-      "lessonId": null,
-      "backendLessonDependency": false,
-      "notes": "Proposed from the plan table; lesson authoring, hints, tests, and reference code are a later phase."
+      "status": "wired",
+      "lessonId": "walkthrough-chapter-35-load-balancing",
+      "backendLessonDependency": true,
+      "notes": "Wired to walkthrough lesson walkthrough-chapter-35-load-balancing; guide authored."
     },
     {
       "id": "cb-36-quantum-ready-linear-algebra-bit",
@@ -432,10 +432,10 @@
       "title": "Quantum-ready: linear algebra/bit",
       "topic": "Quantum-ready: linear algebra/bit",
       "scene": "F1",
-      "status": "proposed",
-      "lessonId": null,
-      "backendLessonDependency": false,
-      "notes": "Proposed from the plan table; lesson authoring, hints, tests, and reference code are a later phase."
+      "status": "wired",
+      "lessonId": "walkthrough-chapter-36-linear-algebra",
+      "backendLessonDependency": true,
+      "notes": "Wired to walkthrough lesson walkthrough-chapter-36-linear-algebra; guide authored."
     },
     {
       "id": "cb-37-new-governance-election-weighted-vote",
@@ -444,10 +444,10 @@
       "title": "New governance: election/weighted vote",
       "topic": "New governance: election/weighted vote",
       "scene": "F6",
-      "status": "proposed",
-      "lessonId": null,
-      "backendLessonDependency": false,
-      "notes": "Proposed from the plan table; lesson authoring, hints, tests, and reference code are a later phase."
+      "status": "wired",
+      "lessonId": "walkthrough-chapter-37-weighted-vote",
+      "backendLessonDependency": true,
+      "notes": "Wired to walkthrough lesson walkthrough-chapter-37-weighted-vote; guide authored."
     },
     {
       "id": "cb-38-first-commit-diff-code-review",
@@ -456,10 +456,12 @@
       "title": "First commit: diff/code review",
       "topic": "First commit: diff/code review",
       "scene": "F11",
-      "status": "proposed",
-      "lessonId": null,
-      "backendLessonDependency": false,
-      "notes": "Proposed from the plan table; lesson authoring, hints, tests, and reference code are a later phase."
+      "status": "wired",
+      "lessonId": "walkthrough-chapter-38-diff-review",
+      "backendLessonDependency": true,
+      "notes": "Wired to walkthrough lesson walkthrough-chapter-38-diff-review; guide authored."
     }
-  ]
+  ],
+  "wired": 37,
+  "proposed": 1
 }

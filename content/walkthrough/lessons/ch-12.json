@@ -1,0 +1,75 @@
+{
+  "chapter": {
+    "id": "12",
+    "number": 12,
+    "title": "The Mirror Layer",
+    "scene": "F7",
+    "codeBeatId": "cb-12-mirror-diff-dedupe-align-streams"
+  },
+  "lesson": {
+    "id": "walkthrough-chapter-12-mirror-diff",
+    "kind": "story",
+    "chapterId": 12,
+    "title": "Mirror diff: dedupe/align streams",
+    "description": "Two exports of the same key space diverge after a compatibility shim was introduced. Deduplicate repeated keys keeping the last value, then classify each key as added, removed, changed, or unchanged.",
+    "difficulty": "intermediate",
+    "tags": [
+      "javascript",
+      "chapter-12",
+      "diff",
+      "deduplication",
+      "stream-alignment"
+    ],
+    "objectives": [
+      "Return added, removed, changed, unchanged, and duplicates collections.",
+      "Deduplicate repeated keys within a stream, keeping the last record.",
+      "Report keys present only in the right stream as added.",
+      "Report keys present only in the left stream as removed.",
+      "Report keys whose values differ with before and after values.",
+      "Ignore records that are not objects or that have no key."
+    ],
+    "referenceLanguage": "javascript",
+    "referenceCode": "function buildIndex(stream) {\n  const index = new Map();\n  const duplicates = new Set();\n  for (const record of stream || []) {\n    if (!record || typeof record !== 'object' || record.key === null || record.key === undefined) continue;\n    if (index.has(record.key)) duplicates.add(record.key);\n    index.set(record.key, record);\n  }\n  return { index, duplicates: Array.from(duplicates) };\n}\n\nfunction solution(left, right) {\n  const a = buildIndex(left);\n  const b = buildIndex(right);\n  const added = [];\n  const removed = [];\n  const changed = [];\n  const unchanged = [];\n  for (const key of Array.from(b.index.keys())) {\n    if (!a.index.has(key)) added.push(b.index.get(key));\n    else if (a.index.get(key).value !== b.index.get(key).value) {\n      changed.push({ key, before: a.index.get(key).value, after: b.index.get(key).value });\n    } else unchanged.push(key);\n  }\n  for (const key of Array.from(a.index.keys())) {\n    if (!b.index.has(key)) removed.push(a.index.get(key));\n  }\n  return { added, removed, changed, unchanged, duplicates: a.duplicates.concat(b.duplicates) };\n}",
+    "practiceLanguage": "javascript",
+    "practiceStarter": "function buildIndex(stream) {\n  const index = new Map();\n  for (const record of stream || []) {\n    if (!record || typeof record !== 'object' || record.key === null || record.key === undefined) continue;\n    index.set(record.key, record);\n  }\n  return index;\n}\n\nfunction solution(left, right) {\n  const a = buildIndex(left);\n  const b = buildIndex(right);\n  // TODO: deduplicate repeated keys so the last value wins instead of the first.\n  const added = [];\n  const removed = [];\n  const changed = [];\n  const unchanged = [];\n  for (const key of Array.from(b.keys())) {\n    if (!a.has(key)) added.push(b.get(key));\n    else if (a.get(key).value !== b.get(key).value) changed.push({ key, before: a.get(key).value, after: b.get(key).value });\n    else unchanged.push(key);\n  }\n  for (const key of Array.from(a.keys())) {\n    if (!b.has(key)) removed.push(a.get(key));\n  }\n  return { added, removed, changed, unchanged, duplicates: [] };\n}",
+    "tests": [
+      {
+        "name": "Classifies additions, removals, changes, and unchanged keys",
+        "code": "const result = solution(\n  [{ key: 'a', value: 1 }, { key: 'b', value: 2 }],\n  [{ key: 'a', value: 1 }, { key: 'b', value: 3 }, { key: 'c', value: 4 }]\n);\nassert.deepEqual(result.added, [{ key: 'c', value: 4 }]);\nassert.deepEqual(result.removed, []);\nassert.deepEqual(result.changed, [{ key: 'b', before: 2, after: 3 }]);\nassert.deepEqual(result.unchanged, ['a']);"
+      },
+      {
+        "name": "Deduplicates repeated keys and keeps the last value",
+        "code": "const result = solution(\n  [{ key: 'a', value: 1 }, { key: 'a', value: 2 }],\n  [{ key: 'a', value: 2 }]\n);\nassert.deepEqual(result.unchanged, ['a']);\nassert.deepEqual(result.changed, []);\nassert.deepEqual(result.duplicates, ['a']);"
+      },
+      {
+        "name": "Treats reordered streams as identical",
+        "code": "const result = solution(\n  [{ key: 'a', value: 1 }, { key: 'b', value: 2 }],\n  [{ key: 'b', value: 2 }, { key: 'a', value: 1 }]\n);\nassert.equal(result.added.length, 0);\nassert.equal(result.removed.length, 0);\nassert.equal(result.changed.length, 0);\nassert.equal(result.unchanged.length, 2);"
+      },
+      {
+        "name": "Reports every key missing from one side",
+        "code": "const result = solution([{ key: 'x', value: 1 }], []);\nassert.deepEqual(result.added, []);\nassert.deepEqual(result.removed, [{ key: 'x', value: 1 }]);\nconst other = solution([], [{ key: 'y', value: 2 }]);\nassert.deepEqual(other.added, [{ key: 'y', value: 2 }]);\nassert.deepEqual(other.removed, []);"
+      },
+      {
+        "name": "Ignores malformed records without a key",
+        "code": "const result = solution([null, 42, { value: 1 }], [{ key: 'k', value: 1 }]);\nassert.deepEqual(result.added, [{ key: 'k', value: 1 }]);\nassert.deepEqual(result.removed, []);\nassert.deepEqual(result.unchanged, []);"
+      }
+    ],
+    "hints": [
+      "Build a map keyed by the record key so each stream can be queried in constant time.",
+      "When a key repeats, overwrite the stored record so the last value wins and note the key as duplicated.",
+      "Walk the right-hand keys for additions and changes, then the left-hand keys for removals.",
+      "Compare values with strict equality; for objects, compare a stable serialized form if the values are complex."
+    ]
+  },
+  "guide": {
+    "summary": "A compatibility shim OmniCorp had contributed months earlier created a side channel that mirrored submissions before the legitimate network could finalize them. Elias needed a diff between the real ledger and the mirror layer that named exactly which keys had been copied or altered.",
+    "why": "Diffing two streams turns a vague suspicion into a concrete list: keys added, keys removed, values changed. Deduplicating repeated keys keeps one authoritative value per key, and aligning by key means a reordered export is not mistaken for a rewrite. That precision is what lets the team show a mirror layer was siphoning data rather than merely disagreeing.",
+    "terms": [
+      "diff",
+      "deduplication",
+      "key alignment",
+      "mirror layer",
+      "side channel"
+    ]
+  }
+}

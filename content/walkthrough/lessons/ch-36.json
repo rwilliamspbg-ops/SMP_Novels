@@ -1,0 +1,74 @@
+{
+  "chapter": {
+    "id": "36",
+    "number": 36,
+    "title": "Quantum Day",
+    "scene": "F1",
+    "codeBeatId": "cb-36-quantum-ready-linear-algebra-bit"
+  },
+  "lesson": {
+    "id": "walkthrough-chapter-36-linear-algebra",
+    "kind": "story",
+    "chapterId": 36,
+    "title": "Quantum-ready: linear algebra/bit",
+    "description": "Multiply a matrix by a vector and return the result, with explicit errors for shape and type problems.",
+    "difficulty": "advanced",
+    "tags": [
+      "javascript",
+      "linear-algebra",
+      "quantum",
+      "matrices",
+      "chapter-36"
+    ],
+    "objectives": [
+      "Multiply each matrix row by the vector.",
+      "Return an explicit error for a dimension mismatch.",
+      "Reject non-numeric or non-finite entries.",
+      "Handle empty matrices or vectors without throwing.",
+      "Return a plain result object the caller can inspect."
+    ],
+    "referenceLanguage": "javascript",
+    "referenceCode": "function solution(matrix, vector) {\n  if (!Array.isArray(matrix) || !Array.isArray(vector)) return { error: 'dimension' };\n  if (matrix.length === 0 || vector.length === 0) return { error: 'empty' };\n  for (const row of matrix) {\n    if (!Array.isArray(row) || row.length !== vector.length) return { error: 'dimension' };\n    for (const value of row) {\n      if (typeof value !== 'number' || !Number.isFinite(value)) return { error: 'number' };\n    }\n  }\n  for (const value of vector) {\n    if (typeof value !== 'number' || !Number.isFinite(value)) return { error: 'number' };\n  }\n  const result = matrix.map((row) => row.reduce((sum, value, index) => sum + value * vector[index], 0));\n  return { result };\n}",
+    "practiceLanguage": "javascript",
+    "practiceStarter": "function solution(matrix, vector) {\n  // TODO: validate that matrix and vector are arrays and return an error otherwise.\n  // TODO: reject empty input or rows whose length does not match the vector.\n  // TODO: reject entries that are not finite numbers.\n  // TODO: compute each row's dot product and return the result array.\n\n  return { result: [] };\n}",
+    "tests": [
+      {
+        "name": "Multiplies a 2x2 matrix by a vector",
+        "code": "const result = solution([[1, 2], [3, 4]], [5, 6]);\nassert.deepEqual(result.result, [17, 39]);"
+      },
+      {
+        "name": "Leaves an identity matrix unchanged",
+        "code": "const result = solution([[1, 0], [0, 1]], [2, 3]);\nassert.deepEqual(result.result, [2, 3]);"
+      },
+      {
+        "name": "Rejects a dimension mismatch",
+        "code": "const result = solution([[1, 2], [3, 4]], [1, 2, 3]);\nassert.equal(result.error, 'dimension');"
+      },
+      {
+        "name": "Rejects a non-numeric entry",
+        "code": "const result = solution([[1, '2'], [3, 4]], [1, 1]);\nassert.equal(result.error, 'number');"
+      },
+      {
+        "name": "Rejects empty input",
+        "code": "const result = solution([], [1]);\nassert.equal(result.error, 'empty');"
+      }
+    ],
+    "hints": [
+      "Check both inputs are arrays before touching their lengths.",
+      "Compare every row length to the vector length and reject the whole operation on mismatch.",
+      "Use Number.isFinite to reject strings, nulls, and infinity.",
+      "Reduce each row with the matching vector index and return one result array."
+    ]
+  },
+  "guide": {
+    "summary": "The first quantum-ready system went live, proving the PQC layer's resilience against a real quantum threat. It was not a test or a simulation but a genuine quantum computer in Canada attempting to break the protocol's encryption with Shor's algorithm and its descendants. The attack lasted six hours and the encryption held. The lesson applies linear algebra to quantum state vectors, the arithmetic a system needs when amplitudes replace certainties.",
+    "why": "Quantum readiness is a claim about behavior under attack, not a marketing phrase. Linear algebra gives the protocol a precise way to combine state vectors and matrix operations, and a test that fails loudly on bad dimensions keeps that precision from turning into silent wrong answers.",
+    "terms": [
+      "quantum",
+      "linear algebra",
+      "state vector",
+      "lattice",
+      "matrix"
+    ]
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "chapter": {
+    "id": "5",
+    "number": 5,
+    "title": "The Ghost Update",
+    "scene": "F4",
+    "codeBeatId": "cb-05-proposal-filter-dedupe-rate-limit"
+  },
+  "lesson": {
+    "id": "walkthrough-chapter-05-proposal-filter",
+    "kind": "story",
+    "chapterId": 5,
+    "title": "Proposal filter: dedupe/rate limit",
+    "description": "A governance queue is flooded with near-identical proposals from a few authors. Deduplicate by normalized title, then enforce a per-author limit inside a sliding window, returning accepted and rejected proposals with reasons.",
+    "difficulty": "intermediate",
+    "tags": [
+      "javascript",
+      "chapter-5",
+      "governance",
+      "dedupe",
+      "rate-limiting"
+    ],
+    "objectives": [
+      "Return accepted and rejected arrays that preserve input order.",
+      "Normalize titles by trimming, collapsing whitespace, and lowercasing.",
+      "Reject a proposal whose title matches an already accepted title.",
+      "Reject a proposal when its author already has the limit inside the window.",
+      "Drop proposals that lack a valid author or timestamp.",
+      "Return empty results when the options are invalid."
+    ],
+    "referenceLanguage": "javascript",
+    "referenceCode": "function normalizeTitle(title) {\n  return String(title === null || title === undefined ? '' : title)\n    .replace(/\\s+/g, ' ')\n    .trim()\n    .toLowerCase();\n}\n\nfunction solution(proposals, options) {\n  const windowSize = options && options.windowSize;\n  const maxPerAuthor = options && options.maxPerAuthor;\n  if (!Array.isArray(proposals) || !Number.isFinite(windowSize) || !Number.isInteger(maxPerAuthor) || maxPerAuthor < 1) {\n    return { accepted: [], rejected: [] };\n  }\n  const accepted = [];\n  const rejected = [];\n  const seenTitles = new Set();\n  const history = new Map();\n  for (const proposal of proposals) {\n    if (!proposal || typeof proposal !== 'object') {\n      rejected.push({ proposal, reason: 'invalid' });\n      continue;\n    }\n    if (typeof proposal.author !== 'string' || proposal.author.trim() === '') {\n      rejected.push({ proposal, reason: 'invalid' });\n      continue;\n    }\n    if (typeof proposal.createdAt !== 'number' || !Number.isFinite(proposal.createdAt)) {\n      rejected.push({ proposal, reason: 'invalid' });\n      continue;\n    }\n    const key = normalizeTitle(proposal.title);\n    if (key === '') {\n      rejected.push({ proposal, reason: 'missing-title' });\n      continue;\n    }\n    if (seenTitles.has(key)) {\n      rejected.push({ proposal, reason: 'duplicate' });\n      continue;\n    }\n    const timestamps = history.get(proposal.author) || [];\n    const recent = timestamps.filter((time) => proposal.createdAt - time <= windowSize);\n    if (recent.length >= maxPerAuthor) {\n      rejected.push({ proposal, reason: 'rate-limit' });\n      continue;\n    }\n    seenTitles.add(key);\n    history.set(proposal.author, recent.concat([proposal.createdAt]));\n    accepted.push(proposal);\n  }\n  return { accepted, rejected };\n}",
+    "practiceLanguage": "javascript",
+    "practiceStarter": "function normalizeTitle(title) {\n  return String(title === null || title === undefined ? '' : title)\n    .replace(/\\s+/g, ' ')\n    .trim()\n    .toLowerCase();\n}\n\nfunction solution(proposals, options) {\n  const windowSize = options && options.windowSize;\n  const maxPerAuthor = options && options.maxPerAuthor;\n  if (!Array.isArray(proposals) || !Number.isFinite(windowSize) || !Number.isInteger(maxPerAuthor) || maxPerAuthor < 1) {\n    return { accepted: [], rejected: [] };\n  }\n  const accepted = [];\n  const rejected = [];\n  const seenTitles = new Set();\n  // TODO: track each author's accepted timestamps so the sliding window can be checked.\n  const history = new Map();\n  for (const proposal of proposals) {\n    if (!proposal || typeof proposal !== 'object') {\n      rejected.push({ proposal, reason: 'invalid' });\n      continue;\n    }\n    const key = normalizeTitle(proposal.title);\n    if (key === '' || seenTitles.has(key)) {\n      rejected.push({ proposal, reason: 'duplicate' });\n      continue;\n    }\n    seenTitles.add(key);\n    accepted.push(proposal);\n  }\n  return { accepted, rejected };\n}",
+    "tests": [
+      {
+        "name": "Accepts distinct proposals from different authors",
+        "code": "const proposals = [\n  { id: 'p1', author: 'a', title: 'Fix login page', createdAt: 0 },\n  { id: 'p2', author: 'b', title: 'Update charter', createdAt: 1000 },\n  { id: 'p3', author: 'c', title: 'Add quorum note', createdAt: 2000 }\n];\nconst result = solution(proposals, { windowSize: 60000, maxPerAuthor: 2 });\nassert.deepEqual(result.accepted.map((proposal) => proposal.id), ['p1', 'p2', 'p3']);\nassert.deepEqual(result.rejected, []);"
+      },
+      {
+        "name": "Rejects a duplicate title ignoring case and spacing",
+        "code": "const proposals = [\n  { id: 'p1', author: 'a', title: 'Fix  login   page', createdAt: 0 },\n  { id: 'p2', author: 'b', title: 'fix LOGIN page', createdAt: 1000 }\n];\nconst result = solution(proposals, { windowSize: 60000, maxPerAuthor: 5 });\nassert.deepEqual(result.accepted.map((proposal) => proposal.id), ['p1']);\nassert.deepEqual(result.rejected.map((entry) => entry.reason), ['duplicate']);"
+      },
+      {
+        "name": "Rejects the third proposal from one author inside the window",
+        "code": "const proposals = [\n  { id: 'p1', author: 'a', title: 'One', createdAt: 0 },\n  { id: 'p2', author: 'a', title: 'Two', createdAt: 1000 },\n  { id: 'p3', author: 'a', title: 'Three', createdAt: 2000 }\n];\nconst result = solution(proposals, { windowSize: 60000, maxPerAuthor: 2 });\nassert.deepEqual(result.accepted.map((proposal) => proposal.id), ['p1', 'p2']);\nassert.deepEqual(result.rejected.map((entry) => entry.reason), ['rate-limit']);"
+      },
+      {
+        "name": "Allows the same author again after the window closes",
+        "code": "const proposals = [\n  { id: 'p1', author: 'a', title: 'One', createdAt: 0 },\n  { id: 'p2', author: 'a', title: 'Two', createdAt: 1000 },\n  { id: 'p3', author: 'a', title: 'Three', createdAt: 70000 }\n];\nconst result = solution(proposals, { windowSize: 60000, maxPerAuthor: 2 });\nassert.deepEqual(result.accepted.map((proposal) => proposal.id), ['p1', 'p2', 'p3']);\nassert.deepEqual(result.rejected, []);"
+      },
+      {
+        "name": "Returns empty results when the options are invalid",
+        "code": "const result = solution([{ id: 'p1', author: 'a', title: 'One', createdAt: 0 }], { windowSize: 60000, maxPerAuthor: 0 });\nassert.deepEqual(result, { accepted: [], rejected: [] });"
+      },
+      {
+        "name": "Rejects a proposal without a usable timestamp",
+        "code": "const proposals = [\n  { id: 'p1', author: 'a', title: 'One', createdAt: 0 },\n  { id: 'p2', author: 'b', title: 'Two', createdAt: 'now' }\n];\nconst result = solution(proposals, { windowSize: 60000, maxPerAuthor: 5 });\nassert.deepEqual(result.accepted.map((proposal) => proposal.id), ['p1']);\nassert.deepEqual(result.rejected.map((entry) => entry.reason), ['invalid']);"
+      }
+    ],
+    "hints": [
+      "Normalize titles before comparing: lowercase, collapse runs of whitespace, and trim.",
+      "Keep a set of accepted title keys so a repeat is rejected before any limit is considered.",
+      "For each author keep the accepted timestamps, then drop those older than the window before counting.",
+      "Validate author and timestamp up front so malformed records are rejected as invalid, not as rate limits."
+    ]
+  },
+  "guide": {
+    "summary": "OmniCorp flooded the governance queue with trivial proposals, each one cheap to file and expensive to read. Elias's operators had to decide, fast and consistently, which proposals were distinct enough to discuss and which authors had already used up their share of attention.",
+    "why": "A filter is a defense against attention exhaustion. Deduplicating titles stops the same request from being counted several times, and a per-author window stops one coordinated voice from filling the queue. The reason code matters as much as the decision: an operator who sees 'rate-limit' understands why a proposal was parked instead of debated.",
+    "terms": [
+      "dedupe",
+      "rate limit",
+      "sliding window",
+      "governance queue",
+      "attention"
+    ]
+  }
+}

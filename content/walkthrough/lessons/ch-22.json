@@ -1,0 +1,75 @@
+{
+  "chapter": {
+    "id": "22",
+    "number": 22,
+    "title": "The Dissent Registry",
+    "scene": "F4",
+    "codeBeatId": "cb-22-registry-filter-outliers-flag"
+  },
+  "lesson": {
+    "id": "walkthrough-chapter-22-registry-outliers",
+    "kind": "story",
+    "chapterId": 22,
+    "title": "Registry: filter outliers/flag",
+    "description": "A registry of node behavior needs a statistical rule before it becomes a punishment list. Compute the first and third quartiles, build fences from an interquartile range, and return which records fall outside them with their original index, while rejecting duplicate ids and invalid counts.",
+    "difficulty": "intermediate",
+    "tags": [
+      "javascript",
+      "registry",
+      "outliers",
+      "interquartile-range",
+      "chapter-22"
+    ],
+    "objectives": [
+      "Return kept ids and flagged objects carrying id, votes, and index.",
+      "Compute quartiles with linear interpolation on a sorted copy.",
+      "Build fences as Q1 minus k times IQR and Q3 plus k times IQR.",
+      "Reject duplicate ids, non-finite or negative counts, and bad thresholds.",
+      "Handle an empty registry without throwing or producing null fences."
+    ],
+    "referenceLanguage": "javascript",
+    "referenceCode": "function quantile(sorted, q) {\n  const position = (sorted.length - 1) * q;\n  const lower = Math.floor(position);\n  const upper = Math.ceil(position);\n  if (lower === upper) return sorted[lower];\n  return sorted[lower] + (sorted[upper] - sorted[lower]) * (position - lower);\n}\n\nfunction solution(records, k = 1.5) {\n  if (!Array.isArray(records)) return { valid: false, error: 'invalid-input', kept: [], flagged: [] };\n  if (typeof k !== 'number' || !Number.isFinite(k) || k <= 0) return { valid: false, error: 'invalid-threshold', kept: [], flagged: [] };\n  const seen = new Set();\n  const values = [];\n  for (const record of records) {\n    if (!record || typeof record !== 'object' || typeof record.id !== 'string' || record.id.trim() === '') {\n      return { valid: false, error: 'invalid-id', kept: [], flagged: [] };\n    }\n    if (seen.has(record.id)) return { valid: false, error: 'duplicate-id', kept: [], flagged: [] };\n    if (typeof record.votes !== 'number' || !Number.isFinite(record.votes) || record.votes < 0) {\n      return { valid: false, error: 'invalid-votes', kept: [], flagged: [] };\n    }\n    seen.add(record.id);\n    values.push(record.votes);\n  }\n  if (values.length === 0) return { valid: true, kept: [], flagged: [], q1: null, q3: null, iqr: null };\n  const sorted = values.slice().sort((a, b) => a - b);\n  const q1 = quantile(sorted, 0.25);\n  const q3 = quantile(sorted, 0.75);\n  const iqr = q3 - q1;\n  const lower = q1 - k * iqr;\n  const upper = q3 + k * iqr;\n  const kept = [];\n  const flagged = [];\n  records.forEach((record, index) => {\n    if (record.votes < lower || record.votes > upper) flagged.push({ id: record.id, votes: record.votes, index });\n    else kept.push(record.id);\n  });\n  return { valid: true, kept, flagged, q1, q3, iqr };\n}",
+    "practiceLanguage": "javascript",
+    "practiceStarter": "function solution(records, k = 1.5) {\n  const kept = [];\n  const flagged = [];\n\n  // TODO: reject a non-array registry with valid false and error 'invalid-input'.\n  // TODO: reject a non-positive or non-finite threshold with error 'invalid-threshold'.\n  // TODO: reject duplicate ids and records with missing or non-numeric vote counts.\n  // TODO: compute Q1 and Q3 with linear interpolation on a sorted copy.\n  // TODO: classify each record by the fences and return kept ids plus flagged details.\n\n  return { valid: true, kept, flagged, q1: null, q3: null, iqr: null };\n}",
+    "tests": [
+      {
+        "name": "Flags a single extreme participation value",
+        "code": "const records = [{id:'a',votes:10},{id:'b',votes:11},{id:'c',votes:12},{id:'d',votes:11},{id:'e',votes:10},{id:'f',votes:500}]; const result = solution(records); assert.equal(result.valid, true); assert.deepEqual(result.kept, ['a','b','c','d','e']); assert.deepEqual(result.flagged, [{id:'f',votes:500,index:5}]);"
+      },
+      {
+        "name": "Keeps a tight cluster with no outliers",
+        "code": "const records = [{id:'a',votes:10},{id:'b',votes:11},{id:'c',votes:12},{id:'d',votes:13},{id:'e',votes:14},{id:'f',votes:15}]; const result = solution(records); assert.equal(result.valid, true); assert.deepEqual(result.flagged, []); assert.deepEqual(result.kept, ['a','b','c','d','e','f']);"
+      },
+      {
+        "name": "Handles an empty registry",
+        "code": "const result = solution([]); assert.equal(result.valid, true); assert.deepEqual(result.kept, []); assert.deepEqual(result.flagged, []); assert.equal(result.q1, null);"
+      },
+      {
+        "name": "Rejects duplicate node ids",
+        "code": "const records = [{id:'a',votes:1},{id:'a',votes:2}]; const result = solution(records); assert.equal(result.valid, false); assert.equal(result.error, 'duplicate-id');"
+      },
+      {
+        "name": "Rejects a negative vote count",
+        "code": "const records = [{id:'a',votes:1},{id:'b',votes:-3}]; const result = solution(records); assert.equal(result.valid, false); assert.equal(result.error, 'invalid-votes');"
+      }
+    ],
+    "hints": [
+      "Sort a copy of the vote counts so the original registry order is preserved for reporting.",
+      "Interpolate between the two surrounding sorted values when the quartile position is fractional.",
+      "With an empty registry there is no quartile to compute, so return early with null summaries.",
+      "Validate ids and counts before any statistics so a malformed row cannot skew the fences.",
+      "Report the original index alongside the id so a reviewer can trace the flag back to the log."
+    ]
+  },
+  "guide": {
+    "summary": "Elias found the Dissent Registry by accident while searching old logs for evidence of the mirror layer: thousands of nodes marked for slashing by vague criteria such as voting against certain proposals or deviating by two standard deviations.",
+    "why": "The registry had been built for quality control and became a weapon because the definitions were subjective and the safeguards were missing. Teaching a filter to report only genuine statistical outliers, with the index and the value attached, is a small model of the governance repair: make the rule checkable and the reason visible before anyone is punished.",
+    "terms": [
+      "interquartile range",
+      "outlier fence",
+      "quartile",
+      "flagged record",
+      "governance registry"
+    ]
+  }
+}
