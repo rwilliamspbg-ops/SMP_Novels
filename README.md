@@ -74,13 +74,6 @@ npm test           # from backend; 87 tests across 10 suites (including 5 expans
 
 The walkthrough remains the linear reference reader for the canonical **40-entry manuscript** — Prologue, chapters 1–38, Epilogue — **19,674 words** with 118 cues, 12 scene families (F1–F12), reading progress, line mode, and a CodeMirror code studio. The interactive **20-chapter Simulation** (3,545 words, 34 choices, four terminals: 4, 5, 14, 20) is the choice/endings layer; `/novel/` integrates it rather than running as a separate product. The standalone `/visual-novel/` is the visual/interactive prototype and legacy seed.
 
-![Chapter 1 walkthrough demo](docs/walkthrough-chapter-1-demo.gif)
-
-*Playwright capture (1100×688, 6.4s, 64 frames, ~1.59 MB) of chapter 1: prose, line mode, CodeMirror Run/Check 3/3, and completion with the disabled “Completed” action.*
-
-![Expanded walkthrough demo](docs/walkthrough-expanded-demo.gif)
-
-*Playwright capture of the 40-entry chapter rail plus chapters 1–3: prose, line mode, and CodeMirror Run/Check 3/3 for chapter 1, then authored guides, references, and CodeMirror Check 5/5 for chapters 2–3, with completion states.*
 
 | | Full walkthrough | Simulation |
 |---|---|---|
@@ -99,11 +92,9 @@ node content/walkthrough/validate.js          # full manifest/beats/guides PASS
 npm run review:walkthrough                    # 7 states, 0 axe; CLS residual
 docker compose up -d --build                  # smoke on :3001 (left running)
 npm run test:frontend       # 11 scene-engine/store unit tests
-npm run demo:walkthrough    # regenerate docs/walkthrough-chapter-1-demo.gif
-npm run demo:walkthrough-expanded  # regenerate docs/walkthrough-expanded-demo.gif (20.6s, ~3.3MB)
 ```
 
-Chapter 1 is the proposed pilot fixture (its starter passes 3/3); chapters 2–38 each have an authored lesson/guide and a wired beat. The 37 lesson envelopes include 5 objectives, 4–5 hints, 5–6 executable tests, a reference/starter, five terms, and a guide; chapter 2 opens with “The Offer” and passes `Passed 5/5` with the reference loaded. Prologue, chapter 1, and epilogue guides remain placeholders pending editorial review. The expanded demo shows the full 40-entry rail and chapters 1–3, including the authored guides, references, and `Passed 5/5` checks for chapters 2–3.
+Chapter 1 is the proposed pilot fixture (its starter passes 3/3); chapters 2–38 each have an authored lesson/guide and a wired beat. The 37 lesson envelopes include 5 objectives, 4–5 hints, 5–6 executable tests, a reference/starter, five terms, and a guide; chapter 2 opens with “The Offer” and passes `Passed 5/5` with the reference loaded. Prologue, chapter 1, and epilogue guides remain placeholders pending editorial review. The walkthrough includes the full 40-entry rail and chapters 1–3, including the authored guides, references, and `Passed 5/5` checks for chapters 2–3.
 
 Status and gates: [expansion report](docs/walkthrough-pilot-report.md) · [plan](docs/immersive-walkthrough-plan.md) · [runbook](docs/walkthrough-runbook.md) · [fresh review](docs/walkthrough-review.md). The expansion is complete: 37/37 lesson files, 37 wired beats, backend/E2E 14/14, Docker smoke PASS, and 7/7 review states with 0 axe violations. Remaining: three placeholder guides (prologue/chapter 1/epilogue), desktop CLS 0.19162, full host backend suite/`test:e2e*` not rerun, and human visual/screen-reader sign-off.
 
@@ -111,10 +102,15 @@ Status and gates: [expansion report](docs/walkthrough-pilot-report.md) · [plan]
 
 `/novel/` is one app, not a reader plus a visual novel: one content adapter, one renderer, one art pipeline, one save model. It ships the prologue + 14 VN scenes, 28 choices (27 VN + 1 prologue handoff), endings 4/5, the FramePool terminal, G-2029-047 vote, journal/codex/chapter map, save/export/import, audio off by default, and a 24-asset procedural art set (6 backgrounds, 16 portraits, 2 fallbacks). The content system carries all 40 manuscript entries and the 20-chapter/34-choice/4-ending canon map; the prototype plays the first five chapters and marks chapters 6–38 and endings 14/20 as full-only.
 
+![Unified novel demo](docs/novel-demo.gif)
+
+*Playwright capture of `/novel/`: prologue, FramePool terminal, the reused-memory console, and the quorum chamber with integrated backgrounds/portraits (2.6s, ~1MB).*
+
 Run and verify:
 
 ```bash
 npm run serve:novel            # http://127.0.0.1:4175/novel/
+npm run demo:novel             # regenerate docs/novel-demo.gif (2.6s, ~1MB)
 npm run test:novel:all         # content/assets/unit + Playwright E2E
 node content/unified/validate.cjs   # 325 checks (or npm run test:novel:content)
 python3 scripts/novel-assets/validate.py  # 549 checks (or npm run test:novel:assets)
