@@ -321,6 +321,7 @@ function updateVisual() {
     updateRail();
     els.completeStatus.textContent = 'Chapter marked complete.';
   }
+  syncCompleteButton();
 }
 
 function setLineMode(next) {
@@ -379,10 +380,19 @@ function navigate(delta) {
   if (next) loadEntry(next.id);
 }
 
+function syncCompleteButton() {
+  const button = document.querySelector('[data-action="complete"]');
+  if (!button) return;
+  const completed = Boolean(state.entry && store.getState().completedEntries.includes(state.entry.id));
+  button.textContent = completed ? 'Completed' : 'Mark complete';
+  button.disabled = completed;
+}
+
 function markComplete() {
   if (!state.entry) return;
   store.completeEntry(state.entry.id);
   updateRail();
+  syncCompleteButton();
   els.completeStatus.textContent = 'Chapter marked complete.';
 }
 

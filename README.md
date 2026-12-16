@@ -75,7 +75,7 @@ The pilot added a separate, linear surface at `/walkthrough/`: the complete **40
 
 ![Chapter 1 walkthrough demo](docs/walkthrough-chapter-1-demo.gif)
 
-*Playwright capture of chapter 1: prose, line mode, CodeMirror Run/Check, and chapter completion.*
+*Playwright capture (1100×688, 6.4s, 64 frames, ~1.59 MB) of chapter 1: prose, line mode, CodeMirror Run/Check 3/3, and completion with the disabled “Completed” action.*
 
 ![Expanded walkthrough demo](docs/walkthrough-expanded-demo.gif)
 

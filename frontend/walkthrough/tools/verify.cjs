@@ -214,6 +214,9 @@ async function openWalkthrough(page) {
         'completion status'
       );
       assert.ok((await page.locator('.wt-chapter[data-id="1"]').getAttribute('class') || '').includes('is-complete'));
+      const completeButton = page.locator('[data-action="complete"]');
+      assert.match((await completeButton.innerText()) || '', /Completed/);
+      assert.equal(await completeButton.isDisabled(), true);
     });
 
     await check('chapter 2 uses the wired lesson and authored guide', async () => {
