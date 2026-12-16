@@ -112,7 +112,7 @@ The other 37 proposed beats are content-shaped (integrity check, mirror diff, qu
 2. **Guides are placeholders.** All 40 entries carry `summary`/`why`/`terms` fields, but the editorial text is pending review. The page says "Guide pending content review" rather than inventing commentary.
 3. **Live Fastify API not exercised.** Starting the backend with the local `backend/.env` fails with `password authentication failed for user "postgres"` because the running PostgreSQL expects a different credential. The walkthrough loader and a dev server that reads the same files/hashes were used for E2E. The Fastify routes are thin wrappers over the loader; they still need a live smoke test against a working database.
 4. **Visual review limited.** Vision analysis returned 402 (usage credits exhausted), so the new page was verified through DOM/geometry/E2E and the prior pilot evidence, not a fresh human/Vision screenshot pass. The three screenshots are in `frontend/walkthrough/screenshots/`.
-5. **Docker deployment not built.** The Dockerfile now copies `content/walkthrough` into the image, but no image build/run was performed in this session.
+5. **Docker image build passes in CI.** The Dockerfile copies `content/walkthrough` and the CI `docker` check builds the image; a full `docker compose`/Postgres run was not performed locally.
 6. **No automated axe/screen-reader audit** on the new page; the E2E covers keyboard-accessible names and overflow, not full WCAG contrast/ARIA validation.
 7. **The 20-chapter Simulation is unchanged** and remains the interactive app; the walkthrough is a separate full-story surface.
 
@@ -123,7 +123,7 @@ The other 37 proposed beats are content-shaped (integrity check, mirror diff, qu
 - Author the 37 remaining lessons and their references/checks/hints; wire them to the same worker runner and editor sheet.
 - Replace guide placeholders with editorial review; keep the hash/content validator in CI.
 - Fix the local Postgres credential, then run a live Fastify smoke test for `/api/walkthrough`, `/api/walkthrough/:id`, and `/api/walkthrough/beats`, plus the existing `npm test`/E2E suites.
-- Add a Docker build/run smoke test with the copied content directory.
+- Add a full `docker compose`/Postgres smoke test; the image build already passes in CI.
 - Run a fresh visual/accessibility review (Vision or human) at 1440, 768, and 360px; measure LCP/INP for the walkthrough page and the editor bundle.
 - Decide whether the 20-chapter Simulation should link into the walkthrough as a "Read the interactive scene" mode, or remain separate.
 

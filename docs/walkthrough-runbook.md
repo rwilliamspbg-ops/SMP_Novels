@@ -51,7 +51,7 @@ Run from `/home/ryan/SMP_Novels`:
 | `npm run test:frontend` | `node --test frontend/test/*.test.mjs` — scene units, cue resolution, hum path, scene fallback, store persistence/reset, progress | **11 pass / 0 fail** (~254 ms, exit 0) |
 | `npm run test:walkthrough` | Playwright E2E on its own server at :4175 — chapter 1 full text, 40-entry rail, metadata/cue/progress, line mode, navigation, CodeMirror run + check 3/3, completion, a11y names/targets/heading, prologue/epilogue, full 40-entry rail traversal, mobile overflow and mobile line mode | **13/13** (exit 0) |
 | `cd backend && node --test test/walkthrough-data.test.js` | Loader contract: 40 entries, 19,674 words, order, hashes, chapter 1 pin, null ids, cache reset, nested body paths and escape rejection | **9/9** (exit 0) |
-| `npm test` | Backend suite: 77 non-integration (including the 9 new loader tests) + 5 core-loop (PostgreSQL) | Not run here; `.env.test`/DB not provisioned in this session |
+| `npm test` | Backend suite: 77 non-integration (including the 9 new loader tests) + 5 core-loop (PostgreSQL) | CI `test` check passed; local full suite not run here (no `.env.test`/Postgres service) |
 
 Notes:
 
@@ -73,7 +73,7 @@ Data: `backend/src/walkthrough-data.js` loads `content/walkthrough/manifest.json
 
 Static serving: Fastify's `@fastify/static` root is `frontend/`; `/walkthrough/...` is matched by the `STATIC_ASSET` regex and is exempt from the default rate limit (GET only). Loopback (`127.0.0.1`, `::1`) is also exempt. The `/api/walkthrough*` JSON is **not** exempt and counts against `RATE_LIMIT_MAX` (default 100/min per client, window default 1m).
 
-Docker (`backend/Dockerfile`, build context repo root per `docker-compose.yml`): the builder copies `backend`, `frontend`, **`content/walkthrough`**, and the PDF; the production stage serves the API and static frontend. The Dockerfile already includes the content COPY, but **no image build or run was performed** in this session, so the COPY is not end-to-end verified.
+Docker (`backend/Dockerfile`, build context repo root per `docker-compose.yml`): the builder copies `backend`, `frontend`, **`content/walkthrough`**, and the PDF; the production stage serves the API and static frontend. The CI `docker` check builds the image successfully (`docker build -f backend/Dockerfile -t cognoscent-echo:ci .`); a full `docker compose` run with PostgreSQL was not performed locally.
 
 Deploy checklist:
 
@@ -89,7 +89,7 @@ Deploy checklist:
 2. **Guides are placeholders.** All 40 entries carry `summary`/`why`/`terms` fields; the page shows "Guide pending content review" instead of invented commentary. Editorial review is still required.
 3. **Live Fastify API not exercised.** Starting the backend with the local `backend/.env` fails with `password authentication failed for user "postgres"` because the running PostgreSQL expects a different credential. The loader and dev server were used instead. With a working database, smoke the three routes and re-run the E2E against the real app.
 4. **Visual review blocked.** Vision analysis returned HTTP 402 (credits exhausted), so the page was verified by DOM/geometry/E2E and prior pilot evidence, not a fresh screenshot pass. Screenshots: `frontend/walkthrough/screenshots/`.
-5. **Docker not built.** The COPY is in place, but no `docker compose build`/run smoke test was done.
+5. **Docker image build passes in CI; full compose/Postgres run not performed.** The CI `docker` check builds the image with the content COPY, but a full `docker compose` stack run was not done locally.
 6. **No axe/screen-reader audit.** E2E covers keyboard-accessible names, focus, and overflow at 360/1440, not full WCAG contrast/ARIA validation.
 7. **Simulation unchanged.** The 20-chapter graph remains the interactive app and does not link into the walkthrough yet.
 
