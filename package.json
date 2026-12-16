@@ -29,6 +29,7 @@
     "seed:demo": "node scripts/seed-demo.js",
     "demo:walkthrough": "node frontend/walkthrough/tools/demo-chapter1.cjs",
     "demo:walkthrough-expanded": "node frontend/walkthrough/tools/demo-walkthrough.cjs",
+    "demo:novel": "node frontend/novel/tools/demo-novel.cjs",
     "content:walkthrough:wire": "node content/walkthrough/wire-lessons.cjs",
     "validate:walkthrough:lessons": "node content/walkthrough/validate-lesson.js",
     "validate:walkthrough": "node content/walkthrough/validate.js",
