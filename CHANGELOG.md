@@ -30,6 +30,12 @@ Verified: 37/37 lesson files; full validator PASS; backend 14/14; E2E 14/14; Doc
 
 Known remaining: prologue/chapter 1/epilogue guides are placeholders; desktop CLS 0.19162; full host backend suite/`test:e2e*` not rerun in this pass; manual screen-reader/line-cue engine checks remain.
 
+### Expanded walkthrough demo (2026-12-15)
+
+- Added `frontend/walkthrough/tools/demo-walkthrough.cjs` and `npm run demo:walkthrough-expanded`; captures the 40-entry rail plus chapters 1–3 (chapter 1 prose/line/CodeMirror Run/Check 3/3/complete; chapters 2–3 authored guide, `Use reference`, CodeMirror Check 5/5/complete).
+- Output `docs/walkthrough-expanded-demo.gif`: 1100×688, 206 frames, 20.6s, 3,466,080 bytes. The script asserts titles, `Passed 3/3`, `Passed 5/5`, and completion; ffprobe confirms the GIF.
+- Updated README, runbook, and this changelog. Vision/OCR credits were unavailable, so the content check is the script’s app-state assertions plus ffprobe; key frames were extracted for manual review.
+
 ### Responsive layout and rate-limit fixes
 
 - The chapter map no longer collapses the progress panel between ~700 and ~1100px: `.progress-panel` used `minmax(0, 1fr) auto`, so the map took the whole width and the copy resolved to 0px, stacking "Next: Chapter 2" one word per line with the action button off-screen at `x=-7`. The panel now has explicit grid areas and stacks below 1080px.

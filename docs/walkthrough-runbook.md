@@ -33,9 +33,13 @@ npm run serve:walkthrough
 
 It binds `127.0.0.1` only (not reachable from other containers or hosts) and needs no database or `.env`. This is a dev/test helper; production uses Fastify (§4). Override the port with `PORT` if 4174 is taken.
 
-### README demo
+### README demos
 
-`npm run demo:walkthrough` starts an isolated dev server on `:4176`, captures a timed Playwright sequence (prose, scroll, line mode, CodeMirror Run/Check, close, completion), and writes `docs/walkthrough-chapter-1-demo.gif` (1100×688, ~6.3s, ~1.2MB). It requires ffmpeg and Playwright; the dev server is stopped automatically.
+`npm run demo:walkthrough` starts an isolated dev server on `:4176`, captures a timed Playwright sequence (prose, scroll, line mode, CodeMirror Run/Check, close, completion), and writes `docs/walkthrough-chapter-1-demo.gif` (1100×688, ~6.3s, ~1.2MB).
+
+`npm run demo:walkthrough-expanded` starts an isolated server on `:4178`, captures the 40-entry chapter rail plus chapters 1–3, and writes `docs/walkthrough-expanded-demo.gif` (1100×688, 206 frames, 20.6s, ~3.31MB). It shows chapter 1 prose/line mode/CodeMirror Run/Check 3/3/completion, then chapter 2 and chapter 3 authored guides, `Use reference`, CodeMirror Check 5/5, and completion. The script asserts the titles, `Passed 3/3`, `Passed 5/5`, and completion states; it requires ffmpeg and Playwright, and stops the dev server and removes scratch frames automatically.
+
+Both demos verify with `ffprobe` (expected width/height/frame count/duration/size). The expanded GIF was ffprobed at 1100×688, 206 frames, 20.6s, 3,466,080 bytes; the script’s app-state assertions are the content check (vision/OCR credits were unavailable in this run).
 
 Smoke check:
 
