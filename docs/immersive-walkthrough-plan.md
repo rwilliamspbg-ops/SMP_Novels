@@ -4,7 +4,7 @@
 **Date:** 2026-12-15  
 **Scope:** frontend experience, content pipeline, coding editor, verification
 
-**Pilot status (2026-12-15):** The full 40-entry reading shell is built and validated at `/walkthrough/`, with one wired CodeMirror lesson (chapter 1); 37 proposed beats and all guides remain pending. The six-chapter / 4–6-beat pilot target below is the next expansion gate, not the current pass. See `docs/walkthrough-pilot-report.md`.
+**Status (2026-12-15):** The full 40-entry reading shell is built and validated, with 37 authored lesson/guides for chapters 2–38 wired to their beats; chapter 1 remains the proposed pilot fixture, and prologue/chapter 1/epilogue guides remain placeholders. A fresh axe/overflow/focus/perf review is clean (7/7 states, 0 axe violations) with a desktop CLS 0.19162 residual; see `docs/walkthrough-review.md`. The six-chapter / 4–6-beat pilot target below is historical; the expansion pass is complete. See `docs/walkthrough-pilot-report.md` and `docs/walkthrough-runbook.md`.
 
 ---
 
@@ -27,7 +27,8 @@ The manuscript is the complete work. The app currently serves a separate 3.5k-wo
 - `style.css` already has a cinematic design system: near-black field, mint system accent (`#63f2c8`), serif prose, mono code/labels, generous spacing, 2,805 lines. The `artifacts/frontend_screenshot.png` is stale (May 20 build; sharp corners, black field, placeholder telemetry). It should not be used as the current visual reference.
 - The sandbox editor is a plain `<textarea>` in `frontend/src/sandbox-console.js`: 0.8rem mono, max-height 60vh, line/column meta, copy, Run/Reset/Check, optional AI assist. It has no line numbers, syntax highlighting, bracket support, autocomplete, lint, diagnostics, diff, or undo history beyond the browser’s textarea behavior.
 - Execution stays in a Web Worker (`sandbox-worker.js`) with a 2.5s hard timeout; the backend never runs user code. The worker uses `new Function` with a `"use strict";\n` prefix, so runtime error line numbers currently need a one-line offset before they can map to editor lines.
-- 14 lessons exist: chapter 1 plus chapters 7, 8, 9, 11–20. Chapters 2, 3, 4, 5, 6, and 10 have no coding lesson (2 and 10 are governance beats).
+- The Simulation has 14 lessons: chapter 1 plus chapters 7, 8, 9, 11–20. Chapters 2, 3, 4, 5, 6, and 10 have no Simulation coding lesson (2 and 10 are governance beats).
+- The walkthrough expansion adds 37 authored lesson/guide envelopes for chapters 2–38; chapter 1 remains the pilot fixture, and prologue/chapter 1/epilogue guides remain placeholders.
 - `ROADMAP.md` explicitly lists Monaco, WASM/Go execution, React, a 36/38-chapter interactive graph, and PDF integration as out of scope. This plan deliberately reopens the content/PDF/editor items, but not server-side execution.
 
 ### Test/docs baseline
@@ -250,7 +251,7 @@ The code-beat column is a proposal for content review, not a promise. “—” 
 | 38 | The Final Code Review (232) | F11 Frontier / commit | First commit: diff/code review |
 | — | Epilogue: The Hum Returns (668) | F12 Court / harbor sunrise | — (reflection) |
 
-This is 40 entries and gives 38 proposed code beats (one per numbered chapter). That is a strong first version; a pilot should validate whether every beat is worth the reader’s time before authoring all 38.
+This is 40 entries and gives 38 code beats: chapter 1 remains the proposed pilot, and chapters 2–38 are wired to 37 authored lesson/guides. The expansion pass validated all 37 lesson files and the full manifest/beats/guides; the six-chapter pilot target above is historical.
 
 ---
 
@@ -279,8 +280,8 @@ Reuse the existing normalizer and hash verification. Add tests that fail if: an 
 
 ### Coverage target
 
-- Pilot: 6 chapters / 4–6 code beats.
-- First full pass: all 40 chapters with scenes and guides; 38 code beats as tabled (some may become lighter “inspect” beats after the pilot).
+- Pilot: 6 chapters / 4–6 code beats (historical; the expansion completed all 38 beats).
+- Full pass: all 40 chapters readable; 37 chapters 2–38 have authored lesson/guides and wired beats; chapter 1 is the pilot fixture; 3 guides remain placeholders.
 - Later: more code beats for chapters currently marked “—” if the content warrants; no requirement to force a lesson into every chapter.
 - The existing 14 lessons stay in the simulation; new lessons feed the walkthrough. Avoid duplicate lesson ids and conflicting chapter mappings.
 

@@ -60,7 +60,7 @@ For tests, create a separate database and point `backend/.env.test` at it:
 createdb interactive_novel_test
 cp .env.example backend/.env.test
 # set DB_NAME=interactive_novel_test and your host/port
-npm test           # from backend; 82 tests across 9 suites
+npm test           # from backend; 87 tests across 10 suites (including 5 expansion tests; full suite not rerun in this pass)
 ```
 
 `backend/.env.test` is gitignored. The test truncates the story/progress/governance tables at startup.
@@ -81,21 +81,25 @@ The pilot added a separate, linear surface at `/walkthrough/`: the complete **40
 |---|---|---|
 | Content | 40 entries, 19,674 words, third person | 20 chapters, 3,545 words, second person |
 | Shape | linear reading order | branching choices (34) |
-| Code practice | 38 proposed beats; only chapter 1 wired | 14 live lessons |
+| Code practice | 38 beats: 1 proposed chapter 1 pilot + 37 wired lessons 2–38 | 14 live lessons |
 
 Run and verify it:
 
 ```bash
 npm run serve:walkthrough   # http://127.0.0.1:4174/walkthrough/
-npm run test:walkthrough    # Playwright E2E on :4175
-node content/walkthrough/validate.js
+npm run test:walkthrough    # Playwright E2E on :4175 (14/14)
+node content/walkthrough/validate-lesson.js   # 37/37 lesson files
+node content/walkthrough/wire-lessons.cjs     # idempotent 37-lesson wiring
+node content/walkthrough/validate.js          # full manifest/beats/guides PASS
+npm run review:walkthrough                    # 7 states, 0 axe; CLS residual
+docker compose up -d --build                  # smoke on :3001 (left running)
 npm run test:frontend       # 11 scene-engine/store unit tests
 npm run demo:walkthrough    # regenerate docs/walkthrough-chapter-1-demo.gif
 ```
 
-Chapter 1 is the only wired code beat: a CodeMirror 6 editor with a starter that passes 3/3, plus a read-only reference, output, console, draft autosave, Reset, wrap toggle, and plain-text fallback. The other 37 beats in `content/walkthrough/code-beats.json` are proposals with no lesson yet, and all 40 guides carry placeholder text pending editorial review.
+Chapter 1 is the proposed pilot fixture (its starter passes 3/3); chapters 2–38 each have an authored lesson/guide and a wired beat. The 37 lesson envelopes include 5 objectives, 4–5 hints, 5–6 executable tests, a reference/starter, five terms, and a guide; chapter 2 opens with “The Offer” and passes `Passed 5/5` with the reference loaded. Prologue, chapter 1, and epilogue guides remain placeholders pending editorial review.
 
-Status and gates: [pilot report](docs/walkthrough-pilot-report.md) · [plan](docs/immersive-walkthrough-plan.md) · [runbook](docs/walkthrough-runbook.md). Before production: author the 37 remaining lessons, replace guide placeholders, smoke the live Fastify API (the local Postgres credential is rejected), and run a fresh visual/accessibility review (Vision credits are exhausted).
+Status and gates: [expansion report](docs/walkthrough-pilot-report.md) · [plan](docs/immersive-walkthrough-plan.md) · [runbook](docs/walkthrough-runbook.md) · [fresh review](docs/walkthrough-review.md). The expansion is complete: 37/37 lesson files, 37 wired beats, backend/E2E 14/14, Docker smoke PASS, and 7/7 review states with 0 axe violations. Remaining: three placeholder guides (prologue/chapter 1/epilogue), desktop CLS 0.19162, full host backend suite/`test:e2e*` not rerun, and human visual/screen-reader sign-off.
 
 ## Project layout
 

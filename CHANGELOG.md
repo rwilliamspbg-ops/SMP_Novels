@@ -16,6 +16,20 @@ Last updated: 2026-12-15
 
 Verified: 9/9 walkthrough E2E checks, 11/11 frontend unit tests, content validator PASS, and `node --check` on all new server/tooling modules.
 
+### Remaining expansion: 37 lessons/guides + backend/editor wiring + review (2026-12-15)
+
+- Authored 37 lesson/guide envelopes (`content/walkthrough/lessons/ch-02.json` through `ch-38.json`); each has 5 objectives, 4–5 hints, 5–6 executable tests, a reference/starter, five terms, and a guide summary/why.
+- `node content/walkthrough/validate-lesson.js` — PASS 37/37; `wire-lessons.cjs` wired 37; full `validate.js` PASS with 37 lessons, 37 authored guides + 3 placeholders, 1 proposed pilot + 37 wired beats.
+- Added `backend/src/walkthrough-lessons.js`, `GET /api/walkthrough/lessons` in Fastify and the dev server, lesson-aware `walkthrough.js` guides/editor, and an editor `Use reference` action.
+- Backend expansion tests (loader + 37 lessons + cache + validator + beat wiring + API route) — 14/14; E2E — 14/14 including chapter 2 guide/studio/reference/Passed 5/5.
+- Docker `compose up -d --build` — healthy backend/postgres; `/api/walkthrough` 40/19,674; `/api/walkthrough/lessons` 37; `/api/walkthrough/beats` 38 (1 proposed + 37 wired); UI chapter 2 `Passed 5/5`.
+- Fresh review: 7/7 states, 0 axe violations, 0 overflow, 7/7 focus; fixed CodeMirror ARIA/scroller/focus/gutter contrast and 44px targets. Desktop CLS 0.19162 residual (mobile 0); see `docs/walkthrough-review.md`.
+- Updated `content/walkthrough/README.md`, `docs/walkthrough-runbook.md`, `docs/walkthrough-pilot-report.md`, `docs/immersive-walkthrough-plan.md`, and this changelog.
+
+Verified: 37/37 lesson files; full validator PASS; backend 14/14; E2E 14/14; Docker smoke PASS; review 7/7 with 0 axe; `node --check`/JSON parse on changed files.
+
+Known remaining: prologue/chapter 1/epilogue guides are placeholders; desktop CLS 0.19162; full host backend suite/`test:e2e*` not rerun in this pass; manual screen-reader/line-cue engine checks remain.
+
 ### Responsive layout and rate-limit fixes
 
 - The chapter map no longer collapses the progress panel between ~700 and ~1100px: `.progress-panel` used `minmax(0, 1fr) auto`, so the map took the whole width and the copy resolved to 0px, stacking "Next: Chapter 2" one word per line with the action button off-screen at `x=-7`. The panel now has explicit grid areas and stacks below 1080px.
