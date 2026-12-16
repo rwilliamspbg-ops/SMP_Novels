@@ -17,7 +17,8 @@ const { sha256 } = require('./manuscript-normalize');
 const walkthroughRoot = path.resolve(__dirname, '../../content/walkthrough');
 const manifestPath = path.join(walkthroughRoot, 'manifest.json');
 const beatsPath = path.join(walkthroughRoot, 'code-beats.json');
-const bodiesRoot = path.join(__dirname, 'content', 'manuscript', 'bodies');
+const manuscriptRoot = path.join(__dirname, 'content', 'manuscript');
+const bodiesRoot = path.join(manuscriptRoot, 'bodies');
 
 let cache = null;
 let beatsCache = null;
@@ -55,6 +56,14 @@ function readManifest() {
   return manifest;
 }
 
+function resolveBodyPath(bodyPath) {
+  const resolved = path.resolve(manuscriptRoot, bodyPath);
+  if (!resolved.startsWith(path.resolve(bodiesRoot) + path.sep)) {
+    throw new Error(`Walkthrough body ${bodyPath} escapes the bodies directory`);
+  }
+  return resolved;
+}
+
 function loadWalkthroughData() {
   if (cache) return cache;
 
@@ -64,11 +73,7 @@ function loadWalkthroughData() {
       throw new Error(`Walkthrough entry ${entry.id} has an invalid body path`);
     }
 
-    const bodyPath = path.resolve(bodiesRoot, path.basename(entry.body));
-    if (!bodyPath.startsWith(path.resolve(bodiesRoot) + path.sep)) {
-      throw new Error(`Walkthrough entry ${entry.id} escapes the bodies directory`);
-    }
-
+    const bodyPath = resolveBodyPath(entry.body);
     const body = readJson(bodyPath);
     if (String(body.id) !== String(entry.id)) {
       throw new Error(`Walkthrough body ${entry.body} has id ${body.id}, expected ${entry.id}`);
@@ -116,6 +121,7 @@ module.exports = {
   loadWalkthroughData,
   readManifest,
   resetWalkthroughDataCache,
+  resolveBodyPath,
   getManifest,
   getCodeBeats,
   getEntry,

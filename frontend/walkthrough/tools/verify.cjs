@@ -4,8 +4,9 @@
  * E2E for the walkthrough vertical slice.
  *
  * Starts the walkthrough dev server on an isolated port, exercises the full
- * 40-entry rail, line mode, chapter navigation, the CodeMirror lesson panel,
- * completion persistence, responsive overflow, and captures screenshots.
+ * 40-entry rail, line mode, chapter navigation (including the prologue and
+ * epilogue ends), the CodeMirror lesson panel, completion persistence,
+ * responsive overflow, mobile line mode, and basic accessibility.
  *
  * Requires: playwright (root devDependency) and the built editor assets in
  * frontend/walkthrough/dist/.
@@ -176,8 +177,8 @@ async function openWalkthrough(page) {
       await page.waitForTimeout(2000);
       assert.ok((await page.locator('.cm-lineNumbers').count()) > 0, 'CodeMirror line numbers');
 
-      await page.locator('[data-action-run]').click();
       const initialStatus = await statusText(page);
+      await page.locator('[data-action-run]').click();
       await waitFor(
         async () => {
           const status = await statusText(page);
@@ -222,6 +223,161 @@ async function openWalkthrough(page) {
 
     await page.screenshot({ path: path.join(SCREENSHOTS, 'desktop-chapter-1.png'), fullPage: false });
 
+    await check('all controls are named, primary controls meet 44px min-height, and there is one h1', async () => {
+      // Primary reading/toolbar targets only: header tools, back link, chapter rail, reader actions.
+      // Secondary guide chrome is out of scope for the 44px target.
+      await page.locator('.wt-chapter[data-id="1"]').click();
+      await waitFor(
+        async () => (await titleText(page)) === '1. The Hum',
+        5000,
+        'chapter 1 for accessibility'
+      );
+
+      const unnamed = await page.evaluate(() => {
+        const hasName = (element) => {
+          const label = element.getAttribute('aria-label');
+          if (label && label.trim()) return true;
+          const labelledby = element.getAttribute('aria-labelledby');
+          if (labelledby) {
+            const text = labelledby
+              .split(/\s+/)
+              .map((id) => document.getElementById(id)?.textContent || '')
+              .join(' ')
+              .trim();
+            if (text) return true;
+          }
+          if ((element.textContent || '').trim()) return true;
+          return Boolean(element.getAttribute('title')?.trim());
+        };
+        return [...document.querySelectorAll('button, a')]
+          .filter((element) => !hasName(element))
+          .map((element) => ({
+            tag: element.tagName,
+            class: String(element.className),
+            text: (element.textContent || '').trim().slice(0, 80)
+          }));
+      });
+      assert.deepEqual(unnamed, [], 'buttons/links without accessible names');
+
+      const undersized = await page.evaluate(() =>
+        [...document.querySelectorAll('.wt-tools button, .wt-back, .wt-chapter, .wt-end-actions button')]
+          .filter((element) => element.offsetWidth > 0 && element.offsetHeight > 0)
+          .map((element) => ({
+            text: (element.textContent || '').trim().slice(0, 40),
+            minHeight: getComputedStyle(element).minHeight
+          }))
+          .filter((control) => parseFloat(control.minHeight) < 44)
+      );
+      assert.deepEqual(undersized, [], 'primary controls below 44px min-height');
+
+      assert.equal(await page.locator('h1').count(), 1, 'exactly one h1');
+      assert.ok((await page.locator('h1').innerText()).trim().length > 0, 'h1 has text');
+    });
+
+    await check('prologue is the default landing entry and epilogue navigation works', async () => {
+      const clean = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      const cleanPage = await clean.newPage();
+      try {
+        await cleanPage.goto(`${BASE}/walkthrough/`, { waitUntil: 'networkidle' });
+        await waitFor(
+          async () => (await cleanPage.locator('.wt-chapter').count()) === 40,
+          10000,
+          'clean 40-entry rail'
+        );
+        await waitFor(
+          async () => (await titleText(cleanPage)) === 'Prologue: The First Success',
+          10000,
+          'default prologue'
+        );
+        assert.match(await cleanPage.locator('[data-chapter-label]').innerText(), /Chapter Prologue/i);
+        assert.match(await cleanPage.locator('[data-chapter-label]').innerText(), /529 words/i);
+        assert.ok((await cleanPage.locator('[data-prose]').innerText()).length > 1000, 'prologue prose');
+
+        await cleanPage.locator('[data-action="next"]').click();
+        await waitFor(
+          async () => (await titleText(cleanPage)) === '1. The Hum',
+          5000,
+          'chapter 1 after prologue Next'
+        );
+        await cleanPage.locator('[data-action="prev"]').click();
+        await waitFor(
+          async () => (await titleText(cleanPage)) === 'Prologue: The First Success',
+          5000,
+          'prologue after Previous'
+        );
+
+        await cleanPage.locator('.wt-chapter[data-id="epilogue"]').click();
+        await waitFor(
+          async () => (await titleText(cleanPage)) === 'Epilogue: The Hum Returns',
+          5000,
+          'epilogue title'
+        );
+        assert.match(await cleanPage.locator('[data-chapter-label]').innerText(), /Chapter Epilogue/i);
+        assert.ok((await cleanPage.locator('[data-prose]').innerText()).length > 1000, 'epilogue prose');
+
+        await cleanPage.locator('[data-action="prev"]').click();
+        await waitFor(
+          async () => (await titleText(cleanPage)) === '38. The Final Code Review',
+          5000,
+          'chapter 38 before epilogue'
+        );
+        await cleanPage.locator('.wt-chapter[data-id="epilogue"]').click();
+        await waitFor(
+          async () => (await titleText(cleanPage)) === 'Epilogue: The Hum Returns',
+          5000,
+          'epilogue again'
+        );
+        const before = await titleText(cleanPage);
+        await cleanPage.locator('[data-action="next"]').click();
+        await sleep(250);
+        assert.equal(await titleText(cleanPage), before, 'Next at the final entry stays on the epilogue');
+      } finally {
+        await clean.close();
+      }
+    });
+
+    await check('full 40-entry rail traversal loads every title and prose', async () => {
+      const entries = await page.locator('.wt-chapter').evaluateAll((buttons) =>
+        buttons.map((button) => ({
+          id: button.dataset.id,
+          number: button.querySelector('.wt-chapter-num')?.textContent.trim() || '',
+          title: button.querySelector('.wt-chapter-title')?.textContent.trim() || ''
+        }))
+      );
+      assert.equal(entries.length, 40, 'rail entries');
+
+      // Keep the traversal in paragraph mode so prose assertions are stable.
+      if ((await page.evaluate(() => document.body.dataset.lineMode)) === 'true') {
+        await page.getByRole('button', { name: 'Line mode' }).click();
+        await waitFor(
+          async () => (await page.evaluate(() => document.body.dataset.lineMode)) === 'false',
+          5000,
+          'paragraph mode for rail traversal'
+        );
+      }
+
+      const failures = [];
+      for (const entry of entries) {
+        try {
+          await page.locator(`.wt-chapter[data-id="${entry.id}"]`).click();
+          const expected = entry.number === 'Prologue' || entry.number === 'Epilogue'
+            ? entry.title
+            : `${entry.number}. ${entry.title}`;
+          await waitFor(
+            async () => (await titleText(page)) === expected,
+            5000,
+            `title for ${entry.id}`
+          );
+          const prose = await page.locator('[data-prose]').innerText();
+          assert.ok(prose.trim().length > 200, `prose too short for ${entry.id} (${prose.length} chars)`);
+          assert.ok((await page.locator('.wt-paragraph').count()) > 0, `no paragraphs for ${entry.id}`);
+        } catch (error) {
+          failures.push(`${entry.id}: ${error.message}`);
+        }
+      }
+      assert.deepEqual(failures, [], `rail entry failures (${failures.length})`);
+    });
+
     const mobile = await browser.newContext({ viewport: { width: 360, height: 640 }, isMobile: true, hasTouch: true });
     const mobilePage = await mobile.newPage();
     const mobileErrors = [];
@@ -252,6 +408,50 @@ async function openWalkthrough(page) {
       const overflow = await mobilePage.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       assert.ok(overflow <= 1, `mobile horizontal overflow ${overflow}px`);
       await mobilePage.screenshot({ path: path.join(SCREENSHOTS, 'mobile-chapter-4.png'), fullPage: false });
+    });
+
+    await check('mobile line mode renders sentence rows and toggles back', async () => {
+      await mobilePage.locator('.wt-chapter[data-id="1"]').click();
+      await waitFor(
+        async () => (await titleText(mobilePage)) === '1. The Hum',
+        5000,
+        'mobile chapter 1 title'
+      );
+
+      await mobilePage.getByRole('button', { name: 'Line mode' }).click();
+      await waitFor(
+        async () => (await mobilePage.evaluate(() => document.body.dataset.lineMode)) === 'true',
+        5000,
+        'mobile line mode enabled'
+      );
+      await waitFor(
+        async () => (await mobilePage.locator('.wt-sentence').count()) > 10,
+        5000,
+        'mobile sentence rows'
+      );
+      assert.equal(await mobilePage.locator('.wt-paragraph').count(), 0, 'paragraphs hidden in line mode');
+      assert.equal(
+        await mobilePage.locator('[data-action="line"]').getAttribute('aria-pressed'),
+        'true',
+        'line mode aria-pressed'
+      );
+      assert.ok((await mobilePage.locator('.wt-sentence').count()) > 30, 'mobile sentence rows');
+      const overflow = await mobilePage.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      assert.ok(overflow <= 1, `mobile line mode horizontal overflow ${overflow}px`);
+      await mobilePage.screenshot({ path: path.join(SCREENSHOTS, 'mobile-line-mode.png'), fullPage: false });
+
+      await mobilePage.getByRole('button', { name: 'Line mode' }).click();
+      await waitFor(
+        async () => (await mobilePage.evaluate(() => document.body.dataset.lineMode)) === 'false',
+        5000,
+        'mobile line mode disabled'
+      );
+      await waitFor(
+        async () => (await mobilePage.locator('.wt-paragraph').count()) > 5,
+        5000,
+        'mobile paragraphs'
+      );
+      assert.equal(await mobilePage.locator('.wt-sentence').count(), 0, 'sentences cleared');
     });
 
     assert.deepEqual(mobileErrors, [], 'mobile page errors');
