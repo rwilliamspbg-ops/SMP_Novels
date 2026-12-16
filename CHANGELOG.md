@@ -4,6 +4,17 @@ Last updated: 2026-12-16
 
 ## Unreleased — 2026-12-16
 
+### Unified visual novel prototype: one `/novel/` experience, ch1–5
+
+- New `/novel/` app replaces the separate reader/visual-novel split for the prototype: one content adapter, one renderer, one art pipeline, one save model. Prologue + 14 VN scenes, 28 choices (27 VN + 1 prologue handoff), endings 4/5, FramePool terminal, G-2029-047 vote, journal/codex/chapter map, save/export/import, audio off by default, keyboard/reduced-motion/mobile support.
+- One content system at `content/unified/` carries all 40 manuscript entries, the 20-chapter/34-choice/4-ending canon map, prologue/ch1–5 playable content, schema, hashes, and a 325-check validator. Chapters 6–38 and endings 14/20 are full-only markers.
+- One art system under `frontend/novel/assets/`: 6 backgrounds, 16 portraits, 2 fallbacks, a 24-asset manifest/SHA-256, a 549-check validator, deterministic generator, contact sheet, and style bible. The app uses full-bleed scenes, integrated portraits, a cinematic text panel, HUD controls, and a fixed scrollbar/typography pass.
+- Landing CTA now points to `/novel/`; root package scripts `test:novel`, `test:novel:content`, `test:novel:assets`, `test:novel:e2e`, `test:novel:all`, `serve:novel`, and `build:novel:content`.
+- Verification: `npm run test:novel:all` PASS; content 325/325; art 549/549; novel unit 12/12; E2E PASS (1440×900/360×640, axe 0, no console errors, real assets/perf, forced VN fallback, endings 4/5); frontend 43/43; walkthrough 14/14; backend 87/87 with peer-auth/test DB.
+- Known limits: prototype is ch1–5; playable ch1–5 uses the VN pilot's 14 scenes normalized to third person, with manuscript prologue/ch1–5 prose carried as canonical hashed entries; full 40/20 integration, backend persistence, composed audio, and final art/audio pass remain Phase 2. The prototype is local-first (browser saves/export/import). Docker is stopped/pruned; the checked-in local `.env` Postgres password mismatch is pre-existing and verification uses peer auth/test DB. `/walkthrough/` and `/visual-novel/` remain legacy/reference surfaces during transition.
+
+Verified: content 325/325, art 549/549, novel unit 12/12, E2E PASS, frontend 43/43, walkthrough 14/14, backend 87/87; `node --check`/JSON parse on changed files; portrait and text-visibility regression assertions added to the E2E.
+
 ### Visual Novel pilot: ch1–5, FramePool, G-2029-047, endings 4/5
 
 - New standalone `/visual-novel/` app: vanilla-JS engine with renderer, journal/codex/chapter map, settings/a11y, optional Web Audio (off by default), save/export/import, and server-backed sync. Chapters 1–5, 14 scenes, 27 choices, endings 4 and 5.

@@ -1,8 +1,8 @@
 # Cognoscent Echo
 
-Interactive narrative prototype: you are a protocol engineer, legal arbiter, and quantum analyst inside the Aegis Core. The current build is a demo-ready core loop — register, read a chapter, choose an action, play the sandbox lesson, persist progress, and continue — across a 20-chapter, 34-choice story with four terminal endings, and it serves the full manuscript PDF.
+Interactive narrative prototype: you are a protocol engineer, legal arbiter, and quantum analyst inside the Aegis Core. The current build includes a unified `/novel/` prototype for prologue + chapters 1–5 with one content/renderer/art pipeline, while the 40-entry manuscript remains canonical prose and the 20-chapter graph supplies the choice/endings layer. Full 40/20 integration is Phase 2.
 
-**Status:** prototype/demo, not a production SaaS. Phase 1 sandbox execution is browser-only JavaScript in a Web Worker (no Go/WASM/server-side execution), and AI assist is optional, read-only tutoring. There is no Monaco editor or React build. The live interactive graph is 20 chapters and 34 choices by default, with four terminal endings (4, 5, 14, and 20); the original 6-chapter, 7-choice baseline remains available behind `EXPANSIONS_ENABLED=0`. The manuscript is a separate 40-entry PDF extraction (prologue, 1-38, epilogue).
+**Status:** prototype/demo, not a production SaaS. Phase 1 sandbox execution is browser-only JavaScript in a Web Worker (no Go/WASM/server-side execution), and AI assist is optional, read-only tutoring. There is no Monaco editor or React build. The unified `/novel/` prototype is one app with one renderer and one art pipeline; `/walkthrough/` and `/visual-novel/` are legacy/reference surfaces during transition. The live interactive graph is 20 chapters and 34 choices by default, with four terminal endings (4, 5, 14, and 20); the original 6-chapter, 7-choice baseline remains available behind `EXPANSIONS_ENABLED=0`. The 40-entry manuscript is canonical prose (prologue, 1–38, epilogue); the PDF remains an export.
 
 ## What works (verified)
 
@@ -13,6 +13,7 @@ Interactive narrative prototype: you are a protocol engineer, legal arbiter, and
 - Choice → state transition in a transaction: JSONB decisions, event log, optional governance vote; progress survives a full server restart.
 - Governance beat on chapter 2: the choice records a per-user vote for `G-2029-047` and advances the story. The tally endpoint reports per-option counts. It is not a global consensus engine and does not determine an ending.
 - Static frontend (vanilla JS, no build) and `THE_COGNOSCENT_ECHO.pdf` served by the API.
+- Unified `/novel/` prototype: one app/renderer/content adapter with prologue + 14 VN scenes, 28 choices, endings 4/5, FramePool, G-2029-047, journal/codex/map, save/export/import, audio off by default, and a 24-asset procedural art set (6 backgrounds, 16 portraits, 2 fallbacks). It runs from real content/assets on a static server; `npm run test:novel:all` passes the 325-check content validator, 549-check asset validator, 12 unit tests, and the Playwright E2E (including portrait/text visibility, 1440×900, 360×640, reduced motion, keyboard, and axe 0).
 - Sandbox (Phase 1): chapter 1 is a live FramePool lesson (Go reference, JavaScript practice editor, Run/Reset/Check, and Elias explain/hint/review/fix), and chapters 7-9 and 11-20 carry chapter-linked JavaScript lessons (null-sink triage, frozen loops and quorums, evidence ledgers, pattern checks, frame sequences, quorum reconciliation, ring drains, correction windows, voter registration, backpressure, hash chains, gap audits). The top-level Sandbox tab also has four free practice labs and a blank lab. Code runs in a Web Worker with a 2.5s hard timeout; the backend never executes user code. AI assist is optional, authenticated, and rate-limited.
 - `npm test`: 68 non-integration tests pass across 7 suites (5 content-contract, 9 demo-seed, 6 error-handling, 8 expansion/schema, 6 manuscript normalization/manifest, 7 narrative-loader/feature-flag, 27 sandbox catalog/assist/budget/abort/rate-limit). `npm test` also runs 5 core-loop integration tests that read `backend/.env.test` and need a reachable PostgreSQL; that file is absent here, so those 5 were not run.
 - Playwright E2E against the default 20-chapter app: register → 1 → 2 (vote panel) → 4 (terminal) → reload still shows chapter 4 → 40-chapter manuscript picker → manifest/body hash checks → train/generate/restart → PDF and anonymous admin checks. A second journey covers the long path `1 → 3 → 7 → 8 → 9 → 10 → 11 → 12 → 13 → 14` (new ending) and the `6 → 8` Mirror Layer insertion, plus the `13 → 15` ending. Loading/retry/error states and mobile/accessibility checks are covered by `npm run test:e2e:ux`.
@@ -71,7 +72,7 @@ npm test           # from backend; 87 tests across 10 suites (including 5 expans
 
 ## Full walkthrough
 
-The pilot added a separate, linear surface at `/walkthrough/`: the complete **40-entry manuscript** — Prologue, chapters 1–38, Epilogue — **19,674 words** with 118 cues, 12 scene families (F1–F12), reading progress, line mode, and a CodeMirror code studio. It is the canonical full story. The interactive **20-chapter Simulation** (3,545 words, 34 choices, four terminals: 4, 5, 14, 20) is unchanged and remains a separate branching experience, not the novel.
+The walkthrough remains the linear reference reader for the canonical **40-entry manuscript** — Prologue, chapters 1–38, Epilogue — **19,674 words** with 118 cues, 12 scene families (F1–F12), reading progress, line mode, and a CodeMirror code studio. The interactive **20-chapter Simulation** (3,545 words, 34 choices, four terminals: 4, 5, 14, 20) is the choice/endings layer; `/novel/` integrates it rather than running as a separate product. The standalone `/visual-novel/` is the visual/interactive prototype and legacy seed.
 
 ![Chapter 1 walkthrough demo](docs/walkthrough-chapter-1-demo.gif)
 
@@ -105,6 +106,21 @@ npm run demo:walkthrough-expanded  # regenerate docs/walkthrough-expanded-demo.g
 Chapter 1 is the proposed pilot fixture (its starter passes 3/3); chapters 2–38 each have an authored lesson/guide and a wired beat. The 37 lesson envelopes include 5 objectives, 4–5 hints, 5–6 executable tests, a reference/starter, five terms, and a guide; chapter 2 opens with “The Offer” and passes `Passed 5/5` with the reference loaded. Prologue, chapter 1, and epilogue guides remain placeholders pending editorial review. The expanded demo shows the full 40-entry rail and chapters 1–3, including the authored guides, references, and `Passed 5/5` checks for chapters 2–3.
 
 Status and gates: [expansion report](docs/walkthrough-pilot-report.md) · [plan](docs/immersive-walkthrough-plan.md) · [runbook](docs/walkthrough-runbook.md) · [fresh review](docs/walkthrough-review.md). The expansion is complete: 37/37 lesson files, 37 wired beats, backend/E2E 14/14, Docker smoke PASS, and 7/7 review states with 0 axe violations. Remaining: three placeholder guides (prologue/chapter 1/epilogue), desktop CLS 0.19162, full host backend suite/`test:e2e*` not rerun, and human visual/screen-reader sign-off.
+
+## Unified novel (prototype)
+
+`/novel/` is one app, not a reader plus a visual novel: one content adapter, one renderer, one art pipeline, one save model. It ships the prologue + 14 VN scenes, 28 choices (27 VN + 1 prologue handoff), endings 4/5, the FramePool terminal, G-2029-047 vote, journal/codex/chapter map, save/export/import, audio off by default, and a 24-asset procedural art set (6 backgrounds, 16 portraits, 2 fallbacks). The content system carries all 40 manuscript entries and the 20-chapter/34-choice/4-ending canon map; the prototype plays the first five chapters and marks chapters 6–38 and endings 14/20 as full-only.
+
+Run and verify:
+
+```bash
+npm run serve:novel            # http://127.0.0.1:4175/novel/
+npm run test:novel:all         # content/assets/unit + Playwright E2E
+node content/unified/validate.cjs   # 325 checks (or npm run test:novel:content)
+python3 scripts/novel-assets/validate.py  # 549 checks (or npm run test:novel:assets)
+```
+
+The prototype is local-first: saves live in the browser with export/import; backend persistence/API and full 40/20 integration are Phase 2. Playable ch1–5 uses the VN pilot's 14 scenes normalized to third person; the manuscript prologue/ch1–5 prose is carried as canonical entries with hashes. Known limits: full 40/20 integration, backend persistence, composed audio, and final art/audio pass are not in this prototype; Docker is stopped/pruned; the checked-in local `.env` Postgres password mismatch is pre-existing and integration uses peer auth/test DB. See [the unified plan](docs/unified-novel-plan.md) and [the art bible](docs/art/unified-style.md).
 
 ## Project layout
 
@@ -152,7 +168,19 @@ frontend/
   src/sandbox-console.js  lesson console (Run/Reset/Check/AI)
   src/sandbox-view.js     Sandbox catalog and protocol-lab workspace
   src/style.css           UI styles
+  novel/                  unified /novel/ prototype: one shell/renderer/content adapter, assets, dev server
+  visual-novel/           legacy VN pilot app (visual seed)
+  walkthrough/            legacy linear reference reader
   smip-demo/              standalone presentation console (start/skip/replay, captions, speech)
+content/
+  unified/                canonical 40-entry/20-chapter canon map, prologue/ch1-5 playable content, schema/validator
+  visual-novel/           legacy VN pilot content
+  walkthrough/            40-entry manuscript content/validator
+scripts/
+  novel-assets/           deterministic unified art generator + 549-check validator
+docs/
+  art/                    unified steampunk-techno style bible and integration contract
+  unified-novel-plan.md   approved one-novel plan and phase roadmap
 THE_COGNOSCENT_ECHO.pdf   separate manuscript (served at /novel.pdf)
 docker-compose.yml        Postgres + API
 ```
@@ -168,6 +196,8 @@ The narrative is code, not a DB table. There is no `chapters` table in the runti
 - React/Vite build: the frontend is plain JS served statically.
 - Global governance consensus/epilogues: the vote is per-user and the graph has four terminal chapters.
 - Admin authoring UI: `/admin/chapters` is a read-only admin endpoint; there is no editor.
+- Full unified 40/20 integration: `/novel/` ships prologue + ch1–5; chapters 6–38, graph endings 14/20, full 12-family art, composed audio, and backend persistence are Phase 2.
+- Backend persistence for `/novel/`: the prototype is local-first with export/import; a `novel_runs`/migrated `vn_runs` API and migrations remain Phase 2.
 
 ## Sandbox (Phase 1)
 
@@ -187,6 +217,8 @@ BASE_URL=http://127.0.0.1:3101 npm run test:e2e:expansions
 ```
 
 The default graph is the 20-chapter story. `EXPANSIONS_ENABLED=0` starts the 6-chapter baseline if you need to compare it; the default E2E and the story E2E both exercise the expanded graph.
+
+Unified novel verification: `npm run test:novel:all` runs the content validator (325 checks), the asset validator (549 checks), the 12 novel unit tests, and the Playwright E2E (portrait/text visibility, endings 4/5, FramePool, vote, panels, save/export/import, audio, keyboard, 1440×900, 360×640, reduced motion, forced fallback, real assets/perf). The shared frontend suite is 43/43, the walkthrough suite 14/14, and backend 87/87 with the peer-auth/test DB (`DB_HOST=/var/run/postgresql DB_USER=ryan DB_NAME=interactive_novel_test LOG_LEVEL=error`).
 
 `npm run content:manuscript` regenerates the manifest, bodies, and dehyphenation review from `src/content/manuscript.json`; `npm run content:manuscript:check` fails if the committed generated files are stale. The test suite runs the check, so a stale manifest cannot merge.
 
