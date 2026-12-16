@@ -1,4 +1,3 @@
-# syntax=docker/dockerfile:1
 FROM mirror.gcr.io/library/node:20-alpine AS builder
 WORKDIR /app
 COPY backend/package*.json backend/
