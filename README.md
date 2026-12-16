@@ -77,6 +77,10 @@ The pilot added a separate, linear surface at `/walkthrough/`: the complete **40
 
 *Playwright capture of chapter 1: prose, line mode, CodeMirror Run/Check, and chapter completion.*
 
+![Expanded walkthrough demo](docs/walkthrough-expanded-demo.gif)
+
+*Playwright capture of the 40-entry chapter rail plus chapters 1–3: prose, line mode, and CodeMirror Run/Check 3/3 for chapter 1, then authored guides, references, and CodeMirror Check 5/5 for chapters 2–3, with completion states.*
+
 | | Full walkthrough | Simulation |
 |---|---|---|
 | Content | 40 entries, 19,674 words, third person | 20 chapters, 3,545 words, second person |
@@ -95,9 +99,10 @@ npm run review:walkthrough                    # 7 states, 0 axe; CLS residual
 docker compose up -d --build                  # smoke on :3001 (left running)
 npm run test:frontend       # 11 scene-engine/store unit tests
 npm run demo:walkthrough    # regenerate docs/walkthrough-chapter-1-demo.gif
+npm run demo:walkthrough-expanded  # regenerate docs/walkthrough-expanded-demo.gif (20.6s, ~3.3MB)
 ```
 
-Chapter 1 is the proposed pilot fixture (its starter passes 3/3); chapters 2–38 each have an authored lesson/guide and a wired beat. The 37 lesson envelopes include 5 objectives, 4–5 hints, 5–6 executable tests, a reference/starter, five terms, and a guide; chapter 2 opens with “The Offer” and passes `Passed 5/5` with the reference loaded. Prologue, chapter 1, and epilogue guides remain placeholders pending editorial review.
+Chapter 1 is the proposed pilot fixture (its starter passes 3/3); chapters 2–38 each have an authored lesson/guide and a wired beat. The 37 lesson envelopes include 5 objectives, 4–5 hints, 5–6 executable tests, a reference/starter, five terms, and a guide; chapter 2 opens with “The Offer” and passes `Passed 5/5` with the reference loaded. Prologue, chapter 1, and epilogue guides remain placeholders pending editorial review. The expanded demo shows the full 40-entry rail and chapters 1–3, including the authored guides, references, and `Passed 5/5` checks for chapters 2–3.
 
 Status and gates: [expansion report](docs/walkthrough-pilot-report.md) · [plan](docs/immersive-walkthrough-plan.md) · [runbook](docs/walkthrough-runbook.md) · [fresh review](docs/walkthrough-review.md). The expansion is complete: 37/37 lesson files, 37 wired beats, backend/E2E 14/14, Docker smoke PASS, and 7/7 review states with 0 axe violations. Remaining: three placeholder guides (prologue/chapter 1/epilogue), desktop CLS 0.19162, full host backend suite/`test:e2e*` not rerun, and human visual/screen-reader sign-off.
 
