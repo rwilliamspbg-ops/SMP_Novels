@@ -7,6 +7,9 @@
     "start": "npm --prefix backend start",
     "test": "npm --prefix backend test",
     "test:frontend": "node --test \"frontend/test/*.test.mjs\"",
+    "test:visual-novel:content": "node content/visual-novel/validate.cjs",
+    "test:visual-novel:e2e": "node test/visual-novel-e2e.cjs",
+    "test:visual-novel": "node content/visual-novel/validate.cjs && npm run test:frontend",
     "serve:walkthrough": "node frontend/walkthrough/tools/serve.cjs",
     "test:walkthrough": "node frontend/walkthrough/tools/verify.cjs",
     "test:secrets": "node --test test/secret-scan.test.js",
@@ -25,6 +28,7 @@
     "review:walkthrough": "node frontend/walkthrough/tools/review.cjs"
   },
   "devDependencies": {
+    "axe-core": "^4.14.1",
     "playwright": "^1.60.0"
   }
 }

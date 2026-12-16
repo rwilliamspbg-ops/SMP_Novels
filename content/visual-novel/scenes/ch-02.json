@@ -1,0 +1,109 @@
+[
+  {
+    "id": "ch-02-warning",
+    "chapter": 2,
+    "scene": "VN-03",
+    "background": "assets/visual-novel/bg/ch-02-quorum-chamber.svg",
+    "portrait": "assets/visual-novel/portraits/elias-focused.svg",
+    "alt": "A round brass quorum chamber with amber holographic voting rings and six nodes flickering in mismatched colors, Elias Vance at a console beside the voting plinth.",
+    "text": "Elias pulls you into the quorum chamber, a round room of brass voting rings and holographic arcs. The lights are amber, the air tastes of copper. On the far ring, six nodes blink in disagreeing colors.\n\n‘It is a Byzantine failure in the consensus layer,’ he says. ‘The nodes are disagreeing on the state of the memory pool. We need a tighter BFT threshold or we lose everything.’\n\nHe does not say what happens if the threshold is too tight. The rings hum, waiting for a vote. Somewhere behind you, a brass valve ticks as it equalizes, and the sound feels like a countdown. You have seen the Echo argue with itself before, but never with six voices at once. The disagreement is not noise; it is a negotiation, and someone has to set the terms.",
+    "choices": [
+      {
+        "id": "ask-bft",
+        "text": "Ask what a Byzantine failure is",
+        "next": "ch-02-quorum",
+        "flags": [
+          "bft-explained"
+        ]
+      },
+      {
+        "id": "ask-threshold",
+        "text": "Ask what happens if the threshold is too tight",
+        "next": "ch-02-quorum",
+        "flags": [
+          "threshold-risk"
+        ]
+      }
+    ],
+    "journal": {
+      "entry": "The quorum chamber holds six nodes in disagreeing colors. Elias calls it a Byzantine failure in the consensus layer: the nodes disagree about the memory pool’s state, and a tighter BFT threshold is the only way to keep the Echo from losing everything. The risk of a too-tight threshold is left hanging.",
+      "clues": [
+        "Byzantine failure in the consensus layer",
+        "nodes disagree about the memory pool state",
+        "a tighter BFT threshold or we lose everything"
+      ],
+      "terms": [
+        "BFT",
+        "quorum",
+        "Byzantine failure"
+      ],
+      "characters": [
+        "Elias Vance"
+      ]
+    }
+  },
+  {
+    "id": "ch-02-quorum",
+    "chapter": 2,
+    "scene": "VN-04",
+    "background": "assets/visual-novel/bg/ch-02-quorum-chamber.svg",
+    "portrait": "assets/visual-novel/portraits/elias-focused.svg",
+    "alt": "A voting plinth in a brass quorum chamber, two brass keys set before it, amber holographic rings turning above a proposal card reading G-2029-047.",
+    "text": "You stand at the voting plinth. The proposal reads: G-2029-047 — Adjust the BFT Threshold for the Aegis Core Consensus Layer.\n\nMaintain 55.5 percent and the quorum stays cautious; an OmniCorp attack would increase the tension, but the nodes would keep arguing. Lower it to 40 percent and the vote moves faster, but the vulnerability opens and centralization creeps in.\n\nThe rings turn. Your choice is the story state. The chamber holds its breath, and the brass keys under your fingers feel warm.",
+    "choices": [
+      {
+        "id": "lower-threshold",
+        "text": "Lower to 40% for speed",
+        "next": "ch-04-office",
+        "flags": [
+          "lowered-threshold"
+        ],
+        "voteOption": 1
+      },
+      {
+        "id": "maintain-threshold",
+        "text": "Maintain the 55.5% threshold",
+        "next": "ch-05-engine",
+        "flags": [
+          "maintained-threshold"
+        ],
+        "voteOption": 2
+      }
+    ],
+    "journal": {
+      "entry": "The vote is G-2029-047, adjusting the BFT threshold for the Aegis Core consensus layer. Option 1 lowers it to 40 percent for speed, opening a vulnerability and increasing centralization. Option 2 maintains 55.5 percent, keeping caution and resilience even as an OmniCorp attack raises the tension.",
+      "clues": [
+        "G-2029-047",
+        "BFT threshold for the consensus layer",
+        "lower to 40% for speed",
+        "maintain 55.5%"
+      ],
+      "terms": [
+        "BFT threshold",
+        "governance vote",
+        "G-2029-047"
+      ],
+      "characters": [
+        "Elias Vance"
+      ]
+    },
+    "vote": {
+      "proposalId": "G-2029-047",
+      "description": "Adjust the BFT Threshold for the Aegis Core Consensus Layer.",
+      "options": [
+        {
+          "voteOption": 1,
+          "text": "Lower to 40% for speed",
+          "impact": "Vulnerability opens; centralization increases.",
+          "id": 1
+        },
+        {
+          "voteOption": 2,
+          "text": "Maintain the 55.5% threshold",
+          "impact": "OmniCorp attack increases tension; resilience holds.",
+          "id": 2
+        }
+      ]
+    }
+  }
+]

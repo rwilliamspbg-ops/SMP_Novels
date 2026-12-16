@@ -1,0 +1,196 @@
+[
+  {
+    "id": "ch-03-alert",
+    "chapter": 3,
+    "scene": "VN-05",
+    "background": "assets/visual-novel/bg/ch-03-null-sink-relay.svg",
+    "portrait": "assets/visual-novel/portraits/echo-murmur.svg",
+    "alt": "A red warning wall over a brass machine hall, AF_XDP descriptors misaligned on a monitor, a cold null-sink address glowing at the edge of the screen.",
+    "text": "The terminal flashes red. AF_XDP descriptors fail to align, one after another, and the throughput drops so fast the hall seems to inhale. You check the ring twice. The descriptors are clean. The memory fabric is not.\n\nThe leak is not accidental. It is a coordinated attack on the memory fabric, written by something that knows exactly where the allocator will look next.\n\nElias’s voice arrives on the comms, tight. ‘Do not patch blind. Alert me, or trace the write.’\n\nThe red warnings stack up like falling coins. Somewhere in the racks, a fan changes pitch, and the null-sink address appears on your screen for the first time: stable, patient, waiting. You have seen attacks that splash the whole system. This one is surgical, and that is worse.",
+    "choices": [
+      {
+        "id": "alert-elias",
+        "text": "Alert Elias immediately",
+        "next": "ch-02-quorum",
+        "flags": [
+          "elias-alerted"
+        ]
+      },
+      {
+        "id": "patch-manually",
+        "text": "Try to patch the leak manually",
+        "next": "ch-03-patch",
+        "flags": [
+          "manual-patch"
+        ]
+      },
+      {
+        "id": "alert-trace-null-sink",
+        "text": "Trace the leak to the null-sink",
+        "next": "ch-03-trace",
+        "flags": [
+          "traced-null-sink"
+        ]
+      }
+    ],
+    "journal": {
+      "entry": "Red warnings stack as AF_XDP descriptors fail to align and throughput collapses. The descriptors themselves are clean, which points at the memory fabric. The leak is a coordinated attack, surgical rather than splashing, and Elias orders you not to patch blind: alert him or trace the write. A null-sink address appears, stable and patient.",
+      "clues": [
+        "AF_XDP descriptors fail to align",
+        "the descriptors are clean",
+        "a coordinated attack on the memory fabric",
+        "the null-sink address"
+      ],
+      "terms": [
+        "AF_XDP",
+        "null-sink",
+        "memory fabric"
+      ],
+      "characters": [
+        "Elias Vance"
+      ]
+    }
+  },
+  {
+    "id": "ch-03-patch",
+    "chapter": 3,
+    "scene": "VN-06",
+    "background": "assets/visual-novel/bg/ch-03-null-sink-relay.svg",
+    "portrait": "assets/visual-novel/portraits/elias-focused.svg",
+    "alt": "A technician’s hands patching a brass descriptor ring while a steady leak of light runs along a copper conduit into a dark null-sink.",
+    "text": "You patch the descriptor ring by hand, checking every index twice. The throughput drops again three seconds later—not a stutter, a steady leak, as if the packets are counted twice and delivered once. The AF_XDP ring looks clean. The memory fabric does not.\n\nA null-sink address appears in the trace, stable across every retry. Something is writing past the end of the frame pool into a region the allocator thinks is free. The write pattern is too regular for an accident; it looks less like an attack than a scheduled job.\n\nElias’s voice comes back, quieter now. ‘Do not seal it yet. You are only seeing the first page.’",
+    "choices": [
+      {
+        "id": "patch-seal-sink",
+        "text": "Seal the sink and finish the patch",
+        "next": "ch-03-bridge",
+        "flags": [
+          "sealed-sink"
+        ]
+      },
+      {
+        "id": "patch-follow-write",
+        "text": "Follow the write into the null-sink",
+        "next": "ch-03-trace",
+        "flags": [
+          "followed-write"
+        ]
+      }
+    ],
+    "journal": {
+      "entry": "The manual patch does not hold: throughput drops again in a steady, counted leak. The AF_XDP ring is clean while the memory fabric is not. A null-sink address is stable across retries, and the write past the frame pool looks like a scheduled job rather than an accident. Elias warns that sealing now would only show the first page.",
+      "clues": [
+        "throughput drops again",
+        "the AF_XDP ring looks clean",
+        "a null-sink address stable across retries",
+        "a scheduled job"
+      ],
+      "terms": [
+        "AF_XDP",
+        "null-sink",
+        "descriptor ring"
+      ],
+      "characters": [
+        "Elias Vance"
+      ]
+    }
+  },
+  {
+    "id": "ch-03-trace",
+    "chapter": 3,
+    "scene": "VN-07",
+    "background": "assets/visual-novel/bg/ch-03-null-sink-relay.svg",
+    "portrait": "assets/visual-novel/portraits/echo-murmur.svg",
+    "alt": "A dark shadow frame pool submerged in brass racks, three luminous frames floating above it marked with a credential, an old timestamp, and a failing quorum seal.",
+    "text": "The null-sink is not empty. It is a shadow frame pool, mapped into the same physical pages as the live pool, holding frames from an earlier consensus run. One frame carries your credentials. Another carries a timestamp from before the blackout. A third carries a quorum signature that does not verify.\n\n‘The sink is a staging area,’ Elias says. ‘Whoever built it wanted the evidence to look like a leak. If you seal it now, the bleed stops and the evidence goes with it. If you follow the frames, you find out what they were staging.’\n\nThe probe trace is short and ugly: a stale descriptor, a reference count that never decremented, a write pattern that looks less like an attack than a scheduled job. The shadow pool is not a bug. It is a room someone built and then tried to pretend was not there.",
+    "choices": [
+      {
+        "id": "trace-seal-sink",
+        "text": "Seal the sink and finish the patch",
+        "next": "ch-03-bridge",
+        "flags": [
+          "sealed-sink"
+        ]
+      },
+      {
+        "id": "follow-frames",
+        "text": "Follow the staged frames",
+        "next": "ch-03-bridge",
+        "flags": [
+          "followed-frames"
+        ]
+      }
+    ],
+    "journal": {
+      "entry": "The null-sink is a shadow frame pool sharing physical pages with the live pool. Its frames include your credentials, a pre-blackout timestamp, and a quorum signature that does not verify. Elias calls it a staging area: sealing stops the bleed but destroys the evidence, while following the frames reveals what was staged. The trace shows a stale descriptor and a reference count that never decremented.",
+      "clues": [
+        "shadow frame pool",
+        "your credentials",
+        "a timestamp from before the blackout",
+        "a quorum signature that does not verify",
+        "staging area"
+      ],
+      "terms": [
+        "null-sink",
+        "shadow frame pool",
+        "quorum signature"
+      ],
+      "characters": [
+        "Elias Vance"
+      ]
+    }
+  },
+  {
+    "id": "ch-03-bridge",
+    "chapter": 3,
+    "scene": "VN-08",
+    "background": "assets/visual-novel/bg/ch-03-null-sink-relay.svg",
+    "portrait": "assets/visual-novel/portraits/neutral-witness.svg",
+    "alt": "A brass doorway with two labelled handles in a dark relay room, one handle marked Chapter 6 and the other Chapter 8, a faint null-sink glow behind the glass.",
+    "text": "Whether you sealed the sink or followed the frames, the next scene belongs to the wider Simulation. The null-sink is a room someone built and then tried to pretend was not there. The next collection cycle is counting down, and the ledger of what you found is yours to carry.\n\nThe bridge opens onto the Simulation. Choose the chapter that matches what you did: the patch you finished, or the frames you followed. The brass door ahead has two handles, and both of them are labelled with chapter numbers.",
+    "choices": [
+      {
+        "id": "open-simulation-6",
+        "text": "Open the Simulation at Chapter 6",
+        "next": {
+          "type": "link",
+          "href": "/",
+          "label": "Simulation · Chapter 6 — seal the sink and finish the patch"
+        }
+      },
+      {
+        "id": "open-simulation-8",
+        "text": "Open the Simulation at Chapter 8",
+        "next": {
+          "type": "link",
+          "href": "/",
+          "label": "Simulation · Chapter 8 — bring the frames to Elias"
+        }
+      },
+      {
+        "id": "return-to-quorum",
+        "text": "Return to the quorum and the vote",
+        "next": "ch-02-quorum",
+        "flags": [
+          "returned-to-quorum"
+        ]
+      }
+    ],
+    "journal": {
+      "entry": "The chapter 3 bridge hands off to the wider Simulation. Sealing the sink continues at Chapter 6, where the leak is redirected into a null-sink; following the frames continues at Chapter 8, where the frames are brought to Elias. The bridge also offers a return to the quorum and the vote.",
+      "clues": [
+        "bridge to the Simulation",
+        "Chapter 6 — seal the sink and finish the patch",
+        "Chapter 8 — bring the frames to Elias"
+      ],
+      "terms": [
+        "bridge",
+        "Simulation",
+        "null-sink"
+      ],
+      "characters": [
+        "Elias Vance"
+      ]
+    }
+  }
+]

@@ -147,6 +147,21 @@ async function initializeSchema() {
     await client.query('CREATE INDEX IF NOT EXISTS idx_events_user ON narrative_events(user_id)');
     await client.query('CREATE INDEX IF NOT EXISTS idx_events_type ON narrative_events(event_type)');
 
+    await client.query(`
+      CREATE TABLE IF NOT EXISTS vn_runs (
+        user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+        current_chapter INTEGER NOT NULL DEFAULT 1,
+        current_scene TEXT NOT NULL DEFAULT 'ch-01-open',
+        choices JSONB NOT NULL DEFAULT '[]'::jsonb,
+        flags JSONB NOT NULL DEFAULT '{}'::jsonb,
+        ending INTEGER,
+        version INTEGER NOT NULL DEFAULT 1,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      )
+    `);
+    await client.query('CREATE INDEX IF NOT EXISTS idx_vn_runs_current_scene ON vn_runs(current_scene)');
+
     // Guard against silently using the old VARCHAR/TEXT[] progress schema.
     const existing = await client.query(
       "SELECT to_regclass('public.readers_progress') AS table_name"

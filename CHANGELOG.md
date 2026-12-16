@@ -1,8 +1,23 @@
 # Changelog - Cognoscent Echo
 
-Last updated: 2026-12-15
+Last updated: 2026-12-16
 
-## Unreleased — 2026-12-15
+## Unreleased — 2026-12-16
+
+### Visual Novel pilot: ch1–5, FramePool, G-2029-047, endings 4/5
+
+- New standalone `/visual-novel/` app: vanilla-JS engine with renderer, journal/codex/chapter map, settings/a11y, optional Web Audio (off by default), save/export/import, and server-backed sync. Chapters 1–5, 14 scenes, 27 choices, endings 4 and 5.
+- Chapter 1 `chapter1_framepool` runs in a browser Web Worker; chapter 2 vote `G-2029-047` upserts one row per user/proposal. Option 2 leads to chapter 5 / ending 5; option 1 leads to chapter 4 / ending 4.
+- Backend `vn_runs` schema and `/api/visual-novel/{content,state,choice,restart}` routes; `/visual-novel/` static mount and rate-limit exception. Content is read-only and server-validated; missing/invalid content returns 503.
+- 14 authored scenes / 27 choices in `content/visual-novel/`; 22 runtime assets with a content/path-aware manifest and SHA-256 hashes; landing CTA added.
+- Tests: content validator PASS; frontend 31/31; backend 87/87 with peer-auth/test DB; real backend/content/static Playwright E2E PASS (FramePool, vote, ending 5, export, reload restore, panels, 360×640, reduced motion, keyboard, 401, assets, 14-scene content, 300.4 KiB decoded / ~105 ms).
+- axe-core 4.14.1 added as a devDependency; WCAG 2.0/2.1 A/AA scan: 0 violations on title, play/challenge, ledger, reload, and all four dialogs.
+- Docs: `frontend/visual-novel/README.md`, `docs/visual-novel.md`, and package scripts `test:visual-novel`, `test:visual-novel:content`, `test:visual-novel:e2e`.
+- Known limits: pilot is 5 of 20 chapters; 5-user playtest and full visual/perf review remain; Docker is stopped/pruned; the checked-in local `.env` Postgres password is rejected by the running local Postgres (pre-existing environment mismatch; integration uses peer auth/test DB; no credentials printed/committed).
+
+Verified: content validator PASS, backend 87/87, frontend 31/31, real E2E PASS, axe 0 violations, 360×640 no overflow, keyboard/reduced-motion/401 checks, asset hashes valid, `node --check`/JSON parse on changed files.
+
+### Remaining expansion: 37 lessons/guides + backend/editor wiring + review (2026-12-15)
 
 ### Full-walkthrough pilot: visual immersion + Code Studio
 

@@ -1,0 +1,76 @@
+[
+  {
+    "id": "ch-04-office",
+    "chapter": 4,
+    "scene": "VN-09",
+    "background": "assets/visual-novel/bg/ch-04-glass-office.svg",
+    "portrait": "assets/visual-novel/portraits/neutral-witness.svg",
+    "alt": "A polished brass-and-black control room with glass panels, copper pipes behind the glass, and rows of monitors showing one small efficient number while a holographic silhouette flickers at the edge.",
+    "text": "The protocol stabilizes. The efficiency is higher, the latency lower, the vote already behind you. But a sliver of vulnerability remains, and you can feel the centralization creeping in through the walls.\n\nThe Echo is quieter now. Less free. Brass pipes run behind the glass of the office, and every monitor seems to be watching the same small, useful number. Priya’s holographic silhouette flickers at the edge of the room, counting the votes, counting the cost.\n\nYou have chosen speed. The office is warm, and warmth is not the same as safety. The ledger in your mind already has a new column: efficiency. Beside it, a smaller one: risk.",
+    "choices": [
+      {
+        "id": "accept-efficiency",
+        "text": "Accept the efficiency and the centralization",
+        "next": "ch-04-ledger",
+        "flags": [
+          "accepted-efficiency"
+        ]
+      },
+      {
+        "id": "ask-cost",
+        "text": "Ask what the sliver of vulnerability costs",
+        "next": "ch-04-ledger",
+        "flags": [
+          "asked-cost"
+        ]
+      }
+    ],
+    "journal": {
+      "entry": "After lowering the BFT threshold, the protocol stabilizes with higher efficiency and lower latency, but a sliver of vulnerability remains and centralization creeps in. The Echo is quieter and less free. Priya counts votes and cost at the edge of the Glass Office. The record now has an efficiency column and a smaller risk column.",
+      "clues": [
+        "the protocol stabilizes",
+        "a sliver of vulnerability remains",
+        "centralization creeping in",
+        "the Echo is quieter"
+      ],
+      "terms": [
+        "centralization",
+        "efficiency",
+        "vulnerability"
+      ],
+      "characters": [
+        "Elias Vance",
+        "Priya"
+      ]
+    }
+  },
+  {
+    "id": "ch-04-ledger",
+    "chapter": 4,
+    "scene": "VN-09",
+    "background": "assets/visual-novel/bg/ch-04-glass-office.svg",
+    "portrait": "assets/visual-novel/portraits/neutral-witness.svg",
+    "alt": "A glowing ledger of brass ink and brass gears in a dark office, entries for a lowered threshold and accepted efficiency, with thin proof lines beneath a final brass seal.",
+    "text": "The Ledger of Gaps opens. Your choices are written in brass ink: the vote you cast, the threshold you lowered, the efficiency you accepted. The code beat is complete. The proof is thin, and the ledger says so.\n\nThis is the centralization ending: the Echo runs, the system holds, and the record shows what was traded for speed. You do not get to call it a failure. You get to read what it cost.\n\nThe brass gears slow to a patient rhythm. Somewhere in the walls, a pipe ticks as it equalizes, and the sound is almost gentle.",
+    "choices": [],
+    "journal": {
+      "entry": "The centralization ending closes with the Ledger of Gaps. The record shows the vote, the lowered threshold, and the accepted efficiency. The code beat is complete, but the proof is thin. The Echo runs and the system holds; the ledger records what was traded for speed.",
+      "clues": [
+        "centralization ending",
+        "the threshold you lowered",
+        "the efficiency you accepted",
+        "the proof is thin"
+      ],
+      "terms": [
+        "Ledger of Gaps",
+        "centralization",
+        "BFT threshold"
+      ],
+      "characters": [
+        "Elias Vance",
+        "The Echo"
+      ]
+    },
+    "ending": 4
+  }
+]

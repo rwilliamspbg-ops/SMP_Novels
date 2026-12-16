@@ -1,0 +1,75 @@
+[
+  {
+    "id": "ch-05-engine",
+    "chapter": 5,
+    "scene": "VN-10",
+    "background": "assets/visual-novel/bg/ch-05-green-engine-room.svg",
+    "portrait": "assets/visual-novel/portraits/elias-focused.svg",
+    "alt": "Overloaded green gauges in a hot engine room, brass conduits sweating steam, Elias Vance with both hands flat on a console while nodes stay lit.",
+    "text": "You maintain the resilience. The system struggles; latency spikes; gauges climb past their comfort marks. But the integrity of the Cognoscent Echo holds. You have preserved the truth, though at the cost of performance.\n\nThe green engine room breathes hot and uneven. Every node is still answering, and the quorum is still yours. Elias stands beside you with his hands flat on the console, as if he could hold the whole thing still by wanting it.\n\nThe cost is visible in the gauges, and the gauges are honest. You do not apologize for the latency. You log it, and you keep the nodes answering.",
+    "choices": [
+      {
+        "id": "accept-cost",
+        "text": "Accept the cost and keep the integrity",
+        "next": "ch-05-ledger",
+        "flags": [
+          "accepted-cost"
+        ]
+      },
+      {
+        "id": "ask-latency",
+        "text": "Ask what the latency is costing the users",
+        "next": "ch-05-ledger",
+        "flags": [
+          "asked-latency"
+        ]
+      }
+    ],
+    "journal": {
+      "entry": "After maintaining the higher BFT threshold, the system struggles with latency spikes and overloaded gauges, but the integrity of the Cognoscent Echo holds. The green engine room breathes hot and uneven; every node still answers. Elias keeps his hands flat on the console. The cost is logged, not apologized for.",
+      "clues": [
+        "latency spikes",
+        "gauges climb past their comfort marks",
+        "the integrity of the Cognoscent Echo holds",
+        "every node is still answering"
+      ],
+      "terms": [
+        "resilience",
+        "latency",
+        "integrity"
+      ],
+      "characters": [
+        "Elias Vance"
+      ]
+    }
+  },
+  {
+    "id": "ch-05-ledger",
+    "chapter": 5,
+    "scene": "VN-11",
+    "background": "assets/visual-novel/bg/ch-05-green-engine-room.svg",
+    "portrait": "assets/visual-novel/portraits/neutral-witness.svg",
+    "alt": "A cooling green engine room with brass gauges settling, a thick ledger of brass ink glowing above a final brass seal, warm amber light fading to teal.",
+    "text": "The Ledger of Gaps opens with a different entry. Your choices are written in brass ink: the vote you cast, the threshold you kept, the resilience you accepted. The code beat is complete. The proof is thick, and the ledger says so.\n\nThis is the resilience ending: the Echo holds, the system struggles, and the record shows what was preserved. The hum under the floor settles into a rhythm that knows its own edges.\n\nThe green engine room cools by degrees. No one calls it a win. They call it a continuation.",
+    "choices": [],
+    "journal": {
+      "entry": "The resilience ending closes with the Ledger of Gaps. The record shows the vote, the kept threshold, and the accepted resilience. The code beat is complete and the proof is thick. The Echo holds and the system struggles; the ledger records what was preserved.",
+      "clues": [
+        "resilience ending",
+        "the threshold you kept",
+        "the resilience you accepted",
+        "the proof is thick"
+      ],
+      "terms": [
+        "Ledger of Gaps",
+        "resilience",
+        "BFT threshold"
+      ],
+      "characters": [
+        "Elias Vance",
+        "The Echo"
+      ]
+    },
+    "ending": 5
+  }
+]

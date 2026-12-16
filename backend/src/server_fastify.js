@@ -47,10 +47,13 @@ const { assist } = require('./sandbox/assist');
 const { LoginLockout } = require('./login-lockout');
 const { SecurityAlerts } = require('./security-alerts');
 const { createFastifyStoreAdapter, createRateLimitStore } = require('./rate-limit-store');
+const { loadVnContentSafe } = require('./vn/content');
+const vnRoutes = require('./vn/routes');
 
 const SESSION_COOKIE = 'ce_session';
 const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 const FRONTEND_ROOT = path.join(__dirname, '../../frontend');
+const VN_STATIC_ROOT = path.join(FRONTEND_ROOT, 'visual-novel');
 const PDF_PATH = path.join(__dirname, '../../THE_COGNOSCENT_ECHO.pdf');
 
 function positiveIntEnv(name, fallback) {
@@ -99,7 +102,7 @@ function watchClientDisconnect(request, reply, controller) {
   };
 }
 
-function createApp() {
+function createApp(options = {}) {
   // Fail fast (rather than serving a broken graph) when the expansion flag is on.
   loadNarrativeGraph();
 
@@ -113,6 +116,17 @@ function createApp() {
     trustProxy: process.env.TRUST_PROXY === 'true',
     bodyLimit: 10 * 1024
   });
+
+  // Visual Novel content is read-only data. Missing/invalid content must not
+  // take down the existing Story/Manuscript API; the VN endpoints return 503.
+  let vnContent = options.vnContent || null;
+  if (!vnContent) {
+    const loaded = loadVnContentSafe({ root: options.vnContentRoot });
+    vnContent = loaded.content;
+    if (!vnContent) {
+      app.log.error({ err: loaded.error }, 'visual novel content unavailable; VN endpoints will return 503');
+    }
+  }
 
   const alerts = new SecurityAlerts({ logger: app.log });
   const loginLockout = new LoginLockout(pool, alerts, {
@@ -151,7 +165,7 @@ function createApp() {
   // stylesheets* came back 429 and the app booted blank. Exempt the document,
   // the frontend bundle, the favicon and the PDF; every /api, /auth, /choice,
   // /progress, /governance, /admin and /metrics route stays limited.
-  const STATIC_ASSET = /^\/(?:src\/|assets\/|walkthrough\/|favicon\.ico$|novel\.pdf$|$)/;
+  const STATIC_ASSET = /^\/(?:src\/|assets\/|walkthrough\/|visual-novel\/|favicon\.ico$|novel\.pdf$|$)/;
   app.register(rateLimit, {
     max: parseInt(process.env.RATE_LIMIT_MAX || '100', 10),
     timeWindow: process.env.RATE_LIMIT_TIME_WINDOW || '1m',
@@ -162,6 +176,24 @@ function createApp() {
     store: createFastifyStoreAdapter(rateLimitStore)
   });
   app.register(cookie);
+  // The Visual Novel shell is a separate static root. Register it in its own
+  // encapsulated plugin: @fastify/static decorates `reply`, and a second
+  // root-level instance would conflict with the frontend static plugin.
+  const vnStaticRoot = options.vnStaticRoot || VN_STATIC_ROOT;
+  app.register(async function vnStaticRoutes(app) {
+    if (fs.existsSync(vnStaticRoot)) {
+      app.register(staticPlugin, {
+        root: vnStaticRoot,
+        index: ['index.html'],
+        prefix: '/visual-novel/',
+        serveDotFiles: false
+      });
+      app.get('/visual-novel', (request, reply) => reply.redirect('/visual-novel/'));
+    } else {
+      app.log.warn('frontend/visual-novel is not present; /visual-novel/ will return 404');
+    }
+  });
+
   app.register(staticPlugin, {
     root: FRONTEND_ROOT,
     index: ['index.html'],
@@ -442,6 +474,8 @@ function createApp() {
       .header('Content-Disposition', 'inline; filename="the-cognoscent-echo.pdf"')
       .send(fs.createReadStream(PDF_PATH));
   });
+
+  app.register(vnRoutes, { content: vnContent, requireUser });
 
   app.setNotFoundHandler((request, reply) => {
     return reply.code(404).send({

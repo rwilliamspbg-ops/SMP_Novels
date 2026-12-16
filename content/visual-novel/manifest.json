@@ -1,0 +1,142 @@
+{
+  "version": "1.0.0",
+  "title": "The Brass Protocol",
+  "subtitle": "A visual-novel pilot in five chapters",
+  "startChapter": 1,
+  "startScene": "ch-01-open",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "The Waking",
+      "scenes": [
+        "ch-01-open",
+        "ch-01-elias",
+        "ch-01-console",
+        "ch-01-seal"
+      ]
+    },
+    {
+      "number": 2,
+      "title": "The Quorum Chamber",
+      "scenes": [
+        "ch-02-warning",
+        "ch-02-quorum"
+      ]
+    },
+    {
+      "number": 3,
+      "title": "The Null-Sink Relay",
+      "scenes": [
+        "ch-03-alert",
+        "ch-03-patch",
+        "ch-03-trace",
+        "ch-03-bridge"
+      ]
+    },
+    {
+      "number": 4,
+      "title": "The Glass Office",
+      "scenes": [
+        "ch-04-office",
+        "ch-04-ledger"
+      ],
+      "ending": 4
+    },
+    {
+      "number": 5,
+      "title": "The Green Engine Room",
+      "scenes": [
+        "ch-05-engine",
+        "ch-05-ledger"
+      ],
+      "ending": 5
+    }
+  ],
+  "characters": [
+    {
+      "id": "elias",
+      "name": "Elias Vance",
+      "role": "Lead Architect",
+      "portrait": "assets/visual-novel/portraits/elias-neutral.svg",
+      "description": "Brass-goggled engineer, coat, tools. Patient, exacting, and better at reading a memory fault than a room full of people."
+    },
+    {
+      "id": "priya",
+      "name": "Priya",
+      "role": "Holographic archivist / techno oracle",
+      "portrait": "assets/visual-novel/portraits/priya-holo.svg",
+      "description": "The building’s original architect, present as a flickering holographic projection. Speaks in consensus language and notices what the ledger omits."
+    },
+    {
+      "id": "marcus",
+      "name": "Marcus",
+      "role": "Pilot / mechanic",
+      "portrait": "assets/visual-novel/portraits/marcus-helm.svg",
+      "description": "Pilot and mechanic with oil under his nails and a habit of fixing what the diagram says is unfixable."
+    },
+    {
+      "id": "thorne",
+      "name": "Thorne",
+      "role": "OmniCorp antagonist",
+      "portrait": "assets/visual-novel/portraits/thorne-coat.svg",
+      "description": "OmniCorp’s representative in the Aegis Core. Calm, well-dressed, and always three steps ahead of the quorum."
+    },
+    {
+      "id": "echo",
+      "name": "The Echo",
+      "role": "Machine intelligence / witness",
+      "portrait": "assets/visual-novel/portraits/echo-murmur.svg",
+      "description": "The Cognoscent Echo’s murmuring machine intelligence. It remembers in frames and speaks in the voices of the people it has learned."
+    }
+  ],
+  "assets": {
+    "backgrounds": [
+      "assets/visual-novel/bg/ch-01-machine-hall.svg",
+      "assets/visual-novel/bg/ch-02-quorum-chamber.svg",
+      "assets/visual-novel/bg/ch-03-null-sink-relay.svg",
+      "assets/visual-novel/bg/ch-04-glass-office.svg",
+      "assets/visual-novel/bg/ch-05-green-engine-room.svg"
+    ],
+    "portraits": [
+      "assets/visual-novel/portraits/elias-neutral.svg",
+      "assets/visual-novel/portraits/elias-focused.svg",
+      "assets/visual-novel/portraits/echo-murmur.svg",
+      "assets/visual-novel/portraits/neutral-witness.svg",
+      "assets/visual-novel/portraits/priya-holo.svg",
+      "assets/visual-novel/portraits/marcus-helm.svg",
+      "assets/visual-novel/portraits/thorne-coat.svg"
+    ]
+  },
+  "codeBeats": [
+    {
+      "id": "chapter1_framepool",
+      "lessonId": "chapter1_framepool",
+      "chapter": 1,
+      "language": "go",
+      "title": "FramePool: zero-copy buffer reuse",
+      "description": "Elias needs a frame pool that recycles buffers instead of allocating a new one for every frame. Implement acquire/release so a released buffer can be reused."
+    }
+  ],
+  "votes": [
+    {
+      "proposalId": "G-2029-047",
+      "chapter": 2,
+      "scene": "ch-02-quorum",
+      "description": "Adjust the BFT Threshold for the Aegis Core Consensus Layer.",
+      "options": [
+        {
+          "voteOption": 1,
+          "text": "Lower to 40% for speed",
+          "impact": "Vulnerability opens; centralization increases.",
+          "id": 1
+        },
+        {
+          "voteOption": 2,
+          "text": "Maintain the 55.5% threshold",
+          "impact": "OmniCorp attack increases tension; resilience holds.",
+          "id": 2
+        }
+      ]
+    }
+  ]
+}
