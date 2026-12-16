@@ -81,6 +81,7 @@ export function mount(root, options = {}) {
   const runBtn = root.querySelector('[data-action-run]');
   const checkBtn = root.querySelector('[data-action-check]');
   const resetBtn = root.querySelector('[data-action-reset]');
+  const referenceBtn = root.querySelector('[data-action-reference]');
   const fallbackToggle = root.querySelector('[data-action-fallback]');
 
   const theme = EditorView.theme({
@@ -92,9 +93,11 @@ export function mount(root, options = {}) {
     },
     '.cm-gutters': {
       backgroundColor: '#0b0d0b',
-      color: '#6f7b72',
+      color: '#b8c2b8',
       borderRight: '1px solid #243028'
     },
+    '.cm-scroller:focus': {outline: '2px solid #7dd3fc', outlineOffset: '-2px'},
+    '.cm-content:focus': {outline: '2px solid #7dd3fc', outlineOffset: '-2px'},
     '.cm-activeLine': {backgroundColor: 'rgba(99, 242, 200, 0.06)'},
     '.cm-activeLineGutter': {backgroundColor: 'rgba(99, 242, 200, 0.10)'},
     '.cm-matchingBracket': {
@@ -102,7 +105,8 @@ export function mount(root, options = {}) {
       outline: '1px solid #63f2c8'
     },
     '.cm-content': {padding: '10px 0'},
-    '.cm-line': {padding: '0 12px'}
+    '.cm-line': {padding: '0 12px'},
+    '.cm-scroller': {outline: 'none'}
   }, {dark: true});
 
   const wrapCompartment = new Compartment();
@@ -349,7 +353,12 @@ export function mount(root, options = {}) {
       EditorView.updateListener.of((update) => {
         if (update.docChanged) scheduleDraftSave();
       }),
-      wrapCompartment.of([])
+      wrapCompartment.of([]),
+      EditorView.contentAttributes.of({
+        'aria-label': 'JavaScript code editor',
+        role: 'textbox',
+        'aria-multiline': 'true'
+      })
     ];
   }
 
@@ -363,6 +372,9 @@ export function mount(root, options = {}) {
       parent: editorHost,
       attrs: {'aria-label': 'JavaScript code editor'}
     });
+    editorView.scrollDOM.setAttribute('tabindex', '0');
+    editorView.scrollDOM.setAttribute('role', 'region');
+    editorView.scrollDOM.setAttribute('aria-label', 'Code editor scrollable area');
   }
 
   function createReference() {
@@ -377,11 +389,21 @@ export function mount(root, options = {}) {
         EditorView.editable.of(false),
         EditorView.theme({
           '&': {fontSize: '12.5px', backgroundColor: '#0a0c0a', color: '#b9c4b8'},
-          '.cm-gutters': {backgroundColor: '#0a0c0a', color: '#5d695f'}
-        }, {dark: true})
+          '.cm-gutters': {backgroundColor: '#0a0c0a', color: '#b8c2b8'},
+          '.cm-scroller:focus': {outline: '2px solid #7dd3fc', outlineOffset: '-2px'},
+          '.cm-content:focus': {outline: '2px solid #7dd3fc', outlineOffset: '-2px'}
+        }, {dark: true}),
+        EditorView.contentAttributes.of({
+          'aria-label': 'Reference implementation',
+          role: 'textbox',
+          'aria-multiline': 'true'
+        })
       ]
     });
-    new EditorView({state, parent: refHost});
+    const referenceView = new EditorView({state, parent: refHost});
+    referenceView.scrollDOM.setAttribute('tabindex', '0');
+    referenceView.scrollDOM.setAttribute('role', 'region');
+    referenceView.scrollDOM.setAttribute('aria-label', 'Reference implementation scrollable area');
   }
 
   function updateFallbackUI() {
@@ -472,6 +494,13 @@ export function mount(root, options = {}) {
   runBtn.addEventListener('click', () => execute('run'));
   checkBtn.addEventListener('click', () => execute('check'));
   resetBtn.addEventListener('click', reset);
+
+  if (referenceBtn) {
+    referenceBtn.addEventListener('click', () => {
+      setCode(lessonData.referenceCode);
+      showStatus('Reference loaded into the editor.', 'ok');
+    });
+  }
   fallbackToggle.addEventListener('click', toggleFallback);
 
   refToggle.addEventListener('click', () => {
@@ -533,14 +562,25 @@ export function mount(root, options = {}) {
   return {editorView, lesson: lessonData, reset, execute};
 }
 
-export function init() {
+let activeView = null;
+
+export function init(options = {}) {
   const root = document.querySelector('[data-editor-spike]');
   if (!root) return null;
 
+  const lessonData = options.lesson || lesson;
+
+  if (activeView) {
+    activeView.destroy();
+    activeView = null;
+  }
+
   const title = root.querySelector('[data-lesson-title]');
   const desc = root.querySelector('[data-lesson-desc]');
-  if (title) title.textContent = lesson.title;
-  if (desc) desc.textContent = ` — ${lesson.description}`;
+  if (title) title.textContent = lessonData.title;
+  if (desc) desc.textContent = ` — ${lessonData.description}`;
 
-  return mount(root);
+  const mounted = mount(root, { lesson: lessonData });
+  activeView = mounted.editorView;
+  return mounted;
 }
