@@ -1,0 +1,75 @@
+{
+  "chapter": {
+    "id": "11",
+    "number": 11,
+    "title": "Bogotá Burnout",
+    "scene": "F5",
+    "codeBeatId": "cb-11-backpressure-bounded-queue"
+  },
+  "lesson": {
+    "id": "walkthrough-chapter-11-bounded-queue",
+    "kind": "story",
+    "chapterId": 11,
+    "title": "Backpressure: bounded queue",
+    "description": "A subscription flood pushes more work than the buffer can hold. Simulate ticks with a fixed capacity and throughput, accept what fits, drop the rest as backpressure, and drain the buffer before reporting.",
+    "difficulty": "intermediate",
+    "tags": [
+      "javascript",
+      "chapter-11",
+      "backpressure",
+      "bounded-queue",
+      "flow-control"
+    ],
+    "objectives": [
+      "Return processed ids, dropped ids, final queue length, and the configured limits.",
+      "Accept only integer capacities of at least one and positive integer throughput.",
+      "Process queued work before accepting each tick's arrivals.",
+      "Drop an arrival when the queue already holds the capacity.",
+      "Preserve arrival order inside the queue and in the processed list.",
+      "Drop every job when the capacity is invalid and return empty processed results."
+    ],
+    "referenceLanguage": "javascript",
+    "referenceCode": "function solution(jobs, capacity, throughput) {\n  const safeCapacity = Number.isInteger(capacity) && capacity > 0 ? capacity : 0;\n  const safeRate = Number.isInteger(throughput) && throughput > 0 ? throughput : 0;\n  const list = Array.isArray(jobs) ? jobs : [];\n  const queue = [];\n  const processed = [];\n  const dropped = [];\n  if (safeCapacity === 0 || safeRate === 0) {\n    for (const job of list) dropped.push(job && job.id);\n    return { processed, dropped, queued: 0, capacity: safeCapacity, throughput: safeRate };\n  }\n  const byTick = new Map();\n  for (const job of list) {\n    const tick = job && Number.isFinite(job.tick) ? job.tick : 0;\n    if (!byTick.has(tick)) byTick.set(tick, []);\n    byTick.get(tick).push(job.id);\n  }\n  const ticks = Array.from(byTick.keys()).sort((a, b) => a - b);\n  const lastTick = ticks.length > 0 ? ticks[ticks.length - 1] : 0;\n  for (let tick = 0; tick <= lastTick; tick += 1) {\n    for (let index = 0; index < safeRate && queue.length > 0; index += 1) processed.push(queue.shift());\n    for (const id of byTick.get(tick) || []) {\n      if (queue.length >= safeCapacity) dropped.push(id);\n      else queue.push(id);\n    }\n  }\n  while (queue.length > 0) {\n    for (let index = 0; index < safeRate && queue.length > 0; index += 1) processed.push(queue.shift());\n  }\n  return { processed, dropped, queued: queue.length, capacity: safeCapacity, throughput: safeRate };\n}",
+    "practiceLanguage": "javascript",
+    "practiceStarter": "function solution(jobs, capacity, throughput) {\n  const queue = [];\n  const processed = [];\n  const dropped = [];\n  // TODO: validate that capacity is a positive integer and throughput is positive.\n  for (const job of jobs || []) {\n    // TODO: drop an arrival when the queue is already full instead of growing without bound.\n    queue.push(job.id);\n  }\n  while (queue.length > 0) {\n    for (let index = 0; index < throughput; index += 1) {\n      if (queue.length === 0) break;\n      processed.push(queue.shift());\n    }\n  }\n  return { processed, dropped, queued: queue.length, capacity, throughput };\n}",
+    "tests": [
+      {
+        "name": "Processes arrivals in order when there is room",
+        "code": "const result = solution(\n  [{ id: 'a', tick: 0 }, { id: 'b', tick: 0 }, { id: 'c', tick: 1 }, { id: 'd', tick: 1 }],\n  3,\n  2\n);\nassert.deepEqual(result.processed, ['a', 'b', 'c', 'd']);\nassert.deepEqual(result.dropped, []);\nassert.equal(result.queued, 0);"
+      },
+      {
+        "name": "Drops an arrival when the buffer is full",
+        "code": "const result = solution(\n  [{ id: 'a', tick: 0 }, { id: 'b', tick: 0 }, { id: 'c', tick: 1 }],\n  1,\n  1\n);\nassert.deepEqual(result.processed, ['a', 'c']);\nassert.deepEqual(result.dropped, ['b']);"
+      },
+      {
+        "name": "Processes in FIFO order while the buffer drains slowly",
+        "code": "const result = solution(\n  [{ id: 'a', tick: 0 }, { id: 'b', tick: 0 }, { id: 'c', tick: 0 }, { id: 'd', tick: 1 }],\n  2,\n  1\n);\nassert.deepEqual(result.processed, ['a', 'b', 'd']);\nassert.deepEqual(result.dropped, ['c']);"
+      },
+      {
+        "name": "Drops every job when the capacity is invalid",
+        "code": "const result = solution([{ id: 'a', tick: 0 }, { id: 'b', tick: 1 }], 0, 1);\nassert.deepEqual(result.processed, []);\nassert.deepEqual(result.dropped, ['a', 'b']);\nassert.equal(result.queued, 0);"
+      },
+      {
+        "name": "Returns empty results when there are no jobs",
+        "code": "assert.deepEqual(solution([], 2, 1), { processed: [], dropped: [], queued: 0, capacity: 2, throughput: 1 });"
+      }
+    ],
+    "hints": [
+      "Validate capacity and throughput once at the top; an invalid capacity means every arrival is dropped.",
+      "Each tick completes queued work before accepting the new arrivals, so the buffer drains as it fills.",
+      "Check the queue length against capacity before pushing, and record the dropped id rather than blocking.",
+      "After the last tick, drain whatever remains so the processed list reflects all accepted work."
+    ]
+  },
+  "guide": {
+    "summary": "Infrastructure in Bogotá did not fail with a bang; it ground down as OmniMesh pulled nodes away with free hardware and support. The protocol's own queues had to absorb a surge of submissions that no fixed buffer could hold without refusing work explicitly.",
+    "why": "Backpressure is a decision about scarcity made in advance. A bounded queue drops or delays work instead of growing without limit, which keeps memory predictable and makes the refusal visible to the producer. When the drop is silent, the operator learns about corruption later; when it is counted, they learn exactly which submissions never arrived.",
+    "terms": [
+      "backpressure",
+      "bounded queue",
+      "buffer capacity",
+      "flow control",
+      "dropped work"
+    ]
+  }
+}

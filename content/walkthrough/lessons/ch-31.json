@@ -1,0 +1,74 @@
+{
+  "chapter": {
+    "id": "31",
+    "number": 31,
+    "title": "The Aftermath",
+    "scene": "F5",
+    "codeBeatId": "cb-31-markets-simulate-volatility"
+  },
+  "lesson": {
+    "id": "walkthrough-chapter-31-volatility",
+    "kind": "story",
+    "chapterId": 31,
+    "title": "Markets: simulate volatility",
+    "description": "Compute annualized volatility from a price series using log returns and their root mean square.",
+    "difficulty": "intermediate",
+    "tags": [
+      "javascript",
+      "markets",
+      "volatility",
+      "price-series",
+      "chapter-31"
+    ],
+    "objectives": [
+      "Compute a log return for each consecutive pair of positive prices.",
+      "Average the squared returns and take the square root.",
+      "Annualize with the square root of the supplied periods per year.",
+      "Return valid false for too few prices or invalid input.",
+      "Reject non-positive or non-finite prices instead of silently dropping them."
+    ],
+    "referenceLanguage": "javascript",
+    "referenceCode": "function solution(prices, periodsPerYear) {\n  if (!Array.isArray(prices) || prices.length < 2) return { volatility: 0, returns: [], valid: false };\n  if (!Number.isFinite(periodsPerYear) || periodsPerYear <= 0) return { volatility: 0, returns: [], valid: false };\n  const returns = [];\n  for (let index = 1; index < prices.length; index += 1) {\n    const previous = prices[index - 1];\n    const current = prices[index];\n    if (!Number.isFinite(previous) || !Number.isFinite(current) || previous <= 0 || current <= 0) {\n      return { volatility: 0, returns: [], valid: false };\n    }\n    returns.push(Math.log(current / previous));\n  }\n  const meanSquare = returns.reduce((sum, value) => sum + value * value, 0) / returns.length;\n  const scale = Math.sqrt(periodsPerYear);\n  return { volatility: Math.sqrt(meanSquare) * scale, returns, valid: true };\n}",
+    "practiceLanguage": "javascript",
+    "practiceStarter": "function solution(prices, periodsPerYear) {\n  if (!Array.isArray(prices) || prices.length < 2) {\n    return { volatility: 0, returns: [], valid: false };\n  }\n\n  // TODO: compute a log return for each consecutive pair of positive prices.\n  // TODO: average the squared returns and take the square root.\n  // TODO: multiply by the square root of periodsPerYear to annualize.\n  // TODO: return valid false for invalid input instead of throwing.\n\n  return { volatility: 0, returns: [], valid: false };\n}",
+    "tests": [
+      {
+        "name": "Computes annualized volatility for two prices",
+        "code": "const result = solution([100, 121], 4);\nassert.equal(result.valid, true);\nassert.equal(result.returns.length, 1);\nassert.ok(Math.abs(result.volatility - 2 * Math.log(1.21)) < 1e-12);"
+      },
+      {
+        "name": "Returns zero volatility for flat prices",
+        "code": "const result = solution([50, 50, 50], 12);\nassert.equal(result.valid, true);\nassert.equal(result.volatility, 0);\nassert.deepEqual(result.returns, [0, 0]);"
+      },
+      {
+        "name": "Returns invalid for fewer than two prices",
+        "code": "const result = solution([100], 12);\nassert.equal(result.valid, false);\nassert.equal(result.volatility, 0);"
+      },
+      {
+        "name": "Rejects a non-positive price",
+        "code": "const result = solution([100, 0], 12);\nassert.equal(result.valid, false);\nassert.equal(result.volatility, 0);"
+      },
+      {
+        "name": "Rejects a non-positive periodsPerYear",
+        "code": "const result = solution([100, 110], 0);\nassert.equal(result.valid, false);\nassert.equal(result.volatility, 0);"
+      }
+    ],
+    "hints": [
+      "Use Math.log(current / previous) so returns are comparable across price levels.",
+      "Average the squares, not the signed returns, then take the square root.",
+      "Annualize by multiplying by Math.sqrt(periodsPerYear).",
+      "Validate the price list and periods before the loop so invalid input returns a stable object."
+    ]
+  },
+  "guide": {
+    "summary": "After Thorne's retirement and OmniCorp's withdrawal, global markets swung hard: OmniCorp stock fell 23% in a week, competitors rushed in, and regulators proposed frameworks from sensible to absurd. Elias watched from the basement and refused to control the storm. The lesson measures volatility from a price series so the chaos has a number.",
+    "why": "Volatility is not mood; it is dispersion. Computing returns and their dispersion from prices gives traders and the protocol a reproducible way to describe how far a market moved, and to separate a real swing from ordinary noise.",
+    "terms": [
+      "volatility",
+      "price series",
+      "return",
+      "dispersion",
+      "aftermath"
+    ]
+  }
+}

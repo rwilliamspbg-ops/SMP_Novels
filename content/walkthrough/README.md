@@ -1,22 +1,34 @@
-# Walkthrough content pipeline (data-only pass)
+# Walkthrough content pipeline (expanded: 37 lessons/guides + wiring)
 
 This directory contains the static content for the 40-entry manuscript walkthrough:
-`content/walkthrough/manifest.json`, `content/walkthrough/code-beats.json`, this
-README, and `content/walkthrough/validate.js`.
+`manifest.json`, `code-beats.json`, the 37 per-chapter lesson/guide envelopes in
+`lessons/`, `AUTHORING_CONTRACT.md`, `validate-lesson.js`, `wire-lessons.cjs`,
+`validate.js`, and this README.
 
-It is a **data-only** pass. It does not author prose, does not write guide copy,
-does not create backend lessons, and is not yet served or consumed by the
-frontend or backend. The goal is a verifiable index that a later content/frontend
-pass can fill in.
+The canonical story is the full 40-entry manuscript. Chapters 2–38 each have an
+authored lesson/guide in `lessons/ch-XX.json`; chapter 1 remains the proposed
+pilot fixture. The manifest and code beats are wired to those lessons; the
+backend/dev server serves `/api/walkthrough/lessons`; the walkthrough UI opens
+the lesson in the CodeMirror editor. See `AUTHORING_CONTRACT.md`.
+
+**Status:** 37/37 lesson/guide files pass `validate-lesson.js`; 37/37 chapters
+2–38 beats are wired; full `validate.js` PASS (37 lessons, 37 authored guides +
+3 placeholders); backend expansion tests 14/14; E2E 14/14; Docker smoke OK; fresh
+review 7 states/0 axe violations (desktop CLS 0.19162 is a tracked residual; see
+`docs/walkthrough-review.md`).
 
 ## Files
 
 | File | Purpose |
 |---|---|
-| `manifest.json` | 40 entries in reading order: prologue, chapters 1-38, epilogue. Metadata, hashes, scene, cues, guide placeholders, optional code beat. |
-| `code-beats.json` | 38 proposed code beats, one per numbered chapter, using the topics from the plan table. Status `proposed`, no backend lesson dependency. |
-| `validate.js` | Node stdlib-only validator for both files against the backend manuscript manifest/source. |
-| `README.md` | This schema and verification note. |
+| `manifest.json` | 40 entries in reading order: prologue, chapters 1-38, epilogue. Metadata, hashes, scene, cues, guide status (authored for 2-38, placeholder for prologue/1/epilogue), optional code beat. |
+| `code-beats.json` | 38 beats, one per numbered chapter: chapter 1 `proposed` pilot, chapters 2-38 `wired` to authored lessons. |
+| `lessons/ch-XX.json` | 37 authored lesson/guide envelopes for chapters 2-38, with chapter metadata, lesson objectives/hints/tests/reference/starter, and guide. |
+| `AUTHORING_CONTRACT.md` | Contract and exact shape for the 37 lesson/guide files. |
+| `validate-lesson.js` | Per-file and full 37-file validator with executable reference/test checks. |
+| `wire-lessons.cjs` | Copies the 37 authored guides into the manifest and wires the 37 beats to their lesson ids. |
+| `validate.js` | Full content validator for the manifest, beats, lessons, guides, and backend manuscript. |
+| `README.md` | This schema, wiring, and verification note. |
 
 ## Source of truth and paths
 
@@ -73,7 +85,7 @@ Entry fields:
 | `sourceSha256` | string | sha256 of the **raw** extracted text for that entry in `backend/src/content/manuscript.json`, before normalization. |
 | `scene` | string | One of `F1`..`F12` from the plan's scene families. |
 | `cues` | array | Cue objects (shape below). 3 per numbered chapter, 2 for prologue/epilogue. |
-| `guide` | object | Placeholder guide fields: `summary` (string), `why` (string), `terms` (string[]), `status` (`"placeholder"`). |
+| `guide` | object | Authored guide for chapters 2–38 (`status: "authored"`, non-empty summary/why/terms); placeholder for prologue, chapter 1, and epilogue. |
 | `codeBeatId` | string \| null | Proposed code beat id for numbered chapters; `null` for prologue/epilogue. |
 
 Chapter 11 additionally carries `sourceTitle: "Bogot Burnout"` because the backend
@@ -113,12 +125,14 @@ paragraphs, so indices are distinct. Cues are paragraph-level for this pass; lin
 cues can be added later without changing ids, and the validator already accepts
 `at: "line"` with an in-range line index.
 
-### Guide placeholders
+### Guide status
 
-`summary`, `why`, and `terms` are present but empty (`""`, `""`, `[]`), with
-`status: "placeholder"`. They are fields for the later content pass, not prose.
-The validator checks that the fields exist and have the right types; it does not
-require them to be empty, so filling them later will not fail validation.
+Chapters 2–38 carry authored guides: non-empty `summary`/`why`, a non-empty
+`terms` array, and `status: "authored"`. Prologue, chapter 1, and epilogue keep
+the pilot placeholders (`summary: ""`, `why: ""`, `terms: []`, `status:
+"placeholder"`). The full validator enforces 37 authored guides and exactly 3
+placeholders; `wire-lessons.cjs` copies each authored guide from the per-chapter
+file into its manifest entry.
 
 ## Code-beat schema
 
@@ -128,9 +142,11 @@ require them to be empty, so filling them later will not fail validation.
 {
   "schemaVersion": "1.0.0",
   "kind": "walkthrough-code-beats",
-  "status": "proposed",
+  "status": "mixed",
   "count": 38,
-  "lessonDependency": "none",
+  "wired": 37,
+  "proposed": 1,
+  "lessonDependency": "per-beat",
   "beats": []
 }
 ```
@@ -143,15 +159,17 @@ Beat fields:
 | `chapterId` / `chapterNumber` | Manifest id (`"1"`..`"38"`) and numeric chapter number. |
 | `title` / `topic` | The proposed beat topic from the plan's per-chapter table. |
 | `scene` | Scene family, matched to the manifest entry. |
-| `status` | Always `"proposed"`. |
-| `lessonId` | `null`: no backend lesson exists yet. |
-| `backendLessonDependency` | `false`: the beat does not require a backend lesson to be valid data. |
-| `notes` | Records that authoring, hints, tests, and reference code are a later phase. |
+| `status` | `"wired"` for chapters 2–38; `"proposed"` for the chapter 1 pilot. |
+| `lessonId` | The authored lesson id for wired beats; `null` for the pilot. |
+| `backendLessonDependency` | `true` for wired beats; `false` for the pilot. |
+| `notes` | Records the wired lesson/guide, or the pilot fixture. |
 
 There are 38 beats, one per numbered chapter, in chapter order. Prologue and
-epilogue have no code beat (the plan marks them orientation/reflection). The beats
-are proposals only: no objectives, hints, tests, reference code, or practice
-starter were authored.
+epilogue have no code beat. Thirty-seven beats (chapters 2–38) are wired to
+authored lesson envelopes in `lessons/`; chapter 1 remains the proposed pilot
+fixture backed by the editor-spike lesson. The lesson envelopes carry the
+objectives, hints, tests, reference, and starter; the beat itself carries the
+wiring metadata.
 
 ## Validator
 
@@ -180,13 +198,35 @@ dependencies. It checks:
    >=2 for prologue/epilogue.
 7. Every numbered chapter has a `codeBeatId` that resolves to a beat; prologue/
    epilogue have `null`.
-8. `code-beats.json` has 38 unique beats, one per numbered chapter in order, all
-   `status: "proposed"`, `lessonId: null`, `backendLessonDependency: false`,
-   scene-matched to the manifest, with `title === topic`.
-9. Guide objects have string `summary`/`why` and a string array `terms`.
-10. Metadata (`entryCount`, `wordCount`, beat `count`) is internally consistent
+8. `code-beats.json` has 38 unique beats, one per numbered chapter in order:
+   chapter 1 `status: "proposed"`, `lessonId: null`, `backendLessonDependency:
+   false`; chapters 2–38 `status: "wired"`, matching lesson ids, and
+   `backendLessonDependency: true`; all scene-matched with `title === topic`.
+9. Guide objects have string `summary`/`why` and a string array `terms`; the
+   manifest has 37 authored expansion guides and exactly 3
+   pilot/prologue/epilogue placeholders.
+10. All 37 `lessons/ch-XX.json` envelopes (chapters 2–38) pass
+    `validate-lesson.js`, have unique ids, chapter metadata matching the manifest,
+    runnable reference/starter/tests, and a guide matching the manifest entry.
+11. Metadata (`entryCount`, `wordCount`, beat `count`) is internally consistent
     and the top-level source hash/bytes and normalization version match the
     backend manifest.
+
+### Per-lesson validator and wiring
+
+Run from the repo root:
+
+```bash
+node content/walkthrough/validate-lesson.js
+node content/walkthrough/wire-lessons.cjs
+```
+
+`validate-lesson.js` checks each `lessons/ch-XX.json` (chapters 2–38) for the
+envelope/lesson/guide shape, caps, unique ids, executable reference/tests (via
+`node:vm`), and the full 37-file set. `wire-lessons.cjs` runs that validator and
+copies each authored guide into the manifest entry and sets the chapter 2–38 beat
+to `wired` with its lesson id; chapter 1 remains proposed/null/false. The wire
+step is idempotent and rewrites the two JSON files with stable formatting.
 
 ### Normalizer mirror
 
@@ -208,8 +248,19 @@ and malformed JSON. The pristine copy passes.
 
 ## Verification performed
 
+- `node content/walkthrough/validate-lesson.js` — PASS 37/37 (chapters 2–38).
+- `node content/walkthrough/wire-lessons.cjs` — wired 37; chapter 1 pilot intact.
 - `node content/walkthrough/validate.js` — PASS: 40 entries, 19,674 words,
-  118 cues, 38 code beats.
+  118 cues, 38 code beats, 37 lessons, 37 authored guides + 3 placeholders.
+- `cd backend && node --test test/walkthrough-data.test.js test/walkthrough-lessons.test.js` — 14/14.
+- `npm run test:walkthrough` — 14/14 checks passed.
+- Docker smoke (`docker compose up -d --build`, healthy backend/postgres) —
+  `/api/walkthrough` 40 entries/19,674 words; `/api/walkthrough/lessons` 37
+  (chapters 2–38); `/api/walkthrough/beats` 38 (1 proposed pilot + 37 wired);
+  UI chapter 2 guide/studio/reference/`Passed 5/5`.
+- `npm run review:walkthrough` — 7 states, 0 axe violations, 0 overflow, 7/7
+  focus ok; desktop CLS 0.19162 residual (mobile 0), see
+  `docs/walkthrough-review.md`.
 - `node backend/scripts/build-manuscript.js --check` —
   `OK: manifest is current (40 entries, 19674 normalized words, 118 line-break candidates).`
 - Normalizer mirror comparison: 40/40 entries, 0 text/counter mismatches.
@@ -217,15 +268,19 @@ and malformed JSON. The pristine copy passes.
 
 ## Not verified / not done
 
-- No guide prose, cue notes, code-beat objectives/hints/tests/reference code, or
-  lesson integration. Those are later content phases.
-- No frontend/backend wiring, serving, or E2E. This directory is not referenced
-  by the app yet.
-- No visual, contrast, accessibility, or performance verification; scene palettes
-  from the plan are data labels only.
-- The engine's exact indexing contract for `index` (0-based paragraph/line source
-  index) is an assumption recorded above; confirm it against the scene engine.
+- Cue notes and line cues are not authored; the engine's exact indexing contract
+  for `index` (0-based paragraph/line source index) is an assumption recorded
+  above; confirm it against the scene engine.
 - The backend manifest still spells chapter 11 `Bogot Burnout`; this pipeline
   normalizes the accent in its own title without editing backend files.
-- Line cues are absent by design in this pass; the engine's line-mode behavior
-  with paragraph-only cues is untested.
+- Line cues are absent by design; the engine's line-mode behavior with
+  paragraph-only cues is untested.
+- `backend/src/walkthrough-data.js` still has a latent `path.basename(entry.body)`
+  flattening bug; current flat `bodies/NN.json` paths do not trigger it, but it
+  is unpatched.
+- Desktop CLS is 0.19162 (mobile 0); the residual entry-navigation shift is
+  tracked in `docs/walkthrough-review.md`. The review is automated; human visual
+  sign-off is still recommended.
+- The full pre-existing backend suite was not rerun in this pass; the expansion
+  tests (14/14) and the Docker/Postgres smoke pass. The Docker stack is left
+  running on `:3001` for the manual walkthrough.

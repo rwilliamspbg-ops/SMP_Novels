@@ -1,0 +1,571 @@
+{
+  "generatedAt": "2026-12-16T00:52:13.751Z",
+  "base": "http://127.0.0.1:4177",
+  "summary": {
+    "states": 7,
+    "axeViolations": 0,
+    "seriousOrCritical": 0,
+    "overflowFailures": 0,
+    "primaryTargetFailures": 0,
+    "pageErrorStates": 0,
+    "focusFailures": 0
+  },
+  "results": [
+    {
+      "name": "desktop-chapter-2",
+      "chapter": "2",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "lineMode": false,
+      "guideOpen": false,
+      "editorOpen": false,
+      "screenshot": "artifacts/walkthrough-review/screenshots/desktop-chapter-2.png",
+      "overflow": 0,
+      "primaryUnder44": [],
+      "allUnder44": [],
+      "focus": {
+        "ok": true,
+        "tag": "BUTTON",
+        "text": "Previous",
+        "outline": "solid 2px",
+        "boxShadow": "none"
+      },
+      "violations": [],
+      "metrics": {
+        "lcp": 264,
+        "cls": 0.19162,
+        "longTasks": 0,
+        "domContentLoaded": 81.5,
+        "load": 81.69999999925494,
+        "transferSize": 409453,
+        "resourceCount": 13,
+        "editorTransfer": 0,
+        "editorDuration": 0,
+        "layoutShifts": [
+          {
+            "value": 0.191625,
+            "startTime": 184.7999999988824,
+            "sources": [
+              {
+                "node": "svg.[object SVGAnimatedString]",
+                "previous": {
+                  "x": 284,
+                  "y": 672.5,
+                  "width": 792,
+                  "height": 216,
+                  "top": 672.5,
+                  "right": 1076,
+                  "bottom": 888.5,
+                  "left": 284
+                },
+                "current": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0
+                }
+              },
+              {
+                "node": "DIV.wt-end",
+                "previous": {
+                  "x": 314,
+                  "y": 242.5,
+                  "width": 732,
+                  "height": 65,
+                  "top": 242.5,
+                  "right": 1046,
+                  "bottom": 307.5,
+                  "left": 314
+                },
+                "current": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0
+                }
+              },
+              {
+                "node": "SECTION.wt-codebeat",
+                "previous": {
+                  "x": 1107,
+                  "y": 204.09375,
+                  "width": 303,
+                  "height": 64,
+                  "top": 204.09375,
+                  "right": 1410,
+                  "bottom": 268.09375,
+                  "left": 1107
+                },
+                "current": {
+                  "x": 1107,
+                  "y": 238.484375,
+                  "width": 303,
+                  "height": 64,
+                  "top": 238.484375,
+                  "right": 1410,
+                  "bottom": 302.484375,
+                  "left": 1107
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "name": "desktop-chapter-2-line",
+      "chapter": "2",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "lineMode": true,
+      "guideOpen": false,
+      "editorOpen": false,
+      "screenshot": "artifacts/walkthrough-review/screenshots/desktop-chapter-2-line.png",
+      "overflow": 0,
+      "primaryUnder44": [],
+      "allUnder44": [],
+      "focus": {
+        "ok": true,
+        "tag": "BUTTON",
+        "text": "Guide",
+        "outline": "solid 2px",
+        "boxShadow": "none"
+      },
+      "violations": [],
+      "metrics": {
+        "lcp": 240,
+        "cls": 0.19162,
+        "longTasks": 0,
+        "domContentLoaded": 34,
+        "load": 45.80000000074506,
+        "transferSize": 409453,
+        "resourceCount": 13,
+        "editorTransfer": 0,
+        "editorDuration": 0,
+        "layoutShifts": [
+          {
+            "value": 0.191625,
+            "startTime": 160,
+            "sources": [
+              {
+                "node": "svg.[object SVGAnimatedString]",
+                "previous": {
+                  "x": 284,
+                  "y": 672.5,
+                  "width": 792,
+                  "height": 216,
+                  "top": 672.5,
+                  "right": 1076,
+                  "bottom": 888.5,
+                  "left": 284
+                },
+                "current": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0
+                }
+              },
+              {
+                "node": "DIV.wt-end",
+                "previous": {
+                  "x": 314,
+                  "y": 242.5,
+                  "width": 732,
+                  "height": 65,
+                  "top": 242.5,
+                  "right": 1046,
+                  "bottom": 307.5,
+                  "left": 314
+                },
+                "current": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0
+                }
+              },
+              {
+                "node": "SECTION.wt-codebeat",
+                "previous": {
+                  "x": 1107,
+                  "y": 204.09375,
+                  "width": 303,
+                  "height": 64,
+                  "top": 204.09375,
+                  "right": 1410,
+                  "bottom": 268.09375,
+                  "left": 1107
+                },
+                "current": {
+                  "x": 1107,
+                  "y": 238.484375,
+                  "width": 303,
+                  "height": 64,
+                  "top": 238.484375,
+                  "right": 1410,
+                  "bottom": 302.484375,
+                  "left": 1107
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "name": "desktop-chapter-2-editor",
+      "chapter": "2",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "lineMode": false,
+      "guideOpen": false,
+      "editorOpen": true,
+      "screenshot": "artifacts/walkthrough-review/screenshots/desktop-chapter-2-editor.png",
+      "overflow": 0,
+      "primaryUnder44": [],
+      "allUnder44": [],
+      "focus": {
+        "ok": true,
+        "tag": "DIV",
+        "text": "function solution(offer) {  const errors = [];  // TODO: rej",
+        "outline": "solid 2px",
+        "boxShadow": "none"
+      },
+      "violations": [],
+      "metrics": {
+        "lcp": 212,
+        "cls": 0.19162,
+        "longTasks": 1,
+        "domContentLoaded": 44.5,
+        "load": 44.600000001490116,
+        "transferSize": 899621,
+        "resourceCount": 14,
+        "editorTransfer": 490168,
+        "editorDuration": 3.099999999627471,
+        "layoutShifts": [
+          {
+            "value": 0.191625,
+            "startTime": 138.7000000011176,
+            "sources": [
+              {
+                "node": "svg.[object SVGAnimatedString]",
+                "previous": {
+                  "x": 284,
+                  "y": 672.5,
+                  "width": 792,
+                  "height": 216,
+                  "top": 672.5,
+                  "right": 1076,
+                  "bottom": 888.5,
+                  "left": 284
+                },
+                "current": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0
+                }
+              },
+              {
+                "node": "DIV.wt-end",
+                "previous": {
+                  "x": 314,
+                  "y": 242.5,
+                  "width": 732,
+                  "height": 65,
+                  "top": 242.5,
+                  "right": 1046,
+                  "bottom": 307.5,
+                  "left": 314
+                },
+                "current": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0
+                }
+              },
+              {
+                "node": "SECTION.wt-codebeat",
+                "previous": {
+                  "x": 1107,
+                  "y": 204.09375,
+                  "width": 303,
+                  "height": 64,
+                  "top": 204.09375,
+                  "right": 1410,
+                  "bottom": 268.09375,
+                  "left": 1107
+                },
+                "current": {
+                  "x": 1107,
+                  "y": 238.484375,
+                  "width": 303,
+                  "height": 64,
+                  "top": 238.484375,
+                  "right": 1410,
+                  "bottom": 302.484375,
+                  "left": 1107
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "errors": []
+    },
+    {
+      "name": "mobile-chapter-2",
+      "chapter": "2",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "lineMode": false,
+      "guideOpen": false,
+      "editorOpen": false,
+      "screenshot": "artifacts/walkthrough-review/screenshots/mobile-chapter-2.png",
+      "overflow": 0,
+      "primaryUnder44": [],
+      "allUnder44": [],
+      "focus": {
+        "ok": true,
+        "tag": "BUTTON",
+        "text": "Previous",
+        "outline": "solid 2px",
+        "boxShadow": "none"
+      },
+      "violations": [],
+      "metrics": {
+        "lcp": 108,
+        "cls": 0,
+        "longTasks": 0,
+        "domContentLoaded": 29.40000000037253,
+        "load": 36.600000001490116,
+        "transferSize": 409453,
+        "resourceCount": 13,
+        "editorTransfer": 0,
+        "editorDuration": 0,
+        "layoutShifts": []
+      },
+      "errors": []
+    },
+    {
+      "name": "mobile-chapter-2-guide",
+      "chapter": "2",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "lineMode": false,
+      "guideOpen": true,
+      "editorOpen": false,
+      "screenshot": "artifacts/walkthrough-review/screenshots/mobile-chapter-2-guide.png",
+      "overflow": 0,
+      "primaryUnder44": [],
+      "allUnder44": [],
+      "focus": {
+        "ok": true,
+        "tag": "A",
+        "text": "Back to app",
+        "outline": "solid 2px",
+        "boxShadow": "none"
+      },
+      "violations": [],
+      "metrics": {
+        "lcp": 100,
+        "cls": 0,
+        "longTasks": 0,
+        "domContentLoaded": 41.30000000074506,
+        "load": 41.30000000074506,
+        "transferSize": 409453,
+        "resourceCount": 13,
+        "editorTransfer": 0,
+        "editorDuration": 0,
+        "layoutShifts": []
+      },
+      "errors": []
+    },
+    {
+      "name": "mobile-chapter-2-line",
+      "chapter": "2",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "lineMode": true,
+      "guideOpen": false,
+      "editorOpen": false,
+      "screenshot": "artifacts/walkthrough-review/screenshots/mobile-chapter-2-line.png",
+      "overflow": 0,
+      "primaryUnder44": [],
+      "allUnder44": [],
+      "focus": {
+        "ok": true,
+        "tag": "BUTTON",
+        "text": "Guide",
+        "outline": "solid 2px",
+        "boxShadow": "none"
+      },
+      "violations": [],
+      "metrics": {
+        "lcp": 96,
+        "cls": 0,
+        "longTasks": 0,
+        "domContentLoaded": 44.5,
+        "load": 44.5,
+        "transferSize": 409453,
+        "resourceCount": 13,
+        "editorTransfer": 0,
+        "editorDuration": 0,
+        "layoutShifts": []
+      },
+      "errors": []
+    },
+    {
+      "name": "desktop-chapter-38-editor",
+      "chapter": "38",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "lineMode": false,
+      "guideOpen": false,
+      "editorOpen": true,
+      "screenshot": "artifacts/walkthrough-review/screenshots/desktop-chapter-38-editor.png",
+      "overflow": 0,
+      "primaryUnder44": [],
+      "allUnder44": [],
+      "focus": {
+        "ok": true,
+        "tag": "DIV",
+        "text": "function solution(before, after) {  if (typeof before !== 's",
+        "outline": "solid 2px",
+        "boxShadow": "none"
+      },
+      "violations": [],
+      "metrics": {
+        "lcp": 220,
+        "cls": 0.19162,
+        "longTasks": 1,
+        "domContentLoaded": 48.20000000111759,
+        "load": 48.5,
+        "transferSize": 894984,
+        "resourceCount": 14,
+        "editorTransfer": 490168,
+        "editorDuration": 11.300000000745058,
+        "layoutShifts": [
+          {
+            "value": 0.191625,
+            "startTime": 143.60000000149012,
+            "sources": [
+              {
+                "node": "svg.[object SVGAnimatedString]",
+                "previous": {
+                  "x": 284,
+                  "y": 672.5,
+                  "width": 792,
+                  "height": 216,
+                  "top": 672.5,
+                  "right": 1076,
+                  "bottom": 888.5,
+                  "left": 284
+                },
+                "current": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0
+                }
+              },
+              {
+                "node": "DIV.wt-end",
+                "previous": {
+                  "x": 314,
+                  "y": 242.5,
+                  "width": 732,
+                  "height": 65,
+                  "top": 242.5,
+                  "right": 1046,
+                  "bottom": 307.5,
+                  "left": 314
+                },
+                "current": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0
+                }
+              },
+              {
+                "node": "SECTION.wt-codebeat",
+                "previous": {
+                  "x": 1107,
+                  "y": 204.09375,
+                  "width": 303,
+                  "height": 64,
+                  "top": 204.09375,
+                  "right": 1410,
+                  "bottom": 268.09375,
+                  "left": 1107
+                },
+                "current": {
+                  "x": 1107,
+                  "y": 238.484375,
+                  "width": 303,
+                  "height": 64,
+                  "top": 238.484375,
+                  "right": 1410,
+                  "bottom": 302.484375,
+                  "left": 1107
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "errors": []
+    }
+  ]
+}

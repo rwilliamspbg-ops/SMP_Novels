@@ -1,0 +1,74 @@
+{
+  "chapter": {
+    "id": "2",
+    "number": 2,
+    "title": "The Offer",
+    "scene": "F2",
+    "codeBeatId": "cb-02-offer-validation-required-fields"
+  },
+  "lesson": {
+    "id": "walkthrough-chapter-02-offer-validation",
+    "kind": "story",
+    "chapterId": 2,
+    "title": "Offer validation: required fields",
+    "description": "OmniCorp's offer arrives as a free-form object. Validate the required id, title, amount, and party, collect every problem in a stable order, and return whether the offer is usable.",
+    "difficulty": "foundation",
+    "tags": [
+      "javascript",
+      "validation",
+      "offers",
+      "required-fields",
+      "chapter-2"
+    ],
+    "objectives": [
+      "Return an object with a boolean valid and an array of error codes.",
+      "Require id, title, amount, and party.",
+      "Reject missing, blank, or non-string identifiers and names.",
+      "Reject missing, non-numeric, or non-positive amounts.",
+      "Return no errors for a complete offer."
+    ],
+    "referenceLanguage": "javascript",
+    "referenceCode": "function solution(offer) {\n  const errors = [];\n  if (!offer || typeof offer !== 'object') return { valid: false, errors: ['offer'] };\n  if (typeof offer.id !== 'string' || offer.id.trim() === '') errors.push('id');\n  if (typeof offer.title !== 'string' || offer.title.trim() === '') errors.push('title');\n  if (typeof offer.amount !== 'number' || !Number.isFinite(offer.amount) || offer.amount <= 0) errors.push('amount');\n  if (typeof offer.party !== 'string' || offer.party.trim() === '') errors.push('party');\n  return { valid: errors.length === 0, errors };\n}",
+    "practiceLanguage": "javascript",
+    "practiceStarter": "function solution(offer) {\n  const errors = [];\n\n  // TODO: reject a missing or non-object offer with the 'offer' error.\n  // TODO: require a non-empty string id.\n  // TODO: require a non-empty string title.\n  // TODO: require a finite, positive number amount.\n  // TODO: require a non-empty string party.\n\n  return { valid: errors.length === 0, errors };\n}",
+    "tests": [
+      {
+        "name": "Accepts a complete offer",
+        "code": "const result = solution({id:'offer-1',title:'Pilot acquisition',amount:250000,party:'OmniCorp Global'}); assert.equal(result.valid, true); assert.deepEqual(result.errors, []);"
+      },
+      {
+        "name": "Reports every missing required field in order",
+        "code": "const result = solution({}); assert.equal(result.valid, false); assert.deepEqual(result.errors, ['id','title','amount','party']);"
+      },
+      {
+        "name": "Rejects blank strings and a non-positive amount",
+        "code": "const result = solution({id:'  ',title:'Offer',amount:0,party:'   '}); assert.equal(result.valid, false); assert.deepEqual(result.errors, ['id','amount','party']);"
+      },
+      {
+        "name": "Rejects a non-numeric amount",
+        "code": "const result = solution({id:'o1',title:'Offer',amount:'250000',party:'OmniCorp'}); assert.equal(result.valid, false); assert.deepEqual(result.errors, ['amount']);"
+      },
+      {
+        "name": "Rejects a non-object offer",
+        "code": "const result = solution(null); assert.equal(result.valid, false); assert.deepEqual(result.errors, ['offer']);"
+      }
+    ],
+    "hints": [
+      "Start with a guard for a non-object offer; return the 'offer' error immediately.",
+      "Check id, title, and party with typeof === 'string' and trim() !== ''.",
+      "Check amount with typeof === 'number', Number.isFinite, and > 0.",
+      "Push one code per failed field in the order id, title, amount, party, then return the aggregate."
+    ]
+  },
+  "guide": {
+    "summary": "The offer arrives as a free-form object from a partner desk. Before Elias can compare it with the Sovereign Mohawk terms, the intake needs to know whether the offer is complete enough to be acted on.",
+    "why": "A missing amount or an empty party is not a rounding error; it is a contract that cannot be evaluated. Validating required fields early keeps bad offers from reaching the quorum ledger and makes the rejection reason explicit to the reviewer.",
+    "terms": [
+      "required field",
+      "offer intake",
+      "validation error",
+      "contract",
+      "quorum ledger"
+    ]
+  }
+}

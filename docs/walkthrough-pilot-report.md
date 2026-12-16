@@ -1,7 +1,21 @@
 # Cognoscent Echo — Full-Walkthrough Pilot Report
 
 Date: 2026-12-15
-Status: **Pilot complete; GO for expansion with conditions**
+Status: **Pilot complete; expansion complete; review clean with one tracked CLS residual**
+
+## Expansion update — 2026-12-15
+
+The remaining 37 lesson/guides for chapters 2–38 are authored, validated, and wired:
+
+- `node content/walkthrough/validate-lesson.js` — **PASS 37/37**.
+- `node content/walkthrough/wire-lessons.cjs` — wired 37; chapter 1 remains the proposed pilot.
+- `node content/walkthrough/validate.js` — **PASS**: 40 entries, 19,674 words, 118 cues, 38 code beats, 37 lessons, 37 authored guides + 3 placeholders.
+- Backend expansion tests `test/walkthrough-data.test.js` + `test/walkthrough-lessons.test.js` — **14/14**.
+- `npm run test:walkthrough` — **14/14** (chapter 2 wired guide/studio/reference/`Passed 5/5`).
+- Docker `compose up -d --build` — healthy backend/postgres; `/api/walkthrough` 40/19,674; `/api/walkthrough/lessons` 37 (2–38); `/api/walkthrough/beats` 38 (1 proposed + 37 wired); UI chapter 2 `Passed 5/5`.
+- `npm run review:walkthrough` — **7/7 states, 0 axe violations, 0 overflow, 7/7 focus**; desktop CLS 0.19162 residual (mobile 0), LCP 220–256 ms. See `docs/walkthrough-review.md`.
+
+The current operational reference is `docs/walkthrough-runbook.md`; this pilot report's later sections were updated to the post-expansion state.
 
 ## 1. What was asked
 
@@ -18,15 +32,15 @@ The pilot treats the **40-entry manuscript as the canonical full story**. The 20
 
 | Area | Artifact | Status |
 |---|---|---|
-| Full-story content | `content/walkthrough/manifest.json` — 40 entries, 118 cues, 19,674 words | Validated |
-| Proposed coding beats | `content/walkthrough/code-beats.json` — 38 beats, one per numbered chapter | Proposed |
-| Content validator | `content/walkthrough/validate.js` | PASS |
+| Full-story content | `content/walkthrough/manifest.json` — 40 entries, 118 cues, 19,674 words — plus 37 lesson/guide envelopes in `lessons/` | Validated: 37/37 lesson files; full validator 37 lessons / 37 authored guides + 3 placeholders |
+| Coding beats | `content/walkthrough/code-beats.json` — 38 beats: 1 proposed chapter 1 pilot + 37 wired chapters 2–38 | Wired |
+| Content validators | `content/walkthrough/validate.js`, `validate-lesson.js`, `wire-lessons.cjs` | Full validator PASS; 37/37 lesson files |
 | Scene engine | `frontend/src/scene/text-units.mjs`, `engine.mjs`, `hum.mjs`, `scene.css` | 11 unit tests |
-| Walkthrough player | `frontend/walkthrough/` — page, CSS, module, dev server, E2E, screenshots | 9/9 E2E |
-| Backend data/API | `backend/src/walkthrough-data.js`, `/api/walkthrough*`, Docker content COPY | Loader verified; live API blocked by local DB credential |
-| Editor upgrade | `artifacts/editor-spike/` (CodeMirror 6) | 27/27 spike E2E |
-| Visual pilot | `artifacts/pilot/` (three chapters, F1/F3/F7) | 326/326 checks |
-| Docs | `docs/immersive-walkthrough-plan.md`, `docs/walkthrough-pilot-report.md`, `CHANGELOG.md` | Updated |
+| Walkthrough player | `frontend/walkthrough/` — page, CSS, module, dev server, E2E, screenshots | 14/14 E2E; chapter 2 guide/studio/reference/Passed 5/5 |
+| Backend data/API | `backend/src/walkthrough-data.js`, `walkthrough-lessons.js`, `/api/walkthrough/lessons`, Docker content COPY | Docker/Postgres smoke PASS; full host backend suite not rerun |
+| Editor upgrade | `artifacts/editor-spike/` (CodeMirror 6) | 27/27 spike E2E; walkthrough E2E 14/14 |
+| Visual/a11y/perf review | `docs/walkthrough-review.md`, `artifacts/walkthrough-review/` | 7/7 states, 0 axe violations, 0 overflow, 7/7 focus; desktop CLS 0.19162 residual |
+| Docs | `docs/immersive-walkthrough-plan.md`, `docs/walkthrough-pilot-report.md`, `docs/walkthrough-runbook.md`, `CHANGELOG.md` | Updated |
 
 ## 3. Verification evidence
 
@@ -104,27 +118,22 @@ CodeMirror 6 was chosen over Monaco: the lessons are short (20–80 lines), Code
 
 The integrated chapter 1 lesson is the spike's `lesson-signal-baseline`: return the median and flag readings more than 2× the median away. The starter passes 3/3; Run reports `Ran in 0 ms`; Check reports `Passed 3/3`. The editor sheet includes a read-only reference, output/results, a console, draft autosave, Reset, wrap toggle, and a plain-text fallback.
 
-The other 37 proposed beats are content-shaped (integrity check, mirror diff, quorum reconciliation, backpressure, hash-chain verification, gap audit, etc.) but are not wired to backend lessons yet. They are listed in `code-beats.json` for the next authoring pass.
+The other 37 beats are now wired to authored lesson envelopes in `lessons/`; chapter 1 remains the proposed pilot fixture. The lesson envelopes carry the objectives, hints, tests, reference, and starter; the beat itself carries the wiring metadata.
 
 ## 6. Known limits and unverified items
 
-1. **Only chapter 1 has a wired code lesson.** The other 37 beats are proposals; their lesson code, references, checks, and hints still need authoring.
-2. **Guides are placeholders.** All 40 entries carry `summary`/`why`/`terms` fields, but the editorial text is pending review. The page says "Guide pending content review" rather than inventing commentary.
-3. **Live Fastify API not exercised.** Starting the backend with the local `backend/.env` fails with `password authentication failed for user "postgres"` because the running PostgreSQL expects a different credential. The walkthrough loader and a dev server that reads the same files/hashes were used for E2E. The Fastify routes are thin wrappers over the loader; they still need a live smoke test against a working database.
-4. **Visual review limited.** Vision analysis returned 402 (usage credits exhausted), so the new page was verified through DOM/geometry/E2E and the prior pilot evidence, not a fresh human/Vision screenshot pass. The three screenshots are in `frontend/walkthrough/screenshots/`.
-5. **Docker image build passes in CI.** The Dockerfile copies `content/walkthrough` and the CI `docker` check builds the image; a full `docker compose`/Postgres run was not performed locally.
-6. **No automated axe/screen-reader audit** on the new page; the E2E covers keyboard-accessible names and overflow, not full WCAG contrast/ARIA validation.
-7. **The 20-chapter Simulation is unchanged** and remains the interactive app; the walkthrough is a separate full-story surface.
+1. **Three guides remain placeholders** (prologue, chapter 1, epilogue); editorial review is still required for those. All 37 chapters 2–38 guides are authored.
+2. **The full host backend suite and `test:e2e*` were not rerun in this pass.** Expansion backend tests 14/14, E2E 14/14, review 7/7, and the Docker/Postgres smoke pass; CI `test` covers the full backend and the 5 core-loop tests need PostgreSQL.
+3. **Desktop CLS 0.19162 is a tracked residual** (mobile 0); the entry-navigation shift is documented in `docs/walkthrough-review.md`. The automated review is clean (7/7 states, 0 axe, 0 overflow, 7/7 focus); human visual sign-off and manual screen-reader/line-cue engine checks remain.
+4. **The 20-chapter Simulation is unchanged** and remains the interactive app; the walkthrough is a separate full-story surface.
 
 ## 7. Recommendation
 
-**GO for the pilot expansion**, with these gates before calling it production:
+**Expansion complete; remaining production gates:**
 
-- Author the 37 remaining lessons and their references/checks/hints; wire them to the same worker runner and editor sheet.
-- Replace guide placeholders with editorial review; keep the hash/content validator in CI.
-- Fix the local Postgres credential, then run a live Fastify smoke test for `/api/walkthrough`, `/api/walkthrough/:id`, and `/api/walkthrough/beats`, plus the existing `npm test`/E2E suites.
-- Add a full `docker compose`/Postgres smoke test; the image build already passes in CI.
-- Run a fresh visual/accessibility review (Vision or human) at 1440, 768, and 360px; measure LCP/INP for the walkthrough page and the editor bundle.
+- Human visual/screen-reader sign-off and the desktop CLS follow-up (layout-stable entry/guide/code-beat columns).
+- Re-run the full host backend `npm test` and `test:e2e*` if desired; the expansion tests 14/14, E2E 14/14, review 7/7, and Docker/Postgres smoke pass.
+- Editorial review of the three remaining placeholder guides (prologue, chapter 1, epilogue).
 - Decide whether the 20-chapter Simulation should link into the walkthrough as a "Read the interactive scene" mode, or remain separate.
 
 ## 8. Run it
@@ -137,11 +146,25 @@ npm run serve:walkthrough
 # E2E (starts its own server on 4175, writes screenshots)
 npm run test:walkthrough
 
-# content validation
+# content validation: 37 lesson files, then wire, then full manifest/beats/guides
+node content/walkthrough/validate-lesson.js
+node content/walkthrough/wire-lessons.cjs
 node content/walkthrough/validate.js
+
+# expansion backend tests (loader + 37 lessons + wiring + API route)
+cd backend && node --test test/walkthrough-data.test.js test/walkthrough-lessons.test.js
+
+# fresh visual/a11y/perf review (7 states, axe/overflow/focus/metrics)
+npm run review:walkthrough
+
+# Docker/Postgres smoke (stack left running on :3001)
+docker compose up -d --build
+curl -fsS http://127.0.0.1:3001/api/walkthrough/lessons | head -c 200
 
 # frontend units
 npm run test:frontend
 ```
 
-For the real app, use the normal Docker/local quick start; the Fastify routes and loader are in `backend/src/walkthrough-data.js`.
+For the real app, use the normal Docker/local quick start; the Fastify routes and
+loaders are in `backend/src/walkthrough-data.js` and
+`backend/src/walkthrough-lessons.js` (`/api/walkthrough/lessons`).

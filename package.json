@@ -17,7 +17,11 @@
     "test:e2e:assist": "node test/e2e-assist.cjs",
     "test:smip-demo": "node test/smip-demo-polish.cjs",
     "seed:demo": "node scripts/seed-demo.js",
-    "demo:walkthrough": "node frontend/walkthrough/tools/demo-chapter1.cjs"
+    "demo:walkthrough": "node frontend/walkthrough/tools/demo-chapter1.cjs",
+    "content:walkthrough:wire": "node content/walkthrough/wire-lessons.cjs",
+    "validate:walkthrough:lessons": "node content/walkthrough/validate-lesson.js",
+    "validate:walkthrough": "node content/walkthrough/validate.js",
+    "review:walkthrough": "node frontend/walkthrough/tools/review.cjs"
   },
   "devDependencies": {
     "playwright": "^1.60.0"

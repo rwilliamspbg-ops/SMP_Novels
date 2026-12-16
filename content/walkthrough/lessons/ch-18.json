@@ -1,0 +1,75 @@
+{
+  "chapter": {
+    "id": "18",
+    "number": 18,
+    "title": "The Kyoto Node",
+    "scene": "F8",
+    "codeBeatId": "cb-18-proof-hash-verify-attestation"
+  },
+  "lesson": {
+    "id": "walkthrough-chapter-18-attestation-proof",
+    "kind": "story",
+    "chapterId": 18,
+    "title": "Proof: hash/verify attestation",
+    "description": "A witness node submits a payload and a digest so a tribunal can check that the data was not altered in transit. Recompute a deterministic 32-bit hash of the payload, normalize the submitted digest, and report whether the attestation is valid, mismatched, or malformed.",
+    "difficulty": "intermediate",
+    "tags": [
+      "javascript",
+      "proof",
+      "hash",
+      "attestation",
+      "chapter-18"
+    ],
+    "objectives": [
+      "Return a stable lowercase hexadecimal digest for any string payload.",
+      "Accept an attestation whose digest matches the recomputed digest.",
+      "Reject a payload whose digest no longer matches with a clear reason.",
+      "Reject missing, non-string, or malformed digest values without throwing.",
+      "Normalize case and surrounding whitespace before comparison."
+    ],
+    "referenceLanguage": "javascript",
+    "referenceCode": "function fnv1a32(input) {\n  let hash = 0x811c9dc5;\n  for (let index = 0; index < input.length; index += 1) {\n    hash ^= input.charCodeAt(index);\n    hash = Math.imul(hash, 0x01000193);\n  }\n  return (hash >>> 0).toString(16).padStart(8, '0');\n}\n\nfunction solution(attestation) {\n  if (!attestation || typeof attestation !== 'object' || typeof attestation.payload !== 'string' || typeof attestation.digest !== 'string') {\n    return { valid: false, reason: 'malformed', digest: null, expected: null };\n  }\n  const expected = fnv1a32(attestation.payload);\n  const normalized = attestation.digest.trim().toLowerCase();\n  if (!/^[0-9a-f]{8}$/.test(normalized)) {\n    return { valid: false, reason: 'malformed', digest: normalized, expected };\n  }\n  if (normalized !== expected) {\n    return { valid: false, reason: 'digest-mismatch', digest: normalized, expected };\n  }\n  return { valid: true, reason: 'ok', digest: normalized, expected };\n}",
+    "practiceLanguage": "javascript",
+    "practiceStarter": "function solution(attestation) {\n  if (!attestation || typeof attestation !== 'object') {\n    return { valid: false, reason: 'malformed', digest: null, expected: null };\n  }\n\n  // TODO: return malformed when payload or digest is missing or not a string.\n  // TODO: compute the expected digest with fnv1a32 over the payload.\n  // TODO: normalize the submitted digest with trim and lowercase.\n  // TODO: reject a digest that is not exactly eight hexadecimal characters.\n  // TODO: reject a digest that differs from the expected value.\n\n  return { valid: true, reason: 'ok', digest: null, expected: null };\n}",
+    "tests": [
+      {
+        "name": "Accepts a matching attestation",
+        "code": "const result = solution({payload:'gradient-2028-03-15',digest:'c7bc47b3'}); assert.equal(result.valid, true); assert.equal(result.reason, 'ok'); assert.equal(result.digest, 'c7bc47b3'); assert.equal(result.expected, 'c7bc47b3');"
+      },
+      {
+        "name": "Rejects a tampered payload",
+        "code": "const result = solution({payload:'gradient-2028-03-16',digest:'c7bc47b3'}); assert.equal(result.valid, false); assert.equal(result.reason, 'digest-mismatch'); assert.equal(result.expected, 'c8bc4946');"
+      },
+      {
+        "name": "Rejects an attestation without a digest",
+        "code": "const result = solution({payload:'gradient-2028-03-15'}); assert.equal(result.valid, false); assert.equal(result.reason, 'malformed'); assert.equal(result.digest, null);"
+      },
+      {
+        "name": "Rejects a digest that is not eight hexadecimal characters",
+        "code": "const result = solution({payload:'gradient-2028-03-15',digest:'abc'}); assert.equal(result.valid, false); assert.equal(result.reason, 'malformed'); assert.equal(result.expected, 'c7bc47b3');"
+      },
+      {
+        "name": "Normalizes uppercase and padded digests",
+        "code": "const result = solution({payload:'gradient-2028-03-15',digest:'  C7BC47B3  '}); assert.equal(result.valid, true); assert.equal(result.digest, 'c7bc47b3'); assert.equal(result.expected, 'c7bc47b3');"
+      }
+    ],
+    "hints": [
+      "Check the shape before hashing: a missing payload or digest is malformed, not a mismatch.",
+      "FNV-1a starts from the offset basis and mixes each character code with an multiply, then masks to 32 bits.",
+      "Convert the final unsigned hash with >>> 0 so the hex is always positive and eight characters wide.",
+      "Normalize with trim().toLowerCase() before comparing so case and spacing cannot cause false rejects.",
+      "Return the expected digest alongside the result so the tribunal can see what was computed."
+    ]
+  },
+  "guide": {
+    "summary": "Dr. Sakamoto's witness node had recorded the same gradient twice, once as submitted and once inside OmniCorp's mirror layer three milliseconds earlier. The values matched, the privacy budget was gone, and the arithmetic was identical.",
+    "why": "The tribunal could not weigh OmniCorp's lawyers' character attacks, but it could recompute a hash and see whether the bytes had changed. A proof that anyone can verify without trusting the witness is what made the case admissible, and it is why the protocol keeps attestation rules rather than trusting testimony.",
+    "terms": [
+      "attestation",
+      "cryptographic digest",
+      "witness node",
+      "integrity check",
+      "tamper evidence"
+    ]
+  }
+}

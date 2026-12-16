@@ -1,0 +1,74 @@
+{
+  "chapter": {
+    "id": "29",
+    "number": 29,
+    "title": "The Sovereign Cloud",
+    "scene": "F10",
+    "codeBeatId": "cb-29-distributed-compute-task-queue"
+  },
+  "lesson": {
+    "id": "walkthrough-chapter-29-task-queue",
+    "kind": "story",
+    "chapterId": 29,
+    "title": "Distributed compute: task queue",
+    "description": "Run a deterministic task queue in order, retrying each task within a fixed budget and reporting attempts and outcomes.",
+    "difficulty": "intermediate",
+    "tags": [
+      "javascript",
+      "task-queue",
+      "retries",
+      "distributed-compute",
+      "chapter-29"
+    ],
+    "objectives": [
+      "Run tasks in submission order.",
+      "Retry a task up to the configured number of retries.",
+      "Record how many attempts each task used.",
+      "Report tasks that exhausted their retry budget as failed.",
+      "Return a stable shape for non-array input."
+    ],
+    "referenceLanguage": "javascript",
+    "referenceCode": "function solution(tasks, maxRetries) {\n  if (!Array.isArray(tasks)) return { completed: [], failed: [], attempts: {} };\n  const attempts = {};\n  const completed = [];\n  const failed = [];\n  const maxAttempts = Number.isInteger(maxRetries) && maxRetries >= 0 ? maxRetries + 1 : 1;\n  for (const task of tasks) {\n    if (!task || typeof task.id !== 'string') continue;\n    const failures = Number.isInteger(task.failures) && task.failures >= 0 ? task.failures : 0;\n    let uses = 0;\n    let succeeded = false;\n    while (uses < maxAttempts) {\n      uses += 1;\n      attempts[task.id] = uses;\n      if (uses > failures) {\n        succeeded = true;\n        break;\n      }\n    }\n    if (succeeded) completed.push(task.id);\n    else failed.push(task.id);\n  }\n  return { completed, failed, attempts };\n}",
+    "practiceLanguage": "javascript",
+    "practiceStarter": "function solution(tasks, maxRetries) {\n  const completed = [];\n  const failed = [];\n  const attempts = {};\n\n  // TODO: handle non-array task input with an empty result object.\n  // TODO: allow maxRetries + 1 attempts per task, not maxRetries.\n  // TODO: increment attempts for every try and stop when the task succeeds.\n  // TODO: push the task id to completed or failed after its attempts end.\n\n  return { completed, failed, attempts };\n}",
+    "tests": [
+      {
+        "name": "Completes tasks in order",
+        "code": "const result = solution([{ id: 'a', failures: 0 }, { id: 'b', failures: 0 }], 2);\nassert.deepEqual(result.completed, ['a', 'b']);\nassert.deepEqual(result.failed, []);\nassert.deepEqual(result.attempts, { a: 1, b: 1 });"
+      },
+      {
+        "name": "Retries within budget and then succeeds",
+        "code": "const result = solution([{ id: 'a', failures: 2 }], 2);\nassert.deepEqual(result.completed, ['a']);\nassert.deepEqual(result.failed, []);\nassert.equal(result.attempts.a, 3);"
+      },
+      {
+        "name": "Fails when retries are exhausted",
+        "code": "const result = solution([{ id: 'a', failures: 3 }], 1);\nassert.deepEqual(result.completed, []);\nassert.deepEqual(result.failed, ['a']);\nassert.equal(result.attempts.a, 2);"
+      },
+      {
+        "name": "Respects zero retries",
+        "code": "const result = solution([{ id: 'a', failures: 1 }], 0);\nassert.deepEqual(result.failed, ['a']);\nassert.equal(result.attempts.a, 1);"
+      },
+      {
+        "name": "Returns empty results for non-array input",
+        "code": "const result = solution(null, 2);\nassert.deepEqual(result.completed, []);\nassert.deepEqual(result.failed, []);\nassert.deepEqual(result.attempts, {});"
+      }
+    ],
+    "hints": [
+      "Treat maxRetries as retries after the first attempt, so the budget is maxRetries + 1 tries.",
+      "Count attempts in a plain object keyed by task id.",
+      "Break as soon as an attempt succeeds, and record the task only after its attempts end.",
+      "Validate the task list once at the top so malformed input cannot produce partial output."
+    ]
+  },
+  "guide": {
+    "summary": "The Sovereign Cloud became a global computer no one owned, built from thousands of small clouds connected by the protocol's consensus layer. Node counts climbed from ten thousand to a hundred thousand, and the first exabyte and zettabyte passed through it. The lesson models that growth as a deterministic task queue with bounded retries.",
+    "why": "A protocol that survives must also schedule work when parts fail. A queue that preserves order, retries within a fixed budget, and reports exactly which tasks succeeded keeps a decentralized compute layer honest about its own limits instead of pretending retries are free.",
+    "terms": [
+      "task queue",
+      "retries",
+      "consensus",
+      "decentralized compute",
+      "throughput"
+    ]
+  }
+}

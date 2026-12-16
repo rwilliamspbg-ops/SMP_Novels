@@ -40,6 +40,18 @@ function sha256(text) {
 
 const manifest = readJson(path.join(walkthroughRoot, 'manifest.json'));
 const beats = readJson(path.join(walkthroughRoot, 'code-beats.json'));
+const lessonsDir = path.join(walkthroughRoot, 'lessons');
+
+function loadWalkthroughLessons() {
+  const files = fs.readdirSync(lessonsDir).filter((file) => /^ch-\d{2}\.json$/.test(file)).sort();
+  return files
+    .map((file) => readJson(path.join(lessonsDir, file)).lesson)
+    .sort((left, right) => {
+      const leftRank = Number.isInteger(left.chapterId) ? left.chapterId : Number.MAX_SAFE_INTEGER;
+      const rightRank = Number.isInteger(right.chapterId) ? right.chapterId : Number.MAX_SAFE_INTEGER;
+      return leftRank - rightRank || left.id.localeCompare(right.id);
+    });
+}
 
 function walkthroughEntry(id) {
   const entry = manifest.entries.find((candidate) => candidate.id === id);
@@ -64,6 +76,13 @@ const server = http.createServer((request, response) => {
   if (url.pathname === '/api/walkthrough/beats') {
     response.writeHead(200, { 'content-type': 'application/json; charset=utf-8' });
     response.end(JSON.stringify(beats));
+    return;
+  }
+
+  if (url.pathname === '/api/walkthrough/lessons') {
+    const lessons = loadWalkthroughLessons();
+    response.writeHead(200, { 'content-type': 'application/json; charset=utf-8' });
+    response.end(JSON.stringify({ lessons, count: lessons.length }));
     return;
   }
 

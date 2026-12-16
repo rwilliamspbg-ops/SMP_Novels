@@ -1,0 +1,74 @@
+{
+  "chapter": {
+    "id": "34",
+    "number": 34,
+    "title": "Memory's Ghost",
+    "scene": "F7",
+    "codeBeatId": "cb-34-archive-parse-logs"
+  },
+  "lesson": {
+    "id": "walkthrough-chapter-34-log-parsing",
+    "kind": "story",
+    "chapterId": 34,
+    "title": "Archive: parse logs",
+    "description": "Parse timestamp, level, message, and key-value fields from an archive log line, or return null when malformed.",
+    "difficulty": "foundation",
+    "tags": [
+      "javascript",
+      "log-parsing",
+      "archive",
+      "text-processing",
+      "chapter-34"
+    ],
+    "objectives": [
+      "Parse a timestamp, level, and message from a log line.",
+      "Extract key-value pairs into a fields object.",
+      "Return null for malformed or empty lines.",
+      "Reject invalid timestamps and unknown levels.",
+      "Preserve message text without the field pairs."
+    ],
+    "referenceLanguage": "javascript",
+    "referenceCode": "function solution(line) {\n  if (typeof line !== 'string') return null;\n  const trimmed = line.trim();\n  if (trimmed === '') return null;\n  const match = trimmed.match(/^(\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}) (DEBUG|INFO|WARN|ERROR) (.*)$/);\n  if (!match) return null;\n  const timestamp = match[1];\n  const validStamp = /^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01]) ([01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d$/;\n  if (!validStamp.test(timestamp)) return null;\n  const fields = {};\n  const messageWords = [];\n  for (const word of match[3].split(/\\s+/).filter(Boolean)) {\n    const separator = word.indexOf('=');\n    if (separator > 0) fields[word.slice(0, separator)] = word.slice(separator + 1);\n    else messageWords.push(word);\n  }\n  return { timestamp, level: match[2], message: messageWords.join(' '), fields };\n}",
+    "practiceLanguage": "javascript",
+    "practiceStarter": "function solution(line) {\n  if (typeof line !== 'string' || line.trim() === '') return null;\n\n  // TODO: match a timestamp, a known level, and the remaining message text.\n  // TODO: reject timestamps with invalid months, days, or times.\n  // TODO: split the remaining text into message words and key=value fields.\n  // TODO: return null when the level or timestamp is not recognized.\n\n  return null;\n}",
+    "tests": [
+      {
+        "name": "Parses a complete log line",
+        "code": "const result = solution('2028-03-15 03:47:12 INFO proof verified digest=abc');\nassert.equal(result.timestamp, '2028-03-15 03:47:12');\nassert.equal(result.level, 'INFO');\nassert.equal(result.message, 'proof verified');\nassert.deepEqual(result.fields, { digest: 'abc' });"
+      },
+      {
+        "name": "Parses a warning with several fields",
+        "code": "const result = solution('2028-03-15 04:00:00 WARN latency high node=node-7 region=eu');\nassert.equal(result.level, 'WARN');\nassert.equal(result.message, 'latency high');\nassert.deepEqual(result.fields, { node: 'node-7', region: 'eu' });"
+      },
+      {
+        "name": "Returns null for an unknown level",
+        "code": "const result = solution('2028-03-15 03:47:12 TRACE nope');\nassert.equal(result, null);"
+      },
+      {
+        "name": "Returns null for an invalid timestamp",
+        "code": "const result = solution('2028-13-01 00:00:00 INFO x');\nassert.equal(result, null);"
+      },
+      {
+        "name": "Returns null for a non-string or empty input",
+        "code": "assert.equal(solution(''), null);\nassert.equal(solution(42), null);"
+      }
+    ],
+    "hints": [
+      "Match a fixed timestamp shape, then one of the known levels, then the rest of the line.",
+      "Reject the line when the month, day, or time components are out of range.",
+      "Split the remainder on whitespace and treat any word containing an equals sign as a field.",
+      "Keep non-field words as the message and return null instead of throwing for bad input."
+    ]
+  },
+  "guide": {
+    "summary": "Elias found old terminal logs buried in an archive he had forgotten he kept: a single node, synthetic data, and the timestamp 03:47:12 on March 15, 2028, when the proof first verified. He read it as a diary from childhood. The lesson parses those primitive log lines into structured records a later system can search.",
+    "why": "The first run is easy to forget and impossible to replace. Parsing logs into consistent fields lets the protocol's history be queried, compared, and cited, preserving the moment the math worked for anyone who comes after.",
+    "terms": [
+      "archive",
+      "log parsing",
+      "timestamp",
+      "structured record",
+      "first run"
+    ]
+  }
+}

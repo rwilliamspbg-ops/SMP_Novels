@@ -1,0 +1,78 @@
+{
+  "chapter": {
+    "id": "4",
+    "number": 4,
+    "title": "First Blood",
+    "scene": "F3",
+    "codeBeatId": "cb-04-integrity-check-hash-verify-a-patch"
+  },
+  "lesson": {
+    "id": "walkthrough-chapter-04-patch-integrity",
+    "kind": "story",
+    "chapterId": 4,
+    "title": "Integrity check: hash/verify a patch",
+    "description": "A patch arrives with a manifest of file paths and checksums. Recompute a deterministic checksum for each file and report every path that is missing, unlisted, duplicated, or altered.",
+    "difficulty": "intermediate",
+    "tags": [
+      "javascript",
+      "chapter-4",
+      "integrity",
+      "checksums",
+      "supply-chain"
+    ],
+    "objectives": [
+      "Compute a stable hexadecimal checksum for a file's text.",
+      "Build a map from path to checksum for the supplied files.",
+      "Flag manifest entries that have no matching file.",
+      "Flag files that the manifest does not list.",
+      "Flag duplicate paths and report all mismatches together."
+    ],
+    "referenceLanguage": "javascript",
+    "referenceCode": "function checksum(text) {\n  let hash = 0x811c9dc5;\n  for (let index = 0; index < text.length; index += 1) {\n    hash ^= text.charCodeAt(index);\n    hash = Math.imul(hash, 0x01000193);\n  }\n  return (hash >>> 0).toString(16).padStart(8, '0');\n}\n\nfunction solution(patch) {\n  if (!patch || typeof patch !== 'object') return { valid: false, mismatches: ['patch'] };\n  const files = Array.isArray(patch.files) ? patch.files : [];\n  const manifest = Array.isArray(patch.manifest) ? patch.manifest : [];\n  const actual = new Map();\n  const duplicates = [];\n  for (const file of files) {\n    if (!file || typeof file !== 'object' || typeof file.path !== 'string' || typeof file.content !== 'string') {\n      duplicates.push('invalid');\n      continue;\n    }\n    if (actual.has(file.path)) duplicates.push(file.path);\n    actual.set(file.path, checksum(file.content));\n  }\n  const mismatches = duplicates.map((path) => `duplicate:${path}`);\n  for (const item of manifest) {\n    if (!item || typeof item.path !== 'string') {\n      mismatches.push('invalid-entry');\n      continue;\n    }\n    if (!actual.has(item.path)) mismatches.push(`missing:${item.path}`);\n    else if (actual.get(item.path) !== item.checksum) mismatches.push(`checksum:${item.path}`);\n  }\n  for (const file of files) {\n    if (!file || typeof file.path !== 'string') continue;\n    if (manifest.some((item) => item && item.path === file.path)) continue;\n    if (duplicates.includes(file.path)) continue;\n    mismatches.push(`unlisted:${file.path}`);\n  }\n  return { valid: mismatches.length === 0, mismatches };\n}",
+    "practiceLanguage": "javascript",
+    "practiceStarter": "function checksum(text) {\n  let hash = 0x811c9dc5;\n  for (let index = 0; index < text.length; index += 1) {\n    hash ^= text.charCodeAt(index);\n    hash = Math.imul(hash, 0x01000193);\n  }\n  return (hash >>> 0).toString(16).padStart(8, '0');\n}\n\nfunction solution(patch) {\n  const mismatches = [];\n  // TODO: reject a missing or malformed patch object before reading its arrays.\n  const actual = new Map();\n  for (const file of (patch && patch.files) || []) actual.set(file.path, checksum(file.content));\n  for (const item of (patch && patch.manifest) || []) {\n    // TODO: flag a manifest entry that has no matching file in the patch.\n    if (!actual.has(item.path)) continue;\n    if (actual.get(item.path) !== item.checksum) mismatches.push(`checksum:${item.path}`);\n  }\n  // TODO: flag files that the manifest never lists.\n  return { valid: mismatches.length === 0, mismatches };\n}",
+    "tests": [
+      {
+        "name": "Accepts a patch whose manifest matches every file",
+        "code": "const ck = (t) => { let h = 0x811c9dc5; for (let i = 0; i < t.length; i += 1) { h ^= t.charCodeAt(i); h = Math.imul(h, 0x01000193); } return (h >>> 0).toString(16).padStart(8, '0'); };\nconst content = 'export const v = 1;';\nconst patch = { files: [{ path: 'src/core.js', content }], manifest: [{ path: 'src/core.js', checksum: ck(content) }] };\nconst result = solution(patch);\nassert.equal(result.valid, true);\nassert.deepEqual(result.mismatches, []);"
+      },
+      {
+        "name": "Flags a file whose content changed",
+        "code": "const ck = (t) => { let h = 0x811c9dc5; for (let i = 0; i < t.length; i += 1) { h ^= t.charCodeAt(i); h = Math.imul(h, 0x01000193); } return (h >>> 0).toString(16).padStart(8, '0'); };\nconst patch = { files: [{ path: 'src/core.js', content: 'export const v = 2;' }], manifest: [{ path: 'src/core.js', checksum: ck('export const v = 1;') }] };\nconst result = solution(patch);\nassert.equal(result.valid, false);\nassert.deepEqual(result.mismatches, ['checksum:src/core.js']);"
+      },
+      {
+        "name": "Flags a manifest entry with no matching file",
+        "code": "const ck = (t) => { let h = 0x811c9dc5; for (let i = 0; i < t.length; i += 1) { h ^= t.charCodeAt(i); h = Math.imul(h, 0x01000193); } return (h >>> 0).toString(16).padStart(8, '0'); };\nconst patch = { files: [{ path: 'src/core.js', content: 'a' }], manifest: [{ path: 'src/core.js', checksum: ck('a') }, { path: 'src/new.js', checksum: ck('b') }] };\nconst result = solution(patch);\nassert.equal(result.valid, false);\nassert.deepEqual(result.mismatches, ['missing:src/new.js']);"
+      },
+      {
+        "name": "Flags a file that the manifest does not list",
+        "code": "const ck = (t) => { let h = 0x811c9dc5; for (let i = 0; i < t.length; i += 1) { h ^= t.charCodeAt(i); h = Math.imul(h, 0x01000193); } return (h >>> 0).toString(16).padStart(8, '0'); };\nconst patch = { files: [{ path: 'src/core.js', content: 'a' }, { path: 'src/extra.js', content: 'b' }], manifest: [{ path: 'src/core.js', checksum: ck('a') }] };\nconst result = solution(patch);\nassert.equal(result.valid, false);\nassert.deepEqual(result.mismatches, ['unlisted:src/extra.js']);"
+      },
+      {
+        "name": "Flags a duplicate path in the file list",
+        "code": "const ck = (t) => { let h = 0x811c9dc5; for (let i = 0; i < t.length; i += 1) { h ^= t.charCodeAt(i); h = Math.imul(h, 0x01000193); } return (h >>> 0).toString(16).padStart(8, '0'); };\nconst patch = { files: [{ path: 'src/core.js', content: 'a' }, { path: 'src/core.js', content: 'b' }], manifest: [{ path: 'src/core.js', checksum: ck('b') }] };\nconst result = solution(patch);\nassert.equal(result.valid, false);\nassert.deepEqual(result.mismatches, ['duplicate:src/core.js']);"
+      },
+      {
+        "name": "Rejects a missing or malformed patch object",
+        "code": "assert.deepEqual(solution(null), { valid: false, mismatches: ['patch'] });\nassert.deepEqual(solution({ files: [], manifest: [] }), { valid: true, mismatches: [] });"
+      }
+    ],
+    "hints": [
+      "Checksum the exact file text; any edit, including whitespace, changes the digest.",
+      "Track files in a map keyed by path so a manifest entry can be looked up directly.",
+      "After the manifest loop, walk the files again and flag any path the manifest never mentions.",
+      "Return every mismatch at once so the reviewer sees the whole diff instead of one failure per run."
+    ]
+  },
+  "guide": {
+    "summary": "A memory leak fix arrived from a contributor with years of good commits, but a checksum mismatch at 2:47 AM told Elias the patch was not what it claimed. The fix looked clean; the bytes underneath it had been quietly rewritten.",
+    "why": "Integrity checks turn trust into evidence. If every file in a patch must match a published digest, then a poisoned contribution cannot enter the build because it looks plausible, only because it matches. That is why the check reports missing, unlisted, duplicated, and altered paths together: a single green light on one file is not a verification of the patch.",
+    "terms": [
+      "checksum",
+      "manifest",
+      "supply chain",
+      "tamper-evident",
+      "integrity"
+    ]
+  }
+}

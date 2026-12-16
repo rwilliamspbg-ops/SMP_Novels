@@ -1,0 +1,74 @@
+{
+  "chapter": {
+    "id": "28",
+    "number": 28,
+    "title": "The Legal Shield",
+    "scene": "F2",
+    "codeBeatId": "cb-28-statute-regex-legal-text"
+  },
+  "lesson": {
+    "id": "walkthrough-chapter-28-statute-regex",
+    "kind": "story",
+    "chapterId": 28,
+    "title": "Statute: regex/legal text",
+    "description": "Extract article, section, and clause citations from legal text, remove duplicates, and sort them numerically.",
+    "difficulty": "intermediate",
+    "tags": [
+      "javascript",
+      "regex",
+      "legal-text",
+      "citations",
+      "chapter-28"
+    ],
+    "objectives": [
+      "Extract article, section, and clause references from legal text.",
+      "Remove duplicate citations while preserving their numeric paths.",
+      "Sort paths numerically by each component instead of as strings.",
+      "Return an empty list for non-string input.",
+      "Ignore prose that contains no citation."
+    ],
+    "referenceLanguage": "javascript",
+    "referenceCode": "function solution(text) {\n  if (typeof text !== 'string') return [];\n  const pattern = /\\b(?:Article|Section|Clause)\\s+(\\d+(?:\\.\\d+)*)/gi;\n  const found = new Set();\n  let match;\n  while ((match = pattern.exec(text)) !== null) found.add(match[1]);\n  return Array.from(found).sort((left, right) => {\n    const leftParts = left.split('.').map(Number);\n    const rightParts = right.split('.').map(Number);\n    const length = Math.max(leftParts.length, rightParts.length);\n    for (let index = 0; index < length; index += 1) {\n      const a = leftParts[index] || 0;\n      const b = rightParts[index] || 0;\n      if (a !== b) return a - b;\n    }\n    return 0;\n  });\n}",
+    "practiceLanguage": "javascript",
+    "practiceStarter": "function solution(text) {\n  if (typeof text !== 'string') return [];\n\n  // TODO: match Article, Section, or Clause references with a global regular expression.\n  // TODO: collect the numeric path from each match into a set to remove duplicates.\n  // TODO: sort the paths by their numeric components, not as strings.\n  // TODO: return the sorted array of citation paths.\n\n  return [];\n}",
+    "tests": [
+      {
+        "name": "Extracts article and section references",
+        "code": "const result = solution('Article 7 applies. Section 12.3 sets the fee. Article 7 repeats.');\nassert.deepEqual(result, ['7', '12.3']);"
+      },
+      {
+        "name": "Sorts numerically instead of lexicographically",
+        "code": "const result = solution('Article 10 then Article 9 then Article 100');\nassert.deepEqual(result, ['9', '10', '100']);"
+      },
+      {
+        "name": "Deduplicates identical citations",
+        "code": "const result = solution('Article 4, Article 4, Section 4.1');\nassert.deepEqual(result, ['4', '4.1']);"
+      },
+      {
+        "name": "Ignores prose with no citations",
+        "code": "const result = solution('The committee met in secret and agreed nothing.');\nassert.deepEqual(result, []);"
+      },
+      {
+        "name": "Returns an empty list for non-string input",
+        "code": "const result = solution(42);\nassert.deepEqual(result, []);"
+      }
+    ],
+    "hints": [
+      "Match the keyword, whitespace, and a numeric path that may contain decimal components.",
+      "Store each captured path in a Set so repeated citations collapse.",
+      "Split each path on the dot and compare components as numbers.",
+      "Treat missing components as zero so 4 sorts before 4.1 and 9 before 10."
+    ]
+  },
+  "guide": {
+    "summary": "A European court ruling made the PBG Charter binding international law, protecting distributed protocols that met transparency and governance standards from forced acquisition. Elias attended the final hearing in Luxembourg and understood that the protocol had outgrown its creator. The lesson turns legal prose into structured citations a compliance system can check.",
+    "why": "Law is text, and text is data. Extracting article and section references with a deterministic, numerically sorted list lets a governance system track which parts of a charter a decision touches, without a human rereading every page of a landmark judgment.",
+    "terms": [
+      "statute",
+      "legal text",
+      "citation",
+      "precedent",
+      "charter"
+    ]
+  }
+}

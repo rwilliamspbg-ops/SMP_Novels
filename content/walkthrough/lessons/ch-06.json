@@ -1,0 +1,75 @@
+{
+  "chapter": {
+    "id": "6",
+    "number": 6,
+    "title": "Paris and Prague",
+    "scene": "F5",
+    "codeBeatId": "cb-06-merge-timelines-coalesce-unique-records"
+  },
+  "lesson": {
+    "id": "walkthrough-chapter-06-merge-timelines",
+    "kind": "story",
+    "chapterId": 6,
+    "title": "Merge timelines: coalesce/unique records",
+    "description": "Two exports of the same event timeline overlap in places and disagree in others. Merge them into one timeline by event id, keep the newest record for each id, and report which ids were duplicated.",
+    "difficulty": "intermediate",
+    "tags": [
+      "javascript",
+      "chapter-6",
+      "data-merge",
+      "deduplication",
+      "timelines"
+    ],
+    "objectives": [
+      "Return an events array and a duplicates array.",
+      "Combine both inputs into one working list in a deterministic order.",
+      "Skip records that are not objects or that have no id.",
+      "Keep the record with the later timestamp when an id repeats.",
+      "Sort the result by timestamp, then by id for stable order.",
+      "Return empty results for empty or missing inputs."
+    ],
+    "referenceLanguage": "javascript",
+    "referenceCode": "function compareIds(left, right) {\n  const a = String(left);\n  const b = String(right);\n  return a < b ? -1 : a > b ? 1 : 0;\n}\n\nfunction solution(left, right) {\n  const incoming = [...(Array.isArray(left) ? left : []), ...(Array.isArray(right) ? right : [])];\n  const byId = new Map();\n  const duplicates = new Set();\n  for (const event of incoming) {\n    if (!event || typeof event !== 'object' || event.id === null || event.id === undefined) continue;\n    const existing = byId.get(event.id);\n    if (!existing) {\n      byId.set(event.id, event);\n      continue;\n    }\n    duplicates.add(event.id);\n    if (event.timestamp > existing.timestamp) byId.set(event.id, event);\n  }\n  const events = Array.from(byId.values()).sort((a, b) => a.timestamp - b.timestamp || compareIds(a.id, b.id));\n  return { events, duplicates: Array.from(duplicates) };\n}",
+    "practiceLanguage": "javascript",
+    "practiceStarter": "function compareIds(left, right) {\n  const a = String(left);\n  const b = String(right);\n  return a < b ? -1 : a > b ? 1 : 0;\n}\n\nfunction solution(left, right) {\n  const incoming = [...(Array.isArray(left) ? left : []), ...(Array.isArray(right) ? right : [])];\n  // TODO: index the incoming records by id so repeated ids can be coalesced.\n  const byId = new Map();\n  for (const event of incoming) {\n    if (!event || typeof event !== 'object') continue;\n    byId.set(event.id, event);\n  }\n  // TODO: keep the record with the later timestamp instead of blindly overwriting.\n  const events = Array.from(byId.values()).sort((a, b) => a.timestamp - b.timestamp || compareIds(a.id, b.id));\n  return { events, duplicates: [] };\n}",
+    "tests": [
+      {
+        "name": "Merges and sorts both timelines by timestamp",
+        "code": "const result = solution(\n  [{ id: 'a', timestamp: 20 }, { id: 'b', timestamp: 10 }],\n  [{ id: 'c', timestamp: 5 }]\n);\nassert.deepEqual(result.events.map((event) => event.id), ['c', 'b', 'a']);"
+      },
+      {
+        "name": "Keeps the later record when an id repeats",
+        "code": "const result = solution(\n  [{ id: 'a', timestamp: 20, value: 'old' }],\n  [{ id: 'a', timestamp: 30, value: 'new' }]\n);\nassert.equal(result.events.length, 1);\nassert.equal(result.events[0].value, 'new');\nassert.deepEqual(result.duplicates, ['a']);"
+      },
+      {
+        "name": "Keeps the earlier record on a timestamp tie and reports the duplicate",
+        "code": "const result = solution(\n  [{ id: 'a', timestamp: 5, value: 'left' }],\n  [{ id: 'a', timestamp: 5, value: 'right' }]\n);\nassert.equal(result.events[0].value, 'left');\nassert.deepEqual(result.duplicates, ['a']);"
+      },
+      {
+        "name": "Skips malformed records without an id",
+        "code": "const result = solution(\n  [null, { timestamp: 1 }, { id: 'ok', timestamp: 2 }],\n  [42, { id: 'also', timestamp: 0 }]\n);\nassert.deepEqual(result.events.map((event) => event.id), ['also', 'ok']);\nassert.deepEqual(result.duplicates, []);"
+      },
+      {
+        "name": "Returns empty results for empty or missing inputs",
+        "code": "assert.deepEqual(solution([], []), { events: [], duplicates: [] });\nassert.deepEqual(solution(null, undefined), { events: [], duplicates: [] });"
+      }
+    ],
+    "hints": [
+      "Normalize both inputs to arrays before concatenating so null or undefined cannot throw.",
+      "Key records by id in a map; the first occurrence establishes the slot, later occurrences compete.",
+      "Replace the stored record only when the new timestamp is strictly greater, so ties keep the left side.",
+      "Sort by timestamp first and use the id as a tiebreaker so equal timestamps keep a stable order."
+    ]
+  },
+  "guide": {
+    "summary": "At the summit in Paris, two teams held different views of the same timeline: one export from the legitimate network, one from a parallel registry that should not exist. Elias needed a merge that preserved the newest fact instead of whichever file happened to arrive second.",
+    "why": "Merging timelines is where silent divergence becomes a dispute. Coalescing by id with a clear rule for ties means the group can show one canonical chronology and explain every exception. Without that rule, a duplicate record can overwrite a better observation and the evidence trail stops matching what actually happened.",
+    "terms": [
+      "timeline",
+      "coalesce",
+      "idempotent merge",
+      "tie-break",
+      "canonical record"
+    ]
+  }
+}

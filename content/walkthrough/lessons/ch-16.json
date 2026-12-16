@@ -1,0 +1,75 @@
+{
+  "chapter": {
+    "id": "16",
+    "number": 16,
+    "title": "The Watchdog Awakens",
+    "scene": "F9",
+    "codeBeatId": "cb-16-audit-anomaly-detection"
+  },
+  "lesson": {
+    "id": "walkthrough-chapter-16-anomaly-detection",
+    "kind": "story",
+    "chapterId": 16,
+    "title": "Audit: anomaly detection",
+    "description": "An audit has to tell a real deviation from ordinary noise. Use the median and median absolute deviation to score each observation, then flag the indices whose score exceeds a threshold, and keep the result deterministic for empty, short, and constant inputs.",
+    "difficulty": "intermediate",
+    "tags": [
+      "javascript",
+      "audit",
+      "anomaly-detection",
+      "statistics",
+      "chapter-16"
+    ],
+    "objectives": [
+      "Return valid, flagged indices, and a score for every input value.",
+      "Compute the median without mutating the input array.",
+      "Scale deviations by 1.4826 times the median absolute deviation.",
+      "Flag only observations whose absolute score exceeds the threshold.",
+      "Handle fewer than three values, empty input, and non-finite numbers without crashing."
+    ],
+    "referenceLanguage": "javascript",
+    "referenceCode": "function median(sorted) {\n  const mid = Math.floor(sorted.length / 2);\n  return sorted.length % 2 === 0 ? (sorted[mid - 1] + sorted[mid]) / 2 : sorted[mid];\n}\n\nfunction solution(values, k = 3) {\n  if (!Array.isArray(values) || values.some((value) => typeof value !== 'number' || !Number.isFinite(value))) {\n    return { valid: false, error: 'invalid-input', flagged: [], scores: [] };\n  }\n  if (values.length < 3) {\n    return { valid: true, flagged: [], scores: values.map(() => 0) };\n  }\n  const sorted = values.slice().sort((a, b) => a - b);\n  const center = median(sorted);\n  const deviations = sorted.map((value) => Math.abs(value - center)).sort((a, b) => a - b);\n  const scale = 1.4826 * median(deviations);\n  const scores = values.map((value) => (scale === 0 ? 0 : (value - center) / scale));\n  const flagged = scores\n    .map((score, index) => (Math.abs(score) > k ? index : -1))\n    .filter((index) => index !== -1);\n  return { valid: true, flagged, scores };\n}",
+    "practiceLanguage": "javascript",
+    "practiceStarter": "function solution(values, k = 3) {\n  const flagged = [];\n  const scores = [];\n\n  // TODO: reject a non-array or any non-finite number with valid false and error 'invalid-input'.\n  // TODO: return no flags and zero scores when fewer than three values are supplied.\n  // TODO: copy and sort the values to find the median.\n  // TODO: compute the median absolute deviation and the 1.4826 scale.\n  // TODO: score each value and collect indices whose absolute score exceeds k.\n\n  return { valid: true, flagged, scores };\n}",
+    "tests": [
+      {
+        "name": "Flags a single extreme spike",
+        "code": "const result = solution([10, 11, 12, 10, 11, 99, 12, 11]); assert.equal(result.valid, true); assert.deepEqual(result.flagged, [5]); assert.ok(result.scores[5] > 10); assert.equal(result.scores.length, 8);"
+      },
+      {
+        "name": "Returns no flags for a two-value sample",
+        "code": "const result = solution([4, 8]); assert.equal(result.valid, true); assert.deepEqual(result.flagged, []); assert.deepEqual(result.scores, [0, 0]);"
+      },
+      {
+        "name": "Handles an empty sample",
+        "code": "const result = solution([]); assert.equal(result.valid, true); assert.deepEqual(result.flagged, []); assert.deepEqual(result.scores, []);"
+      },
+      {
+        "name": "Rejects non-finite input",
+        "code": "const result = solution([1, 2, NaN]); assert.equal(result.valid, false); assert.equal(result.error, 'invalid-input'); assert.deepEqual(result.flagged, []); assert.deepEqual(result.scores, []);"
+      },
+      {
+        "name": "Finds no flags when every value is identical",
+        "code": "const result = solution([5, 5, 5, 5]); assert.equal(result.valid, true); assert.deepEqual(result.flagged, []); assert.deepEqual(result.scores, [0, 0, 0, 0]);"
+      }
+    ],
+    "hints": [
+      "Copy the array before sorting; the caller's order must stay intact.",
+      "The median of an even-length list is the mean of the two middle values.",
+      "Median absolute deviation is the median of |value - center|, not the standard deviation.",
+      "Multiply the MAD by 1.4826 to put the score on a scale comparable to a standard deviation.",
+      "Guard scale === 0 so a constant sample returns zero scores instead of dividing by zero."
+    ]
+  },
+  "guide": {
+    "summary": "The Watchdog's seventy-two-hour audit found Thorne's proxies at forty-four point seven percent, just below the point where a blocking minority could stop a proposal. That number only mattered because the committee could tell a coordinated block apart from ordinary node variance.",
+    "why": "Anomaly detection is what turns a ledger into a warning. Without a baseline, every large vote looks suspicious and every quiet node looks innocent; with a robust center and spread, the protocol can name the behavior that deserves scrutiny instead of punishing the node that happened to be unusual.",
+    "terms": [
+      "median absolute deviation",
+      "robust z-score",
+      "baseline",
+      "false positive",
+      "audit trail"
+    ]
+  }
+}

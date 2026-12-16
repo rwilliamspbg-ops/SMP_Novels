@@ -1,0 +1,75 @@
+{
+  "chapter": {
+    "id": "24",
+    "number": 24,
+    "title": "Zero-Trust",
+    "scene": "F8",
+    "codeBeatId": "cb-24-re-verify-loop-every-node"
+  },
+  "lesson": {
+    "id": "walkthrough-chapter-24-node-reverification",
+    "kind": "story",
+    "chapterId": 24,
+    "title": "Re-verify: loop every node",
+    "description": "A network-wide reverification checks every node for a unique id and a well-formed digest, then reports duplicates and malformed entries with their indexes. Implement the loop so a single bad row cannot hide behind a passing count.",
+    "difficulty": "intermediate",
+    "tags": [
+      "javascript",
+      "reverification",
+      "zero-trust",
+      "integrity",
+      "chapter-24"
+    ],
+    "objectives": [
+      "Return how many nodes were checked and whether all of them were valid.",
+      "Report duplicate ids with both indexes where they appear.",
+      "Report malformed digests with their index and node id.",
+      "Keep checking after a problem instead of stopping at the first failure.",
+      "Handle an empty list and non-array input cleanly."
+    ],
+    "referenceLanguage": "javascript",
+    "referenceCode": "function solution(nodes) {\n  if (!Array.isArray(nodes)) return { valid: false, error: 'invalid-input', checked: 0, duplicates: [], invalid: [], allValid: false };\n  const seen = new Map();\n  const duplicates = [];\n  const invalid = [];\n  let checked = 0;\n  for (let index = 0; index < nodes.length; index += 1) {\n    const node = nodes[index];\n    if (!node || typeof node !== 'object' || typeof node.id !== 'string' || node.id.trim() === '') {\n      invalid.push({ index, id: null, reason: 'invalid-id' });\n      continue;\n    }\n    checked += 1;\n    if (seen.has(node.id)) {\n      duplicates.push({ id: node.id, indices: [seen.get(node.id), index] });\n      continue;\n    }\n    seen.set(node.id, index);\n    if (typeof node.digest !== 'string' || !/^[0-9a-f]{8}$/.test(node.digest)) {\n      invalid.push({ index, id: node.id, reason: 'invalid-digest' });\n    }\n  }\n  const allValid = invalid.length === 0 && duplicates.length === 0;\n  return { valid: allValid, checked, duplicates, invalid, allValid };\n}",
+    "practiceLanguage": "javascript",
+    "practiceStarter": "function solution(nodes) {\n  const seen = new Map();\n  const duplicates = [];\n  const invalid = [];\n  let checked = 0;\n\n  // TODO: reject a non-array nodes argument with valid false and error 'invalid-input'.\n  // TODO: skip entries that are not objects or have no non-empty string id, reporting invalid-id.\n  // TODO: count each node with a usable id and record duplicate ids with both indexes.\n  // TODO: report a digest that is missing or not eight hexadecimal characters.\n  // TODO: set valid and allValid from whether duplicates and invalid lists are empty.\n\n  return { valid: invalid.length === 0 && duplicates.length === 0, checked, duplicates, invalid, allValid: true };\n}",
+    "tests": [
+      {
+        "name": "Accepts a list of uniquely identified nodes",
+        "code": "const result = solution([{id:'a',digest:'c7bc47b3'},{id:'b',digest:'00042021'}]); assert.equal(result.valid, true); assert.equal(result.checked, 2); assert.deepEqual(result.duplicates, []); assert.deepEqual(result.invalid, []); assert.equal(result.allValid, true);"
+      },
+      {
+        "name": "Reports duplicate ids with both indexes",
+        "code": "const result = solution([{id:'a',digest:'c7bc47b3'},{id:'b',digest:'00042021'},{id:'a',digest:'11111111'}]); assert.equal(result.valid, false); assert.deepEqual(result.duplicates, [{id:'a',indices:[0,2]}]); assert.equal(result.checked, 3);"
+      },
+      {
+        "name": "Reports a malformed digest",
+        "code": "const result = solution([{id:'a',digest:'xyz'}]); assert.equal(result.valid, false); assert.deepEqual(result.invalid, [{index:0,id:'a',reason:'invalid-digest'}]); assert.equal(result.checked, 1);"
+      },
+      {
+        "name": "Handles an empty node list",
+        "code": "const result = solution([]); assert.equal(result.valid, true); assert.equal(result.checked, 0); assert.deepEqual(result.duplicates, []); assert.deepEqual(result.invalid, []);"
+      },
+      {
+        "name": "Rejects a non-array input",
+        "code": "const result = solution(null); assert.equal(result.valid, false); assert.equal(result.error, 'invalid-input'); assert.equal(result.checked, 0);"
+      }
+    ],
+    "hints": [
+      "Loop over indexes so every error can carry the position where it was found.",
+      "Check the id before the digest; a row without an identity cannot be deduplicated meaningfully.",
+      "Store the first index of each id in a Map and compare it with the current index.",
+      "Count checked nodes only after the id passes, so malformed rows are not double-counted.",
+      "Set both the aggregate valid flag and allValid from the same two empty-list conditions."
+    ]
+  },
+  "guide": {
+    "summary": "Every node had to be reverified one by one for three weeks. Throughput fell by eighty percent, users complained, and Elias found twelve compromised nodes out of ten thousand, each one a wound in a system that was supposed to be untouchable.",
+    "why": "The reverification taught Elias that trust is not a default state but a luxury, and that openness is also the protocol's greatest vulnerability. Checking every node is slow and expensive, but a summary count would have missed the twelve, which is why the loop reports duplicates and bad digests individually.",
+    "terms": [
+      "reverification",
+      "zero trust",
+      "node identity",
+      "digest",
+      "compromised node"
+    ]
+  }
+}

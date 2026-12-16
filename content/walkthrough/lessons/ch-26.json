@@ -1,0 +1,75 @@
+{
+  "chapter": {
+    "id": "26",
+    "number": 26,
+    "title": "The Dissent Vote",
+    "scene": "F6",
+    "codeBeatId": "cb-26-global-vote-weighted-threshold"
+  },
+  "lesson": {
+    "id": "walkthrough-chapter-26-weighted-threshold",
+    "kind": "story",
+    "chapterId": 26,
+    "title": "Global vote: weighted threshold",
+    "description": "A weighted vote needs a total, a support weight, and a share compared against a threshold. Compute both weights from the ballot, guard against an empty total, reject negative or non-numeric weights and non-boolean support, and report whether the proposal passed.",
+    "difficulty": "intermediate",
+    "tags": [
+      "javascript",
+      "voting",
+      "weighted-threshold",
+      "consensus",
+      "chapter-26"
+    ],
+    "objectives": [
+      "Return total weight, support weight, share, threshold, and passed flag.",
+      "Require positive-or-zero finite weights and boolean support values.",
+      "Treat an empty ballot as zero support that cannot pass.",
+      "Compare with greater than or equal so an exact tie at the threshold passes.",
+      "Reject non-array ballots and invalid votes with a stable error code."
+    ],
+    "referenceLanguage": "javascript",
+    "referenceCode": "function solution(votes, threshold = 0.555) {\n  if (!Array.isArray(votes)) return { valid: false, error: 'invalid-input', total: 0, support: 0, share: 0, threshold, passed: false };\n  let total = 0;\n  let support = 0;\n  for (const vote of votes) {\n    if (!vote || typeof vote !== 'object' || typeof vote.id !== 'string' || vote.id.trim() === '' || typeof vote.weight !== 'number' || !Number.isFinite(vote.weight) || vote.weight < 0 || typeof vote.support !== 'boolean') {\n      return { valid: false, error: 'invalid-vote', total, support, share: total === 0 ? 0 : support / total, threshold, passed: false };\n    }\n    total += vote.weight;\n    if (vote.support) support += vote.weight;\n  }\n  const share = total === 0 ? 0 : support / total;\n  return { valid: true, total, support, share, threshold, passed: share >= threshold };\n}",
+    "practiceLanguage": "javascript",
+    "practiceStarter": "function solution(votes, threshold = 0.555) {\n  let total = 0;\n  let support = 0;\n\n  // TODO: reject a non-array votes argument with valid false and error 'invalid-input'.\n  // TODO: reject a vote with a bad id, a negative or non-finite weight, or a non-boolean support.\n  // TODO: add each weight to the total and add supporting weights to support.\n  // TODO: compute the share, using zero when the total is empty.\n  // TODO: set passed to share greater than or equal to the threshold.\n\n  return { valid: true, total, support, share: total === 0 ? 0 : support / total, threshold, passed: false };\n}",
+    "tests": [
+      {
+        "name": "Passes when support meets the threshold",
+        "code": "const result = solution([{id:'a',weight:5,support:true},{id:'b',weight:5,support:true},{id:'c',weight:90,support:true}], 0.555); assert.equal(result.valid, true); assert.equal(result.total, 100); assert.equal(result.support, 100); assert.equal(result.share, 1); assert.equal(result.passed, true);"
+      },
+      {
+        "name": "Fails when support is below the threshold",
+        "code": "const result = solution([{id:'a',weight:10,support:true},{id:'b',weight:20,support:true},{id:'c',weight:30,support:false}], 0.51); assert.equal(result.valid, true); assert.equal(result.total, 60); assert.equal(result.support, 30); assert.equal(result.share, 0.5); assert.equal(result.passed, false);"
+      },
+      {
+        "name": "Treats an exact tie at the threshold as passing",
+        "code": "const result = solution([{id:'a',weight:1,support:true},{id:'b',weight:1,support:false}], 0.5); assert.equal(result.share, 0.5); assert.equal(result.passed, true);"
+      },
+      {
+        "name": "Handles an empty ballot as zero support",
+        "code": "const result = solution([]); assert.equal(result.valid, true); assert.equal(result.total, 0); assert.equal(result.support, 0); assert.equal(result.share, 0); assert.equal(result.passed, false);"
+      },
+      {
+        "name": "Rejects a negative weight",
+        "code": "const result = solution([{id:'a',weight:-1,support:true}]); assert.equal(result.valid, false); assert.equal(result.error, 'invalid-vote'); assert.equal(result.total, 0);"
+      }
+    ],
+    "hints": [
+      "Accumulate total and support in one pass so a single malformed vote stops the count cleanly.",
+      "Check the weight before adding it; a negative weight would distort the share instead of being rejected.",
+      "Guard the division so an empty ballot returns share zero rather than NaN.",
+      "Use >= so a share exactly equal to the threshold counts as a pass.",
+      "Return the partial totals on failure so a caller can see how far the ballot got."
+    ]
+  },
+  "guide": {
+    "summary": "The global DAO voted on values rather than code: should the fifty-five point five percent BFT threshold be maintained, or reduced to fifty-one percent for practical deployment? Thorne's proxies campaigned for reduction, while silent academic nodes eventually voted to maintain it.",
+    "why": "The final tally was fifty-six point two percent, decided by thousands of individuals who had never before believed their votes mattered. The lesson is that a weighted threshold is a promise about Byzantine resilience, and lowering it to improve adoption would trade sovereignty for convenience.",
+    "terms": [
+      "weighted vote",
+      "BFT threshold",
+      "support share",
+      "blocking minority",
+      "governance ballot"
+    ]
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "chapter": {
+    "id": "38",
+    "number": 38,
+    "title": "The Final Code Review",
+    "scene": "F11",
+    "codeBeatId": "cb-38-first-commit-diff-code-review"
+  },
+  "lesson": {
+    "id": "walkthrough-chapter-38-diff-review",
+    "kind": "story",
+    "chapterId": 38,
+    "title": "First commit: diff/code review",
+    "description": "Compare two versions of a file as line sequences and return the added and removed lines.",
+    "difficulty": "foundation",
+    "tags": [
+      "javascript",
+      "diff",
+      "code-review",
+      "version-control",
+      "chapter-38"
+    ],
+    "objectives": [
+      "Split two file versions into lines.",
+      "Count repeated lines as multisets so duplicates are handled correctly.",
+      "Report lines present in the newer version but missing or short in the older one.",
+      "Report lines present in the older version but missing or short in the newer one.",
+      "Return empty lists for non-string input."
+    ],
+    "referenceLanguage": "javascript",
+    "referenceCode": "function solution(before, after) {\n  if (typeof before !== 'string' || typeof after !== 'string') {\n    return { added: [], removed: [], addedCount: 0, removedCount: 0 };\n  }\n  const countLines = (lines) => {\n    const counts = new Map();\n    for (const line of lines) counts.set(line, (counts.get(line) || 0) + 1);\n    return counts;\n  };\n  const beforeCounts = countLines(before.split('\\n'));\n  const afterCounts = countLines(after.split('\\n'));\n  const added = [];\n  const removed = [];\n  for (const [line, amount] of afterCounts) {\n    const difference = amount - (beforeCounts.get(line) || 0);\n    for (let index = 0; index < difference; index += 1) added.push(line);\n  }\n  for (const [line, amount] of beforeCounts) {\n    const difference = amount - (afterCounts.get(line) || 0);\n    for (let index = 0; index < difference; index += 1) removed.push(line);\n  }\n  return { added, removed, addedCount: added.length, removedCount: removed.length };\n}",
+    "practiceLanguage": "javascript",
+    "practiceStarter": "function solution(before, after) {\n  if (typeof before !== 'string' || typeof after !== 'string') {\n    return { added: [], removed: [], addedCount: 0, removedCount: 0 };\n  }\n\n  // TODO: split both versions into lines and count occurrences of each line.\n  // TODO: add lines that appear more often in the newer version.\n  // TODO: remove lines that appear more often in the older version.\n  // TODO: return the added and removed lists with their counts.\n\n  return { added: [], removed: [], addedCount: 0, removedCount: 0 };\n}",
+    "tests": [
+      {
+        "name": "Reports no changes for identical versions",
+        "code": "const result = solution('a\\nb\\nc', 'a\\nb\\nc');\nassert.deepEqual(result.added, []);\nassert.deepEqual(result.removed, []);\nassert.equal(result.addedCount, 0);\nassert.equal(result.removedCount, 0);"
+      },
+      {
+        "name": "Reports an added line",
+        "code": "const result = solution('a\\nb', 'a\\nb\\nc');\nassert.deepEqual(result.added, ['c']);\nassert.deepEqual(result.removed, []);"
+      },
+      {
+        "name": "Reports a removed line",
+        "code": "const result = solution('a\\nb\\nc', 'a\\nb');\nassert.deepEqual(result.added, []);\nassert.deepEqual(result.removed, ['c']);"
+      },
+      {
+        "name": "Reports a modified line as removed and added",
+        "code": "const result = solution('a\\nb', 'a\\nc');\nassert.deepEqual(result.added, ['c']);\nassert.deepEqual(result.removed, ['b']);"
+      },
+      {
+        "name": "Counts duplicate lines as a multiset",
+        "code": "const result = solution('x\\nx', 'x\\nx\\nx');\nassert.deepEqual(result.added, ['x']);\nassert.equal(result.addedCount, 1);"
+      }
+    ],
+    "hints": [
+      "Split each version on the newline and count occurrences per line.",
+      "Compare counts: a newer-only excess belongs in added, an older-only excess in removed.",
+      "Loop over the multiset counts so repeated lines are reported the right number of times.",
+      "Guard non-string input early so the function never throws on bad arguments."
+    ]
+  },
+  "guide": {
+    "summary": "Elias reviewed his first commit one last time: a few hundred lines in a private repository, the seed of millions. He read every line, remembered the optimism and naivety behind it, and added a final comment: This was the beginning. It was not the end. Nothing is the end. The lesson turns two versions of a file into added and removed lines.",
+    "why": "Code review is how a project remembers itself. A deterministic line diff shows exactly what changed between versions, so a reviewer can separate additions, deletions, and intent from noise, and so the first commit can be read honestly by whoever comes next.",
+    "terms": [
+      "diff",
+      "code review",
+      "commit",
+      "version",
+      "changelog"
+    ]
+  }
+}

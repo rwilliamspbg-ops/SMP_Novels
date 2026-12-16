@@ -1,0 +1,75 @@
+{
+  "chapter": {
+    "id": "9",
+    "number": 9,
+    "title": "Crossfire",
+    "scene": "F4",
+    "codeBeatId": "cb-09-tamper-evidence-hash-chain"
+  },
+  "lesson": {
+    "id": "walkthrough-chapter-09-hash-chain",
+    "kind": "story",
+    "chapterId": 9,
+    "title": "Tamper evidence: hash chain",
+    "description": "A ledger of records links each entry to the hash of the previous one and stores its own digest. Verify the chain in order, reporting the first index and reason for any broken link or rewritten payload.",
+    "difficulty": "advanced",
+    "tags": [
+      "javascript",
+      "chapter-9",
+      "hash-chain",
+      "tamper-evidence",
+      "integrity"
+    ],
+    "objectives": [
+      "Compute a deterministic digest from a previous hash and a payload.",
+      "Start the expected link at the genesis value.",
+      "Report a link error when a record does not point at the previous hash.",
+      "Report a hash error when a record digest does not match its own contents.",
+      "Return valid false and a per-index error list for a non-array chain.",
+      "Return valid true with an empty error list for an intact chain."
+    ],
+    "referenceLanguage": "javascript",
+    "referenceCode": "function checksum(text) {\n  let hash = 0x811c9dc5;\n  for (let index = 0; index < text.length; index += 1) {\n    hash ^= text.charCodeAt(index);\n    hash = Math.imul(hash, 0x01000193);\n  }\n  return (hash >>> 0).toString(16).padStart(8, '0');\n}\n\nfunction recordHash(previous, data) {\n  return checksum(`${previous}\\u0000${data}`);\n}\n\nfunction solution(records) {\n  if (!Array.isArray(records)) return { valid: false, errors: [{ index: 0, code: 'chain' }] };\n  const errors = [];\n  let previous = 'GENESIS';\n  for (let index = 0; index < records.length; index += 1) {\n    const record = records[index];\n    if (!record || typeof record !== 'object') {\n      errors.push({ index, code: 'record' });\n      continue;\n    }\n    if (record.previous !== previous) errors.push({ index, code: 'link' });\n    if (record.hash !== recordHash(record.previous, record.data)) errors.push({ index, code: 'hash' });\n    previous = record.hash;\n  }\n  return { valid: errors.length === 0, errors };\n}",
+    "practiceLanguage": "javascript",
+    "practiceStarter": "function checksum(text) {\n  let hash = 0x811c9dc5;\n  for (let index = 0; index < text.length; index += 1) {\n    hash ^= text.charCodeAt(index);\n    hash = Math.imul(hash, 0x01000193);\n  }\n  return (hash >>> 0).toString(16).padStart(8, '0');\n}\n\nfunction recordHash(previous, data) {\n  return checksum(`${previous}\\u0000${data}`);\n}\n\nfunction solution(records) {\n  if (!Array.isArray(records)) return { valid: false, errors: [{ index: 0, code: 'chain' }] };\n  const errors = [];\n  let previous = 'GENESIS';\n  // TODO: compare each record's previous hash with the expected link.\n  for (let index = 0; index < records.length; index += 1) {\n    const record = records[index];\n    if (!record || typeof record !== 'object') {\n      errors.push({ index, code: 'record' });\n      continue;\n    }\n    if (record.hash !== recordHash(record.previous, record.data)) errors.push({ index, code: 'hash' });\n    previous = record.hash;\n  }\n  return { valid: errors.length === 0, errors };\n}",
+    "tests": [
+      {
+        "name": "Accepts an intact chain",
+        "code": "const h = (prev, data) => { let x = 0x811c9dc5; const s = prev + '\\u0000' + data; for (let i = 0; i < s.length; i += 1) { x ^= s.charCodeAt(i); x = Math.imul(x, 0x01000193); } return (x >>> 0).toString(16).padStart(8, '0'); };\nconst chain = [];\nlet prev = 'GENESIS';\nfor (const data of ['alpha', 'beta', 'gamma']) { const hash = h(prev, data); chain.push({ previous: prev, data, hash }); prev = hash; }\nconst result = solution(chain);\nassert.equal(result.valid, true);\nassert.deepEqual(result.errors, []);"
+      },
+      {
+        "name": "Detects a tampered payload",
+        "code": "const h = (prev, data) => { let x = 0x811c9dc5; const s = prev + '\\u0000' + data; for (let i = 0; i < s.length; i += 1) { x ^= s.charCodeAt(i); x = Math.imul(x, 0x01000193); } return (x >>> 0).toString(16).padStart(8, '0'); };\nconst chain = [];\nlet prev = 'GENESIS';\nfor (const data of ['alpha', 'beta', 'gamma']) { const hash = h(prev, data); chain.push({ previous: prev, data, hash }); prev = hash; }\nchain[1].data = 'BETa';\nconst result = solution(chain);\nassert.equal(result.valid, false);\nassert.deepEqual(result.errors, [{ index: 1, code: 'hash' }]);"
+      },
+      {
+        "name": "Detects a broken link between records",
+        "code": "const h = (prev, data) => { let x = 0x811c9dc5; const s = prev + '\\u0000' + data; for (let i = 0; i < s.length; i += 1) { x ^= s.charCodeAt(i); x = Math.imul(x, 0x01000193); } return (x >>> 0).toString(16).padStart(8, '0'); };\nconst chain = [];\nlet prev = 'GENESIS';\nfor (const data of ['alpha', 'beta', 'gamma', 'delta']) { const hash = h(prev, data); chain.push({ previous: prev, data, hash }); prev = hash; }\nchain[3].previous = 'deadbeef';\nchain[3].hash = h(chain[3].previous, chain[3].data);\nconst result = solution(chain);\nassert.equal(result.valid, false);\nassert.deepEqual(result.errors, [{ index: 3, code: 'link' }]);"
+      },
+      {
+        "name": "Rejects a chain that does not start at genesis",
+        "code": "const h = (prev, data) => { let x = 0x811c9dc5; const s = prev + '\\u0000' + data; for (let i = 0; i < s.length; i += 1) { x ^= s.charCodeAt(i); x = Math.imul(x, 0x01000193); } return (x >>> 0).toString(16).padStart(8, '0'); };\nconst record = { previous: '00000000', data: 'first', hash: h('00000000', 'first') };\nconst result = solution([record]);\nassert.equal(result.valid, false);\nassert.deepEqual(result.errors, [{ index: 0, code: 'link' }]);"
+      },
+      {
+        "name": "Rejects a non-array chain",
+        "code": "const result = solution('not a chain');\nassert.equal(result.valid, false);\nassert.deepEqual(result.errors, [{ index: 0, code: 'chain' }]);"
+      }
+    ],
+    "hints": [
+      "Build each digest from the previous hash and the payload with one fixed separator so the input is unambiguous.",
+      "Keep a single expected-link variable and update it to the record's own hash after checking.",
+      "Check the link and the digest separately so a report names the actual defect, not just 'invalid'.",
+      "For a non-array input, return a single chain error at index zero instead of throwing."
+    ]
+  },
+  "guide": {
+    "summary": "Government pressure reached the project through a classified directive rather than a lawsuit, and Elias saw that the protocol could be made answerable to an authority it had never consented to serve. The ledger was the only evidence that could survive that pressure, so it had to be tamper-evident by construction.",
+    "why": "A hash chain makes tampering expensive instead of merely forbidden: changing one payload breaks its digest and every link after it, so an auditor can locate the exact edit. Verification in order turns a vague suspicion into an index and a reason, which is what a regulator, a node operator, or a court can actually act on.",
+    "terms": [
+      "hash chain",
+      "tamper-evident",
+      "digest",
+      "genesis",
+      "linkage"
+    ]
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "chapter": {
+    "id": "13",
+    "number": 13,
+    "title": "Tokyo Triage",
+    "scene": "F8",
+    "codeBeatId": "cb-13-redaction-mask-sensitive-fields"
+  },
+  "lesson": {
+    "id": "walkthrough-chapter-13-redaction",
+    "kind": "story",
+    "chapterId": 13,
+    "title": "Redaction: mask sensitive fields",
+    "description": "A medical consortium must export audit evidence without exposing patient identifiers. Recursively walk the record, mask values for sensitive key names, and report every redacted path.",
+    "difficulty": "intermediate",
+    "tags": [
+      "javascript",
+      "chapter-13",
+      "redaction",
+      "privacy",
+      "audit"
+    ],
+    "objectives": [
+      "Return a redacted copy and a list of redacted paths.",
+      "Recognize sensitive key names case-insensitively.",
+      "Recurse into nested objects and arrays, reporting paths with brackets.",
+      "Leave non-sensitive values and structure unchanged.",
+      "Return null redacted and no paths for null input.",
+      "Avoid mutating the input record."
+    ],
+    "referenceLanguage": "javascript",
+    "referenceCode": "const SENSITIVE_KEYS = new Set([\n  'password', 'passwd', 'secret', 'token', 'ssn', 'cvv', 'card', 'cardnumber',\n  'email', 'phone', 'address'\n]);\n\nfunction solution(record) {\n  const paths = [];\n  const walk = (value, path) => {\n    if (Array.isArray(value)) return value.map((item, index) => walk(item, `${path}[${index}]`));\n    if (value && typeof value === 'object') {\n      const copy = {};\n      for (const key of Object.keys(value)) {\n        const childPath = path ? `${path}.${key}` : key;\n        if (SENSITIVE_KEYS.has(key.toLowerCase())) {\n          copy[key] = '[REDACTED]';\n          paths.push(childPath);\n        } else {\n          copy[key] = walk(value[key], childPath);\n        }\n      }\n      return copy;\n    }\n    return value;\n  };\n  return { redacted: walk(record, ''), paths };\n}",
+    "practiceLanguage": "javascript",
+    "practiceStarter": "const SENSITIVE_KEYS = new Set(['password', 'secret', 'token', 'ssn', 'email']);\n\nfunction solution(record) {\n  const paths = [];\n  const walk = (value, path) => {\n    if (Array.isArray(value)) return value.map((item, index) => walk(item, `${path}[${index}]`));\n    if (value && typeof value === 'object') {\n      const copy = {};\n      for (const key of Object.keys(value)) {\n        const childPath = path ? `${path}.${key}` : key;\n        // TODO: mask every sensitive key, including nested ones and common aliases.\n        if (SENSITIVE_KEYS.has(key.toLowerCase())) {\n          copy[key] = '[REDACTED]';\n          paths.push(childPath);\n        } else {\n          copy[key] = walk(value[key], childPath);\n        }\n      }\n      return copy;\n    }\n    return value;\n  };\n  return { redacted: walk(record, ''), paths };\n}",
+    "tests": [
+      {
+        "name": "Masks sensitive fields and keeps the rest",
+        "code": "const input = { user: { name: 'Ada', password: 'hunter2' }, roles: ['admin'] };\nconst result = solution(input);\nassert.deepEqual(result.redacted, { user: { name: 'Ada', password: '[REDACTED]' }, roles: ['admin'] });\nassert.deepEqual(result.paths, ['user.password']);"
+      },
+      {
+        "name": "Masks sensitive fields inside arrays of objects",
+        "code": "const result = solution([{ id: 1, email: 'a@example.com' }, { id: 2, email: 'b@example.com' }]);\nassert.deepEqual(result.redacted, [{ id: 1, email: '[REDACTED]' }, { id: 2, email: '[REDACTED]' }]);\nassert.deepEqual(result.paths, ['[0].email', '[1].email']);"
+      },
+      {
+        "name": "Does not mutate the input record",
+        "code": "const input = { user: { password: 'hunter2' }, note: 'keep' };\nconst result = solution(input);\nassert.equal(input.user.password, 'hunter2');\nassert.notEqual(result.redacted, input);\nassert.equal(result.redacted.user.password, '[REDACTED]');"
+      },
+      {
+        "name": "Masks keys case-insensitively",
+        "code": "const result = solution({ Password: 'x', secret: 'y', note: 'z' });\nassert.deepEqual(result.redacted, { Password: '[REDACTED]', secret: '[REDACTED]', note: 'z' });\nassert.deepEqual(result.paths, ['Password', 'secret']);"
+      },
+      {
+        "name": "Leaves ordinary values untouched",
+        "code": "const result = solution({ amount: 42, note: 'keep me', active: true });\nassert.deepEqual(result.redacted, { amount: 42, note: 'keep me', active: true });\nassert.deepEqual(result.paths, []);"
+      },
+      {
+        "name": "Returns null redacted for null input",
+        "code": "assert.deepEqual(solution(null), { redacted: null, paths: [] });"
+      }
+    ],
+    "hints": [
+      "Build the sensitive set once from lowercase names and compare each key in lowercase.",
+      "Recurse with the current path so nested and array-element paths are reported exactly.",
+      "Build a new object or array instead of assigning into the input, which keeps the original auditable.",
+      "Handle non-object values by returning them unchanged so strings and numbers pass through."
+    ]
+  },
+  "guide": {
+    "summary": "A Tokyo medical consortium faced a regulatory audit with patient health data moving across borders, and the proof had to include every submission without exposing the people in it. Yuko spent eighteen hours assembling evidence that was technically complete and personally dangerous at the same time.",
+    "why": "Redaction protects the people whose data the protocol carries while still letting an auditor verify the process. Masking by key name, recursing through nested structures, and listing every path means the export is provably complete: nothing sensitive slipped through an untraversed branch, and the regulator can see what was removed.",
+    "terms": [
+      "redaction",
+      "sensitive field",
+      "audit trail",
+      "data minimization",
+      "path"
+    ]
+  }
+}

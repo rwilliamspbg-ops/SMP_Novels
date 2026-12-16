@@ -1,0 +1,75 @@
+{
+  "chapter": {
+    "id": "25",
+    "number": 25,
+    "title": "The Davos Summit",
+    "scene": "F12",
+    "codeBeatId": "cb-25-live-demo-event-stream"
+  },
+  "lesson": {
+    "id": "walkthrough-chapter-25-live-event-stream",
+    "kind": "story",
+    "chapterId": 25,
+    "title": "Live demo: event stream",
+    "description": "A live feed must be summarized accurately even when replays repeat events and bad rows appear. Deduplicate by event id, drop malformed events, order the survivors by timestamp with a stable id tiebreak, and return per-type counts plus the first and last ids.",
+    "difficulty": "intermediate",
+    "tags": [
+      "javascript",
+      "event-stream",
+      "demo",
+      "aggregation",
+      "chapter-25"
+    ],
+    "objectives": [
+      "Return the number of unique events and the counts of duplicates and invalid rows.",
+      "Deduplicate by id while keeping the first occurrence.",
+      "Order unique events by timestamp, breaking ties by id.",
+      "Count event types in a plain object keyed by type.",
+      "Handle empty input and non-array input without throwing."
+    ],
+    "referenceLanguage": "javascript",
+    "referenceCode": "function solution(events) {\n  if (!Array.isArray(events)) return { valid: false, error: 'invalid-input', count: 0, duplicates: 0, invalid: 0, counts: {}, first: null, last: null };\n  const seen = new Set();\n  const unique = [];\n  let duplicates = 0;\n  let invalid = 0;\n  for (const event of events) {\n    if (!event || typeof event !== 'object' || typeof event.id !== 'string' || event.id === '' || typeof event.type !== 'string' || typeof event.timestamp !== 'number' || !Number.isFinite(event.timestamp)) {\n      invalid += 1;\n      continue;\n    }\n    if (seen.has(event.id)) {\n      duplicates += 1;\n      continue;\n    }\n    seen.add(event.id);\n    unique.push(event);\n  }\n  unique.sort((a, b) => a.timestamp - b.timestamp || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));\n  const counts = {};\n  for (const event of unique) counts[event.type] = (counts[event.type] || 0) + 1;\n  return {\n    valid: true,\n    count: unique.length,\n    duplicates,\n    invalid,\n    counts,\n    first: unique.length === 0 ? null : unique[0].id,\n    last: unique.length === 0 ? null : unique[unique.length - 1].id,\n  };\n}",
+    "practiceLanguage": "javascript",
+    "practiceStarter": "function solution(events) {\n  const seen = new Set();\n  const unique = [];\n  let duplicates = 0;\n  let invalid = 0;\n\n  // TODO: reject a non-array events argument with valid false and error 'invalid-input'.\n  // TODO: skip events without a non-empty string id, a string type, or a finite timestamp.\n  // TODO: skip duplicate ids and count them separately.\n  // TODO: sort unique events by timestamp, then by id for ties.\n  // TODO: count types and return first and last ids, or nulls when empty.\n\n  return { valid: true, count: unique.length, duplicates, invalid, counts: {}, first: null, last: null };\n}",
+    "tests": [
+      {
+        "name": "Deduplicates repeated ids and counts event types",
+        "code": "const result = solution([{id:'e1',type:'vote',timestamp:2},{id:'e2',type:'gradient',timestamp:1},{id:'e1',type:'vote',timestamp:9}]); assert.equal(result.valid, true); assert.equal(result.count, 2); assert.equal(result.duplicates, 1); assert.equal(result.invalid, 0); assert.deepEqual(result.counts, {vote:1,gradient:1}); assert.equal(result.first, 'e2'); assert.equal(result.last, 'e1');"
+      },
+      {
+        "name": "Orders events by timestamp",
+        "code": "const result = solution([{id:'third',type:'vote',timestamp:30},{id:'first',type:'gradient',timestamp:10},{id:'second',type:'vote',timestamp:20}]); assert.equal(result.first, 'first'); assert.equal(result.last, 'third'); assert.deepEqual(Object.keys(result.counts).sort(), ['gradient','vote']);"
+      },
+      {
+        "name": "Skips malformed events and counts them",
+        "code": "const result = solution([{id:'a',type:'vote',timestamp:5},{id:'b',type:'vote'},{id:'c',type:'gradient',timestamp:1}]); assert.equal(result.invalid, 1); assert.equal(result.count, 2); assert.deepEqual(result.counts, {vote:1,gradient:1}); assert.equal(result.first, 'c'); assert.equal(result.last, 'a');"
+      },
+      {
+        "name": "Handles an empty event stream",
+        "code": "const result = solution([]); assert.equal(result.valid, true); assert.equal(result.count, 0); assert.equal(result.first, null); assert.equal(result.last, null); assert.deepEqual(result.counts, {}); assert.equal(result.duplicates, 0); assert.equal(result.invalid, 0);"
+      },
+      {
+        "name": "Rejects a non-array input",
+        "code": "const result = solution({id:'e1',type:'vote',timestamp:1}); assert.equal(result.valid, false); assert.equal(result.error, 'invalid-input'); assert.equal(result.count, 0);"
+      }
+    ],
+    "hints": [
+      "Validate each event before touching the Set so malformed rows never claim an id.",
+      "Check for duplicates after validation and before pushing, so the first occurrence wins.",
+      "Use a two-part comparator: timestamp first, id second, so equal timestamps still have a stable order.",
+      "Build counts while iterating the sorted unique list, not the original input.",
+      "Return null for first and last when there are no usable events."
+    ]
+  },
+  "guide": {
+    "summary": "Thorne's final gambit was a live demonstration at Davos, where he meant to show OmniMesh handling a million packets while SMIP lagged. Elias was not invited, hacked the SMIP feed instead, and replaced it with a live view of the real network.",
+    "why": "The audience saw patient data encrypted in Tokyo and financial records verified in Lagos, and the questions that followed were sharper than Thorne had prepared. A feed that replays duplicates or hides malformed rows would have undermined that proof, so the stream has to be counted and ordered truthfully.",
+    "terms": [
+      "event stream",
+      "deduplication",
+      "live demo",
+      "feed mirror",
+      "timestamp ordering"
+    ]
+  }
+}

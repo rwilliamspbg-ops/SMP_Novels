@@ -1,0 +1,79 @@
+{
+  "chapter": {
+    "id": "10",
+    "number": 10,
+    "title": "The Ghost Vote",
+    "scene": "F6",
+    "codeBeatId": "cb-10-vote-tally-weighted-majority"
+  },
+  "lesson": {
+    "id": "walkthrough-chapter-10-weighted-tally",
+    "kind": "story",
+    "chapterId": 10,
+    "title": "Vote tally: weighted majority",
+    "description": "A weighted ballot set decides whether a governance proposal clears a threshold. Count the weight behind each choice, reject duplicate or malformed voters, and include abstentions in the total without counting them as support.",
+    "difficulty": "advanced",
+    "tags": [
+      "javascript",
+      "chapter-10",
+      "voting",
+      "weights",
+      "tally"
+    ],
+    "objectives": [
+      "Return yes, no, abstain, total, met, and rejected counts.",
+      "Accept only finite, positive numeric weights.",
+      "Reject a voter who appears more than once.",
+      "Exclude abstentions from yes and no while keeping them in the total.",
+      "Return not met when the threshold is invalid or no weight is cast.",
+      "Report rejected entries in ballot order without throwing on malformed records."
+    ],
+    "referenceLanguage": "javascript",
+    "referenceCode": "function solution(ballots, threshold) {\n  const thresholdValid = typeof threshold === 'number' && Number.isFinite(threshold) && threshold > 0 && threshold <= 1;\n  const seen = new Set();\n  const tally = { yes: 0, no: 0, abstain: 0 };\n  const rejected = [];\n  for (const ballot of ballots || []) {\n    const voter = ballot && typeof ballot === 'object' ? ballot.voter : null;\n    const weight = ballot && typeof ballot === 'object' ? ballot.weight : null;\n    if (typeof voter !== 'string' || voter.trim() === '' || typeof weight !== 'number' || !Number.isFinite(weight) || weight <= 0) {\n      rejected.push(voter);\n      continue;\n    }\n    if (seen.has(voter)) {\n      rejected.push(voter);\n      continue;\n    }\n    seen.add(voter);\n    if (ballot.choice === 'yes') tally.yes += weight;\n    else if (ballot.choice === 'no') tally.no += weight;\n    else if (ballot.choice === 'abstain') tally.abstain += weight;\n    else rejected.push(voter);\n  }\n  const total = tally.yes + tally.no + tally.abstain;\n  const met = thresholdValid && total > 0 && tally.yes >= threshold * total;\n  return { ...tally, total, met, rejected: rejected.length };\n}",
+    "practiceLanguage": "javascript",
+    "practiceStarter": "function solution(ballots, threshold) {\n  const tally = { yes: 0, no: 0, abstain: 0 };\n  // TODO: reject duplicate voters so one identity cannot cast weighted ballots twice.\n  // TODO: reject ballots whose weight is not a finite positive number.\n  for (const ballot of ballots || []) {\n    if (ballot.choice === 'yes') tally.yes += ballot.weight;\n    else if (ballot.choice === 'no') tally.no += ballot.weight;\n    else if (ballot.choice === 'abstain') tally.abstain += ballot.weight;\n  }\n  const total = tally.yes + tally.no + tally.abstain;\n  const met = total > 0 && tally.yes >= threshold * total;\n  return { ...tally, total, met, rejected: 0 };\n}",
+    "tests": [
+      {
+        "name": "Tallies weighted yes and no votes",
+        "code": "const result = solution(\n  [{ voter: 'a', weight: 3, choice: 'yes' }, { voter: 'b', weight: 1, choice: 'no' }],\n  0.6\n);\nassert.equal(result.yes, 3);\nassert.equal(result.no, 1);\nassert.equal(result.total, 4);\nassert.equal(result.met, true);"
+      },
+      {
+        "name": "Counts abstentions in the total but not in the outcome",
+        "code": "const result = solution(\n  [{ voter: 'a', weight: 2, choice: 'yes' }, { voter: 'b', weight: 1, choice: 'no' }, { voter: 'c', weight: 100, choice: 'abstain' }],\n  0.5\n);\nassert.equal(result.yes, 2);\nassert.equal(result.no, 1);\nassert.equal(result.abstain, 100);\nassert.equal(result.total, 103);\nassert.equal(result.met, false);"
+      },
+      {
+        "name": "Rejects a voter who appears twice",
+        "code": "const result = solution(\n  [{ voter: 'a', weight: 2, choice: 'yes' }, { voter: 'a', weight: 3, choice: 'yes' }, { voter: 'b', weight: 1, choice: 'no' }],\n  0.5\n);\nassert.equal(result.yes, 2);\nassert.equal(result.no, 1);\nassert.equal(result.rejected, 1);\nassert.equal(result.total, 3);"
+      },
+      {
+        "name": "Rejects zero or negative weights",
+        "code": "const result = solution(\n  [{ voter: 'a', weight: 0, choice: 'yes' }, { voter: 'b', weight: -2, choice: 'no' }, { voter: 'c', weight: 4, choice: 'yes' }],\n  0.5\n);\nassert.equal(result.yes, 4);\nassert.equal(result.rejected, 2);\nassert.equal(result.total, 4);"
+      },
+      {
+        "name": "Fails when the threshold is not met",
+        "code": "const result = solution(\n  [{ voter: 'a', weight: 40, choice: 'yes' }, { voter: 'b', weight: 60, choice: 'no' }],\n  0.55\n);\nassert.equal(result.yes, 40);\nassert.equal(result.no, 60);\nassert.equal(result.total, 100);\nassert.equal(result.met, false);"
+      },
+      {
+        "name": "Treats an empty ballot set as not met",
+        "code": "const result = solution([], 0.55);\nassert.equal(result.total, 0);\nassert.equal(result.met, false);\nassert.equal(result.rejected, 0);"
+      }
+    ],
+    "hints": [
+      "Validate the voter and weight before touching the tally; an invalid weight must not shift the result.",
+      "Keep a set of voter names so a second ballot from the same identity is rejected immediately.",
+      "Add abstentions to the total only, so a large abstention bloc changes the quorum but not the support count.",
+      "Compare yes weight against threshold times total, and require a non-zero total before declaring a result."
+    ]
+  },
+  "guide": {
+    "summary": "A proposal to lower the BFT threshold sat at 44.7 percent, close enough that a handful of proxies could decide the future of the protocol. Elias watched the tally move with the sick certainty of a vote that was being engineered rather than cast.",
+    "why": "Weighted tallies are only trustworthy when every weight belongs to one verified voter and every ballot is counted once. Rejecting duplicates and malformed weights prevents a single identity from multiplying its influence, while keeping abstentions in the total makes the denominator honest. A wrong denominator turns a real majority into a manufactured one.",
+    "terms": [
+      "weighted vote",
+      "threshold",
+      "abstention",
+      "duplicate voter",
+      "quorum"
+    ]
+  }
+}

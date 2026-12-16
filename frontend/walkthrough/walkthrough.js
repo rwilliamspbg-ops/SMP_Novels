@@ -8,11 +8,12 @@ const store = createWalkthroughStore();
 const state = {
   manifest: null,
   beats: null,
+  lessons: [],
+  lessonById: new Map(),
   entry: null,
   units: null,
   lineMode: store.getState().prefs.lineMode,
   editorPromise: null,
-  editorReady: false,
   frame: 0
 };
 
@@ -150,22 +151,28 @@ function renderProse() {
 function renderGuide() {
   els.guideBody.replaceChildren();
   const guide = state.entry.guide || {};
-  const pending = document.createElement('p');
-  pending.className = 'wt-pending';
-  pending.textContent = 'Guide pending content review.';
-  els.guideBody.append(pending);
+  const hasSummary = typeof guide.summary === 'string' && guide.summary.trim() !== '';
+  const hasWhy = typeof guide.why === 'string' && guide.why.trim() !== '';
+  const hasTerms = Array.isArray(guide.terms) && guide.terms.some((term) => typeof term === 'string' && term.trim() !== '');
 
-  if (typeof guide.summary === 'string' && guide.summary.trim()) {
+  if (!hasSummary && !hasWhy && !hasTerms) {
+    const pending = document.createElement('p');
+    pending.className = 'wt-pending';
+    pending.textContent = 'Guide pending content review.';
+    els.guideBody.append(pending);
+  }
+
+  if (hasSummary) {
     const paragraph = document.createElement('p');
     paragraph.textContent = guide.summary.trim();
     els.guideBody.append(paragraph);
   }
-  if (typeof guide.why === 'string' && guide.why.trim()) {
+  if (hasWhy) {
     const paragraph = document.createElement('p');
     paragraph.textContent = guide.why.trim();
     els.guideBody.append(paragraph);
   }
-  if (Array.isArray(guide.terms) && guide.terms.length > 0) {
+  if (hasTerms) {
     const list = document.createElement('ul');
     list.className = 'wt-terms';
     for (const term of guide.terms) {
@@ -190,33 +197,55 @@ function renderCodeBeat() {
     return;
   }
 
+  const lesson = beat.lessonId ? state.lessonById?.get(beat.lessonId) : null;
   const title = document.createElement('p');
   title.className = 'wt-beat-title';
   title.textContent = beat.title;
 
   const meta = document.createElement('p');
   meta.className = 'wt-beat-meta';
-  meta.textContent = `Proposed beat · status: ${beat.status} · scene ${beat.scene}`;
 
   const note = document.createElement('p');
-  note.textContent = state.entry.id === '1'
-    ? 'Lesson fixture from the editor spike. The full lesson catalog and backend wiring are a later phase.'
-    : 'Lesson authoring pending. This beat is proposed, not wired to a backend lesson.';
 
-  const actions = document.createElement('div');
-  actions.className = 'wt-beat-actions';
-
-  if (state.entry.id === '1') {
+  if (lesson) {
+    meta.textContent = `Wired lesson · status: ${beat.status} · scene ${beat.scene} · ${lesson.objectives?.length || 0} objectives`;
+    note.textContent = 'Lesson and guide authored. Open the studio, then Run/Check to verify the solution.';
+    const actions = document.createElement('div');
+    actions.className = 'wt-beat-actions';
     const open = document.createElement('button');
     open.type = 'button';
     open.textContent = 'Open code studio';
-    open.addEventListener('click', openEditor);
+    open.addEventListener('click', () => openEditor(lesson));
     actions.append(open);
+    els.codebeatBody.append(title, meta, note, actions);
+    return;
   }
 
-  els.codebeatBody.append(title, meta, note, actions);
-}
+  if (beat.lessonId) {
+    meta.textContent = `Lesson reference · scene ${beat.scene}`;
+    note.textContent = 'The beat references a lesson that is not available. Check the lesson catalog and retry.';
+    els.codebeatBody.append(title, meta, note);
+    return;
+  }
 
+  if (state.entry.id === '1') {
+    meta.textContent = `Proposed beat · status: ${beat.status} · scene ${beat.scene}`;
+    note.textContent = 'Lesson fixture from the editor spike. The full lesson catalog and backend wiring are a later phase.';
+    const actions = document.createElement('div');
+    actions.className = 'wt-beat-actions';
+    const open = document.createElement('button');
+    open.type = 'button';
+    open.textContent = 'Open code studio';
+    open.addEventListener('click', () => openEditor());
+    actions.append(open);
+    els.codebeatBody.append(title, meta, note, actions);
+    return;
+  }
+
+  meta.textContent = `Proposed beat · status: ${beat.status} · scene ${beat.scene}`;
+  note.textContent = 'Lesson authoring pending. This beat is proposed, not wired to a backend lesson.';
+  els.codebeatBody.append(title, meta, note);
+}
 function currentPosition() {
   const nodes = state.lineMode
     ? [...els.prose.querySelectorAll('.wt-sentence')]
@@ -322,6 +351,7 @@ function updateGuideState() {
 }
 
 async function loadEntry(id, options = {}) {
+  if (state.entry && state.entry.id !== id) closeEditor();
   const entry = await fetchJson(`/api/walkthrough/${encodeURIComponent(id)}`);
   state.entry = entry;
   state.units = buildUnits(entry.text);
@@ -356,8 +386,8 @@ function markComplete() {
   els.completeStatus.textContent = 'Chapter marked complete.';
 }
 
-async function openEditor() {
-  if (!state.entry || state.entry.id !== '1') return;
+async function openEditor(lesson) {
+  if (!state.entry) return;
   els.editorPanel.hidden = false;
   document.body.classList.add('editor-open');
 
@@ -367,11 +397,8 @@ async function openEditor() {
 
   try {
     const editor = await state.editorPromise;
-    if (!state.editorReady) {
-      const mounted = editor.init();
-      state.editorReady = true;
-      requestAnimationFrame(() => mounted?.editorView?.focus());
-    }
+    const mounted = editor.init(lesson ? { lesson } : undefined);
+    requestAnimationFrame(() => mounted?.editorView?.focus());
   } catch (error) {
     els.completeStatus.textContent = `Code studio failed to load: ${error.message}`;
   }
@@ -429,12 +456,15 @@ async function init() {
   updateGuideState();
 
   try {
-    const [manifest, beats] = await Promise.all([
+    const [manifest, beats, lessonsResponse] = await Promise.all([
       fetchJson('/api/walkthrough'),
-      fetchJson('/api/walkthrough/beats')
+      fetchJson('/api/walkthrough/beats'),
+      fetchJson('/api/walkthrough/lessons')
     ]);
     state.manifest = manifest;
     state.beats = beats;
+    state.lessons = lessonsResponse.lessons || [];
+    state.lessonById = new Map(state.lessons.map((lesson) => [lesson.id, lesson]));
     renderRail();
 
     const saved = store.getState().currentEntryId;

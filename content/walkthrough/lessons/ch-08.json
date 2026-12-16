@@ -1,0 +1,79 @@
+{
+  "chapter": {
+    "id": "8",
+    "number": 8,
+    "title": "The First Slashing",
+    "scene": "F6",
+    "codeBeatId": "cb-08-quorum-majority-verify-nodes"
+  },
+  "lesson": {
+    "id": "walkthrough-chapter-08-quorum-verify",
+    "kind": "story",
+    "chapterId": 8,
+    "title": "Quorum: majority/verify nodes",
+    "description": "A round of consensus votes arrives with node identities and yes or no choices. Count only trusted nodes, reject double voters and unknown choices, and report whether the yes side clears the configured threshold.",
+    "difficulty": "intermediate",
+    "tags": [
+      "javascript",
+      "chapter-8",
+      "quorum",
+      "voting",
+      "node-verification"
+    ],
+    "objectives": [
+      "Return yes, no, rejected, total, and met counts.",
+      "Accept only nodes listed as trusted.",
+      "Reject a node that appears more than once in the round.",
+      "Reject ballots whose choice is not yes or no.",
+      "Treat a total of zero as not meeting the threshold.",
+      "Return not met when the threshold is not finite or lies outside zero to one."
+    ],
+    "referenceLanguage": "javascript",
+    "referenceCode": "function solution(entries, options) {\n  const threshold = options && options.threshold;\n  const trusted = new Set((options && options.trusted) || []);\n  const thresholdValid = typeof threshold === 'number' && Number.isFinite(threshold) && threshold > 0 && threshold < 1;\n  const yes = [];\n  const no = [];\n  const rejected = [];\n  const seen = new Set();\n  for (const entry of entries || []) {\n    const node = entry && typeof entry === 'object' ? entry.node : null;\n    if (typeof node !== 'string' || node.trim() === '' || !trusted.has(node)) {\n      rejected.push(node);\n      continue;\n    }\n    if (seen.has(node)) {\n      rejected.push(node);\n      continue;\n    }\n    seen.add(node);\n    if (entry.vote === 'yes') yes.push(node);\n    else if (entry.vote === 'no') no.push(node);\n    else rejected.push(node);\n  }\n  const total = yes.length + no.length;\n  const met = thresholdValid && total > 0 && yes.length > total * threshold;\n  return { yes: yes.length, no: no.length, rejected: rejected.length, total, met };\n}",
+    "practiceLanguage": "javascript",
+    "practiceStarter": "function solution(entries, options) {\n  const threshold = options && options.threshold;\n  const trusted = new Set((options && options.trusted) || []);\n  const yes = [];\n  const no = [];\n  const rejected = [];\n  // TODO: reject a node that has already voted in this round.\n  // TODO: reject a ballot whose choice is neither yes nor no.\n  for (const entry of entries || []) {\n    const node = entry && typeof entry === 'object' ? entry.node : null;\n    if (!trusted.has(node)) {\n      rejected.push(node);\n      continue;\n    }\n    if (entry.vote === 'yes') yes.push(node);\n    else if (entry.vote === 'no') no.push(node);\n    else rejected.push(node);\n  }\n  const total = yes.length + no.length;\n  const met = total > 0 && yes.length > total * threshold;\n  return { yes: yes.length, no: no.length, rejected: rejected.length, total, met };\n}",
+    "tests": [
+      {
+        "name": "Counts valid yes and no votes",
+        "code": "const result = solution(\n  [{ node: 'a', vote: 'yes' }, { node: 'b', vote: 'yes' }, { node: 'c', vote: 'yes' }, { node: 'd', vote: 'no' }],\n  { threshold: 0.55, trusted: ['a', 'b', 'c', 'd'] }\n);\nassert.equal(result.yes, 3);\nassert.equal(result.no, 1);\nassert.equal(result.total, 4);\nassert.equal(result.met, true);"
+      },
+      {
+        "name": "Requires more than the configured threshold",
+        "code": "const result = solution(\n  [{ node: 'a', vote: 'yes' }, { node: 'b', vote: 'yes' }, { node: 'c', vote: 'no' }, { node: 'd', vote: 'no' }, { node: 'e', vote: 'no' }, { node: 'f', vote: 'no' }],\n  { threshold: 0.55, trusted: ['a', 'b', 'c', 'd', 'e', 'f'] }\n);\nassert.equal(result.total, 6);\nassert.equal(result.met, false);"
+      },
+      {
+        "name": "Rejects votes from untrusted nodes",
+        "code": "const result = solution(\n  [{ node: 'a', vote: 'yes' }, { node: 'c', vote: 'yes' }, { node: 'b', vote: 'no' }],\n  { threshold: 0.55, trusted: ['a', 'b'] }\n);\nassert.equal(result.yes, 1);\nassert.equal(result.no, 1);\nassert.equal(result.rejected, 1);\nassert.equal(result.total, 2);"
+      },
+      {
+        "name": "Rejects a node that votes twice",
+        "code": "const result = solution(\n  [{ node: 'a', vote: 'yes' }, { node: 'a', vote: 'no' }, { node: 'b', vote: 'no' }],\n  { threshold: 0.55, trusted: ['a', 'b'] }\n);\nassert.equal(result.yes, 1);\nassert.equal(result.no, 1);\nassert.equal(result.rejected, 1);"
+      },
+      {
+        "name": "Rejects ballots with an unknown choice",
+        "code": "const result = solution(\n  [{ node: 'a', vote: 'maybe' }, { node: 'b', vote: 'yes' }, { node: 'c', vote: 'no' }],\n  { threshold: 0.55, trusted: ['a', 'b', 'c'] }\n);\nassert.equal(result.rejected, 1);\nassert.equal(result.yes, 1);\nassert.equal(result.no, 1);\nassert.equal(result.total, 2);\nassert.equal(result.met, false);"
+      },
+      {
+        "name": "Does not pass when the threshold is exactly one",
+        "code": "const result = solution([{ node: 'a', vote: 'yes' }], { threshold: 1, trusted: ['a'] });\nassert.equal(result.total, 1);\nassert.equal(result.met, false);"
+      }
+    ],
+    "hints": [
+      "Trust first: a node that is not in the trusted set can never contribute to the tally.",
+      "Track seen nodes in a set so a second ballot from the same identity is rejected.",
+      "Count only yes and no choices toward the total; everything else is rejected.",
+      "Require the threshold to be a finite number strictly between zero and one before comparing."
+    ]
+  },
+  "guide": {
+    "summary": "A Helsinki node was marked a traitor one second after it passed every health check, its stake slashed and its reputation gone. Elias learned that the protocol's math was immutable and absolute, which meant a single bad submission could condemn an honest operator with no appeal.",
+    "why": "Quorum rules only mean something when every vote is verified and counted once. Trusted membership prevents an outsider from padding the yes side, duplicate detection prevents one identity from voting twice, and a threshold strictly between a simple majority and unanimity keeps the decision meaningful. If the arithmetic is wrong, the ledger punishes the wrong node.",
+    "terms": [
+      "quorum",
+      "threshold",
+      "trusted node",
+      "double vote",
+      "slashing"
+    ]
+  }
+}

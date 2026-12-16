@@ -42,6 +42,7 @@ const {
 } = require('./walkthrough-data');
 const training = require('./training');
 const { buildLessonCatalog } = require('./sandbox/lessons');
+const { loadWalkthroughLessons } = require('./walkthrough-lessons');
 const { assist } = require('./sandbox/assist');
 const { LoginLockout } = require('./login-lockout');
 const { SecurityAlerts } = require('./security-alerts');
@@ -342,6 +343,11 @@ function createApp() {
   app.get('/api/walkthrough', async () => getWalkthroughManifest());
 
   app.get('/api/walkthrough/beats', async () => getWalkthroughBeats());
+
+  app.get('/api/walkthrough/lessons', async () => {
+    const lessons = loadWalkthroughLessons();
+    return { lessons, count: lessons.length };
+  });
 
   app.get('/api/walkthrough/:id', async (request) => {
     const entry = getWalkthroughEntry(request.params.id);

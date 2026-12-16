@@ -1,0 +1,75 @@
+{
+  "chapter": {
+    "id": "19",
+    "number": 19,
+    "title": "The Public Ledger",
+    "scene": "F10",
+    "codeBeatId": "cb-19-append-only-log-commit-censor"
+  },
+  "lesson": {
+    "id": "walkthrough-chapter-19-append-only-log",
+    "kind": "story",
+    "chapterId": 19,
+    "title": "Append-only log: commit/censor",
+    "description": "An append-only log proves order and presence only if every entry commits to the previous hash. Commit records one at a time with a stable serialization, then verify the whole chain and report the first index that breaks the link.",
+    "difficulty": "advanced",
+    "tags": [
+      "javascript",
+      "log",
+      "hash-chain",
+      "transparency",
+      "chapter-19"
+    ],
+    "objectives": [
+      "Commit a record by binding its id and data to the previous entry hash.",
+      "Serialize objects deterministically so key order cannot change a hash.",
+      "Verify each entry's index, previous hash, and own hash in order.",
+      "Report the first invalid index instead of a boolean only.",
+      "Handle an empty log and non-array input without throwing."
+    ],
+    "referenceLanguage": "javascript",
+    "referenceCode": "const GENESIS = '00000000';\n\nfunction fnv1a32(input) {\n  let hash = 0x811c9dc5;\n  for (let index = 0; index < input.length; index += 1) {\n    hash ^= input.charCodeAt(index);\n    hash = Math.imul(hash, 0x01000193);\n  }\n  return (hash >>> 0).toString(16).padStart(8, '0');\n}\n\nfunction stableStringify(value) {\n  if (value === null || typeof value !== 'object') return JSON.stringify(value);\n  if (Array.isArray(value)) return `[${value.map((item) => stableStringify(item)).join(',')}]`;\n  const keys = Object.keys(value).sort();\n  return `{${keys.map((key) => `${JSON.stringify(key)}:${stableStringify(value[key])}`).join(',')}}`;\n}\n\nfunction commit(log, record) {\n  const previous = log.length === 0 ? null : log[log.length - 1];\n  const prev = previous ? previous.hash : GENESIS;\n  const entry = {\n    index: log.length,\n    id: record.id,\n    data: record.data,\n    prev,\n    hash: fnv1a32(`${prev}|${record.id}|${stableStringify(record.data)}`),\n  };\n  return [...log, entry];\n}\n\nfunction solution(log) {\n  if (!Array.isArray(log)) return { valid: false, error: 'invalid-input', count: 0, firstInvalid: -1, entries: [] };\n  let firstInvalid = -1;\n  for (let index = 0; index < log.length; index += 1) {\n    const entry = log[index];\n    if (!entry || typeof entry !== 'object' || typeof entry.id !== 'string') {\n      firstInvalid = index;\n      break;\n    }\n    const expectedPrev = index === 0 ? GENESIS : log[index - 1].hash;\n    const expectedHash = fnv1a32(`${expectedPrev}|${entry.id}|${stableStringify(entry.data)}`);\n    if (entry.index !== index || entry.prev !== expectedPrev || entry.hash !== expectedHash) {\n      firstInvalid = index;\n      break;\n    }\n  }\n  return { valid: firstInvalid === -1, count: log.length, firstInvalid, entries: log };\n}",
+    "practiceLanguage": "javascript",
+    "practiceStarter": "const GENESIS = '00000000';\n\nfunction solution(log) {\n  if (!Array.isArray(log)) return { valid: false, error: 'invalid-input', count: 0, firstInvalid: -1, entries: [] };\n  let firstInvalid = -1;\n\n  // TODO: reject a non-array log with valid false and error 'invalid-input'.\n  // TODO: for each entry, confirm its index matches its position in the log.\n  // TODO: confirm each previous hash equals the prior entry hash, or GENESIS at index zero.\n  // TODO: recompute the entry hash from prev, id, and stable data serialization.\n  // TODO: stop at the first mismatch and report that index.\n\n  return { valid: firstInvalid === -1, count: log.length, firstInvalid, entries: log };\n}",
+    "tests": [
+      {
+        "name": "Verifies a freshly committed chain",
+        "code": "const log = commit(commit([], {id:'pkg-1', data:{bytes:12}}), {id:'pkg-2', data:{bytes:34}}); const result = solution(log); assert.equal(result.valid, true); assert.equal(result.count, 2); assert.equal(result.firstInvalid, -1);"
+      },
+      {
+        "name": "Detects tampered data at an index",
+        "code": "const log = commit(commit([], {id:'a', data:{v:1}}), {id:'b', data:{v:2}}); log[1].data = {v:999}; const result = solution(log); assert.equal(result.valid, false); assert.equal(result.firstInvalid, 1);"
+      },
+      {
+        "name": "Detects a missing record that breaks the chain",
+        "code": "const log = commit(commit([], {id:'a', data:{v:1}}), {id:'b', data:{v:2}}); const gap = [log[0], log[2]]; const result = solution(gap); assert.equal(result.valid, false); assert.equal(result.firstInvalid, 1);"
+      },
+      {
+        "name": "Accepts an empty log",
+        "code": "const result = solution([]); assert.equal(result.valid, true); assert.equal(result.count, 0); assert.equal(result.firstInvalid, -1);"
+      },
+      {
+        "name": "Rejects a non-array log",
+        "code": "const result = solution(null); assert.equal(result.valid, false); assert.equal(result.error, 'invalid-input'); assert.equal(result.count, 0);"
+      }
+    ],
+    "hints": [
+      "Commit with a fixed genesis hash so the first entry has a defined predecessor.",
+      "Sort object keys before serializing; otherwise the same data can produce two hashes.",
+      "Check the entry's own index before trusting its position in the array.",
+      "Recompute the hash from the stored previous hash, not from the array position.",
+      "Return the first failing index and stop; later entries cannot repair an earlier break."
+    ]
+  },
+  "guide": {
+    "summary": "Elias opened the internal audit trail at 3:42 in the morning, making every packet submission, key rotation, and governance vote visible to anyone holding a ledger copy. The transparency was total, and it was also terrifying.",
+    "why": "Thorne argued that openness would create new vulnerabilities, but the log did not become weaker because it was readable; it became provable because each entry pointed at the one before it. A censor who removes a record leaves a gap, and a forger who edits a record breaks a hash, so the protocol could show the world what it had done.",
+    "terms": [
+      "append-only log",
+      "hash chain",
+      "genesis hash",
+      "tamper evidence",
+      "transparency report"
+    ]
+  }
+}

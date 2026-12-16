@@ -115,10 +115,16 @@
         }
       ],
       "guide": {
-        "summary": "",
-        "why": "",
-        "terms": [],
-        "status": "placeholder"
+        "summary": "The offer arrives as a free-form object from a partner desk. Before Elias can compare it with the Sovereign Mohawk terms, the intake needs to know whether the offer is complete enough to be acted on.",
+        "why": "A missing amount or an empty party is not a rounding error; it is a contract that cannot be evaluated. Validating required fields early keeps bad offers from reaching the quorum ledger and makes the rejection reason explicit to the reviewer.",
+        "terms": [
+          "required field",
+          "offer intake",
+          "validation error",
+          "contract",
+          "quorum ledger"
+        ],
+        "status": "authored"
       },
       "codeBeatId": "cb-02-offer-validation-required-fields"
     },
@@ -154,10 +160,16 @@
         }
       ],
       "guide": {
-        "summary": "",
-        "why": "",
-        "terms": [],
-        "status": "placeholder"
+        "summary": "Thorne's legal team works the PBG Charter line by line, looking for the soft place in the structure. The text arrives as one long document, so Elias's people need a parser that separates real clauses from banners, blank rules, and filing headers without silently rewriting the words.",
+        "why": "A clause that is misnumbered or dropped is a clause a judge can argue about later. Parsing the charter deterministically gives the review team a stable inventory: every line has a number, every comment is visibly excluded, and the same document always produces the same list. That reproducibility is what lets the group answer the jurisdictional filings instead of arguing about them.",
+        "terms": [
+          "clause",
+          "line splitting",
+          "comment banner",
+          "normalization",
+          "numbered inventory"
+        ],
+        "status": "authored"
       },
       "codeBeatId": "cb-03-clause-parser-split-parse-lines"
     },
@@ -193,10 +205,16 @@
         }
       ],
       "guide": {
-        "summary": "",
-        "why": "",
-        "terms": [],
-        "status": "placeholder"
+        "summary": "A memory leak fix arrived from a contributor with years of good commits, but a checksum mismatch at 2:47 AM told Elias the patch was not what it claimed. The fix looked clean; the bytes underneath it had been quietly rewritten.",
+        "why": "Integrity checks turn trust into evidence. If every file in a patch must match a published digest, then a poisoned contribution cannot enter the build because it looks plausible, only because it matches. That is why the check reports missing, unlisted, duplicated, and altered paths together: a single green light on one file is not a verification of the patch.",
+        "terms": [
+          "checksum",
+          "manifest",
+          "supply chain",
+          "tamper-evident",
+          "integrity"
+        ],
+        "status": "authored"
       },
       "codeBeatId": "cb-04-integrity-check-hash-verify-a-patch"
     },
@@ -232,10 +250,16 @@
         }
       ],
       "guide": {
-        "summary": "",
-        "why": "",
-        "terms": [],
-        "status": "placeholder"
+        "summary": "OmniCorp flooded the governance queue with trivial proposals, each one cheap to file and expensive to read. Elias's operators had to decide, fast and consistently, which proposals were distinct enough to discuss and which authors had already used up their share of attention.",
+        "why": "A filter is a defense against attention exhaustion. Deduplicating titles stops the same request from being counted several times, and a per-author window stops one coordinated voice from filling the queue. The reason code matters as much as the decision: an operator who sees 'rate-limit' understands why a proposal was parked instead of debated.",
+        "terms": [
+          "dedupe",
+          "rate limit",
+          "sliding window",
+          "governance queue",
+          "attention"
+        ],
+        "status": "authored"
       },
       "codeBeatId": "cb-05-proposal-filter-dedupe-rate-limit"
     },
@@ -271,10 +295,16 @@
         }
       ],
       "guide": {
-        "summary": "",
-        "why": "",
-        "terms": [],
-        "status": "placeholder"
+        "summary": "At the summit in Paris, two teams held different views of the same timeline: one export from the legitimate network, one from a parallel registry that should not exist. Elias needed a merge that preserved the newest fact instead of whichever file happened to arrive second.",
+        "why": "Merging timelines is where silent divergence becomes a dispute. Coalescing by id with a clear rule for ties means the group can show one canonical chronology and explain every exception. Without that rule, a duplicate record can overwrite a better observation and the evidence trail stops matching what actually happened.",
+        "terms": [
+          "timeline",
+          "coalesce",
+          "idempotent merge",
+          "tie-break",
+          "canonical record"
+        ],
+        "status": "authored"
       },
       "codeBeatId": "cb-06-merge-timelines-coalesce-unique-records"
     },
@@ -310,10 +340,16 @@
         }
       ],
       "guide": {
-        "summary": "",
-        "why": "",
-        "terms": [],
-        "status": "placeholder"
+        "summary": "Week five of the acquisition push turned Elias's basement into a monitoring station: he woke every two hours to check memory and traffic, convinced the hum was a signal he had invited. The batch jobs that ran overnight were now the thing standing between a quiet night and a corrupted ledger.",
+        "why": "A timeout is a contract about time, not a preference. When a batch can overrun, the pipeline must decide early which work to keep and which to defer, otherwise a slow job hides a failing one and the system reports success while the ledger drifts. Bounding the run makes the failure visible at the moment it happens.",
+        "terms": [
+          "timeout budget",
+          "job queue",
+          "backpressure",
+          "elapsed time",
+          "steady state"
+        ],
+        "status": "authored"
       },
       "codeBeatId": "cb-07-steady-state-async-timeout"
     },
@@ -349,10 +385,16 @@
         }
       ],
       "guide": {
-        "summary": "",
-        "why": "",
-        "terms": [],
-        "status": "placeholder"
+        "summary": "A Helsinki node was marked a traitor one second after it passed every health check, its stake slashed and its reputation gone. Elias learned that the protocol's math was immutable and absolute, which meant a single bad submission could condemn an honest operator with no appeal.",
+        "why": "Quorum rules only mean something when every vote is verified and counted once. Trusted membership prevents an outsider from padding the yes side, duplicate detection prevents one identity from voting twice, and a threshold strictly between a simple majority and unanimity keeps the decision meaningful. If the arithmetic is wrong, the ledger punishes the wrong node.",
+        "terms": [
+          "quorum",
+          "threshold",
+          "trusted node",
+          "double vote",
+          "slashing"
+        ],
+        "status": "authored"
       },
       "codeBeatId": "cb-08-quorum-majority-verify-nodes"
     },
@@ -388,10 +430,16 @@
         }
       ],
       "guide": {
-        "summary": "",
-        "why": "",
-        "terms": [],
-        "status": "placeholder"
+        "summary": "Government pressure reached the project through a classified directive rather than a lawsuit, and Elias saw that the protocol could be made answerable to an authority it had never consented to serve. The ledger was the only evidence that could survive that pressure, so it had to be tamper-evident by construction.",
+        "why": "A hash chain makes tampering expensive instead of merely forbidden: changing one payload breaks its digest and every link after it, so an auditor can locate the exact edit. Verification in order turns a vague suspicion into an index and a reason, which is what a regulator, a node operator, or a court can actually act on.",
+        "terms": [
+          "hash chain",
+          "tamper-evident",
+          "digest",
+          "genesis",
+          "linkage"
+        ],
+        "status": "authored"
       },
       "codeBeatId": "cb-09-tamper-evidence-hash-chain"
     },
@@ -427,10 +475,16 @@
         }
       ],
       "guide": {
-        "summary": "",
-        "why": "",
-        "terms": [],
-        "status": "placeholder"
+        "summary": "A proposal to lower the BFT threshold sat at 44.7 percent, close enough that a handful of proxies could decide the future of the protocol. Elias watched the tally move with the sick certainty of a vote that was being engineered rather than cast.",
+        "why": "Weighted tallies are only trustworthy when every weight belongs to one verified voter and every ballot is counted once. Rejecting duplicates and malformed weights prevents a single identity from multiplying its influence, while keeping abstentions in the total makes the denominator honest. A wrong denominator turns a real majority into a manufactured one.",
+        "terms": [
+          "weighted vote",
+          "threshold",
+          "abstention",
+          "duplicate voter",
+          "quorum"
+        ],
+        "status": "authored"
       },
       "codeBeatId": "cb-10-vote-tally-weighted-majority"
     },
@@ -466,10 +520,16 @@
         }
       ],
       "guide": {
-        "summary": "",
-        "why": "",
-        "terms": [],
-        "status": "placeholder"
+        "summary": "Infrastructure in Bogotá did not fail with a bang; it ground down as OmniMesh pulled nodes away with free hardware and support. The protocol's own queues had to absorb a surge of submissions that no fixed buffer could hold without refusing work explicitly.",
+        "why": "Backpressure is a decision about scarcity made in advance. A bounded queue drops or delays work instead of growing without limit, which keeps memory predictable and makes the refusal visible to the producer. When the drop is silent, the operator learns about corruption later; when it is counted, they learn exactly which submissions never arrived.",
+        "terms": [
+          "backpressure",
+          "bounded queue",
+          "buffer capacity",
+          "flow control",
+          "dropped work"
+        ],
+        "status": "authored"
       },
       "sourceTitle": "Bogot Burnout",
       "codeBeatId": "cb-11-backpressure-bounded-queue"
@@ -506,10 +566,16 @@
         }
       ],
       "guide": {
-        "summary": "",
-        "why": "",
-        "terms": [],
-        "status": "placeholder"
+        "summary": "A compatibility shim OmniCorp had contributed months earlier created a side channel that mirrored submissions before the legitimate network could finalize them. Elias needed a diff between the real ledger and the mirror layer that named exactly which keys had been copied or altered.",
+        "why": "Diffing two streams turns a vague suspicion into a concrete list: keys added, keys removed, values changed. Deduplicating repeated keys keeps one authoritative value per key, and aligning by key means a reordered export is not mistaken for a rewrite. That precision is what lets the team show a mirror layer was siphoning data rather than merely disagreeing.",
+        "terms": [
+          "diff",
+          "deduplication",
+          "key alignment",
+          "mirror layer",
+          "side channel"
+        ],
+        "status": "authored"
       },
       "codeBeatId": "cb-12-mirror-diff-dedupe-align-streams"
     },
@@ -545,10 +611,16 @@
         }
       ],
       "guide": {
-        "summary": "",
-        "why": "",
-        "terms": [],
-        "status": "placeholder"
+        "summary": "A Tokyo medical consortium faced a regulatory audit with patient health data moving across borders, and the proof had to include every submission without exposing the people in it. Yuko spent eighteen hours assembling evidence that was technically complete and personally dangerous at the same time.",
+        "why": "Redaction protects the people whose data the protocol carries while still letting an auditor verify the process. Masking by key name, recursing through nested structures, and listing every path means the export is provably complete: nothing sensitive slipped through an untraversed branch, and the regulator can see what was removed.",
+        "terms": [
+          "redaction",
+          "sensitive field",
+          "audit trail",
+          "data minimization",
+          "path"
+        ],
+        "status": "authored"
       },
       "codeBeatId": "cb-13-redaction-mask-sensitive-fields"
     },
@@ -584,10 +656,16 @@
         }
       ],
       "guide": {
-        "summary": "",
-        "why": "",
-        "terms": [],
-        "status": "placeholder"
+        "summary": "Optimized code bypassed post-quantum checks one commit at a time, and the audits kept failing on edge cases that no one had written down. Elias spent a week reverting changes and rebuilding the cryptographic stack, unsure how many other quiet gaps were forming while he worked.",
+        "why": "Edge cases decide whether a security control holds in production. A total that silently becomes Infinity, or a contribution that is counted after it overflowed, turns a clean ledger into a lie. Testing boundaries, empty input, invalid types, and overflow is how a team proves the function behaves the same way for every input, not just the friendly ones.",
+        "terms": [
+          "edge case",
+          "overflow",
+          "fuzz testing",
+          "property test",
+          "invalid input"
+        ],
+        "status": "authored"
       },
       "codeBeatId": "cb-14-edge-cases-fuzz-property-test"
     },
@@ -623,10 +701,16 @@
         }
       ],
       "guide": {
-        "summary": "",
-        "why": "",
-        "terms": [],
-        "status": "placeholder"
+        "summary": "OmniCorp's Green AI Certification looked like a clean data record: a standard, a provider, a version, a measured saving, and evidence. EcoGrid adopted it because the numbers were plausible, and the protocol accepted it because nobody checked whether the measurement supported the claim.",
+        "why": "Elias's exposé worked because it treated the certification as data with rules rather than as marketing copy. A record that claims forty percent savings while showing thirty, from a sample too small to bear the weight, is not a green achievement; it is a broken contract. Checking metadata before adoption keeps the protocol from inheriting another party's arithmetic.",
+        "terms": [
+          "certification record",
+          "measurement tolerance",
+          "sample size",
+          "evidence chain",
+          "claim overstatement"
+        ],
+        "status": "authored"
       },
       "codeBeatId": "cb-15-certification-check-metadata-rules"
     },
@@ -662,10 +746,16 @@
         }
       ],
       "guide": {
-        "summary": "",
-        "why": "",
-        "terms": [],
-        "status": "placeholder"
+        "summary": "The Watchdog's seventy-two-hour audit found Thorne's proxies at forty-four point seven percent, just below the point where a blocking minority could stop a proposal. That number only mattered because the committee could tell a coordinated block apart from ordinary node variance.",
+        "why": "Anomaly detection is what turns a ledger into a warning. Without a baseline, every large vote looks suspicious and every quiet node looks innocent; with a robust center and spread, the protocol can name the behavior that deserves scrutiny instead of punishing the node that happened to be unusual.",
+        "terms": [
+          "median absolute deviation",
+          "robust z-score",
+          "baseline",
+          "false positive",
+          "audit trail"
+        ],
+        "status": "authored"
       },
       "codeBeatId": "cb-16-audit-anomaly-detection"
     },
@@ -701,10 +791,16 @@
         }
       ],
       "guide": {
-        "summary": "",
-        "why": "",
-        "terms": [],
-        "status": "placeholder"
+        "summary": "Rowhammering flipped bits in DRAM and corrupted gradients that looked almost right. The committee's answer was a memory-hard redesign, and the price was a protocol that was slower, heavier, and less open to cheap hardware.",
+        "why": "Elias's redesign traded accessibility for survival, and the same trade appears in arithmetic: a wrapped number is not a wrong number, it is a number that has left the range the caller promised. Reporting the overflow explicitly lets the protocol reject bad input instead of computing on a value that means something else.",
+        "terms": [
+          "signed 32-bit range",
+          "integer overflow",
+          "two's complement wrap",
+          "typed array",
+          "memory-hard function"
+        ],
+        "status": "authored"
       },
       "codeBeatId": "cb-17-bounds-typed-arrays-overflow"
     },
@@ -740,10 +836,16 @@
         }
       ],
       "guide": {
-        "summary": "",
-        "why": "",
-        "terms": [],
-        "status": "placeholder"
+        "summary": "Dr. Sakamoto's witness node had recorded the same gradient twice, once as submitted and once inside OmniCorp's mirror layer three milliseconds earlier. The values matched, the privacy budget was gone, and the arithmetic was identical.",
+        "why": "The tribunal could not weigh OmniCorp's lawyers' character attacks, but it could recompute a hash and see whether the bytes had changed. A proof that anyone can verify without trusting the witness is what made the case admissible, and it is why the protocol keeps attestation rules rather than trusting testimony.",
+        "terms": [
+          "attestation",
+          "cryptographic digest",
+          "witness node",
+          "integrity check",
+          "tamper evidence"
+        ],
+        "status": "authored"
       },
       "codeBeatId": "cb-18-proof-hash-verify-attestation"
     },
@@ -779,10 +881,16 @@
         }
       ],
       "guide": {
-        "summary": "",
-        "why": "",
-        "terms": [],
-        "status": "placeholder"
+        "summary": "Elias opened the internal audit trail at 3:42 in the morning, making every packet submission, key rotation, and governance vote visible to anyone holding a ledger copy. The transparency was total, and it was also terrifying.",
+        "why": "Thorne argued that openness would create new vulnerabilities, but the log did not become weaker because it was readable; it became provable because each entry pointed at the one before it. A censor who removes a record leaves a gap, and a forger who edits a record breaks a hash, so the protocol could show the world what it had done.",
+        "terms": [
+          "append-only log",
+          "hash chain",
+          "genesis hash",
+          "tamper evidence",
+          "transparency report"
+        ],
+        "status": "authored"
       },
       "codeBeatId": "cb-19-append-only-log-commit-censor"
     },
@@ -818,10 +926,16 @@
         }
       ],
       "guide": {
-        "summary": "",
-        "why": "",
-        "terms": [],
-        "status": "placeholder"
+        "summary": "The Geneva coalition demanded transparency as the price of continued use, and OmniCorp refused. Within six months SMIP was banned in five major markets because it could not meet minimum transparency requirements.",
+        "why": "No single node held the whole ledger, so agreement meant merging partial views without inventing records or losing them. A merge that silently dropped duplicates or reordered values would look like consensus while quietly rewriting the evidence, which is exactly the failure the protocol existed to prevent.",
+        "terms": [
+          "partial list",
+          "union merge",
+          "deduplication",
+          "consensus",
+          "deterministic sort"
+        ],
+        "status": "authored"
       },
       "codeBeatId": "cb-20-consensus-merge-partial-lists"
     },
@@ -857,10 +971,16 @@
         }
       ],
       "guide": {
-        "summary": "",
-        "why": "",
-        "terms": [],
-        "status": "placeholder"
+        "summary": "OmniCorp released a quantum-mimic key that could break the hybrid post-quantum layer. The attack was theoretical, but the network fragmented anyway: nodes stopped accepting packets they could not verify and the ledger froze.",
+        "why": "Elias rebuilt the encryption stack with layered lattice and ML-KEM schemes, accepting a slower, heavier protocol because security mattered more than elegance. The lesson is that a reproducible key schedule is only useful if it never collapses into a trivial state, and that survival can cost the grace of the original design.",
+        "terms": [
+          "xorshift generator",
+          "32-bit mask",
+          "seed",
+          "post-quantum cryptography",
+          "defense in depth"
+        ],
+        "status": "authored"
       },
       "codeBeatId": "cb-21-bit-manipulation-quantum-mimic-key"
     },
@@ -896,10 +1016,16 @@
         }
       ],
       "guide": {
-        "summary": "",
-        "why": "",
-        "terms": [],
-        "status": "placeholder"
+        "summary": "Elias found the Dissent Registry by accident while searching old logs for evidence of the mirror layer: thousands of nodes marked for slashing by vague criteria such as voting against certain proposals or deviating by two standard deviations.",
+        "why": "The registry had been built for quality control and became a weapon because the definitions were subjective and the safeguards were missing. Teaching a filter to report only genuine statistical outliers, with the index and the value attached, is a small model of the governance repair: make the rule checkable and the reason visible before anyone is punished.",
+        "terms": [
+          "interquartile range",
+          "outlier fence",
+          "quartile",
+          "flagged record",
+          "governance registry"
+        ],
+        "status": "authored"
       },
       "codeBeatId": "cb-22-registry-filter-outliers-flag"
     },
@@ -935,10 +1061,16 @@
         }
       ],
       "guide": {
-        "summary": "",
-        "why": "",
-        "terms": [],
-        "status": "placeholder"
+        "summary": "The appeals committee sat in a room built to look like a courtroom, and the case was Liisa Korhonen's: her node had been slashed for anomalous data that was actually OmniCorp's poisoning, using her node as a weapon against itself.",
+        "why": "Elias testified that nothing would prevent the appeals process from becoming a bottleneck, and the committee overturned the slashing anyway because math serves humanity rather than the reverse. The state machine encodes that compromise: judgment can be corrected, but only through explicit steps, evidence, and a record of why.",
+        "terms": [
+          "state machine",
+          "terminal state",
+          "appeal",
+          "evidence",
+          "due process"
+        ],
+        "status": "authored"
       },
       "codeBeatId": "cb-23-appeal-workflow-state-machine"
     },
@@ -974,10 +1106,16 @@
         }
       ],
       "guide": {
-        "summary": "",
-        "why": "",
-        "terms": [],
-        "status": "placeholder"
+        "summary": "Every node had to be reverified one by one for three weeks. Throughput fell by eighty percent, users complained, and Elias found twelve compromised nodes out of ten thousand, each one a wound in a system that was supposed to be untouchable.",
+        "why": "The reverification taught Elias that trust is not a default state but a luxury, and that openness is also the protocol's greatest vulnerability. Checking every node is slow and expensive, but a summary count would have missed the twelve, which is why the loop reports duplicates and bad digests individually.",
+        "terms": [
+          "reverification",
+          "zero trust",
+          "node identity",
+          "digest",
+          "compromised node"
+        ],
+        "status": "authored"
       },
       "codeBeatId": "cb-24-re-verify-loop-every-node"
     },
@@ -1013,10 +1151,16 @@
         }
       ],
       "guide": {
-        "summary": "",
-        "why": "",
-        "terms": [],
-        "status": "placeholder"
+        "summary": "Thorne's final gambit was a live demonstration at Davos, where he meant to show OmniMesh handling a million packets while SMIP lagged. Elias was not invited, hacked the SMIP feed instead, and replaced it with a live view of the real network.",
+        "why": "The audience saw patient data encrypted in Tokyo and financial records verified in Lagos, and the questions that followed were sharper than Thorne had prepared. A feed that replays duplicates or hides malformed rows would have undermined that proof, so the stream has to be counted and ordered truthfully.",
+        "terms": [
+          "event stream",
+          "deduplication",
+          "live demo",
+          "feed mirror",
+          "timestamp ordering"
+        ],
+        "status": "authored"
       },
       "codeBeatId": "cb-25-live-demo-event-stream"
     },
@@ -1052,10 +1196,16 @@
         }
       ],
       "guide": {
-        "summary": "",
-        "why": "",
-        "terms": [],
-        "status": "placeholder"
+        "summary": "The global DAO voted on values rather than code: should the fifty-five point five percent BFT threshold be maintained, or reduced to fifty-one percent for practical deployment? Thorne's proxies campaigned for reduction, while silent academic nodes eventually voted to maintain it.",
+        "why": "The final tally was fifty-six point two percent, decided by thousands of individuals who had never before believed their votes mattered. The lesson is that a weighted threshold is a promise about Byzantine resilience, and lowering it to improve adoption would trade sovereignty for convenience.",
+        "terms": [
+          "weighted vote",
+          "BFT threshold",
+          "support share",
+          "blocking minority",
+          "governance ballot"
+        ],
+        "status": "authored"
       },
       "codeBeatId": "cb-26-global-vote-weighted-threshold"
     },
@@ -1091,10 +1241,16 @@
         }
       ],
       "guide": {
-        "summary": "",
-        "why": "",
-        "terms": [],
-        "status": "placeholder"
+        "summary": "The public forensic report ran to 847 pages, tracing every attack, every compromised node, and every safeguard that held. Elias read it in one sitting, then published a short response to the community that had made the protocol possible. The lesson turns that volume into something a system can work with: pages, page counts, and aggregates.",
+        "why": "A report is only useful if its structure survives handling. Paginating entries deterministically and aggregating page counts keeps an audit trail reviewable, lets reviewers verify totals, and gives the protocol a concrete way to say how much evidence it has examined instead of arguing about adjectives.",
+        "terms": [
+          "audit trail",
+          "pagination",
+          "aggregate",
+          "forensic report",
+          "page count"
+        ],
+        "status": "authored"
       },
       "codeBeatId": "cb-27-pagination-aggregate-847-pages"
     },
@@ -1130,10 +1286,16 @@
         }
       ],
       "guide": {
-        "summary": "",
-        "why": "",
-        "terms": [],
-        "status": "placeholder"
+        "summary": "A European court ruling made the PBG Charter binding international law, protecting distributed protocols that met transparency and governance standards from forced acquisition. Elias attended the final hearing in Luxembourg and understood that the protocol had outgrown its creator. The lesson turns legal prose into structured citations a compliance system can check.",
+        "why": "Law is text, and text is data. Extracting article and section references with a deterministic, numerically sorted list lets a governance system track which parts of a charter a decision touches, without a human rereading every page of a landmark judgment.",
+        "terms": [
+          "statute",
+          "legal text",
+          "citation",
+          "precedent",
+          "charter"
+        ],
+        "status": "authored"
       },
       "codeBeatId": "cb-28-statute-regex-legal-text"
     },
@@ -1169,10 +1331,16 @@
         }
       ],
       "guide": {
-        "summary": "",
-        "why": "",
-        "terms": [],
-        "status": "placeholder"
+        "summary": "The Sovereign Cloud became a global computer no one owned, built from thousands of small clouds connected by the protocol's consensus layer. Node counts climbed from ten thousand to a hundred thousand, and the first exabyte and zettabyte passed through it. The lesson models that growth as a deterministic task queue with bounded retries.",
+        "why": "A protocol that survives must also schedule work when parts fail. A queue that preserves order, retries within a fixed budget, and reports exactly which tasks succeeded keeps a decentralized compute layer honest about its own limits instead of pretending retries are free.",
+        "terms": [
+          "task queue",
+          "retries",
+          "consensus",
+          "decentralized compute",
+          "throughput"
+        ],
+        "status": "authored"
       },
       "codeBeatId": "cb-29-distributed-compute-task-queue"
     },
@@ -1208,10 +1376,16 @@
         }
       ],
       "guide": {
-        "summary": "",
-        "why": "",
-        "terms": [],
-        "status": "placeholder"
+        "summary": "Alistair Thorne met Elias in a Geneva coffee shop to accept defeat, retirement, and the spinning off of OmniCorp's protocol division. The conversation was less a battle than an admission: the idea of something unownable had offended him, and the difference between failure and success was smaller than either believed. The lesson encodes that final exchange as a small state machine.",
+        "why": "Negotiations and transfers move through states, and states must not be skipped. An explicit transition table makes every accepted move traceable and every impossible move visible, which is how an exchange can remain fair when one party is tired, wounded, or trying to leave.",
+        "terms": [
+          "state machine",
+          "transition",
+          "exchange",
+          "negotiation",
+          "terminal state"
+        ],
+        "status": "authored"
       },
       "codeBeatId": "cb-30-final-exchange-state-machine"
     },
@@ -1247,10 +1421,16 @@
         }
       ],
       "guide": {
-        "summary": "",
-        "why": "",
-        "terms": [],
-        "status": "placeholder"
+        "summary": "After Thorne's retirement and OmniCorp's withdrawal, global markets swung hard: OmniCorp stock fell 23% in a week, competitors rushed in, and regulators proposed frameworks from sensible to absurd. Elias watched from the basement and refused to control the storm. The lesson measures volatility from a price series so the chaos has a number.",
+        "why": "Volatility is not mood; it is dispersion. Computing returns and their dispersion from prices gives traders and the protocol a reproducible way to describe how far a market moved, and to separate a real swing from ordinary noise.",
+        "terms": [
+          "volatility",
+          "price series",
+          "return",
+          "dispersion",
+          "aftermath"
+        ],
+        "status": "authored"
       },
       "codeBeatId": "cb-31-markets-simulate-volatility"
     },
@@ -1286,10 +1466,16 @@
         }
       ],
       "guide": {
-        "summary": "",
-        "why": "",
-        "terms": [],
-        "status": "placeholder"
+        "summary": "A new generation of developers built Echo Protocols on the surviving code, some faster, some more anonymous, some more democratic, and all of them reflections of the original. Elias wrote The Architecture of Sovereignty as a community text rather than a product. The lesson treats those derivatives as plugins applied in order to a shared value.",
+        "why": "Extensions are only useful when their order and their failures are visible. A deterministic plugin pipeline lets a community add behavior, skip what is broken, and still know exactly what the final result was, which matters when the derivatives are meant to be more than the sum of their parts.",
+        "terms": [
+          "plugin",
+          "extension",
+          "pipeline",
+          "derivative",
+          "architecture"
+        ],
+        "status": "authored"
       },
       "codeBeatId": "cb-32-derivatives-plugin-extension"
     },
@@ -1325,10 +1511,16 @@
         }
       ],
       "guide": {
-        "summary": "",
-        "why": "",
-        "terms": [],
-        "status": "placeholder"
+        "summary": "The Green AI Certification program became the standard for sovereign compute, measuring energy efficiency, data sovereignty, carbon footprint, and privacy protection. Elias received a heavy crystal statue in Berlin and escaped backstage, saying the award belonged to the operators and the people who trusted the math. The lesson validates a certification record against strict schema rules.",
+        "why": "Certification is only as good as the record behind it. Validating required fields, allowed levels, score ranges, and expiry dates catches fraudulent or incomplete claims before an institution is judged green, which is the difference between a real program and the fraudulent one OmniCorp once ran.",
+        "terms": [
+          "certification",
+          "schema",
+          "validation",
+          "audit",
+          "expiry"
+        ],
+        "status": "authored"
       },
       "codeBeatId": "cb-33-certification-schema-validation"
     },
@@ -1364,10 +1556,16 @@
         }
       ],
       "guide": {
-        "summary": "",
-        "why": "",
-        "terms": [],
-        "status": "placeholder"
+        "summary": "Elias found old terminal logs buried in an archive he had forgotten he kept: a single node, synthetic data, and the timestamp 03:47:12 on March 15, 2028, when the proof first verified. He read it as a diary from childhood. The lesson parses those primitive log lines into structured records a later system can search.",
+        "why": "The first run is easy to forget and impossible to replace. Parsing logs into consistent fields lets the protocol's history be queried, compared, and cited, preserving the moment the math worked for anyone who comes after.",
+        "terms": [
+          "archive",
+          "log parsing",
+          "timestamp",
+          "structured record",
+          "first run"
+        ],
+        "status": "authored"
       },
       "codeBeatId": "cb-34-archive-parse-logs"
     },
@@ -1403,10 +1601,16 @@
         }
       ],
       "guide": {
-        "summary": "",
-        "why": "",
-        "terms": [],
-        "status": "placeholder"
+        "summary": "The protocol had scaled globally, but the question became whether sovereignty could scale without becoming centralized again. The Echo Protocols answered with a federation of smaller sovereign networks and narrow bridges, while others proposed hierarchy, delegation, and representative consensus. Elias began stepping back from the debate. The lesson allocates work across weighted servers, the arithmetic of that scaling question.",
+        "why": "Growth and integrity pull in opposite directions, and any allocation policy makes that trade explicit. Weighted distribution shows how a fixed body of work spreads across unequal capacity, so a community can argue about fairness with numbers instead of grievances.",
+        "terms": [
+          "load balancing",
+          "weighted distribution",
+          "scalability",
+          "centralization",
+          "federation"
+        ],
+        "status": "authored"
       },
       "codeBeatId": "cb-35-scaling-load-balancer-queue"
     },
@@ -1442,10 +1646,16 @@
         }
       ],
       "guide": {
-        "summary": "",
-        "why": "",
-        "terms": [],
-        "status": "placeholder"
+        "summary": "The first quantum-ready system went live, proving the PQC layer's resilience against a real quantum threat. It was not a test or a simulation but a genuine quantum computer in Canada attempting to break the protocol's encryption with Shor's algorithm and its descendants. The attack lasted six hours and the encryption held. The lesson applies linear algebra to quantum state vectors, the arithmetic a system needs when amplitudes replace certainties.",
+        "why": "Quantum readiness is a claim about behavior under attack, not a marketing phrase. Linear algebra gives the protocol a precise way to combine state vectors and matrix operations, and a test that fails loudly on bad dimensions keeps that precision from turning into silent wrong answers.",
+        "terms": [
+          "quantum",
+          "linear algebra",
+          "state vector",
+          "lattice",
+          "matrix"
+        ],
+        "status": "authored"
       },
       "codeBeatId": "cb-36-quantum-ready-linear-algebra-bit"
     },
@@ -1481,10 +1691,16 @@
         }
       ],
       "guide": {
-        "summary": "",
-        "why": "",
-        "terms": [],
-        "status": "placeholder"
+        "summary": "A new generation took over the governance: young, idealistic, sometimes naive, often brilliant, with no history of compromise. Amina Oduya told Elias the future was theirs to build, not his. He listened and said goodbye. The lesson tallies weighted votes and checks quorum, the arithmetic of a decision made by people who were not there when the protocol began.",
+        "why": "Governance decisions are only legitimate when the vote can be audited. Weighted ballots and a quorum threshold let a community record who decided and how strongly, while rejecting bad ballots so that a single typo or an empty entry cannot silently change an outcome.",
+        "terms": [
+          "weighted vote",
+          "quorum",
+          "governance",
+          "ballot",
+          "tally"
+        ],
+        "status": "authored"
       },
       "codeBeatId": "cb-37-new-governance-election-weighted-vote"
     },
@@ -1520,10 +1736,16 @@
         }
       ],
       "guide": {
-        "summary": "",
-        "why": "",
-        "terms": [],
-        "status": "placeholder"
+        "summary": "Elias reviewed his first commit one last time: a few hundred lines in a private repository, the seed of millions. He read every line, remembered the optimism and naivety behind it, and added a final comment: This was the beginning. It was not the end. Nothing is the end. The lesson turns two versions of a file into added and removed lines.",
+        "why": "Code review is how a project remembers itself. A deterministic line diff shows exactly what changed between versions, so a reviewer can separate additions, deletions, and intent from noise, and so the first commit can be read honestly by whoever comes next.",
+        "terms": [
+          "diff",
+          "code review",
+          "commit",
+          "version",
+          "changelog"
+        ],
+        "status": "authored"
       },
       "codeBeatId": "cb-38-first-commit-diff-code-review"
     },

@@ -604,7 +604,7 @@ body:not([data-line-mode="true"]) .wt-prose > .wt-paragraph:first-child::first-l
 }
 
 .wt-guide-head button {
-  min-height: 34px;
+  min-height: 44px;
   padding: 6px 10px;
   border: 1px solid var(--wt-line);
   border-radius: 6px;
@@ -681,7 +681,7 @@ body:not([data-line-mode="true"]) .wt-prose > .wt-paragraph:first-child::first-l
 }
 
 .wt-beat-actions button {
-  min-height: 40px;
+  min-height: 44px;
   padding: 9px 13px;
   border: 1px solid rgba(99, 242, 200, 0.35);
   border-radius: 8px;
@@ -834,5 +834,19 @@ body.editor-open {
     scroll-behavior: auto !important;
     transition: none !important;
     animation: none !important;
+  }
+}
+
+.wt-editor-sheet .spike [data-action-close] {
+  min-height: 44px;
+}
+
+@media (min-width: 900px) {
+  .wt-progress-text {
+    min-width: 162px;
+  }
+
+  .wt-codebeat {
+    min-height: 64px;
   }
 }

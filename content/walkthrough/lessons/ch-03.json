@@ -1,0 +1,74 @@
+{
+  "chapter": {
+    "id": "3",
+    "number": 3,
+    "title": "The Charter",
+    "scene": "F2",
+    "codeBeatId": "cb-03-clause-parser-split-parse-lines"
+  },
+  "lesson": {
+    "id": "walkthrough-chapter-03-clause-parser",
+    "kind": "story",
+    "chapterId": 3,
+    "title": "Clause parser: split/parse lines",
+    "description": "The PBG Charter arrives as one long document with comment banners and blank separators. Split it into lines, drop noise, and return numbered clause records in the order the lawyers will read them.",
+    "difficulty": "foundation",
+    "tags": [
+      "javascript",
+      "chapter-3",
+      "text-parsing",
+      "legal-docs",
+      "line-splitting"
+    ],
+    "objectives": [
+      "Return an object with a clauses array and a count.",
+      "Split the document on line breaks and trim each line.",
+      "Skip blank lines and lines whose first non-space character is a hash.",
+      "Number the surviving clauses from one in document order.",
+      "Return empty clauses for empty or non-string input."
+    ],
+    "referenceLanguage": "javascript",
+    "referenceCode": "function solution(text) {\n  if (typeof text !== 'string') return { clauses: [], count: 0 };\n  const clauses = [];\n  const lines = text.replace(/\\r\\n?/g, '\\n').split('\\n');\n  for (const line of lines) {\n    const value = line.trim();\n    if (value === '' || value.startsWith('#')) continue;\n    clauses.push({ number: clauses.length + 1, text: value });\n  }\n  return { clauses, count: clauses.length };\n}",
+    "practiceLanguage": "javascript",
+    "practiceStarter": "function solution(text) {\n  const clauses = [];\n  if (typeof text !== 'string') return { clauses, count: 0 };\n\n  // TODO: normalize CRLF and CR line endings before splitting on newlines.\n  const lines = text.split('\\n');\n  for (const line of lines) {\n    const value = line.trim();\n    // TODO: skip blank lines and comment lines that start with a hash.\n    if (value === '') continue;\n    clauses.push({ number: clauses.length + 1, text: value });\n  }\n  return { clauses, count: clauses.length };\n}",
+    "tests": [
+      {
+        "name": "Numbers clauses in document order",
+        "code": "const result = solution('Alpha clause.\\nBeta clause.\\nGamma clause.');\nassert.equal(result.count, 3);\nassert.deepEqual(result.clauses[0], { number: 1, text: 'Alpha clause.' });\nassert.deepEqual(result.clauses[2], { number: 3, text: 'Gamma clause.' });"
+      },
+      {
+        "name": "Skips blank lines and comment lines",
+        "code": "const result = solution('# preamble\\n\\nFirst\\n\\n# internal note\\nSecond\\n');\nassert.equal(result.count, 2);\nassert.deepEqual(result.clauses.map((clause) => clause.text), ['First', 'Second']);\nassert.deepEqual(result.clauses.map((clause) => clause.number), [1, 2]);"
+      },
+      {
+        "name": "Normalizes CRLF and trims surrounding whitespace",
+        "code": "const result = solution('  One  \\r\\n\\tTwo\\t\\r\\n');\nassert.equal(result.count, 2);\nassert.deepEqual(result.clauses.map((clause) => clause.text), ['One', 'Two']);"
+      },
+      {
+        "name": "Returns empty clauses for empty or non-string input",
+        "code": "assert.deepEqual(solution(''), { clauses: [], count: 0 });\nassert.deepEqual(solution(null), { clauses: [], count: 0 });\nassert.deepEqual(solution(42), { clauses: [], count: 0 });"
+      },
+      {
+        "name": "Preserves internal spacing and punctuation",
+        "code": "const result = solution('Revenue   from  subscriptions.\\n');\nassert.equal(result.count, 1);\nassert.equal(result.clauses[0].text, 'Revenue   from  subscriptions.');"
+      }
+    ],
+    "hints": [
+      "Normalize line endings first: replace CRLF and lone CR with a single LF, then split on LF.",
+      "Trim each line before deciding whether it is content; trim only the edges, never the inside.",
+      "Skip a line when it is empty after trimming or starts with '#'.",
+      "Assign each surviving clause a number from one, using the current length of the output array."
+    ]
+  },
+  "guide": {
+    "summary": "Thorne's legal team works the PBG Charter line by line, looking for the soft place in the structure. The text arrives as one long document, so Elias's people need a parser that separates real clauses from banners, blank rules, and filing headers without silently rewriting the words.",
+    "why": "A clause that is misnumbered or dropped is a clause a judge can argue about later. Parsing the charter deterministically gives the review team a stable inventory: every line has a number, every comment is visibly excluded, and the same document always produces the same list. That reproducibility is what lets the group answer the jurisdictional filings instead of arguing about them.",
+    "terms": [
+      "clause",
+      "line splitting",
+      "comment banner",
+      "normalization",
+      "numbered inventory"
+    ]
+  }
+}

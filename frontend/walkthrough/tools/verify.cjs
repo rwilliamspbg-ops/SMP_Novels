@@ -216,6 +216,54 @@ async function openWalkthrough(page) {
       assert.ok((await page.locator('.wt-chapter[data-id="1"]').getAttribute('class') || '').includes('is-complete'));
     });
 
+    await check('chapter 2 uses the wired lesson and authored guide', async () => {
+      await page.locator('.wt-chapter[data-id="2"]').click();
+      await waitFor(
+        async () => (await titleText(page)).includes('The Offer'),
+        5000,
+        'chapter 2 title'
+      );
+
+      const guide = await page.locator('[data-guide-body]').innerText();
+      assert.ok(guide.includes('offer intake'), 'authored guide summary/terms should render');
+      assert.ok(!guide.includes('Guide pending content review.'), 'authored guide should not show pending');
+
+      const codebeat = await page.locator('[data-codebeat-body]').innerText();
+      assert.match(codebeat, /Wired lesson/, 'code beat should show the wired lesson');
+
+      await page.getByRole('button', { name: 'Open code studio' }).click();
+      await page.waitForSelector('.cm-editor', { state: 'visible' });
+      await page.waitForFunction(
+        () => (document.querySelector('[data-lesson-title]')?.textContent || '').includes('Offer validation'),
+        5000,
+        'chapter 2 lesson title'
+      );
+
+      await page.locator('[data-action-run]').click();
+      await waitFor(
+        async () => {
+          const status = await statusText(page);
+          return /(ran in|executed|passed|error)/i.test(status);
+        },
+        8000,
+        'chapter 2 editor run'
+      );
+
+            await page.getByRole('button', { name: 'Use reference' }).click();
+      await page.waitForTimeout(300);
+await page.locator('[data-action-check]').click();
+      await waitFor(
+        async () => /Passed 5\/5/.test(await statusText(page)),
+        8000,
+        'chapter 2 check results'
+      );
+      assert.match(await statusText(page), /Passed 5\/5/);
+
+      await page.screenshot({ path: path.join(SCREENSHOTS, 'wired-lesson.png'), fullPage: false });
+      await page.locator('[data-action-close]').click();
+      await page.waitForFunction(() => document.querySelector('[data-editor-panel]')?.hidden === true);
+    });
+
     await check('desktop layout has no horizontal overflow', async () => {
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       assert.ok(overflow <= 1, `horizontal overflow ${overflow}px`);
