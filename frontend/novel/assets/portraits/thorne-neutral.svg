@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="800" viewBox="0 0 640 800" role="img" aria-labelledby="thorne-neutral-neutral-title thorne-neutral-neutral-desc">
+<title id="thorne-neutral-neutral-title">Thorne — neutral</title>
+<desc id="thorne-neutral-neutral-desc">Portrait of Thorne, OmniCorp’s representative: a long dark coat with a wide-brim hat, brass-rimmed glasses, a calm expression, and a brass gear badge, against a transparent background.</desc>
+<defs>
+    <filter id="thorne-neutral-neutral-soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+    <radialGradient id="thorne-neutral-neutral-glowCyan" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#63E0D0" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#63E0D0" stop-opacity="0"/>
+    </radialGradient>
+    
+  </defs>
+
+    <ellipse cx="320" cy="700" rx="340" ry="340" fill="url(#thorne-neutral-neutral-glowCyan)"/>
+    <path d="M120 800 C140 650 220 590 320 590 C420 590 500 650 520 800 Z" fill="#0B0E10" stroke="#C9A227" stroke-width="6"/>
+    <path d="M240 610 Q320 660 400 610 L424 800 L216 800 Z" fill="#0B0E10" stroke="#B87333" stroke-width="5"/>
+    
+    <path d="M286 470 L354 470 L366 610 L274 610 Z" fill="#F0B36A"/>
+    <path d="M330 474 L366 610 L330 610 Z" fill="#B87333" opacity="0.5"/>
+    <path d="M214 300 C206 220 254 168 320 168 C386 168 434 220 428 300 C420 240 388 210 320 210 C252 210 220 240 214 300 Z" fill="#0B0E10"/>
+    <path d="M170 300 Q320 190 470 300 L470 250 Q320 140 170 250 Z" fill="#0B0E10" stroke="#C9A227" stroke-width="6"/>
+    <path d="M190 286 Q320 210 450 286" fill="none" stroke="#B87333" stroke-width="4" opacity="0.7"/>
+    <path d="M214 318 C214 236 256 192 320 192 C384 192 426 236 426 318 C426 390 384 458 320 460 C256 458 214 390 214 318 Z" fill="#F0B36A"/>
+    <path d="M218 330 C220 396 262 452 320 454 C292 420 276 364 280 316 C258 300 236 310 218 330 Z" fill="#B87333" opacity="0.35"/>
+    <circle cx="214" cy="332" r="17" fill="#F0B36A" stroke="#B87333" stroke-width="4"/>
+    <circle cx="426" cy="332" r="17" fill="#F0B36A" stroke="#B87333" stroke-width="4"/>
+    <path d="M 244 340 Q 268 324 292 340 Q 268 348.8 244 340 Z" fill="#F0B36A" stroke="#B87333" stroke-width="2"/>
+    <circle cx="268" cy="341.6" r="5.12" fill="#0B0E10"/>
+    <circle cx="262.24" cy="335.52" r="1.76" fill="#63E0D0" opacity="0.9"/>
+    <path d="M 348 340 Q 372 324 396 340 Q 372 348.8 348 340 Z" fill="#F0B36A" stroke="#B87333" stroke-width="2"/>
+    <circle cx="372" cy="341.6" r="5.12" fill="#0B0E10"/>
+    <circle cx="366.24" cy="335.52" r="1.76" fill="#63E0D0" opacity="0.9"/>
+    <path d="M238 306 Q320 286 402 306" fill="none" stroke="#C9A227" stroke-width="14"/>
+    <circle cx="268" cy="340" r="34" fill="none" stroke="#C9A227" stroke-width="6"/>
+    <circle cx="372" cy="340" r="34" fill="none" stroke="#C9A227" stroke-width="6"/>
+    <path d="M234 340 Q320 366 406 340" fill="none" stroke="#C9A227" stroke-width="6"/>
+    <path d="M250 340 Q268 332 286 340" fill="none" stroke="#63E0D0" stroke-width="3" opacity="0.8"/>
+    <path d="M354 340 Q372 332 390 340" fill="none" stroke="#63E0D0" stroke-width="3" opacity="0.8"/>
+    <path d="M 296 410 Q 320 415 344 410" fill="none" stroke="#B87333" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 354 690 L 343.16 697.93 L 350.53 704.96 M 344.04 714.04 L 330.77 711.98 L 331.01 722.17 M 320 724 L 312.07 713.16 L 305.04 720.53 M 295.96 714.04 L 298.02 700.77 L 287.83 701.01 M 286 690 L 296.84 682.07 L 289.47 675.04 M 295.96 665.96 L 309.23 668.02 L 308.99 657.83 M 320 656 L 327.93 666.84 L 334.96 659.47 M 344.04 665.96 L 341.98 679.23 L 352.17 678.99 Z" fill="#C9A227" stroke="#B87333" stroke-width="3" opacity="0.95" stroke-linejoin="round"/>
+    <circle cx="320" cy="690" r="15.3" fill="#0B0E10" stroke="#F0B36A" stroke-width="3"/>
+    <circle cx="320" cy="690" r="5.44" fill="#63E0D0"/>
+    
+  
+</svg>

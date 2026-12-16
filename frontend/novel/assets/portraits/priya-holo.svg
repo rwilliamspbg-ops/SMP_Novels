@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="800" viewBox="0 0 640 800" role="img" aria-labelledby="priya-holo-holo-title priya-holo-holo-desc">
+<title id="priya-holo-holo-title">Priya — holo</title>
+<desc id="priya-holo-holo-desc">Portrait of Priya as a brighter, more translucent holographic projection: high bun, high collar, cyan-lit eyes, strong data arcs, and a floating ledger page, with a faint cyan rim. Transparent background.</desc>
+<defs>
+    <filter id="priya-holo-holo-soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+    <radialGradient id="priya-holo-holo-glowCyan" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#63E0D0" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#63E0D0" stop-opacity="0"/>
+    </radialGradient>
+    
+  </defs>
+
+    <g opacity="0.9">
+      <ellipse cx="320" cy="420" rx="360" ry="420" fill="url(#priya-holo-holo-glowCyan)"/>
+      
+    <path d="M108 800 C128 646 214 578 320 578 C426 578 512 646 532 800 Z" fill="#0B0E10" stroke="#B87333" stroke-width="6"/>
+    <path d="M236 606 C270 640 370 640 404 606 L424 800 L216 800 Z" fill="#0B0E10" stroke="#C9A227" stroke-width="4" opacity="0.9"/>
+    <path d="M320 600 L320 800" stroke="#B87333" stroke-width="5" opacity="0.7"/>
+    <path d="M250 596 Q320 636 390 596" fill="none" stroke="#C9A227" stroke-width="8" opacity="0.9"/>
+  
+      <path d="M250 560 Q320 620 390 560 L410 800 L230 800 Z" fill="#0B0E10" stroke="#C9A227" stroke-width="5"/>
+      <path d="M214 340 C208 220 256 150 320 150 C384 150 432 220 426 340 C420 240 386 200 320 200 C254 200 220 240 214 340 Z" fill="#0B0E10"/>
+      <circle cx="320" cy="140" r="54" fill="#0B0E10" stroke="#63E0D0" stroke-width="4" opacity="0.92"/>
+      <circle cx="320" cy="140" r="38" fill="none" stroke="#A78BFA" stroke-width="3" stroke-dasharray="4 10" opacity="0.8"/>
+      
+    <path d="M286 438 L354 438 L366 566 L274 566 Z" fill="#F0B36A"/>
+    <path d="M330 440 L366 566 L330 566 Z" fill="#B87333" opacity="0.55"/>
+    <path d="M214 318 C214 236 256 172 320 172 C384 172 426 236 426 318 C426 400 384 468 320 470 C256 468 214 400 214 318 Z" fill="#F0B36A"/>
+    <path d="M218 330 C220 404 262 462 320 464 C292 430 276 372 280 316 C258 300 236 310 218 330 Z" fill="#B87333" opacity="0.35"/>
+    <circle cx="214" cy="342" r="18" fill="#F0B36A" stroke="#B87333" stroke-width="4"/>
+    <circle cx="426" cy="342" r="18" fill="#F0B36A" stroke="#B87333" stroke-width="4"/>
+    <path d="M214 342 q-14 6 -18 20" fill="none" stroke="#B87333" stroke-width="4" opacity="0.8"/>
+    <path d="M426 342 q14 6 18 20" fill="none" stroke="#B87333" stroke-width="4" opacity="0.8"/>
+  
+      <path d="M240 330 Q320 286 400 330" fill="none" stroke="#63E0D0" stroke-width="5" opacity="0.6"/>
+      <path d="M252 360 Q320 336 388 360" fill="none" stroke="#A78BFA" stroke-width="3" opacity="0.5"/>
+      <path d="M 243 322 Q 268 306 293 322 Q 268 330.8 243 322 Z" fill="#63E0D0" stroke="#B87333" stroke-width="2"/>
+    <circle cx="268" cy="323.6" r="5.12" fill="#0B0E10"/>
+    <circle cx="262" cy="317.52" r="1.76" fill="#F0B36A" opacity="0.9"/>
+      <path d="M 347 322 Q 372 306 397 322 Q 372 330.8 347 322 Z" fill="#63E0D0" stroke="#B87333" stroke-width="2"/>
+    <circle cx="372" cy="323.6" r="5.12" fill="#0B0E10"/>
+    <circle cx="366" cy="317.52" r="1.76" fill="#F0B36A" opacity="0.9"/>
+      <line x1="240" y1="286" x2="300" y2="292" stroke="#63E0D0" stroke-width="6" stroke-linecap="round" opacity="0.8"/>
+      <line x1="340" y1="292" x2="400" y2="286" stroke="#63E0D0" stroke-width="6" stroke-linecap="round" opacity="0.8"/>
+      <path d="M 294 410 Q 320 430 346 410" fill="none" stroke="#B87333" stroke-width="5" stroke-linecap="round"/>
+      <path d="M320 470 L320 560" stroke="#B87333" stroke-width="6" opacity="0.8"/>
+      <g transform="translate(438 250) rotate(-12)">
+        <rect x="-46" y="-60" width="92" height="120" fill="#0B0E10" stroke="#63E0D0" stroke-width="3"/>
+        <line x1="-30" y1="-34" x2="30" y2="-34" stroke="#63E0D0" stroke-width="3" opacity="0.8"/>
+        <line x1="-30" y1="-16" x2="24" y2="-16" stroke="#A78BFA" stroke-width="3" opacity="0.7"/>
+        <line x1="-30" y1="2" x2="28" y2="2" stroke="#F0B36A" stroke-width="3" opacity="0.7"/>
+        <circle cx="0" cy="42" r="12" fill="none" stroke="#C9A227" stroke-width="3"/>
+      </g>
+      <path d="M 135.65 251.13 Q 9.07 309.45 -79.32 443.35" fill="none" stroke="#A78BFA" stroke-width="2" opacity="0.35" stroke-dasharray="6 14"/><path d="M 251.1 179.68 Q 112.7 163.24 -32.63 231.19" fill="none" stroke="#63E0D0" stroke-width="2" opacity="0.35" stroke-dasharray="6 14"/><path d="M 386.87 179.11 Q 277.48 92.75 118.06 74.72" fill="none" stroke="#A78BFA" stroke-width="2" opacity="0.35" stroke-dasharray="6 14"/><path d="M 502.92 249.59 Q 454.8 118.79 328.32 20.09" fill="none" stroke="#63E0D0" stroke-width="2" opacity="0.35" stroke-dasharray="6 14"/><path d="M 565.02 370.33 Q 592.36 233.67 536.12 83.41" fill="none" stroke="#A78BFA" stroke-width="2" opacity="0.35" stroke-dasharray="6 14"/>
+    </g>
+    
+  
+</svg>
