@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cognoscent Echo — Full Walkthrough</title>
+  <meta name="description" content="The complete 40-entry Cognoscent Echo manuscript as a visual walkthrough with coding practice." />
+  <link rel="stylesheet" href="/walkthrough/dist/editor.css" />
+  <link rel="stylesheet" href="/walkthrough/walkthrough.css" />
+</head>
+<body>
+  <a class="skip-link" href="#reader">Skip to chapter</a>
+
+  <header class="wt-top">
+    <div class="wt-brand">
+      <span class="wt-mark" aria-hidden="true">◒</span>
+      <span>Cognoscent Echo <small>Full Walkthrough</small></span>
+    </div>
+    <div class="wt-tools">
+      <button type="button" data-action="line" aria-pressed="false">Line mode</button>
+      <button type="button" data-action="guide" aria-pressed="false">Guide</button>
+      <a class="wt-back" href="/">Back to app</a>
+    </div>
+  </header>
+
+  <div class="wt-progress" role="progressbar" aria-label="Walkthrough progress" aria-valuemin="0" aria-valuemax="100" data-progress>
+    <div class="wt-progress-bar" data-progress-bar></div>
+    <span class="wt-progress-text" data-progress-text>Loading…</span>
+  </div>
+
+  <main class="wt-shell">
+    <aside class="wt-rail" aria-labelledby="rail-heading">
+      <div class="wt-rail-head">
+        <h2 id="rail-heading">Chapters</h2>
+        <span data-rail-count></span>
+      </div>
+      <nav class="wt-rail-nav" data-rail aria-label="Chapter list"></nav>
+    </aside>
+
+    <section class="wt-stage" aria-label="Reading stage">
+      <article class="scene" data-scene>
+        <div class="wt-hum" aria-hidden="true">
+          <svg viewBox="0 0 800 120" preserveAspectRatio="none">
+            <path data-hum-path></path>
+          </svg>
+        </div>
+        <div class="wt-reader" id="reader">
+          <div class="wt-kicker">
+            <span data-chapter-label></span>
+            <span data-scene-label></span>
+            <span data-cue-label></span>
+          </div>
+          <h1 data-title tabindex="-1"></h1>
+          <div class="wt-prose" data-prose></div>
+          <div class="wt-end">
+            <div class="wt-end-actions">
+              <button type="button" data-action="prev">Previous</button>
+              <button type="button" data-action="next">Next</button>
+              <button type="button" data-action="complete">Mark complete</button>
+            </div>
+            <p class="wt-status" data-complete-status role="status"></p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <aside class="wt-guide" data-guide aria-labelledby="guide-heading">
+      <div class="wt-guide-head">
+        <h2 id="guide-heading">Guide</h2>
+        <button type="button" data-action="guide-close">Close</button>
+      </div>
+      <div data-guide-body></div>
+
+      <section class="wt-codebeat" aria-labelledby="codebeat-heading">
+        <h3 id="codebeat-heading">Code beat</h3>
+        <div data-codebeat-body></div>
+      </section>
+    </aside>
+  </main>
+
+  <div class="wt-editor-sheet" data-editor-panel hidden>
+    <div class="spike" data-editor-spike>
+      <header class="topbar">
+        <div class="lesson-meta">
+          <strong>Code Studio</strong><br />
+          <span data-lesson-title>Signal baseline: steady vs noisy</span>
+          <span data-lesson-desc> — median + outliers</span>
+        </div>
+        <div class="toolbar" role="toolbar" aria-label="Editor actions">
+          <button type="button" data-action-run data-primary>Run</button>
+          <button type="button" data-action-check>Check</button>
+          <button type="button" data-action-reset>Reset</button>
+          <button type="button" data-action-fallback aria-pressed="false">Plain textarea fallback</button>
+          <button type="button" data-wrap-toggle aria-pressed="false">Wrap: off</button>
+          <button type="button" data-ref-toggle aria-expanded="true">Hide reference</button>
+          <button type="button" data-action-close>Close</button>
+        </div>
+      </header>
+
+      <main>
+        <section class="pane editor-pane" aria-labelledby="practice-heading">
+          <div class="pane-head">
+            <h2 id="practice-heading">Practice</h2>
+            <span class="status" data-status role="status" aria-live="polite">Ready</span>
+          </div>
+          <div class="pane-body">
+            <div class="editor-host" data-editor-host></div>
+            <div class="fallback-wrap" data-fallback-host hidden>
+              <label class="sr-only" for="fallback-text">Plain text editor for the JavaScript solution</label>
+              <textarea id="fallback-text" data-fallback-text spellcheck="false" wrap="off"
+                aria-label="Plain text editor for the JavaScript solution"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <aside class="pane ref-pane" data-ref-pane aria-labelledby="reference-heading">
+          <div class="pane-head">
+            <h2 id="reference-heading">Reference</h2>
+            <span class="muted" style="font-size: 11px">read-only</span>
+          </div>
+          <div class="pane-body ref-host" data-ref-host></div>
+        </aside>
+
+        <section class="pane output-pane" aria-labelledby="output-heading">
+          <div class="pane-head">
+            <h2 id="output-heading">Output</h2>
+            <span class="muted" style="font-size: 11px" data-draft-status>No saved draft.</span>
+          </div>
+          <div class="results" data-results aria-live="polite"></div>
+          <div class="pane-head">
+            <h2 style="font-size: 11px">Console</h2>
+            <span class="muted" style="font-size: 11px">2.5s worker timeout</span>
+          </div>
+          <div class="pane-body console-pane">
+            <pre data-console></pre>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <p>
+          Runner: <code>new Function</code> with a <code>"use strict"</code> prefix; the worker detects the
+          generated offset and reports editor-accurate line/column. 2.5s hard timeout terminates the worker.
+        </p>
+      </footer>
+    </div>
+  </div>
+
+  <noscript>
+    <p class="noscript">This walkthrough needs JavaScript enabled.</p>
+  </noscript>
+
+  <script type="module" src="/walkthrough/walkthrough.js"></script>
+</body>
+</html>

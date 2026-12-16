@@ -35,6 +35,11 @@ const {
   loadNarrativeGraph
 } = require('./narrative-loader');
 const { getChapter: getManuscriptChapter, getManuscript } = require('./manuscript');
+const {
+  getEntry: getWalkthroughEntry,
+  getManifest: getWalkthroughManifest,
+  getCodeBeats: getWalkthroughBeats
+} = require('./walkthrough-data');
 const training = require('./training');
 const { buildLessonCatalog } = require('./sandbox/lessons');
 const { assist } = require('./sandbox/assist');
@@ -145,7 +150,7 @@ function createApp() {
   // stylesheets* came back 429 and the app booted blank. Exempt the document,
   // the frontend bundle, the favicon and the PDF; every /api, /auth, /choice,
   // /progress, /governance, /admin and /metrics route stays limited.
-  const STATIC_ASSET = /^\/(?:src\/|assets\/|favicon\.ico$|novel\.pdf$|$)/;
+  const STATIC_ASSET = /^\/(?:src\/|assets\/|walkthrough\/|favicon\.ico$|novel\.pdf$|$)/;
   app.register(rateLimit, {
     max: parseInt(process.env.RATE_LIMIT_MAX || '100', 10),
     timeWindow: process.env.RATE_LIMIT_TIME_WINDOW || '1m',
@@ -332,6 +337,16 @@ function createApp() {
     const chapter = getManuscriptChapter(request.params.id);
     if (!chapter) throw new HttpError(404, 'Chapter not found');
     return chapter;
+  });
+
+  app.get('/api/walkthrough', async () => getWalkthroughManifest());
+
+  app.get('/api/walkthrough/beats', async () => getWalkthroughBeats());
+
+  app.get('/api/walkthrough/:id', async (request) => {
+    const entry = getWalkthroughEntry(request.params.id);
+    if (!entry) throw new HttpError(404, 'Chapter not found');
+    return entry;
   });
 
   app.get('/api/training/status', async () => training.status());

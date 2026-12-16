@@ -5,6 +5,7 @@ COPY backend/package*.json backend/
 RUN cd backend && npm ci --omit=dev
 COPY backend ./backend
 COPY frontend ./frontend
+COPY content/walkthrough ./content/walkthrough
 COPY THE_COGNOSCENT_ECHO.pdf ./
 
 FROM node:20-alpine AS production

@@ -1,0 +1,171 @@
+/**
+ * Scene tokens and ambient layers for the Cognoscent Echo walkthrough.
+ *
+ * Loaded only by walkthrough views. The reader keeps the existing app tokens
+ * for UI chrome; these variables drive the full-bleed chapter scene.
+ */
+
+.scene {
+  --scene-bg: #060809;
+  --scene-ink: #e4eae7;
+  --scene-accent: #63f2c8;
+  --scene-secondary: #2a5a58;
+  --scene-glow: rgba(99, 242, 200, 0.24);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--scene-bg);
+  color: var(--scene-ink);
+  transition: background 1200ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(120% 80% at 50% 0%, var(--scene-glow), transparent 60%),
+    linear-gradient(180deg, var(--scene-bg), color-mix(in srgb, var(--scene-bg) 82%, black));
+  pointer-events: none;
+}
+
+.scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.22;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+
+.scene[data-scene="F1"] {
+  --scene-bg: #0b0906;
+  --scene-ink: #e8dcc8;
+  --scene-accent: #f0b36a;
+  --scene-secondary: #6b4a2f;
+  --scene-glow: rgba(240, 179, 106, 0.22);
+}
+
+.scene[data-scene="F2"] {
+  --scene-bg: #0c0b09;
+  --scene-ink: #d9d0bf;
+  --scene-accent: #c9a86a;
+  --scene-secondary: #4a4238;
+  --scene-glow: rgba(201, 168, 106, 0.2);
+}
+
+.scene[data-scene="F3"] {
+  --scene-bg: #100a08;
+  --scene-ink: #f0d9cf;
+  --scene-accent: #ff6b57;
+  --scene-secondary: #7a2b22;
+  --scene-glow: rgba(255, 107, 87, 0.22);
+}
+
+.scene[data-scene="F4"] {
+  --scene-bg: #0a0710;
+  --scene-ink: #ded8ea;
+  --scene-accent: #b69bff;
+  --scene-secondary: #4a3a6b;
+  --scene-glow: rgba(182, 155, 255, 0.22);
+}
+
+.scene[data-scene="F5"] {
+  --scene-bg: #070a0c;
+  --scene-ink: #cfd8dc;
+  --scene-accent: #9fb3bd;
+  --scene-secondary: #33414a;
+  --scene-glow: rgba(159, 179, 189, 0.18);
+}
+
+.scene[data-scene="F6"] {
+  --scene-bg: #0b0906;
+  --scene-ink: #e6dcc4;
+  --scene-accent: #e0b45c;
+  --scene-secondary: #6b5530;
+  --scene-glow: rgba(224, 180, 92, 0.22);
+}
+
+.scene[data-scene="F7"] {
+  --scene-bg: #061012;
+  --scene-ink: #d8f4ef;
+  --scene-accent: #63e0d0;
+  --scene-secondary: #2a5a58;
+  --scene-glow: rgba(99, 224, 208, 0.22);
+}
+
+.scene[data-scene="F8"] {
+  --scene-bg: #07100a;
+  --scene-ink: #dce8d8;
+  --scene-accent: #9ad08a;
+  --scene-secondary: #3a5a3a;
+  --scene-glow: rgba(154, 208, 138, 0.2);
+}
+
+.scene[data-scene="F9"] {
+  --scene-bg: #0a0c0a;
+  --scene-ink: #dce0d8;
+  --scene-accent: #b8c79a;
+  --scene-secondary: #4a5a4a;
+  --scene-glow: rgba(184, 199, 154, 0.18);
+}
+
+.scene[data-scene="F10"] {
+  --scene-bg: #070a14;
+  --scene-ink: #dce3ff;
+  --scene-accent: #7c9cff;
+  --scene-secondary: #2b3a6b;
+  --scene-glow: rgba(124, 156, 255, 0.22);
+}
+
+.scene[data-scene="F11"] {
+  --scene-bg: #0b0710;
+  --scene-ink: #e2d9ff;
+  --scene-accent: #a78bfa;
+  --scene-secondary: #4a3a7a;
+  --scene-glow: rgba(167, 139, 250, 0.22);
+}
+
+.scene[data-scene="F12"] {
+  --scene-bg: #0d0b08;
+  --scene-ink: #e8dfcc;
+  --scene-accent: #c8b08a;
+  --scene-secondary: #5a4a38;
+  --scene-glow: rgba(200, 176, 138, 0.2);
+}
+
+.hum-trace {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 18%;
+  width: 100%;
+  height: 22vh;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.hum-trace path {
+  fill: none;
+  stroke: var(--scene-accent);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.scene-cue-mark {
+  color: var(--scene-accent);
+  font: 10.5px/1.4 var(--font-mono, ui-monospace, monospace);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene {
+    transition: none;
+  }
+}

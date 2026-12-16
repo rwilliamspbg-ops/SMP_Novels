@@ -60,7 +60,7 @@ For tests, create a separate database and point `backend/.env.test` at it:
 createdb interactive_novel_test
 cp .env.example backend/.env.test
 # set DB_NAME=interactive_novel_test and your host/port
-npm test           # from backend; 73 tests across 8 suites
+npm test           # from backend; 82 tests across 9 suites
 ```
 
 `backend/.env.test` is gitignored. The test truncates the story/progress/governance tables at startup.
@@ -68,6 +68,34 @@ npm test           # from backend; 73 tests across 8 suites
 ### Demo console
 
 `frontend/smip-demo/` is a standalone presentation console. It has start/skip/replay, captions, speech synthesis, scene transitions, and a mobile layout; the reader UI links to it as **Demo console**. Open `frontend/smip-demo/index.html` directly, or serve the `frontend` directory and use the link. It loads Tailwind/Font Awesome/CDN assets, so network access is required.
+
+## Full walkthrough
+
+The pilot added a separate, linear surface at `/walkthrough/`: the complete **40-entry manuscript** — Prologue, chapters 1–38, Epilogue — **19,674 words** with 118 cues, 12 scene families (F1–F12), reading progress, line mode, and a CodeMirror code studio. It is the canonical full story. The interactive **20-chapter Simulation** (3,545 words, 34 choices, four terminals: 4, 5, 14, 20) is unchanged and remains a separate branching experience, not the novel.
+
+![Chapter 1 walkthrough demo](docs/walkthrough-chapter-1-demo.gif)
+
+*Playwright capture of chapter 1: prose, line mode, CodeMirror Run/Check, and chapter completion.*
+
+| | Full walkthrough | Simulation |
+|---|---|---|
+| Content | 40 entries, 19,674 words, third person | 20 chapters, 3,545 words, second person |
+| Shape | linear reading order | branching choices (34) |
+| Code practice | 38 proposed beats; only chapter 1 wired | 14 live lessons |
+
+Run and verify it:
+
+```bash
+npm run serve:walkthrough   # http://127.0.0.1:4174/walkthrough/
+npm run test:walkthrough    # Playwright E2E on :4175
+node content/walkthrough/validate.js
+npm run test:frontend       # 11 scene-engine/store unit tests
+npm run demo:walkthrough    # regenerate docs/walkthrough-chapter-1-demo.gif
+```
+
+Chapter 1 is the only wired code beat: a CodeMirror 6 editor with a starter that passes 3/3, plus a read-only reference, output, console, draft autosave, Reset, wrap toggle, and plain-text fallback. The other 37 beats in `content/walkthrough/code-beats.json` are proposals with no lesson yet, and all 40 guides carry placeholder text pending editorial review.
+
+Status and gates: [pilot report](docs/walkthrough-pilot-report.md) · [plan](docs/immersive-walkthrough-plan.md) · [runbook](docs/walkthrough-runbook.md). Before production: author the 37 remaining lessons, replace guide placeholders, smoke the live Fastify API (the local Postgres credential is rejected), and run a fresh visual/accessibility review (Vision credits are exhausted).
 
 ## Project layout
 

@@ -1,0 +1,145 @@
+{
+  "generatedAt": "2026-12-15T23:31:03.275Z",
+  "passed": 27,
+  "failed": 0,
+  "total": 27,
+  "pageErrors": [],
+  "consoleErrors": [],
+  "results": [
+    {
+      "name": "line numbers rendered",
+      "ok": true,
+      "detail": "10 line-number rows"
+    },
+    {
+      "name": "active line highlighted",
+      "ok": true,
+      "detail": "1 .cm-activeLine element(s)"
+    },
+    {
+      "name": "read-only reference pane loaded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "QA/integration API mounted",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "autocomplete menu lists a scoped variable",
+      "ok": true,
+      "detail": "alpha | false | finally"
+    },
+    {
+      "name": "bracket matching marks the pair",
+      "ok": true,
+      "detail": "(, )"
+    },
+    {
+      "name": "syntax lint reports a diagnostic",
+      "ok": true,
+      "detail": "[{\"line\":1,\"column\":7,\"message\":\"Syntax error\",\"severity\":\"error\"}]"
+    },
+    {
+      "name": "Run executes without an error card",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Run captures console output",
+      "ok": true,
+      "detail": "\"probe ok\""
+    },
+    {
+      "name": "Check passes 3/3 with the correct solution",
+      "ok": true,
+      "detail": "Passed 3/3"
+    },
+    {
+      "name": "Check fail reports one failing test",
+      "ok": true,
+      "detail": "outliers flagged FAIL expected: {median: 2.5, outliers: [100]} actual: {median: 2.5, outliers: []}"
+    },
+    {
+      "name": "Check fail shows expected and actual",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Runtime error maps to the exact editor line/column",
+      "ok": true,
+      "detail": "card={\"line\":4,\"column\":14} expected=4:14"
+    },
+    {
+      "name": "Runtime error is not off by one",
+      "ok": true,
+      "detail": "reported line 4"
+    },
+    {
+      "name": "Runtime error is marked as user code",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Syntax error line comes from the editor parser",
+      "ok": true,
+      "detail": "card=2 expected=2"
+    },
+    {
+      "name": "Hard 2.5s timeout terminates the worker",
+      "ok": true,
+      "detail": "Execution needs attention Execution exceeded the 2.5s hard limit and was terminated. The worker was terminated after 2.5"
+    },
+    {
+      "name": "UI recovers and runs again after a timeout",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Draft autosaves to localStorage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Draft restored after reload",
+      "ok": true,
+      "detail": "draft=Draft restored. Changes autosave locally. tail=\"\\nconst draftProbe = 42;\""
+    },
+    {
+      "name": "Reset restores the starter code",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Reset clears the saved draft",
+      "ok": true,
+      "detail": "Draft cleared. Starter code restored."
+    },
+    {
+      "name": "Fallback shows a real textarea and hides the editor",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Fallback textarea executes correctly",
+      "ok": true,
+      "detail": "Ran in 1 ms"
+    },
+    {
+      "name": "Switching back syncs the textarea into CodeMirror",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Mobile 360x640 has no horizontal overflow",
+      "ok": true,
+      "detail": "scrollWidth=360 innerWidth=360"
+    },
+    {
+      "name": "Mobile editor is visible and Check passes",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}
