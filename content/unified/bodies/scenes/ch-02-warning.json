@@ -1,0 +1,6 @@
+{
+  "id": "ch-02-warning",
+  "sha256": "a95de7c64366d1d95124d24250b4e4d8ae9e21874874c618824415d0757b07cc",
+  "text": "Elias pulls the witness into the quorum chamber, a round room of brass voting rings and holographic arcs. The lights are amber, the air tastes of copper. On the far ring, six nodes blink in disagreeing colors.\n\n‘It is a Byzantine failure in the consensus layer,’ he says. ‘The nodes are disagreeing on the state of the memory pool. We need a tighter BFT threshold or we lose everything.’\n\nHe does not say what happens if the threshold is too tight. The rings hum, waiting for a vote. Somewhere behind the witness, a brass valve ticks as it equalizes, and the sound feels like a countdown. The witness has seen the Echo argue with itself before, but never with six voices at once. The disagreement is not noise; it is a negotiation, and someone has to set the terms.",
+  "sourceTextSha256": "807ca766ed98dcb7ce49128a6cf580bcd8e2f6f10b2fae64e07e7732e7f4c7a2"
+}

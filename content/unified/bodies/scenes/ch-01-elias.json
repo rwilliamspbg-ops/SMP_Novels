@@ -1,0 +1,6 @@
+{
+  "id": "ch-01-elias",
+  "sha256": "bb3b7c9812ba0389361a2e03370fe78e1f80e484c9ad40dfdc222f35c26a0467",
+  "text": "Elias finally looks at the witness. ‘You felt it too,’ he says. ‘The FramePool is not a bug in the code. It is a buffer that forgot it was borrowed. Every frame that should have been reused is being handed out twice, and the allocator is counting the second hand as a new one.’\n\nHe taps the screen. A stack of memory blocks tilts, then collapses into a single bright line. ‘If we patch the symptom, the leak waits. If we follow it, we find out what it is feeding on.’\n\nThe witness asks which one he would choose. He smiles without humor. ‘I would follow it. But you are the one with the terminal.’ The holographic rings above the console pulse in time with the witness's heartbeat, or maybe the witness's pulse is shaping the light.",
+  "sourceTextSha256": "ba1095fb3c5316edf86caecc71636b7ea419ec69a9961e729f3e6e635fbe4ac2"
+}

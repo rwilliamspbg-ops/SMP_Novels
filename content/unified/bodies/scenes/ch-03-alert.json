@@ -1,0 +1,6 @@
+{
+  "id": "ch-03-alert",
+  "sha256": "700cf2de547e06873b95be450c943fe9982a62607b0cac3e2a430f2aeb4c821d",
+  "text": "The terminal flashes red. AF_XDP descriptors fail to align, one after another, and the throughput drops so fast the hall seems to inhale. The witness checks the ring twice. The descriptors are clean. The memory fabric is not.\n\nThe leak is not accidental. It is a coordinated attack on the memory fabric, written by something that knows exactly where the allocator will look next.\n\nElias's voice arrives on the comms, tight. ‘Do not patch blind. Alert me, or trace the write.’\n\nThe red warnings stack up like falling coins. Somewhere in the racks, a fan changes pitch, and the null-sink address appears on the witness's screen for the first time: stable, patient, waiting. The witness has seen attacks that splash the whole system. This one is surgical, and that is worse.",
+  "sourceTextSha256": "b9b2f7d7dc1b62703a287ba0686ef4efae0de205bad4fd3a23ebe6a0a3e53563"
+}

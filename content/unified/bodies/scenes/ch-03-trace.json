@@ -1,0 +1,6 @@
+{
+  "id": "ch-03-trace",
+  "sha256": "3d6140ce994083b0619ab1537b55f316b464d60a584fc962f8e6f530771e9a16",
+  "text": "The null-sink is not empty. It is a shadow frame pool, mapped into the same physical pages as the live pool, holding frames from an earlier consensus run. One frame carries the witness's credentials. Another carries a timestamp from before the blackout. A third carries a quorum signature that does not verify.\n\n‘The sink is a staging area,’ Elias says. ‘Whoever built it wanted the evidence to look like a leak. If the witness seals it now, the bleed stops and the evidence goes with it. If the witness follows the frames, the witness finds out what they were staging.’\n\nThe probe trace is short and ugly: a stale descriptor, a reference count that never decremented, a write pattern that looks less like an attack than a scheduled job. The shadow pool is not a bug. It is a room someone built and then tried to pretend was not there.",
+  "sourceTextSha256": "a38d5c576e5c099e504daeccbd584ab9e7f5ea9807c1545ed44ca4f93e321958"
+}

@@ -1,0 +1,4599 @@
+{
+  "schemaVersion": 1,
+  "novelId": "the-brass-protocol",
+  "generatedBy": "content/unified/tools/build.mjs",
+  "unifiedDigest": "81a643076351d76b36b2a9ec5b7b274062bd61a436ee306b22ad5a08c10596ca",
+  "manifestSha256": "739a0cf7980db398b10f5e15eb5ccdecfa271c361400f5de27d6cb3eede41885",
+  "sources": {
+    "walkthroughManifest": {
+      "path": "content/walkthrough/manifest.json",
+      "sha256": "2ad146c8cdd07d924ed93047c7b52876760d6943ebbffff68343c11b667613a3",
+      "entryCount": 40,
+      "wordCount": 19674
+    },
+    "manuscript": {
+      "path": "backend/src/content/manuscript.json",
+      "sha256": "ed0fbd5c8dde6f0a09c7aa5a47b7bddc7a184909030480f6976c868fa4974098"
+    },
+    "vnPilot": {
+      "path": "content/visual-novel/manifest.json",
+      "sha256": "87faed5afae74a945ad8d9ecd5f0de2eb126365f1c674cc9f801d5f7b36522f3",
+      "sceneCount": 14,
+      "choiceCount": 27,
+      "endings": [
+        4,
+        5
+      ]
+    },
+    "artManifest": {
+      "path": "frontend/novel/assets/manifest.json",
+      "sha256": "333110eb16bd0891c54e538019d659acfdd3712cc24393ae850b0aab61379ff7"
+    },
+    "graph": {
+      "baseline": {
+        "path": "backend/src/narrativeData.js",
+        "sha256": "89862239669f9191a4938eb673e45f581648f5a82080cab826fe0cfdab93529a"
+      },
+      "expansionsPackage": {
+        "path": "backend/src/content/expansions/package.json",
+        "sha256": "411f67ecff92bb41da199eb05c7a01c0d520d0f3ae480f17594645007c543cb7"
+      },
+      "expansionsChapters": {
+        "7": "6c2bd57354eba3a9ae638068cd463153e018799d41eb66244fd97346d1061cfc",
+        "8": "9e94f9220c193fdec239fff38d06d4a69acd43f146bcfcad1b47ab11676c942e",
+        "9": "7da3a01868d4a40d3317f314483ff7a7483c5903ef5fe1c79ec15e4651c92749",
+        "10": "47ead9f927d27a3797d129ba308361a5c4ae0c9741079926c5c875adafe14ef5",
+        "11": "726efed8c187a0e785f85d11a781f4580bcc3e28cc092ef6895a40d891cc3380",
+        "12": "a1b22e090a0946c9bccb4ca72dc93c60920d9646914a009a604c7d36b6644116",
+        "13": "c186b5ff76359b7e14578bf99817b232d758833f7640e47ccfa8d1b4285023f9",
+        "14": "1f36366ca94119d419c373cb1b2ca55403c3857530089fa045de3bd9362cee3f",
+        "15": "36e55a0211d5e0653e9ecb67d8164d2c0b4fc7ea84cab4ee5f0a4222d5bd8b20",
+        "16": "018c5384a739e70677c294d860b926bdad2d0fbd6e9ab0669ba3e82a69346a51",
+        "17": "f90bd1533018717f01f15491b70ddc6d728bcbe86f4b9683df945f1133520086",
+        "18": "8b69dc15eb046877a065a3e7e962b61ed89b9e346a63312c41ce0f124663421e",
+        "19": "fddb4a3ffdcfe9043ccae214da881bf84ce5da7c8105a906b13e8d4e19ef9f85",
+        "20": "57f657e6d318f02868f92e0cd405d6a774a107662c80387d2ecbc81537e66fea"
+      },
+      "chapterCount": 20,
+      "choiceCount": 34,
+      "terminals": [
+        4,
+        5,
+        14,
+        20
+      ],
+      "longestPathEdges": 15,
+      "simplePaths": 233
+    }
+  },
+  "manuscriptEntries": [
+    {
+      "id": "manuscript-prologue",
+      "sourceId": "prologue",
+      "kind": "prologue",
+      "number": "Prologue",
+      "title": "Prologue: The First Success",
+      "sceneFamily": "F1",
+      "words": 529,
+      "body": {
+        "ref": "backend/src/content/manuscript/bodies/prologue.json",
+        "sha256": "8c3884751d6c8aab4220f97fa4feedc0c27644bd447af1704660b76a4a4113fc"
+      },
+      "sourceSha256": "f28c09067c1be4dc5252ee622e6f3475e4cc335e5666da3132fae1e399dc7a89",
+      "codeBeatId": null,
+      "art": {
+        "background": "assets/novel/backgrounds/f1-machine-hall.svg",
+        "backgroundKey": "f1-machine-hall",
+        "portrait": "assets/novel/portraits/elias-neutral.svg",
+        "portraitKey": "elias-neutral",
+        "mood": "amber-cyan",
+        "ambient": "steam-hum"
+      },
+      "audio": {
+        "music": "sub-drone",
+        "ambient": "steam-hum",
+        "sfx": null,
+        "enabled": false,
+        "mute": true
+      },
+      "prototypeStatus": "in-prototype",
+      "unifiedEntry": "prologue",
+      "prototypeScenes": [
+        "ch-01-open"
+      ],
+      "note": "Mapped into the prologue/ch1-5 prototype."
+    },
+    {
+      "id": "manuscript-ch-01",
+      "sourceId": "1",
+      "kind": "chapter",
+      "number": 1,
+      "title": "The Hum",
+      "sceneFamily": "F1",
+      "words": 697,
+      "body": {
+        "ref": "backend/src/content/manuscript/bodies/01.json",
+        "sha256": "c63238a4f49e3cc899c6b0bef40c7a0478258289315da98abf83a3ef5a677ace"
+      },
+      "sourceSha256": "edafdfd2b5a433963b033d90ff76abfddde1dc31e85d96cd8697f2e0e4ae38df",
+      "codeBeatId": "cb-01-signal-baseline-steady-vs-noisy",
+      "art": {
+        "background": "assets/novel/backgrounds/f1-machine-hall.svg",
+        "backgroundKey": "f1-machine-hall",
+        "portrait": "assets/novel/portraits/elias-focused.svg",
+        "portraitKey": "elias-focused",
+        "mood": "amber-cyan",
+        "ambient": "steam-hum"
+      },
+      "audio": {
+        "music": "sub-drone",
+        "ambient": "steam-hum",
+        "sfx": null,
+        "enabled": false,
+        "mute": true
+      },
+      "prototypeStatus": "in-prototype",
+      "unifiedEntry": "ch-01",
+      "prototypeScenes": [
+        "ch-01-elias",
+        "ch-01-console",
+        "ch-01-seal"
+      ],
+      "note": "Mapped into the prologue/ch1-5 prototype."
+    },
+    {
+      "id": "manuscript-ch-02",
+      "sourceId": "2",
+      "kind": "chapter",
+      "number": 2,
+      "title": "The Offer",
+      "sceneFamily": "F2",
+      "words": 1001,
+      "body": {
+        "ref": "backend/src/content/manuscript/bodies/02.json",
+        "sha256": "0f2f3aed2a20159b6c3a6f8dce90da3979564432a433c57e43646d326aedb9c1"
+      },
+      "sourceSha256": "588fb15efc0b61c59d12925546edd85f5b34ecf1223adced7549688da227aef3",
+      "codeBeatId": "cb-02-offer-validation-required-fields",
+      "art": {
+        "background": "assets/novel/backgrounds/f2-quorum-chamber.svg",
+        "backgroundKey": "f2-quorum-chamber",
+        "portrait": "assets/novel/portraits/elias-neutral.svg",
+        "portraitKey": "elias-neutral",
+        "mood": "amber-violet",
+        "ambient": "hum-rumble"
+      },
+      "audio": {
+        "music": "charter-pulse",
+        "ambient": "hum-rumble",
+        "sfx": null,
+        "enabled": false,
+        "mute": true
+      },
+      "prototypeStatus": "in-prototype",
+      "unifiedEntry": "ch-02",
+      "prototypeScenes": [
+        "ch-02-warning",
+        "ch-02-quorum"
+      ],
+      "note": "Mapped into the prologue/ch1-5 prototype."
+    },
+    {
+      "id": "manuscript-ch-03",
+      "sourceId": "3",
+      "kind": "chapter",
+      "number": 3,
+      "title": "The Charter",
+      "sceneFamily": "F2",
+      "words": 747,
+      "body": {
+        "ref": "backend/src/content/manuscript/bodies/03.json",
+        "sha256": "05ccff4f6e5eecb04ca779195bd9c3ebffe87c7a268d28a4f7a06cba6bde0c6c"
+      },
+      "sourceSha256": "f9886c2d1959de965f7cb5fb85330a9f588b25548c58e2f40b8fc88586036b50",
+      "codeBeatId": "cb-03-clause-parser-split-parse-lines",
+      "art": {
+        "background": "assets/novel/backgrounds/f2-quorum-chamber.svg",
+        "backgroundKey": "f2-quorum-chamber",
+        "portrait": "assets/novel/portraits/elias-neutral.svg",
+        "portraitKey": "elias-neutral",
+        "mood": "amber-violet",
+        "ambient": "hum-rumble"
+      },
+      "audio": {
+        "music": "charter-pulse",
+        "ambient": "hum-rumble",
+        "sfx": null,
+        "enabled": false,
+        "mute": true
+      },
+      "prototypeStatus": "in-prototype",
+      "unifiedEntry": "ch-03",
+      "prototypeScenes": [
+        "ch-03-alert",
+        "ch-03-patch"
+      ],
+      "note": "Mapped into the prologue/ch1-5 prototype."
+    },
+    {
+      "id": "manuscript-ch-04",
+      "sourceId": "4",
+      "kind": "chapter",
+      "number": 4,
+      "title": "First Blood",
+      "sceneFamily": "F3",
+      "words": 765,
+      "body": {
+        "ref": "backend/src/content/manuscript/bodies/04.json",
+        "sha256": "cc28ebfeb706a01b411bb45fb164b6e0e8d6f47de8617398c7f0a161539d022e"
+      },
+      "sourceSha256": "54b7f1cc965ff64e3045b388e32307011c9306af2bc0e3a4860b9b8bd68651d9",
+      "codeBeatId": "cb-04-integrity-check-hash-verify-a-patch",
+      "art": {
+        "background": "assets/novel/backgrounds/f3-null-sink-relay.svg",
+        "backgroundKey": "f3-null-sink-relay",
+        "portrait": "assets/novel/portraits/elias-neutral.svg",
+        "portraitKey": "elias-neutral",
+        "mood": "red-amber",
+        "ambient": "relay-hum"
+      },
+      "audio": {
+        "music": "ember-hum",
+        "ambient": "relay-hum",
+        "sfx": null,
+        "enabled": false,
+        "mute": true
+      },
+      "prototypeStatus": "in-prototype",
+      "unifiedEntry": "ch-04",
+      "prototypeScenes": [
+        "ch-03-trace",
+        "ch-04-office",
+        "ch-04-ledger"
+      ],
+      "note": "Mapped into the prologue/ch1-5 prototype."
+    },
+    {
+      "id": "manuscript-ch-05",
+      "sourceId": "5",
+      "kind": "chapter",
+      "number": 5,
+      "title": "The Ghost Update",
+      "sceneFamily": "F4",
+      "words": 676,
+      "body": {
+        "ref": "backend/src/content/manuscript/bodies/05.json",
+        "sha256": "92d2c41be1cea22eac7412564e192060e9628eb9c5253fad4a9021a9d62e08b0"
+      },
+      "sourceSha256": "038527a4d35a6e3ad08012ea8612b10aa68a843bd95c92833f32850ac48a97a2",
+      "codeBeatId": "cb-05-proposal-filter-dedupe-rate-limit",
+      "art": {
+        "background": "assets/novel/backgrounds/f4-glass-office.svg",
+        "backgroundKey": "f4-glass-office",
+        "portrait": "assets/novel/portraits/elias-neutral.svg",
+        "portraitKey": "elias-neutral",
+        "mood": "copper-blue",
+        "ambient": "office-hum"
+      },
+      "audio": {
+        "music": "static-bed",
+        "ambient": "office-hum",
+        "sfx": null,
+        "enabled": false,
+        "mute": true
+      },
+      "prototypeStatus": "in-prototype",
+      "unifiedEntry": "ch-05",
+      "prototypeScenes": [
+        "ch-03-bridge",
+        "ch-05-engine",
+        "ch-05-ledger"
+      ],
+      "note": "Mapped into the prologue/ch1-5 prototype."
+    },
+    {
+      "id": "manuscript-ch-06",
+      "sourceId": "6",
+      "kind": "chapter",
+      "number": 6,
+      "title": "Paris and Prague",
+      "sceneFamily": "F5",
+      "words": 685,
+      "body": {
+        "ref": "backend/src/content/manuscript/bodies/06.json",
+        "sha256": "9c68c31c7c04e55248162907f82fdfe48303991e29734b755251df85ba1b2f7f"
+      },
+      "sourceSha256": "d4b622bb7bd861408d319403c53d3a06491d820ec2c0c8c3d9c4b3262329e8e4",
+      "codeBeatId": "cb-06-merge-timelines-coalesce-unique-records",
+      "art": {
+        "background": "assets/novel/backgrounds/f5-green-engine-room.svg",
+        "backgroundKey": "f5-green-engine-room",
+        "portrait": "assets/novel/portraits/elias-neutral.svg",
+        "portraitKey": "elias-neutral",
+        "mood": "green-amber",
+        "ambient": "engine-roar"
+      },
+      "audio": {
+        "music": "rain-loop",
+        "ambient": "engine-roar",
+        "sfx": null,
+        "enabled": false,
+        "mute": true
+      },
+      "prototypeStatus": "full-only",
+      "unifiedEntry": null,
+      "prototypeScenes": [],
+      "note": "Full scope only; not part of the ch1-5 prototype."
+    },
+    {
+      "id": "manuscript-ch-07",
+      "sourceId": "7",
+      "kind": "chapter",
+      "number": 7,
+      "title": "Sleepless",
+      "sceneFamily": "F3",
+      "words": 593,
+      "body": {
+        "ref": "backend/src/content/manuscript/bodies/07.json",
+        "sha256": "64299ffd9b8b8ceb1619ebb7f72ec9eab56b01c6bf95746499ee6ac7a18183df"
+      },
+      "sourceSha256": "ee46e1dca39350e8c843a619c596deae5a874f39ddbb02ee42606c2c9f1d55fa",
+      "codeBeatId": "cb-07-steady-state-async-timeout",
+      "art": {
+        "background": "assets/novel/backgrounds/f3-null-sink-relay.svg",
+        "backgroundKey": "f3-null-sink-relay",
+        "portrait": "assets/novel/portraits/elias-neutral.svg",
+        "portraitKey": "elias-neutral",
+        "mood": "red-amber",
+        "ambient": "relay-hum"
+      },
+      "audio": {
+        "music": "ember-hum",
+        "ambient": "relay-hum",
+        "sfx": null,
+        "enabled": false,
+        "mute": true
+      },
+      "prototypeStatus": "full-only",
+      "unifiedEntry": null,
+      "prototypeScenes": [],
+      "note": "Full scope only; not part of the ch1-5 prototype."
+    },
+    {
+      "id": "manuscript-ch-08",
+      "sourceId": "8",
+      "kind": "chapter",
+      "number": 8,
+      "title": "The First Slashing",
+      "sceneFamily": "F6",
+      "words": 577,
+      "body": {
+        "ref": "backend/src/content/manuscript/bodies/08.json",
+        "sha256": "103addd03613829d75cfbe04ff2206837649a7f34b87a56d578da82eb67b1c43"
+      },
+      "sourceSha256": "cbff5a499a02e775957f09758d2ff3a33ef4eb60de940f68207a17fcd70f8872",
+      "codeBeatId": "cb-08-quorum-majority-verify-nodes",
+      "art": {
+        "background": "assets/novel/backgrounds/f6-quorum-rings.svg",
+        "backgroundKey": "f6-quorum-rings",
+        "portrait": "assets/novel/portraits/elias-neutral.svg",
+        "portraitKey": "elias-neutral",
+        "mood": "gold-cyan",
+        "ambient": "quorum-hum"
+      },
+      "audio": {
+        "music": "quorum-choir",
+        "ambient": "quorum-hum",
+        "sfx": null,
+        "enabled": false,
+        "mute": true
+      },
+      "prototypeStatus": "full-only",
+      "unifiedEntry": null,
+      "prototypeScenes": [],
+      "note": "Full scope only; not part of the ch1-5 prototype."
+    },
+    {
+      "id": "manuscript-ch-09",
+      "sourceId": "9",
+      "kind": "chapter",
+      "number": 9,
+      "title": "Crossfire",
+      "sceneFamily": "F4",
+      "words": 575,
+      "body": {
+        "ref": "backend/src/content/manuscript/bodies/09.json",
+        "sha256": "be0d288d2d533d2e29caae04a5fe61a9ca26b3e96a820ecce51c75a5c2c510b8"
+      },
+      "sourceSha256": "b8fffab29cb9736162d6204b08ba52da2798f1bece4d99332a03dd047f26c482",
+      "codeBeatId": "cb-09-tamper-evidence-hash-chain",
+      "art": {
+        "background": "assets/novel/backgrounds/f4-glass-office.svg",
+        "backgroundKey": "f4-glass-office",
+        "portrait": "assets/novel/portraits/elias-neutral.svg",
+        "portraitKey": "elias-neutral",
+        "mood": "copper-blue",
+        "ambient": "office-hum"
+      },
+      "audio": {
+        "music": "static-bed",
+        "ambient": "office-hum",
+        "sfx": null,
+        "enabled": false,
+        "mute": true
+      },
+      "prototypeStatus": "full-only",
+      "unifiedEntry": null,
+      "prototypeScenes": [],
+      "note": "Full scope only; not part of the ch1-5 prototype."
+    },
+    {
+      "id": "manuscript-ch-10",
+      "sourceId": "10",
+      "kind": "chapter",
+      "number": 10,
+      "title": "The Ghost Vote",
+      "sceneFamily": "F6",
+      "words": 565,
+      "body": {
+        "ref": "backend/src/content/manuscript/bodies/10.json",
+        "sha256": "64af8b3bbeec95425c8d4341213650c19b1dbe990347a84a9b8c362ddd4e2310"
+      },
+      "sourceSha256": "776966cbe89ef46a1f55b1fc0e003341221ec6059154025ca26f334191cb8e08",
+      "codeBeatId": "cb-10-vote-tally-weighted-majority",
+      "art": {
+        "background": "assets/novel/backgrounds/f6-quorum-rings.svg",
+        "backgroundKey": "f6-quorum-rings",
+        "portrait": "assets/novel/portraits/elias-neutral.svg",
+        "portraitKey": "elias-neutral",
+        "mood": "gold-cyan",
+        "ambient": "quorum-hum"
+      },
+      "audio": {
+        "music": "quorum-choir",
+        "ambient": "quorum-hum",
+        "sfx": null,
+        "enabled": false,
+        "mute": true
+      },
+      "prototypeStatus": "full-only",
+      "unifiedEntry": null,
+      "prototypeScenes": [],
+      "note": "Full scope only; not part of the ch1-5 prototype."
+    },
+    {
+      "id": "manuscript-ch-11",
+      "sourceId": "11",
+      "kind": "chapter",
+      "number": 11,
+      "title": "Bogotá Burnout",
+      "sceneFamily": "F5",
+      "words": 500,
+      "body": {
+        "ref": "backend/src/content/manuscript/bodies/11.json",
+        "sha256": "ea437b05dd98eebf5e236779749db911db41241a8c8d0c093977b9e5cab8fc0a"
+      },
+      "sourceSha256": "8f734a862332db4f6d99454e5db6f9312e29fae4b28c822a3021c15926cad417",
+      "codeBeatId": "cb-11-backpressure-bounded-queue",
+      "art": {
+        "background": "assets/novel/backgrounds/f5-green-engine-room.svg",
+        "backgroundKey": "f5-green-engine-room",
+        "portrait": "assets/novel/portraits/elias-neutral.svg",
+        "portraitKey": "elias-neutral",
+        "mood": "green-amber",
+        "ambient": "engine-roar"
+      },
+      "audio": {
+        "music": "rain-loop",
+        "ambient": "engine-roar",
+        "sfx": null,
+        "enabled": false,
+        "mute": true
+      },
+      "prototypeStatus": "full-only",
+      "unifiedEntry": null,
+      "prototypeScenes": [],
+      "note": "Full scope only; not part of the ch1-5 prototype."
+    },
+    {
+      "id": "manuscript-ch-12",
+      "sourceId": "12",
+      "kind": "chapter",
+      "number": 12,
+      "title": "The Mirror Layer",
+      "sceneFamily": "F7",
+      "words": 599,
+      "body": {
+        "ref": "backend/src/content/manuscript/bodies/12.json",
+        "sha256": "ee0cbd129449e2ae5e37087e5dda245c8fd7b8ba4a35686ff55ded9cfc021e7f"
+      },
+      "sourceSha256": "6fb6140ab4bf161c2521f2bf8958e7decc24191077b9a5e8a1a3009631033b9b",
+      "codeBeatId": "cb-12-mirror-diff-dedupe-align-streams",
+      "art": {
+        "background": "assets/novel/backgrounds/f7-mirror-shards.svg",
+        "backgroundKey": "f7-mirror-shards",
+        "portrait": "assets/novel/portraits/elias-neutral.svg",
+        "portraitKey": "elias-neutral",
+        "mood": "cyan-violet",
+        "ambient": "mirror-hum"
+      },
+      "audio": {
+        "music": "mirror-tone",
+        "ambient": "mirror-hum",
+        "sfx": null,
+        "enabled": false,
+        "mute": true
+      },
+      "prototypeStatus": "full-only",
+      "unifiedEntry": null,
+      "prototypeScenes": [],
+      "note": "Full scope only; not part of the ch1-5 prototype."
+    },
+    {
+      "id": "manuscript-ch-13",
+      "sourceId": "13",
+      "kind": "chapter",
+      "number": 13,
+      "title": "Tokyo Triage",
+      "sceneFamily": "F8",
+      "words": 261,
+      "body": {
+        "ref": "backend/src/content/manuscript/bodies/13.json",
+        "sha256": "9403570b97c5cdc01216ef9f05039cdc08a28fec1ec8b9b07cc24b10d8b5276d"
+      },
+      "sourceSha256": "47c4a114d0986d767a3d12dbe432482c0733d66a2e7d67a2731ecb98ff45ca2e",
+      "codeBeatId": "cb-13-redaction-mask-sensitive-fields",
+      "art": {
+        "background": "assets/novel/backgrounds/f8-triage-grid.svg",
+        "backgroundKey": "f8-triage-grid",
+        "portrait": "assets/novel/portraits/elias-neutral.svg",
+        "portraitKey": "elias-neutral",
+        "mood": "green-cyan",
+        "ambient": "triage-hum"
+      },
+      "audio": {
+        "music": "triage-tone",
+        "ambient": "triage-hum",
+        "sfx": null,
+        "enabled": false,
+        "mute": true
+      },
+      "prototypeStatus": "full-only",
+      "unifiedEntry": null,
+      "prototypeScenes": [],
+      "note": "Full scope only; not part of the ch1-5 prototype."
+    },
+    {
+      "id": "manuscript-ch-14",
+      "sourceId": "14",
+      "kind": "chapter",
+      "number": 14,
+      "title": "The Leak Protocol",
+      "sceneFamily": "F8",
+      "words": 384,
+      "body": {
+        "ref": "backend/src/content/manuscript/bodies/14.json",
+        "sha256": "e00d70c5ebc244359a731754125fcc0468bbba748144db10718778af12a04504"
+      },
+      "sourceSha256": "f0f10d9e153d97cb2072f26da9ba323b847d5fd460c80ceaa877950e4f27d04c",
+      "codeBeatId": "cb-14-edge-cases-fuzz-property-test",
+      "art": {
+        "background": "assets/novel/backgrounds/f8-triage-grid.svg",
+        "backgroundKey": "f8-triage-grid",
+        "portrait": "assets/novel/portraits/elias-neutral.svg",
+        "portraitKey": "elias-neutral",
+        "mood": "green-cyan",
+        "ambient": "triage-hum"
+      },
+      "audio": {
+        "music": "triage-tone",
+        "ambient": "triage-hum",
+        "sfx": null,
+        "enabled": false,
+        "mute": true
+      },
+      "prototypeStatus": "full-only",
+      "unifiedEntry": null,
+      "prototypeScenes": [],
+      "note": "Full scope only; not part of the ch1-5 prototype."
+    },
+    {
+      "id": "manuscript-ch-15",
+      "sourceId": "15",
+      "kind": "chapter",
+      "number": 15,
+      "title": "The Green AI Trap",
+      "sceneFamily": "F9",
+      "words": 557,
+      "body": {
+        "ref": "backend/src/content/manuscript/bodies/15.json",
+        "sha256": "a9dfa31373cdcef4c0e5503b8d9be8a39dc0d872ce75f043d12d7e96d6627fc5"
+      },
+      "sourceSha256": "1b1eebfdd6e21eaba11dfc81479cc2ebc633f8ba13b11d541df07dedb94d0892",
+      "codeBeatId": "cb-15-certification-check-metadata-rules",
+      "art": {
+        "background": "assets/novel/backgrounds/f9-audit-stack.svg",
+        "backgroundKey": "f9-audit-stack",
+        "portrait": "assets/novel/portraits/elias-neutral.svg",
+        "portraitKey": "elias-neutral",
+        "mood": "sage-amber",
+        "ambient": "audit-hum"
+      },
+      "audio": {
+        "music": "audit-chime",
+        "ambient": "audit-hum",
+        "sfx": null,
+        "enabled": false,
+        "mute": true
+      },
+      "prototypeStatus": "full-only",
+      "unifiedEntry": null,
+      "prototypeScenes": [],
+      "note": "Full scope only; not part of the ch1-5 prototype."
+    },
+    {
+      "id": "manuscript-ch-16",
+      "sourceId": "16",
+      "kind": "chapter",
+      "number": 16,
+      "title": "The Watchdog Awakens",
+      "sceneFamily": "F9",
+      "words": 636,
+      "body": {
+        "ref": "backend/src/content/manuscript/bodies/16.json",
+        "sha256": "6526b604f701eafdd2eca9a0e219a69d5da3d281b916100a42ff4063d06b500f"
+      },
+      "sourceSha256": "f5c000caf0c23770c63d54a4defa68ccf9241aca4b7cca2cb2027dbf2f41a3c5",
+      "codeBeatId": "cb-16-audit-anomaly-detection",
+      "art": {
+        "background": "assets/novel/backgrounds/f9-audit-stack.svg",
+        "backgroundKey": "f9-audit-stack",
+        "portrait": "assets/novel/portraits/elias-neutral.svg",
+        "portraitKey": "elias-neutral",
+        "mood": "sage-amber",
+        "ambient": "audit-hum"
+      },
+      "audio": {
+        "music": "audit-chime",
+        "ambient": "audit-hum",
+        "sfx": null,
+        "enabled": false,
+        "mute": true
+      },
+      "prototypeStatus": "full-only",
+      "unifiedEntry": null,
+      "prototypeScenes": [],
+      "note": "Full scope only; not part of the ch1-5 prototype."
+    },
+    {
+      "id": "manuscript-ch-17",
+      "sourceId": "17",
+      "kind": "chapter",
+      "number": 17,
+      "title": "Memory Wars",
+      "sceneFamily": "F7",
+      "words": 607,
+      "body": {
+        "ref": "backend/src/content/manuscript/bodies/17.json",
+        "sha256": "386610259bfb8c61a79619132ec13c66e0dcc4017ddc2221a1e945d2119c6c5f"
+      },
+      "sourceSha256": "353e95a538ac2f617bb9b299011a2101d3f1da54f10f7cdb49e8d63d405dd544",
+      "codeBeatId": "cb-17-bounds-typed-arrays-overflow",
+      "art": {
+        "background": "assets/novel/backgrounds/f7-mirror-shards.svg",
+        "backgroundKey": "f7-mirror-shards",
+        "portrait": "assets/novel/portraits/elias-neutral.svg",
+        "portraitKey": "elias-neutral",
+        "mood": "cyan-violet",
+        "ambient": "mirror-hum"
+      },
+      "audio": {
+        "music": "mirror-tone",
+        "ambient": "mirror-hum",
+        "sfx": null,
+        "enabled": false,
+        "mute": true
+      },
+      "prototypeStatus": "full-only",
+      "unifiedEntry": null,
+      "prototypeScenes": [],
+      "note": "Full scope only; not part of the ch1-5 prototype."
+    },
+    {
+      "id": "manuscript-ch-18",
+      "sourceId": "18",
+      "kind": "chapter",
+      "number": 18,
+      "title": "The Kyoto Node",
+      "sceneFamily": "F8",
+      "words": 557,
+      "body": {
+        "ref": "backend/src/content/manuscript/bodies/18.json",
+        "sha256": "f1d40608e9ec8e88acfe59660327dec54b75c6297ed4e4a032e74d2669c25dee"
+      },
+      "sourceSha256": "fc52913c3dfc963eef3ecd141d41285f7f31b1c6edf08c95cc14406fb48d8d40",
+      "codeBeatId": "cb-18-proof-hash-verify-attestation",
+      "art": {
+        "background": "assets/novel/backgrounds/f8-triage-grid.svg",
+        "backgroundKey": "f8-triage-grid",
+        "portrait": "assets/novel/portraits/elias-neutral.svg",
+        "portraitKey": "elias-neutral",
+        "mood": "green-cyan",
+        "ambient": "triage-hum"
+      },
+      "audio": {
+        "music": "triage-tone",
+        "ambient": "triage-hum",
+        "sfx": null,
+        "enabled": false,
+        "mute": true
+      },
+      "prototypeStatus": "full-only",
+      "unifiedEntry": null,
+      "prototypeScenes": [],
+      "note": "Full scope only; not part of the ch1-5 prototype."
+    },
+    {
+      "id": "manuscript-ch-19",
+      "sourceId": "19",
+      "kind": "chapter",
+      "number": 19,
+      "title": "The Public Ledger",
+      "sceneFamily": "F10",
+      "words": 563,
+      "body": {
+        "ref": "backend/src/content/manuscript/bodies/19.json",
+        "sha256": "cfe6576a0f945c7701aa96bda8987b5c92484dd07bf29e0f89d79de90b0e8a84"
+      },
+      "sourceSha256": "e8499f3a184bf3218ffc4630be0af6465f3fa991026d602287a464590f4c9c62",
+      "codeBeatId": "cb-19-append-only-log-commit-censor",
+      "art": {
+        "background": "assets/novel/backgrounds/f10-ledger-graph.svg",
+        "backgroundKey": "f10-ledger-graph",
+        "portrait": "assets/novel/portraits/elias-neutral.svg",
+        "portraitKey": "elias-neutral",
+        "mood": "blue-violet",
+        "ambient": "ledger-hum"
+      },
+      "audio": {
+        "music": "ledger-pulse",
+        "ambient": "ledger-hum",
+        "sfx": null,
+        "enabled": false,
+        "mute": true
+      },
+      "prototypeStatus": "full-only",
+      "unifiedEntry": null,
+      "prototypeScenes": [],
+      "note": "Full scope only; not part of the ch1-5 prototype."
+    },
+    {
+      "id": "manuscript-ch-20",
+      "sourceId": "20",
+      "kind": "chapter",
+      "number": 20,
+      "title": "Global Consensus",
+      "sceneFamily": "F10",
+      "words": 547,
+      "body": {
+        "ref": "backend/src/content/manuscript/bodies/20.json",
+        "sha256": "392c40abf9a66b9b1c4f83101663a0a3c3a16f63d9bd5f584aad428bc52c959d"
+      },
+      "sourceSha256": "fab84ec59d4a29e287e5c7bff2a56a0a6ea9eba932cb9f0e285216713ed03d66",
+      "codeBeatId": "cb-20-consensus-merge-partial-lists",
+      "art": {
+        "background": "assets/novel/backgrounds/f10-ledger-graph.svg",
+        "backgroundKey": "f10-ledger-graph",
+        "portrait": "assets/novel/portraits/elias-neutral.svg",
+        "portraitKey": "elias-neutral",
+        "mood": "blue-violet",
+        "ambient": "ledger-hum"
+      },
+      "audio": {
+        "music": "ledger-pulse",
+        "ambient": "ledger-hum",
+        "sfx": null,
+        "enabled": false,
+        "mute": true
+      },
+      "prototypeStatus": "full-only",
+      "unifiedEntry": null,
+      "prototypeScenes": [],
+      "note": "Full scope only; not part of the ch1-5 prototype."
+    },
+    {
+      "id": "manuscript-ch-21",
+      "sourceId": "21",
+      "kind": "chapter",
+      "number": 21,
+      "title": "The Fission Point",
+      "sceneFamily": "F11",
+      "words": 311,
+      "body": {
+        "ref": "backend/src/content/manuscript/bodies/21.json",
+        "sha256": "5013b6fafcc2505aa2ce0f4ab04c73379a724ac2cc4d793f383ab9232c6f8d00"
+      },
+      "sourceSha256": "90ad64ef052dfec88421a63aa5da86f7689048053a307723b97263cb5840ae93",
+      "codeBeatId": "cb-21-bit-manipulation-quantum-mimic-key",
+      "art": {
+        "background": "assets/novel/backgrounds/f11-quantum-fringe.svg",
+        "backgroundKey": "f11-quantum-fringe",
+        "portrait": "assets/novel/portraits/elias-neutral.svg",
+        "portraitKey": "elias-neutral",
+        "mood": "violet-cyan",
+        "ambient": "quantum-hum"
+      },
+      "audio": {
+        "music": "quantum-drone",
+        "ambient": "quantum-hum",
+        "sfx": null,
+        "enabled": false,
+        "mute": true
+      },
+      "prototypeStatus": "full-only",
+      "unifiedEntry": null,
+      "prototypeScenes": [],
+      "note": "Full scope only; not part of the ch1-5 prototype."
+    },
+    {
+      "id": "manuscript-ch-22",
+      "sourceId": "22",
+      "kind": "chapter",
+      "number": 22,
+      "title": "The Dissent Registry",
+      "sceneFamily": "F4",
+      "words": 608,
+      "body": {
+        "ref": "backend/src/content/manuscript/bodies/22.json",
+        "sha256": "2c105429cc82f0f9c354d20656ce724ec85d97fbe5a58cec3bfc2b95ac0518d1"
+      },
+      "sourceSha256": "1e9181ff67108c6b8a828e102924791a96b9c5d88ba9b940e6be8552ab3dc553",
+      "codeBeatId": "cb-22-registry-filter-outliers-flag",
+      "art": {
+        "background": "assets/novel/backgrounds/f4-glass-office.svg",
+        "backgroundKey": "f4-glass-office",
+        "portrait": "assets/novel/portraits/elias-neutral.svg",
+        "portraitKey": "elias-neutral",
+        "mood": "copper-blue",
+        "ambient": "office-hum"
+      },
+      "audio": {
+        "music": "static-bed",
+        "ambient": "office-hum",
+        "sfx": null,
+        "enabled": false,
+        "mute": true
+      },
+      "prototypeStatus": "full-only",
+      "unifiedEntry": null,
+      "prototypeScenes": [],
+      "note": "Full scope only; not part of the ch1-5 prototype."
+    },
+    {
+      "id": "manuscript-ch-23",
+      "sourceId": "23",
+      "kind": "chapter",
+      "number": 23,
+      "title": "The Human Appeal Path",
+      "sceneFamily": "F12",
+      "words": 528,
+      "body": {
+        "ref": "backend/src/content/manuscript/bodies/23.json",
+        "sha256": "a26128a99f5bb51342b4898fbf1d351739afae3b4ee1f89214c95ea6ca3f8cb0"
+      },
+      "sourceSha256": "8c0335c42bbce7b79d37788d263e26f33b0b44770c638751c93ea0f91bbe60f7",
+      "codeBeatId": "cb-23-appeal-workflow-state-machine",
+      "art": {
+        "background": "assets/novel/backgrounds/f12-court-sunrise.svg",
+        "backgroundKey": "f12-court-sunrise",
+        "portrait": "assets/novel/portraits/elias-neutral.svg",
+        "portraitKey": "elias-neutral",
+        "mood": "amber-brown",
+        "ambient": "court-hum"
+      },
+      "audio": {
+        "music": "court-amber",
+        "ambient": "court-hum",
+        "sfx": null,
+        "enabled": false,
+        "mute": true
+      },
+      "prototypeStatus": "full-only",
+      "unifiedEntry": null,
+      "prototypeScenes": [],
+      "note": "Full scope only; not part of the ch1-5 prototype."
+    },
+    {
+      "id": "manuscript-ch-24",
+      "sourceId": "24",
+      "kind": "chapter",
+      "number": 24,
+      "title": "Zero-Trust",
+      "sceneFamily": "F8",
+      "words": 401,
+      "body": {
+        "ref": "backend/src/content/manuscript/bodies/24.json",
+        "sha256": "b4ca77468089f1dd7218fd2330e27517109cb47548e9c0e03ce1558048954242"
+      },
+      "sourceSha256": "6f717551144985f82690c30cd90fcbcc95d2f87d3419064bd46a7ca5c7951e3a",
+      "codeBeatId": "cb-24-re-verify-loop-every-node",
+      "art": {
+        "background": "assets/novel/backgrounds/f8-triage-grid.svg",
+        "backgroundKey": "f8-triage-grid",
+        "portrait": "assets/novel/portraits/elias-neutral.svg",
+        "portraitKey": "elias-neutral",
+        "mood": "green-cyan",
+        "ambient": "triage-hum"
+      },
+      "audio": {
+        "music": "triage-tone",
+        "ambient": "triage-hum",
+        "sfx": null,
+        "enabled": false,
+        "mute": true
+      },
+      "prototypeStatus": "full-only",
+      "unifiedEntry": null,
+      "prototypeScenes": [],
+      "note": "Full scope only; not part of the ch1-5 prototype."
+    },
+    {
+      "id": "manuscript-ch-25",
+      "sourceId": "25",
+      "kind": "chapter",
+      "number": 25,
+      "title": "The Davos Summit",
+      "sceneFamily": "F12",
+      "words": 562,
+      "body": {
+        "ref": "backend/src/content/manuscript/bodies/25.json",
+        "sha256": "c2f9e6e4622d22821d7316168c9e5e5c4338d55479fd9a5967d36872282983b8"
+      },
+      "sourceSha256": "44c642828cf02c883f35fe86b6ab7db2621147b695b2883e9e0e05e60d9fa85a",
+      "codeBeatId": "cb-25-live-demo-event-stream",
+      "art": {
+        "background": "assets/novel/backgrounds/f12-court-sunrise.svg",
+        "backgroundKey": "f12-court-sunrise",
+        "portrait": "assets/novel/portraits/elias-neutral.svg",
+        "portraitKey": "elias-neutral",
+        "mood": "amber-brown",
+        "ambient": "court-hum"
+      },
+      "audio": {
+        "music": "court-amber",
+        "ambient": "court-hum",
+        "sfx": null,
+        "enabled": false,
+        "mute": true
+      },
+      "prototypeStatus": "full-only",
+      "unifiedEntry": null,
+      "prototypeScenes": [],
+      "note": "Full scope only; not part of the ch1-5 prototype."
+    },
+    {
+      "id": "manuscript-ch-26",
+      "sourceId": "26",
+      "kind": "chapter",
+      "number": 26,
+      "title": "The Dissent Vote",
+      "sceneFamily": "F6",
+      "words": 425,
+      "body": {
+        "ref": "backend/src/content/manuscript/bodies/26.json",
+        "sha256": "0c4c79f31d1c52ac3e82ddc583a9c5a3ede52fa6b13565349886c9d4956f7281"
+      },
+      "sourceSha256": "f54708ef26676d8c85c1ccb19e7290b6e924a8af9ebc90b1568b14d3174b6e4a",
+      "codeBeatId": "cb-26-global-vote-weighted-threshold",
+      "art": {
+        "background": "assets/novel/backgrounds/f6-quorum-rings.svg",
+        "backgroundKey": "f6-quorum-rings",
+        "portrait": "assets/novel/portraits/elias-neutral.svg",
+        "portraitKey": "elias-neutral",
+        "mood": "gold-cyan",
+        "ambient": "quorum-hum"
+      },
+      "audio": {
+        "music": "quorum-choir",
+        "ambient": "quorum-hum",
+        "sfx": null,
+        "enabled": false,
+        "mute": true
+      },
+      "prototypeStatus": "full-only",
+      "unifiedEntry": null,
+      "prototypeScenes": [],
+      "note": "Full scope only; not part of the ch1-5 prototype."
+    },
+    {
+      "id": "manuscript-ch-27",
+      "sourceId": "27",
+      "kind": "chapter",
+      "number": 27,
+      "title": "The Final Audit Trail",
+      "sceneFamily": "F9",
+      "words": 392,
+      "body": {
+        "ref": "backend/src/content/manuscript/bodies/27.json",
+        "sha256": "ba8bc000d2c5029b0904e3485482472b1840d3dc4cad531206bcf166ce2232fe"
+      },
+      "sourceSha256": "acd19f4f5c23fe112c4eefe762a25ca7f7778721b6cb750bd101cda2c1a9b67a",
+      "codeBeatId": "cb-27-pagination-aggregate-847-pages",
+      "art": {
+        "background": "assets/novel/backgrounds/f9-audit-stack.svg",
+        "backgroundKey": "f9-audit-stack",
+        "portrait": "assets/novel/portraits/elias-neutral.svg",
+        "portraitKey": "elias-neutral",
+        "mood": "sage-amber",
+        "ambient": "audit-hum"
+      },
+      "audio": {
+        "music": "audit-chime",
+        "ambient": "audit-hum",
+        "sfx": null,
+        "enabled": false,
+        "mute": true
+      },
+      "prototypeStatus": "full-only",
+      "unifiedEntry": null,
+      "prototypeScenes": [],
+      "note": "Full scope only; not part of the ch1-5 prototype."
+    },
+    {
+      "id": "manuscript-ch-28",
+      "sourceId": "28",
+      "kind": "chapter",
+      "number": 28,
+      "title": "The Legal Shield",
+      "sceneFamily": "F2",
+      "words": 355,
+      "body": {
+        "ref": "backend/src/content/manuscript/bodies/28.json",
+        "sha256": "d8d263e2b549215762c6c86572300dab7da90da92b10f6b835cfb8bd0c952e23"
+      },
+      "sourceSha256": "b18713ffe754abdde28e9dd9cdd9cd10e5e860909584361544884dfc828a36ba",
+      "codeBeatId": "cb-28-statute-regex-legal-text",
+      "art": {
+        "background": "assets/novel/backgrounds/f2-quorum-chamber.svg",
+        "backgroundKey": "f2-quorum-chamber",
+        "portrait": "assets/novel/portraits/elias-neutral.svg",
+        "portraitKey": "elias-neutral",
+        "mood": "amber-violet",
+        "ambient": "hum-rumble"
+      },
+      "audio": {
+        "music": "charter-pulse",
+        "ambient": "hum-rumble",
+        "sfx": null,
+        "enabled": false,
+        "mute": true
+      },
+      "prototypeStatus": "full-only",
+      "unifiedEntry": null,
+      "prototypeScenes": [],
+      "note": "Full scope only; not part of the ch1-5 prototype."
+    },
+    {
+      "id": "manuscript-ch-29",
+      "sourceId": "29",
+      "kind": "chapter",
+      "number": 29,
+      "title": "The Sovereign Cloud",
+      "sceneFamily": "F10",
+      "words": 283,
+      "body": {
+        "ref": "backend/src/content/manuscript/bodies/29.json",
+        "sha256": "0924fe2c88fcdfea882cc1d9a1cbf299a0bfc17b35d9f2f1291f4e3fb3e5992d"
+      },
+      "sourceSha256": "8b17304764c0e7b0498948452cc1e23f1f7f9047e41f47101ba84eedb3d233c2",
+      "codeBeatId": "cb-29-distributed-compute-task-queue",
+      "art": {
+        "background": "assets/novel/backgrounds/f10-ledger-graph.svg",
+        "backgroundKey": "f10-ledger-graph",
+        "portrait": "assets/novel/portraits/elias-neutral.svg",
+        "portraitKey": "elias-neutral",
+        "mood": "blue-violet",
+        "ambient": "ledger-hum"
+      },
+      "audio": {
+        "music": "ledger-pulse",
+        "ambient": "ledger-hum",
+        "sfx": null,
+        "enabled": false,
+        "mute": true
+      },
+      "prototypeStatus": "full-only",
+      "unifiedEntry": null,
+      "prototypeScenes": [],
+      "note": "Full scope only; not part of the ch1-5 prototype."
+    },
+    {
+      "id": "manuscript-ch-30",
+      "sourceId": "30",
+      "kind": "chapter",
+      "number": 30,
+      "title": "Thorne's Last Stand",
+      "sceneFamily": "F3",
+      "words": 466,
+      "body": {
+        "ref": "backend/src/content/manuscript/bodies/30.json",
+        "sha256": "bc5abca43b93fabea74e90f8e2e1b86c0122d51f35baf20c906ca107b0587acc"
+      },
+      "sourceSha256": "fe6d8e11dbc7fdf032f06ddab14a0f981d8dbd1fa7d08265fb19b8bd24d8437b",
+      "codeBeatId": "cb-30-final-exchange-state-machine",
+      "art": {
+        "background": "assets/novel/backgrounds/f3-null-sink-relay.svg",
+        "backgroundKey": "f3-null-sink-relay",
+        "portrait": "assets/novel/portraits/elias-neutral.svg",
+        "portraitKey": "elias-neutral",
+        "mood": "red-amber",
+        "ambient": "relay-hum"
+      },
+      "audio": {
+        "music": "ember-hum",
+        "ambient": "relay-hum",
+        "sfx": null,
+        "enabled": false,
+        "mute": true
+      },
+      "prototypeStatus": "full-only",
+      "unifiedEntry": null,
+      "prototypeScenes": [],
+      "note": "Full scope only; not part of the ch1-5 prototype."
+    },
+    {
+      "id": "manuscript-ch-31",
+      "sourceId": "31",
+      "kind": "chapter",
+      "number": 31,
+      "title": "The Aftermath",
+      "sceneFamily": "F5",
+      "words": 326,
+      "body": {
+        "ref": "backend/src/content/manuscript/bodies/31.json",
+        "sha256": "33de870fea213bf7d868150f5a5b3d0ab89d8d1b531aca0098812d1d954fbe6a"
+      },
+      "sourceSha256": "4af2fdc21d605846e2953227e9f3b35363a403a2f9affff3889cc4689870f2e8",
+      "codeBeatId": "cb-31-markets-simulate-volatility",
+      "art": {
+        "background": "assets/novel/backgrounds/f5-green-engine-room.svg",
+        "backgroundKey": "f5-green-engine-room",
+        "portrait": "assets/novel/portraits/elias-neutral.svg",
+        "portraitKey": "elias-neutral",
+        "mood": "green-amber",
+        "ambient": "engine-roar"
+      },
+      "audio": {
+        "music": "rain-loop",
+        "ambient": "engine-roar",
+        "sfx": null,
+        "enabled": false,
+        "mute": true
+      },
+      "prototypeStatus": "full-only",
+      "unifiedEntry": null,
+      "prototypeScenes": [],
+      "note": "Full scope only; not part of the ch1-5 prototype."
+    },
+    {
+      "id": "manuscript-ch-32",
+      "sourceId": "32",
+      "kind": "chapter",
+      "number": 32,
+      "title": "The Echo Protocol",
+      "sceneFamily": "F11",
+      "words": 272,
+      "body": {
+        "ref": "backend/src/content/manuscript/bodies/32.json",
+        "sha256": "85c2f426c8ceb3fc2ea85cab336f10ffabbeea647a1f45040ab8abf1ae374434"
+      },
+      "sourceSha256": "97488c787c163016e696e529c19c68435f62f9042836951d6595a42529c9aaef",
+      "codeBeatId": "cb-32-derivatives-plugin-extension",
+      "art": {
+        "background": "assets/novel/backgrounds/f11-quantum-fringe.svg",
+        "backgroundKey": "f11-quantum-fringe",
+        "portrait": "assets/novel/portraits/elias-neutral.svg",
+        "portraitKey": "elias-neutral",
+        "mood": "violet-cyan",
+        "ambient": "quantum-hum"
+      },
+      "audio": {
+        "music": "quantum-drone",
+        "ambient": "quantum-hum",
+        "sfx": null,
+        "enabled": false,
+        "mute": true
+      },
+      "prototypeStatus": "full-only",
+      "unifiedEntry": null,
+      "prototypeScenes": [],
+      "note": "Full scope only; not part of the ch1-5 prototype."
+    },
+    {
+      "id": "manuscript-ch-33",
+      "sourceId": "33",
+      "kind": "chapter",
+      "number": 33,
+      "title": "The Green Award",
+      "sceneFamily": "F9",
+      "words": 261,
+      "body": {
+        "ref": "backend/src/content/manuscript/bodies/33.json",
+        "sha256": "574e099aaddf8cc299c7f9ace7b958ad2fe50aca4b05d589033e25123596d3e8"
+      },
+      "sourceSha256": "f335592f759e49c5011af254738b163eb05ddb12e85ef14da28620e81c00d787",
+      "codeBeatId": "cb-33-certification-schema-validation",
+      "art": {
+        "background": "assets/novel/backgrounds/f9-audit-stack.svg",
+        "backgroundKey": "f9-audit-stack",
+        "portrait": "assets/novel/portraits/elias-neutral.svg",
+        "portraitKey": "elias-neutral",
+        "mood": "sage-amber",
+        "ambient": "audit-hum"
+      },
+      "audio": {
+        "music": "audit-chime",
+        "ambient": "audit-hum",
+        "sfx": null,
+        "enabled": false,
+        "mute": true
+      },
+      "prototypeStatus": "full-only",
+      "unifiedEntry": null,
+      "prototypeScenes": [],
+      "note": "Full scope only; not part of the ch1-5 prototype."
+    },
+    {
+      "id": "manuscript-ch-34",
+      "sourceId": "34",
+      "kind": "chapter",
+      "number": 34,
+      "title": "Memory's Ghost",
+      "sceneFamily": "F7",
+      "words": 241,
+      "body": {
+        "ref": "backend/src/content/manuscript/bodies/34.json",
+        "sha256": "ac492ca46a55495421062d76e93114dcfafe5c1e62a2d1e9fa1a3f9d0c12722f"
+      },
+      "sourceSha256": "24ccfa402dba3720b744d84d8a9166f1555aa349f9df055106f1a8fa9d963d8a",
+      "codeBeatId": "cb-34-archive-parse-logs",
+      "art": {
+        "background": "assets/novel/backgrounds/f7-mirror-shards.svg",
+        "backgroundKey": "f7-mirror-shards",
+        "portrait": "assets/novel/portraits/elias-neutral.svg",
+        "portraitKey": "elias-neutral",
+        "mood": "cyan-violet",
+        "ambient": "mirror-hum"
+      },
+      "audio": {
+        "music": "mirror-tone",
+        "ambient": "mirror-hum",
+        "sfx": null,
+        "enabled": false,
+        "mute": true
+      },
+      "prototypeStatus": "full-only",
+      "unifiedEntry": null,
+      "prototypeScenes": [],
+      "note": "Full scope only; not part of the ch1-5 prototype."
+    },
+    {
+      "id": "manuscript-ch-35",
+      "sourceId": "35",
+      "kind": "chapter",
+      "number": 35,
+      "title": "The Next Frontier",
+      "sceneFamily": "F10",
+      "words": 261,
+      "body": {
+        "ref": "backend/src/content/manuscript/bodies/35.json",
+        "sha256": "1fbc9e2e0f2337ca4b30cd954608a9b39c8987de5c93a9571086257ada5b40e3"
+      },
+      "sourceSha256": "7910c93ffde09e67bc8604d89906c3b994cae047ec51378d72d84cfae4c26aad",
+      "codeBeatId": "cb-35-scaling-load-balancer-queue",
+      "art": {
+        "background": "assets/novel/backgrounds/f10-ledger-graph.svg",
+        "backgroundKey": "f10-ledger-graph",
+        "portrait": "assets/novel/portraits/elias-neutral.svg",
+        "portraitKey": "elias-neutral",
+        "mood": "blue-violet",
+        "ambient": "ledger-hum"
+      },
+      "audio": {
+        "music": "ledger-pulse",
+        "ambient": "ledger-hum",
+        "sfx": null,
+        "enabled": false,
+        "mute": true
+      },
+      "prototypeStatus": "full-only",
+      "unifiedEntry": null,
+      "prototypeScenes": [],
+      "note": "Full scope only; not part of the ch1-5 prototype."
+    },
+    {
+      "id": "manuscript-ch-36",
+      "sourceId": "36",
+      "kind": "chapter",
+      "number": 36,
+      "title": "Quantum Day",
+      "sceneFamily": "F1",
+      "words": 177,
+      "body": {
+        "ref": "backend/src/content/manuscript/bodies/36.json",
+        "sha256": "950d4c2e8735830e12fde05e7ab33cd782c9e004676262feda8e8732b96994af"
+      },
+      "sourceSha256": "385c52217cb258844de8683fe125a654c09691ffd4df677fbf4e4e29c808add6",
+      "codeBeatId": "cb-36-quantum-ready-linear-algebra-bit",
+      "art": {
+        "background": "assets/novel/backgrounds/f1-machine-hall.svg",
+        "backgroundKey": "f1-machine-hall",
+        "portrait": "assets/novel/portraits/elias-neutral.svg",
+        "portraitKey": "elias-neutral",
+        "mood": "amber-cyan",
+        "ambient": "steam-hum"
+      },
+      "audio": {
+        "music": "sub-drone",
+        "ambient": "steam-hum",
+        "sfx": null,
+        "enabled": false,
+        "mute": true
+      },
+      "prototypeStatus": "full-only",
+      "unifiedEntry": null,
+      "prototypeScenes": [],
+      "note": "Full scope only; not part of the ch1-5 prototype."
+    },
+    {
+      "id": "manuscript-ch-37",
+      "sourceId": "37",
+      "kind": "chapter",
+      "number": 37,
+      "title": "The DAO of Tomorrow",
+      "sceneFamily": "F6",
+      "words": 284,
+      "body": {
+        "ref": "backend/src/content/manuscript/bodies/37.json",
+        "sha256": "de97126e46efb9a887756559556d8da23b3e24e46e589225db1b4f6aaadfeff3"
+      },
+      "sourceSha256": "a69a79ffd8467b71993675541c3edc53bbbb36a2ab96f7f78856bb44f1fca7d2",
+      "codeBeatId": "cb-37-new-governance-election-weighted-vote",
+      "art": {
+        "background": "assets/novel/backgrounds/f6-quorum-rings.svg",
+        "backgroundKey": "f6-quorum-rings",
+        "portrait": "assets/novel/portraits/elias-neutral.svg",
+        "portraitKey": "elias-neutral",
+        "mood": "gold-cyan",
+        "ambient": "quorum-hum"
+      },
+      "audio": {
+        "music": "quorum-choir",
+        "ambient": "quorum-hum",
+        "sfx": null,
+        "enabled": false,
+        "mute": true
+      },
+      "prototypeStatus": "full-only",
+      "unifiedEntry": null,
+      "prototypeScenes": [],
+      "note": "Full scope only; not part of the ch1-5 prototype."
+    },
+    {
+      "id": "manuscript-ch-38",
+      "sourceId": "38",
+      "kind": "chapter",
+      "number": 38,
+      "title": "The Final Code Review",
+      "sceneFamily": "F11",
+      "words": 232,
+      "body": {
+        "ref": "backend/src/content/manuscript/bodies/38.json",
+        "sha256": "e2bb3a098b7966216d04389295fa4ed3f74d82ffcc702187bc477f7e1153b258"
+      },
+      "sourceSha256": "5aba25e368de59fb86519aed6785f6377809ccfbd4b4960d2bbc1b74aac65025",
+      "codeBeatId": "cb-38-first-commit-diff-code-review",
+      "art": {
+        "background": "assets/novel/backgrounds/f11-quantum-fringe.svg",
+        "backgroundKey": "f11-quantum-fringe",
+        "portrait": "assets/novel/portraits/elias-neutral.svg",
+        "portraitKey": "elias-neutral",
+        "mood": "violet-cyan",
+        "ambient": "quantum-hum"
+      },
+      "audio": {
+        "music": "quantum-drone",
+        "ambient": "quantum-hum",
+        "sfx": null,
+        "enabled": false,
+        "mute": true
+      },
+      "prototypeStatus": "full-only",
+      "unifiedEntry": null,
+      "prototypeScenes": [],
+      "note": "Full scope only; not part of the ch1-5 prototype."
+    },
+    {
+      "id": "manuscript-ch-epilogue",
+      "sourceId": "epilogue",
+      "kind": "epilogue",
+      "number": "Epilogue",
+      "title": "Epilogue: The Hum Returns",
+      "sceneFamily": "F12",
+      "words": 668,
+      "body": {
+        "ref": "backend/src/content/manuscript/bodies/epilogue.json",
+        "sha256": "7c007ca4a94c1ca5f30069f282ca2c5f5ae340fb630e1c63f43b059bbdd4c5c0"
+      },
+      "sourceSha256": "1f7e4634782e2d432244e67924933cbf88f2f03ea3402727f97a4835d60fbc0f",
+      "codeBeatId": null,
+      "art": {
+        "background": "assets/novel/backgrounds/f12-court-sunrise.svg",
+        "backgroundKey": "f12-court-sunrise",
+        "portrait": "assets/novel/portraits/elias-neutral.svg",
+        "portraitKey": "elias-neutral",
+        "mood": "amber-brown",
+        "ambient": "court-hum"
+      },
+      "audio": {
+        "music": "court-amber",
+        "ambient": "court-hum",
+        "sfx": null,
+        "enabled": false,
+        "mute": true
+      },
+      "prototypeStatus": "full-only",
+      "unifiedEntry": null,
+      "prototypeScenes": [],
+      "note": "Full scope only; not part of the ch1-5 prototype."
+    }
+  ],
+  "graphChapters": [
+    {
+      "number": 1,
+      "title": "The Waking",
+      "titleSource": "VN pilot",
+      "source": "backend/src/narrativeData.js",
+      "choiceCount": 2,
+      "terminal": false,
+      "codeBeat": "chapter1_framepool",
+      "vote": null,
+      "scope": "prototype",
+      "prototypeOnly": false,
+      "choices": [
+        {
+          "id": "g-ch-01-c0",
+          "index": 0,
+          "text": "Ask Elias about the leak",
+          "nextChapter": 2,
+          "unifiedChoice": "ask-elias",
+          "scope": "prototype",
+          "prototypeOnly": false
+        },
+        {
+          "id": "g-ch-01-c1",
+          "index": 1,
+          "text": "Examine the terminal yourself",
+          "nextChapter": 3,
+          "unifiedChoice": "examine-terminal",
+          "scope": "prototype",
+          "prototypeOnly": false
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "The Quorum Chamber",
+      "titleSource": "VN pilot",
+      "source": "backend/src/narrativeData.js",
+      "choiceCount": 2,
+      "terminal": false,
+      "codeBeat": null,
+      "vote": "G-2029-047",
+      "scope": "prototype",
+      "prototypeOnly": false,
+      "choices": [
+        {
+          "id": "g-ch-02-c0",
+          "index": 0,
+          "text": "Suggest lowering the threshold",
+          "nextChapter": 4,
+          "unifiedChoice": "lower-threshold",
+          "scope": "prototype",
+          "prototypeOnly": false
+        },
+        {
+          "id": "g-ch-02-c1",
+          "index": 1,
+          "text": "Argue for higher resilience",
+          "nextChapter": 5,
+          "unifiedChoice": "maintain-threshold",
+          "scope": "prototype",
+          "prototypeOnly": false
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "The Null-Sink Relay",
+      "titleSource": "VN pilot",
+      "source": "backend/src/narrativeData.js",
+      "choiceCount": 3,
+      "terminal": false,
+      "codeBeat": null,
+      "vote": null,
+      "scope": "prototype",
+      "prototypeOnly": false,
+      "choices": [
+        {
+          "id": "g-ch-03-c0",
+          "index": 0,
+          "text": "Alert Elias immediately",
+          "nextChapter": 2,
+          "unifiedChoice": "alert-elias",
+          "scope": "prototype",
+          "prototypeOnly": false
+        },
+        {
+          "id": "g-ch-03-c1",
+          "index": 1,
+          "text": "Try to patch the leak manually",
+          "nextChapter": 6,
+          "unifiedChoice": "patch-manually",
+          "scope": "prototype",
+          "prototypeOnly": false
+        },
+        {
+          "id": "g-ch-03-c2",
+          "index": 2,
+          "text": "Trace the leak to the null-sink",
+          "nextChapter": 7,
+          "unifiedChoice": "alert-trace-null-sink",
+          "scope": "prototype",
+          "prototypeOnly": false
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "The Glass Office",
+      "titleSource": "VN pilot",
+      "source": "backend/src/narrativeData.js",
+      "choiceCount": 0,
+      "terminal": true,
+      "codeBeat": null,
+      "vote": null,
+      "scope": "prototype",
+      "prototypeOnly": false,
+      "choices": []
+    },
+    {
+      "number": 5,
+      "title": "The Green Engine Room",
+      "titleSource": "VN pilot",
+      "source": "backend/src/narrativeData.js",
+      "choiceCount": 0,
+      "terminal": true,
+      "codeBeat": null,
+      "vote": null,
+      "scope": "prototype",
+      "prototypeOnly": false,
+      "choices": []
+    },
+    {
+      "number": 6,
+      "title": "The Simulation Bridge",
+      "titleSource": "VN bridge",
+      "source": "backend/src/narrativeData.js",
+      "choiceCount": 2,
+      "terminal": false,
+      "codeBeat": null,
+      "vote": null,
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "choices": [
+        {
+          "id": "g-ch-06-c0",
+          "index": 0,
+          "text": "Discuss the implications with Elias",
+          "nextChapter": 2,
+          "unifiedChoice": null,
+          "scope": "full-only",
+          "prototypeOnly": true
+        },
+        {
+          "id": "g-ch-06-c1",
+          "index": 1,
+          "text": "Ask Elias about the Mirror Layer",
+          "nextChapter": 8,
+          "unifiedChoice": null,
+          "scope": "full-only",
+          "prototypeOnly": true
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "The Null-Sink",
+      "titleSource": "expansion",
+      "source": "backend/src/content/expansions/chapter-07-the-null-sink.json",
+      "choiceCount": 2,
+      "terminal": false,
+      "codeBeat": "chapter7_null_triage",
+      "vote": null,
+      "scope": "prototype",
+      "prototypeOnly": false,
+      "choices": [
+        {
+          "id": "g-ch-07-c0",
+          "index": 0,
+          "text": "Follow the staged frames",
+          "nextChapter": 8,
+          "unifiedChoice": "open-simulation-8",
+          "scope": "prototype",
+          "prototypeOnly": false
+        },
+        {
+          "id": "g-ch-07-c1",
+          "index": 1,
+          "text": "Seal the sink and finish the patch",
+          "nextChapter": 6,
+          "unifiedChoice": "open-simulation-6",
+          "scope": "prototype",
+          "prototypeOnly": false
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "The Mirror Layer",
+      "titleSource": "expansion",
+      "source": "backend/src/content/expansions/chapter-08-the-mirror-layer.json",
+      "choiceCount": 3,
+      "terminal": false,
+      "codeBeat": "chapter8_frozen_loop",
+      "vote": null,
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "choices": [
+        {
+          "id": "g-ch-08-c0",
+          "index": 0,
+          "text": "Bring the Mirror Layer back to the DAO",
+          "nextChapter": 2,
+          "unifiedChoice": null,
+          "scope": "full-only",
+          "prototypeOnly": true
+        },
+        {
+          "id": "g-ch-08-c1",
+          "index": 1,
+          "text": "Isolate the Mirror Layer and keep the Echo running",
+          "nextChapter": 5,
+          "unifiedChoice": null,
+          "scope": "full-only",
+          "prototypeOnly": true
+        },
+        {
+          "id": "g-ch-08-c2",
+          "index": 2,
+          "text": "Wake the Mirror Layer and ask what it remembers",
+          "nextChapter": 9,
+          "unifiedChoice": null,
+          "scope": "full-only",
+          "prototypeOnly": true
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "title": "The Quorum That Forgot",
+      "titleSource": "expansion",
+      "source": "backend/src/content/expansions/chapter-09-the-quorum-that-forgot.json",
+      "choiceCount": 3,
+      "terminal": false,
+      "codeBeat": "chapter9_frozen_quorum",
+      "vote": null,
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "choices": [
+        {
+          "id": "g-ch-09-c0",
+          "index": 0,
+          "text": "Convene the living nodes over the frozen quorum",
+          "nextChapter": 10,
+          "unifiedChoice": null,
+          "scope": "full-only",
+          "prototypeOnly": true
+        },
+        {
+          "id": "g-ch-09-c1",
+          "index": 1,
+          "text": "Ask the Mirror Layer what it lost",
+          "nextChapter": 11,
+          "unifiedChoice": null,
+          "scope": "full-only",
+          "prototypeOnly": true
+        },
+        {
+          "id": "g-ch-09-c2",
+          "index": 2,
+          "text": "Read the frozen frame and choose the room",
+          "nextChapter": 12,
+          "unifiedChoice": null,
+          "scope": "full-only",
+          "prototypeOnly": true
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "title": "The Test Vector",
+      "titleSource": "expansion",
+      "source": "backend/src/content/expansions/chapter-10-the-test-vector.json",
+      "choiceCount": 2,
+      "terminal": false,
+      "codeBeat": null,
+      "vote": "G-2029-051",
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "choices": [
+        {
+          "id": "g-ch-10-c0",
+          "index": 0,
+          "text": "Adopt the test vector as acceptance",
+          "nextChapter": 11,
+          "unifiedChoice": null,
+          "scope": "full-only",
+          "prototypeOnly": true
+        },
+        {
+          "id": "g-ch-10-c1",
+          "index": 1,
+          "text": "Reject the test vector and seal the mirror",
+          "nextChapter": 12,
+          "unifiedChoice": null,
+          "scope": "full-only",
+          "prototypeOnly": true
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "title": "The Reading Room",
+      "titleSource": "expansion",
+      "source": "backend/src/content/expansions/chapter-11-the-reading-room.json",
+      "choiceCount": 3,
+      "terminal": false,
+      "codeBeat": "chapter11_evidence_ledger",
+      "vote": null,
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "choices": [
+        {
+          "id": "g-ch-11-c0",
+          "index": 0,
+          "text": "Read the room aloud to the Echo",
+          "nextChapter": 12,
+          "unifiedChoice": null,
+          "scope": "full-only",
+          "prototypeOnly": true
+        },
+        {
+          "id": "g-ch-11-c1",
+          "index": 1,
+          "text": "Seal the reading room and watch the pattern",
+          "nextChapter": 12,
+          "unifiedChoice": null,
+          "scope": "full-only",
+          "prototypeOnly": true
+        },
+        {
+          "id": "g-ch-11-c2",
+          "index": 2,
+          "text": "Open the door and let the shadow vote",
+          "nextChapter": 12,
+          "unifiedChoice": null,
+          "scope": "full-only",
+          "prototypeOnly": true
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "title": "The Third Reading",
+      "titleSource": "expansion",
+      "source": "backend/src/content/expansions/chapter-12-the-third-reading.json",
+      "choiceCount": 1,
+      "terminal": false,
+      "codeBeat": "chapter12_pattern_check",
+      "vote": null,
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "choices": [
+        {
+          "id": "g-ch-12-c0",
+          "index": 0,
+          "text": "Ask the Echo for the next frame",
+          "nextChapter": 13,
+          "unifiedChoice": null,
+          "scope": "full-only",
+          "prototypeOnly": true
+        }
+      ]
+    },
+    {
+      "number": 13,
+      "title": "The Next Frame",
+      "titleSource": "expansion",
+      "source": "backend/src/content/expansions/chapter-13-the-next-frame.json",
+      "choiceCount": 2,
+      "terminal": false,
+      "codeBeat": "chapter13_frame_sequence",
+      "vote": null,
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "choices": [
+        {
+          "id": "g-ch-13-c0",
+          "index": 0,
+          "text": "Read the frame against the quorum",
+          "nextChapter": 14,
+          "unifiedChoice": null,
+          "scope": "full-only",
+          "prototypeOnly": true
+        },
+        {
+          "id": "g-ch-13-c1",
+          "index": 1,
+          "text": "Hold the frame and ask the Mirror Layer to confirm",
+          "nextChapter": 15,
+          "unifiedChoice": null,
+          "scope": "full-only",
+          "prototypeOnly": true
+        }
+      ]
+    },
+    {
+      "number": 14,
+      "title": "The Consensus Reborn",
+      "titleSource": "expansion",
+      "source": "backend/src/content/expansions/chapter-14-the-consensus-reborn.json",
+      "choiceCount": 0,
+      "terminal": true,
+      "codeBeat": "chapter14_quorum_reconciliation",
+      "vote": null,
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "choices": []
+    },
+    {
+      "number": 15,
+      "title": "The Echo's Witness",
+      "titleSource": "expansion",
+      "source": "backend/src/content/expansions/chapter-15-the-echo-s-witness.json",
+      "choiceCount": 1,
+      "terminal": false,
+      "codeBeat": "chapter15_ring_drain",
+      "vote": null,
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "choices": [
+        {
+          "id": "g-ch-15-c0",
+          "index": 0,
+          "text": "Pass the witness record to the next cycle",
+          "nextChapter": 16,
+          "unifiedChoice": null,
+          "scope": "full-only",
+          "prototypeOnly": true
+        }
+      ]
+    },
+    {
+      "number": 16,
+      "title": "The Correction Window",
+      "titleSource": "expansion",
+      "source": "backend/src/content/expansions/chapter-16-the-correction-window.json",
+      "choiceCount": 2,
+      "terminal": false,
+      "codeBeat": "chapter16_correction_window",
+      "vote": null,
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "choices": [
+        {
+          "id": "g-ch-16-c0",
+          "index": 0,
+          "text": "Fold the correction into the sealed ledger",
+          "nextChapter": 17,
+          "unifiedChoice": null,
+          "scope": "full-only",
+          "prototypeOnly": true
+        },
+        {
+          "id": "g-ch-16-c1",
+          "index": 1,
+          "text": "Hold the correction and ask the Echo to re-sign it",
+          "nextChapter": 18,
+          "unifiedChoice": null,
+          "scope": "full-only",
+          "prototypeOnly": true
+        }
+      ]
+    },
+    {
+      "number": 17,
+      "title": "The Unregistered Node",
+      "titleSource": "expansion",
+      "source": "backend/src/content/expansions/chapter-17-the-unregistered-node.json",
+      "choiceCount": 2,
+      "terminal": false,
+      "codeBeat": "chapter17_unregistered_voters",
+      "vote": null,
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "choices": [
+        {
+          "id": "g-ch-17-c0",
+          "index": 0,
+          "text": "Quarantine the unregistered node and continue",
+          "nextChapter": 18,
+          "unifiedChoice": null,
+          "scope": "full-only",
+          "prototypeOnly": true
+        },
+        {
+          "id": "g-ch-17-c1",
+          "index": 1,
+          "text": "Wake the node and make it prove its place",
+          "nextChapter": 19,
+          "unifiedChoice": null,
+          "scope": "full-only",
+          "prototypeOnly": true
+        }
+      ]
+    },
+    {
+      "number": 18,
+      "title": "The Backpressure",
+      "titleSource": "expansion",
+      "source": "backend/src/content/expansions/chapter-18-the-backpressure.json",
+      "choiceCount": 2,
+      "terminal": false,
+      "codeBeat": "chapter18_backpressure",
+      "vote": null,
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "choices": [
+        {
+          "id": "g-ch-18-c0",
+          "index": 0,
+          "text": "Apply backpressure and keep the ring intact",
+          "nextChapter": 19,
+          "unifiedChoice": null,
+          "scope": "full-only",
+          "prototypeOnly": true
+        },
+        {
+          "id": "g-ch-18-c1",
+          "index": 1,
+          "text": "Drop the backlog and restart the cycle",
+          "nextChapter": 20,
+          "unifiedChoice": null,
+          "scope": "full-only",
+          "prototypeOnly": true
+        }
+      ]
+    },
+    {
+      "number": 19,
+      "title": "The Second Witness",
+      "titleSource": "expansion",
+      "source": "backend/src/content/expansions/chapter-19-the-second-witness.json",
+      "choiceCount": 2,
+      "terminal": false,
+      "codeBeat": "chapter19_hash_chain",
+      "vote": null,
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "choices": [
+        {
+          "id": "g-ch-19-c0",
+          "index": 0,
+          "text": "Sign the witness record and close the cycle",
+          "nextChapter": 20,
+          "unifiedChoice": null,
+          "scope": "full-only",
+          "prototypeOnly": true
+        },
+        {
+          "id": "g-ch-19-c1",
+          "index": 1,
+          "text": "Publish the record to the living nodes",
+          "nextChapter": 20,
+          "unifiedChoice": null,
+          "scope": "full-only",
+          "prototypeOnly": true
+        }
+      ]
+    },
+    {
+      "number": 20,
+      "title": "The Ledger of Gaps",
+      "titleSource": "expansion",
+      "source": "backend/src/content/expansions/chapter-20-the-ledger-of-gaps.json",
+      "choiceCount": 0,
+      "terminal": true,
+      "codeBeat": "chapter20_gap_audit",
+      "vote": null,
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "choices": []
+    }
+  ],
+  "graphChoices": [
+    {
+      "id": "g-ch-01-c0",
+      "chapter": 1,
+      "index": 0,
+      "text": "Ask Elias about the leak",
+      "nextChapter": 2,
+      "unifiedChoice": "ask-elias",
+      "scope": "prototype",
+      "prototypeOnly": false,
+      "note": "Mapped to prototype choice."
+    },
+    {
+      "id": "g-ch-01-c1",
+      "chapter": 1,
+      "index": 1,
+      "text": "Examine the terminal yourself",
+      "nextChapter": 3,
+      "unifiedChoice": "examine-terminal",
+      "scope": "prototype",
+      "prototypeOnly": false,
+      "note": "Mapped to prototype choice."
+    },
+    {
+      "id": "g-ch-02-c0",
+      "chapter": 2,
+      "index": 0,
+      "text": "Suggest lowering the threshold",
+      "nextChapter": 4,
+      "unifiedChoice": "lower-threshold",
+      "scope": "prototype",
+      "prototypeOnly": false,
+      "note": "Mapped to prototype choice."
+    },
+    {
+      "id": "g-ch-02-c1",
+      "chapter": 2,
+      "index": 1,
+      "text": "Argue for higher resilience",
+      "nextChapter": 5,
+      "unifiedChoice": "maintain-threshold",
+      "scope": "prototype",
+      "prototypeOnly": false,
+      "note": "Mapped to prototype choice."
+    },
+    {
+      "id": "g-ch-03-c0",
+      "chapter": 3,
+      "index": 0,
+      "text": "Alert Elias immediately",
+      "nextChapter": 2,
+      "unifiedChoice": "alert-elias",
+      "scope": "prototype",
+      "prototypeOnly": false,
+      "note": "Mapped to prototype choice."
+    },
+    {
+      "id": "g-ch-03-c1",
+      "chapter": 3,
+      "index": 1,
+      "text": "Try to patch the leak manually",
+      "nextChapter": 6,
+      "unifiedChoice": "patch-manually",
+      "scope": "prototype",
+      "prototypeOnly": false,
+      "note": "Mapped to prototype choice."
+    },
+    {
+      "id": "g-ch-03-c2",
+      "chapter": 3,
+      "index": 2,
+      "text": "Trace the leak to the null-sink",
+      "nextChapter": 7,
+      "unifiedChoice": "alert-trace-null-sink",
+      "scope": "prototype",
+      "prototypeOnly": false,
+      "note": "Mapped to prototype choice."
+    },
+    {
+      "id": "g-ch-06-c0",
+      "chapter": 6,
+      "index": 0,
+      "text": "Discuss the implications with Elias",
+      "nextChapter": 2,
+      "unifiedChoice": null,
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "note": "Outside the ch1-5 prototype; full scope only."
+    },
+    {
+      "id": "g-ch-06-c1",
+      "chapter": 6,
+      "index": 1,
+      "text": "Ask Elias about the Mirror Layer",
+      "nextChapter": 8,
+      "unifiedChoice": null,
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "note": "Outside the ch1-5 prototype; full scope only."
+    },
+    {
+      "id": "g-ch-07-c0",
+      "chapter": 7,
+      "index": 0,
+      "text": "Follow the staged frames",
+      "nextChapter": 8,
+      "unifiedChoice": "open-simulation-8",
+      "scope": "prototype",
+      "prototypeOnly": false,
+      "note": "Mapped to prototype choice."
+    },
+    {
+      "id": "g-ch-07-c1",
+      "chapter": 7,
+      "index": 1,
+      "text": "Seal the sink and finish the patch",
+      "nextChapter": 6,
+      "unifiedChoice": "open-simulation-6",
+      "scope": "prototype",
+      "prototypeOnly": false,
+      "note": "Mapped to prototype choice."
+    },
+    {
+      "id": "g-ch-08-c0",
+      "chapter": 8,
+      "index": 0,
+      "text": "Bring the Mirror Layer back to the DAO",
+      "nextChapter": 2,
+      "unifiedChoice": null,
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "note": "Outside the ch1-5 prototype; full scope only."
+    },
+    {
+      "id": "g-ch-08-c1",
+      "chapter": 8,
+      "index": 1,
+      "text": "Isolate the Mirror Layer and keep the Echo running",
+      "nextChapter": 5,
+      "unifiedChoice": null,
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "note": "Outside the ch1-5 prototype; full scope only."
+    },
+    {
+      "id": "g-ch-08-c2",
+      "chapter": 8,
+      "index": 2,
+      "text": "Wake the Mirror Layer and ask what it remembers",
+      "nextChapter": 9,
+      "unifiedChoice": null,
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "note": "Outside the ch1-5 prototype; full scope only."
+    },
+    {
+      "id": "g-ch-09-c0",
+      "chapter": 9,
+      "index": 0,
+      "text": "Convene the living nodes over the frozen quorum",
+      "nextChapter": 10,
+      "unifiedChoice": null,
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "note": "Outside the ch1-5 prototype; full scope only."
+    },
+    {
+      "id": "g-ch-09-c1",
+      "chapter": 9,
+      "index": 1,
+      "text": "Ask the Mirror Layer what it lost",
+      "nextChapter": 11,
+      "unifiedChoice": null,
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "note": "Outside the ch1-5 prototype; full scope only."
+    },
+    {
+      "id": "g-ch-09-c2",
+      "chapter": 9,
+      "index": 2,
+      "text": "Read the frozen frame and choose the room",
+      "nextChapter": 12,
+      "unifiedChoice": null,
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "note": "Outside the ch1-5 prototype; full scope only."
+    },
+    {
+      "id": "g-ch-10-c0",
+      "chapter": 10,
+      "index": 0,
+      "text": "Adopt the test vector as acceptance",
+      "nextChapter": 11,
+      "unifiedChoice": null,
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "note": "Outside the ch1-5 prototype; full scope only."
+    },
+    {
+      "id": "g-ch-10-c1",
+      "chapter": 10,
+      "index": 1,
+      "text": "Reject the test vector and seal the mirror",
+      "nextChapter": 12,
+      "unifiedChoice": null,
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "note": "Outside the ch1-5 prototype; full scope only."
+    },
+    {
+      "id": "g-ch-11-c0",
+      "chapter": 11,
+      "index": 0,
+      "text": "Read the room aloud to the Echo",
+      "nextChapter": 12,
+      "unifiedChoice": null,
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "note": "Outside the ch1-5 prototype; full scope only."
+    },
+    {
+      "id": "g-ch-11-c1",
+      "chapter": 11,
+      "index": 1,
+      "text": "Seal the reading room and watch the pattern",
+      "nextChapter": 12,
+      "unifiedChoice": null,
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "note": "Outside the ch1-5 prototype; full scope only."
+    },
+    {
+      "id": "g-ch-11-c2",
+      "chapter": 11,
+      "index": 2,
+      "text": "Open the door and let the shadow vote",
+      "nextChapter": 12,
+      "unifiedChoice": null,
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "note": "Outside the ch1-5 prototype; full scope only."
+    },
+    {
+      "id": "g-ch-12-c0",
+      "chapter": 12,
+      "index": 0,
+      "text": "Ask the Echo for the next frame",
+      "nextChapter": 13,
+      "unifiedChoice": null,
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "note": "Outside the ch1-5 prototype; full scope only."
+    },
+    {
+      "id": "g-ch-13-c0",
+      "chapter": 13,
+      "index": 0,
+      "text": "Read the frame against the quorum",
+      "nextChapter": 14,
+      "unifiedChoice": null,
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "note": "Outside the ch1-5 prototype; full scope only."
+    },
+    {
+      "id": "g-ch-13-c1",
+      "chapter": 13,
+      "index": 1,
+      "text": "Hold the frame and ask the Mirror Layer to confirm",
+      "nextChapter": 15,
+      "unifiedChoice": null,
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "note": "Outside the ch1-5 prototype; full scope only."
+    },
+    {
+      "id": "g-ch-15-c0",
+      "chapter": 15,
+      "index": 0,
+      "text": "Pass the witness record to the next cycle",
+      "nextChapter": 16,
+      "unifiedChoice": null,
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "note": "Outside the ch1-5 prototype; full scope only."
+    },
+    {
+      "id": "g-ch-16-c0",
+      "chapter": 16,
+      "index": 0,
+      "text": "Fold the correction into the sealed ledger",
+      "nextChapter": 17,
+      "unifiedChoice": null,
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "note": "Outside the ch1-5 prototype; full scope only."
+    },
+    {
+      "id": "g-ch-16-c1",
+      "chapter": 16,
+      "index": 1,
+      "text": "Hold the correction and ask the Echo to re-sign it",
+      "nextChapter": 18,
+      "unifiedChoice": null,
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "note": "Outside the ch1-5 prototype; full scope only."
+    },
+    {
+      "id": "g-ch-17-c0",
+      "chapter": 17,
+      "index": 0,
+      "text": "Quarantine the unregistered node and continue",
+      "nextChapter": 18,
+      "unifiedChoice": null,
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "note": "Outside the ch1-5 prototype; full scope only."
+    },
+    {
+      "id": "g-ch-17-c1",
+      "chapter": 17,
+      "index": 1,
+      "text": "Wake the node and make it prove its place",
+      "nextChapter": 19,
+      "unifiedChoice": null,
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "note": "Outside the ch1-5 prototype; full scope only."
+    },
+    {
+      "id": "g-ch-18-c0",
+      "chapter": 18,
+      "index": 0,
+      "text": "Apply backpressure and keep the ring intact",
+      "nextChapter": 19,
+      "unifiedChoice": null,
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "note": "Outside the ch1-5 prototype; full scope only."
+    },
+    {
+      "id": "g-ch-18-c1",
+      "chapter": 18,
+      "index": 1,
+      "text": "Drop the backlog and restart the cycle",
+      "nextChapter": 20,
+      "unifiedChoice": null,
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "note": "Outside the ch1-5 prototype; full scope only."
+    },
+    {
+      "id": "g-ch-19-c0",
+      "chapter": 19,
+      "index": 0,
+      "text": "Sign the witness record and close the cycle",
+      "nextChapter": 20,
+      "unifiedChoice": null,
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "note": "Outside the ch1-5 prototype; full scope only."
+    },
+    {
+      "id": "g-ch-19-c1",
+      "chapter": 19,
+      "index": 1,
+      "text": "Publish the record to the living nodes",
+      "nextChapter": 20,
+      "unifiedChoice": null,
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "note": "Outside the ch1-5 prototype; full scope only."
+    }
+  ],
+  "graphEndings": [
+    {
+      "number": 4,
+      "chapter": 4,
+      "title": "Ending 4 — Centralization",
+      "titleSource": "VN pilot ending",
+      "terminal": true,
+      "codeBeat": null,
+      "vote": null,
+      "scope": "prototype",
+      "prototypeOnly": false,
+      "prototypeScene": "ch-04-ledger",
+      "manuscriptEntry": "manuscript-ch-04",
+      "note": "Prototype ending 4/5."
+    },
+    {
+      "number": 5,
+      "chapter": 5,
+      "title": "Ending 5 — Resilience",
+      "titleSource": "VN pilot ending",
+      "terminal": true,
+      "codeBeat": null,
+      "vote": null,
+      "scope": "prototype",
+      "prototypeOnly": false,
+      "prototypeScene": "ch-05-ledger",
+      "manuscriptEntry": "manuscript-ch-05",
+      "note": "Prototype ending 4/5."
+    },
+    {
+      "number": 14,
+      "chapter": 14,
+      "title": "The Consensus Reborn",
+      "titleSource": "expansion chapter",
+      "terminal": true,
+      "codeBeat": "chapter14_quorum_reconciliation",
+      "vote": null,
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "prototypeScene": null,
+      "manuscriptEntry": "manuscript-ch-14",
+      "note": "Full-scope terminal; not reachable in the ch1-5 prototype."
+    },
+    {
+      "number": 20,
+      "chapter": 20,
+      "title": "The Ledger of Gaps",
+      "titleSource": "expansion chapter",
+      "terminal": true,
+      "codeBeat": "chapter20_gap_audit",
+      "vote": null,
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "prototypeScene": null,
+      "manuscriptEntry": "manuscript-ch-20",
+      "note": "Full-scope terminal; not reachable in the ch1-5 prototype."
+    }
+  ],
+  "votes": [
+    {
+      "proposalId": "G-2029-047",
+      "chapter": 2,
+      "scene": "ch-02-quorum",
+      "description": "Adjust the BFT Threshold for the Aegis Core Consensus Layer.",
+      "scope": "prototype",
+      "prototypeOnly": false,
+      "options": [
+        {
+          "voteOption": 1,
+          "text": "Lower to 40% for speed",
+          "impact": "Vulnerability opens; centralization increases.",
+          "choiceIds": [
+            "lower-threshold"
+          ]
+        },
+        {
+          "voteOption": 2,
+          "text": "Maintain the 55.5% threshold",
+          "impact": "OmniCorp attack increases tension; resilience holds.",
+          "choiceIds": [
+            "maintain-threshold"
+          ]
+        }
+      ]
+    },
+    {
+      "proposalId": "G-2029-051",
+      "chapter": 10,
+      "scene": null,
+      "description": "Adopt the first run's test vector as the FramePool acceptance criterion.",
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "options": [
+        {
+          "voteOption": 1,
+          "text": "Adopt the test vector as acceptance",
+          "impact": "The living pool inherits the first run's blind spots as a standard."
+        },
+        {
+          "voteOption": 2,
+          "text": "Reject the test vector and seal the mirror",
+          "impact": "The living Echo stays clean, but the reproducible account of the blackout is sealed."
+        }
+      ]
+    }
+  ],
+  "codeBeats": [
+    {
+      "id": "chapter1_framepool",
+      "lessonId": "chapter1_framepool",
+      "chapter": 1,
+      "language": "go",
+      "type": "code_snippet",
+      "title": null,
+      "description": "Elias needs a frame pool that recycles buffers instead of allocating a new one for every frame. Implement acquire/release so a released buffer can be reused.",
+      "scope": "prototype",
+      "prototypeOnly": false,
+      "scene": "ch-01-open",
+      "challengeScene": "ch-01-console"
+    },
+    {
+      "id": "chapter7_null_triage",
+      "lessonId": "chapter7_null_triage",
+      "chapter": 7,
+      "language": "go",
+      "type": "code_snippet",
+      "title": null,
+      "description": "Sealing the null-sink before the next collection cycle",
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "scene": null,
+      "challengeScene": null
+    },
+    {
+      "id": "chapter8_frozen_loop",
+      "lessonId": "chapter8_frozen_loop",
+      "chapter": 8,
+      "language": "javascript",
+      "type": "code_snippet",
+      "title": null,
+      "description": "Classify the Mirror Layer's recent votes as frozen, looping, or converging",
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "scene": null,
+      "challengeScene": null
+    },
+    {
+      "id": "chapter9_frozen_quorum",
+      "lessonId": "chapter9_frozen_quorum",
+      "chapter": 9,
+      "language": "javascript",
+      "type": "code_snippet",
+      "title": null,
+      "description": "Recompute the quorum with the frozen nodes excluded",
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "scene": null,
+      "challengeScene": null
+    },
+    {
+      "id": "chapter11_evidence_ledger",
+      "lessonId": "chapter11_evidence_ledger",
+      "chapter": 11,
+      "language": "javascript",
+      "type": "code_snippet",
+      "title": null,
+      "description": "Deduplicate the evidence ledger and keep its sequence order",
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "scene": null,
+      "challengeScene": null
+    },
+    {
+      "id": "chapter12_pattern_check",
+      "lessonId": "chapter12_pattern_check",
+      "chapter": 12,
+      "language": "javascript",
+      "type": "code_snippet",
+      "title": null,
+      "description": "Find the shortest repeating unit in the observed frame sequence",
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "scene": null,
+      "challengeScene": null
+    },
+    {
+      "id": "chapter13_frame_sequence",
+      "lessonId": "chapter13_frame_sequence",
+      "chapter": 13,
+      "language": "javascript",
+      "type": "code_snippet",
+      "title": null,
+      "description": "Accept monotone frames and reject stale duplicates",
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "scene": null,
+      "challengeScene": null
+    },
+    {
+      "id": "chapter14_quorum_reconciliation",
+      "lessonId": "chapter14_quorum_reconciliation",
+      "chapter": 14,
+      "language": "javascript",
+      "type": "code_snippet",
+      "title": null,
+      "description": "Merge partial vote lists and count each voter once",
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "scene": null,
+      "challengeScene": null
+    },
+    {
+      "id": "chapter15_ring_drain",
+      "lessonId": "chapter15_ring_drain",
+      "chapter": 15,
+      "language": "javascript",
+      "type": "code_snippet",
+      "title": null,
+      "description": "Drain the descriptor ring in order and recycle its slots",
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "scene": null,
+      "challengeScene": null
+    },
+    {
+      "id": "chapter16_correction_window",
+      "lessonId": "chapter16_correction_window",
+      "chapter": 16,
+      "language": "javascript",
+      "type": "code_snippet",
+      "title": null,
+      "description": "Append a correction to an append-only ledger without rewriting history",
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "scene": null,
+      "challengeScene": null
+    },
+    {
+      "id": "chapter17_unregistered_voters",
+      "lessonId": "chapter17_unregistered_voters",
+      "chapter": 17,
+      "language": "javascript",
+      "type": "code_snippet",
+      "title": null,
+      "description": "Separate known voters from quarantined ones and keep the highest sequence per voter",
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "scene": null,
+      "challengeScene": null
+    },
+    {
+      "id": "chapter18_backpressure",
+      "lessonId": "chapter18_backpressure",
+      "chapter": 18,
+      "language": "javascript",
+      "type": "code_snippet",
+      "title": null,
+      "description": "Apply backpressure to a full ring instead of dropping frames",
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "scene": null,
+      "challengeScene": null
+    },
+    {
+      "id": "chapter19_hash_chain",
+      "lessonId": "chapter19_hash_chain",
+      "chapter": 19,
+      "language": "javascript",
+      "type": "code_snippet",
+      "title": null,
+      "description": "Verify a hash chain and report the first broken link",
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "scene": null,
+      "challengeScene": null
+    },
+    {
+      "id": "chapter20_gap_audit",
+      "lessonId": "chapter20_gap_audit",
+      "chapter": 20,
+      "language": "javascript",
+      "type": "code_snippet",
+      "title": null,
+      "description": "Audit a ledger for missing and duplicate sequence numbers",
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "scene": null,
+      "challengeScene": null
+    }
+  ],
+  "characters": [
+    {
+      "id": "elias",
+      "name": "Elias Vance",
+      "role": "Lead Architect",
+      "portrait": "elias-neutral",
+      "description": "Brass-goggled engineer, coat, tools. Patient, exacting, and better at reading a memory fault than a room full of people.",
+      "portraitPath": "assets/visual-novel/portraits/elias-neutral.svg",
+      "fullCast": true,
+      "prototype": true
+    },
+    {
+      "id": "priya",
+      "name": "Priya",
+      "role": "Holographic archivist / techno oracle",
+      "portrait": "priya-holo",
+      "description": "The building’s original architect, present as a flickering holographic projection. Speaks in consensus language and notices what the ledger omits.",
+      "portraitPath": "assets/visual-novel/portraits/priya-holo.svg",
+      "fullCast": true,
+      "prototype": true
+    },
+    {
+      "id": "marcus",
+      "name": "Marcus",
+      "role": "Pilot / mechanic",
+      "portrait": "marcus-helm",
+      "description": "Pilot and mechanic with oil under his nails and a habit of fixing what the diagram says is unfixable.",
+      "portraitPath": "assets/visual-novel/portraits/marcus-helm.svg",
+      "fullCast": true,
+      "prototype": true
+    },
+    {
+      "id": "thorne",
+      "name": "Thorne",
+      "role": "OmniCorp antagonist",
+      "portrait": "thorne-coat",
+      "description": "OmniCorp’s representative in the Aegis Core. Calm, well-dressed, and always three steps ahead of the quorum.",
+      "portraitPath": "assets/visual-novel/portraits/thorne-coat.svg",
+      "fullCast": true,
+      "prototype": true
+    },
+    {
+      "id": "echo",
+      "name": "The Echo",
+      "role": "Machine intelligence / witness",
+      "portrait": "echo-murmur",
+      "description": "The Cognoscent Echo’s murmuring machine intelligence. It remembers in frames and speaks in the voices of the people it has learned.",
+      "portraitPath": "assets/visual-novel/portraits/echo-murmur.svg",
+      "fullCast": true,
+      "prototype": true
+    }
+  ],
+  "vnScenes": [
+    {
+      "id": "ch-01-open",
+      "chapter": 1,
+      "entry": "prologue",
+      "anchorEntry": "prologue",
+      "prototypeOnly": false,
+      "prototypeOnlyReason": null,
+      "relation": "cold-open",
+      "sceneFamily": "F1",
+      "prototypeSceneFamily": "F1",
+      "background": "assets/novel/backgrounds/f1-machine-hall.svg",
+      "portrait": "assets/novel/portraits/elias-neutral.svg",
+      "sourcePortrait": "elias-neutral",
+      "mood": "amber-cyan",
+      "ambient": "steam-hum",
+      "proseSha256": "001272a237228480ff71126ab15bca36f23aa3dda0393d0d6f5883e1fa496033",
+      "sourceTextSha256": "9ff03d7eae1e9a77aa30d07ac608387818aba169f46fab8dfbcb41412ef5be6e",
+      "choiceIds": [
+        "ask-elias",
+        "examine-terminal"
+      ],
+      "vote": null,
+      "codeBeat": "chapter1_framepool",
+      "ending": null,
+      "alt": "A vast brass-and-glass machine hall at night. Elias Vance, in a coat and brass goggles, stands before a towering terminal while a forest of memory frames scrolls across the screen."
+    },
+    {
+      "id": "ch-01-elias",
+      "chapter": 1,
+      "entry": "ch-01",
+      "anchorEntry": "ch-01",
+      "prototypeOnly": false,
+      "prototypeOnlyReason": null,
+      "relation": "character-beat",
+      "sceneFamily": "F1",
+      "prototypeSceneFamily": "F1",
+      "background": "assets/novel/backgrounds/f1-machine-hall.svg",
+      "portrait": "assets/novel/portraits/elias-focused.svg",
+      "sourcePortrait": "elias-focused",
+      "mood": "amber-cyan",
+      "ambient": "steam-hum",
+      "proseSha256": "bb3b7c9812ba0389361a2e03370fe78e1f80e484c9ad40dfdc222f35c26a0467",
+      "sourceTextSha256": "ba1095fb3c5316edf86caecc71636b7ea419ec69a9961e729f3e6e635fbe4ac2",
+      "choiceIds": [
+        "ask-mechanism",
+        "ask-risk"
+      ],
+      "vote": null,
+      "codeBeat": null,
+      "ending": null,
+      "alt": "Elias Vance leaned over a terminal, brass goggles lowered, his coat reaching toward a collapsing stack of memory blocks that resolves into one bright line."
+    },
+    {
+      "id": "ch-01-console",
+      "chapter": 1,
+      "entry": "ch-01",
+      "anchorEntry": "ch-01",
+      "prototypeOnly": false,
+      "prototypeOnlyReason": null,
+      "relation": "code-beat",
+      "sceneFamily": "F1",
+      "prototypeSceneFamily": "F1",
+      "background": "assets/novel/backgrounds/f1-machine-hall.svg",
+      "portrait": "assets/novel/portraits/elias-focused.svg",
+      "sourcePortrait": "elias-focused",
+      "mood": "amber-cyan",
+      "ambient": "steam-hum",
+      "proseSha256": "8a6d796c8cad6f0f431271be8ed01ccd54c3c3e75882b969da8ef9dbe3aedc1a",
+      "sourceTextSha256": "8e5485f987ccd7cd9ee21ba0f20c2c6fb06affedd0387a3429294d06cd893ce4",
+      "choiceIds": [
+        "follow-leak",
+        "seal-pool",
+        "console-trace-null-sink"
+      ],
+      "vote": null,
+      "codeBeat": null,
+      "ending": null,
+      "alt": "A close view of a terminal console listing memory frames in monospace, with one REUSED frame still checked out and a red warning blinking beside the code editor."
+    },
+    {
+      "id": "ch-01-seal",
+      "chapter": 1,
+      "entry": "ch-01",
+      "anchorEntry": "ch-01",
+      "prototypeOnly": false,
+      "prototypeOnlyReason": null,
+      "relation": "consequence-beat",
+      "sceneFamily": "F1",
+      "prototypeSceneFamily": "F1",
+      "background": "assets/novel/backgrounds/f1-machine-hall.svg",
+      "portrait": "assets/novel/portraits/witness-neutral.svg",
+      "sourcePortrait": "neutral-witness",
+      "mood": "amber-cyan",
+      "ambient": "steam-hum",
+      "proseSha256": "b2c60488ccea3aa05b1b23a35a069e8c84febaf29a3bb9e69382eba93840a91c",
+      "sourceTextSha256": "4db61cba1ffbbcf88ec85fa97c10bd11927ba91fd7e61e55edeeca03e93ef4e3",
+      "choiceIds": [
+        "report-seal",
+        "inspect-seal"
+      ],
+      "vote": null,
+      "codeBeat": null,
+      "ending": null,
+      "alt": "A sealed brass frame pool behind a glass panel, the hall’s emergency lights dimming in the background, a quiet machine no longer doubling its frames."
+    },
+    {
+      "id": "ch-02-warning",
+      "chapter": 2,
+      "entry": "ch-02",
+      "anchorEntry": "ch-02",
+      "prototypeOnly": false,
+      "prototypeOnlyReason": null,
+      "relation": "governance-setup",
+      "sceneFamily": "F2",
+      "prototypeSceneFamily": "F2",
+      "background": "assets/novel/backgrounds/f2-quorum-chamber.svg",
+      "portrait": "assets/novel/portraits/elias-focused.svg",
+      "sourcePortrait": "elias-focused",
+      "mood": "amber-violet",
+      "ambient": "hum-rumble",
+      "proseSha256": "a95de7c64366d1d95124d24250b4e4d8ae9e21874874c618824415d0757b07cc",
+      "sourceTextSha256": "807ca766ed98dcb7ce49128a6cf580bcd8e2f6f10b2fae64e07e7732e7f4c7a2",
+      "choiceIds": [
+        "ask-bft",
+        "ask-threshold"
+      ],
+      "vote": null,
+      "codeBeat": null,
+      "ending": null,
+      "alt": "A round brass quorum chamber with amber holographic voting rings and six nodes flickering in mismatched colors, Elias Vance at a console beside the voting plinth."
+    },
+    {
+      "id": "ch-02-quorum",
+      "chapter": 2,
+      "entry": "ch-02",
+      "anchorEntry": "ch-02",
+      "prototypeOnly": false,
+      "prototypeOnlyReason": null,
+      "relation": "vote-scene",
+      "sceneFamily": "F2",
+      "prototypeSceneFamily": "F2",
+      "background": "assets/novel/backgrounds/f2-quorum-chamber.svg",
+      "portrait": "assets/novel/portraits/elias-focused.svg",
+      "sourcePortrait": "elias-focused",
+      "mood": "amber-violet",
+      "ambient": "hum-rumble",
+      "proseSha256": "c0fa266f71d6ef1b8e470c1654f925e815fbfd6bb9425b0834f96614293939bd",
+      "sourceTextSha256": "f5f6bc43aa99e8228d275a49684bf5142d66a5adda8fc9ce43bbdf34bc1ad249",
+      "choiceIds": [
+        "lower-threshold",
+        "maintain-threshold"
+      ],
+      "vote": "G-2029-047",
+      "codeBeat": null,
+      "ending": null,
+      "alt": "A voting plinth in a brass quorum chamber, two brass keys set before it, amber holographic rings turning above a proposal card reading G-2029-047."
+    },
+    {
+      "id": "ch-03-alert",
+      "chapter": 3,
+      "entry": "ch-03",
+      "anchorEntry": "ch-03",
+      "prototypeOnly": false,
+      "prototypeOnlyReason": null,
+      "relation": "attack-alert",
+      "sceneFamily": "F3",
+      "prototypeSceneFamily": "F3",
+      "background": "assets/novel/backgrounds/f3-null-sink-relay.svg",
+      "portrait": "assets/novel/portraits/echo-murmur.svg",
+      "sourcePortrait": "echo-murmur",
+      "mood": "red-amber",
+      "ambient": "relay-hum",
+      "proseSha256": "700cf2de547e06873b95be450c943fe9982a62607b0cac3e2a430f2aeb4c821d",
+      "sourceTextSha256": "b9b2f7d7dc1b62703a287ba0686ef4efae0de205bad4fd3a23ebe6a0a3e53563",
+      "choiceIds": [
+        "alert-elias",
+        "patch-manually",
+        "alert-trace-null-sink"
+      ],
+      "vote": null,
+      "codeBeat": null,
+      "ending": null,
+      "alt": "A red warning wall over a brass machine hall, AF_XDP descriptors misaligned on a monitor, a cold null-sink address glowing at the edge of the screen."
+    },
+    {
+      "id": "ch-03-patch",
+      "chapter": 3,
+      "entry": "ch-03",
+      "anchorEntry": "ch-03",
+      "prototypeOnly": false,
+      "prototypeOnlyReason": null,
+      "relation": "manual-patch",
+      "sceneFamily": "F3",
+      "prototypeSceneFamily": "F3",
+      "background": "assets/novel/backgrounds/f3-null-sink-relay.svg",
+      "portrait": "assets/novel/portraits/elias-focused.svg",
+      "sourcePortrait": "elias-focused",
+      "mood": "red-amber",
+      "ambient": "relay-hum",
+      "proseSha256": "42f0f84cc12aa5db04d4c310fe3bff9bc996fca9b3a5df48ee94bbe2f257b2f3",
+      "sourceTextSha256": "e2ef38738be555ab2022fd1d146d4a3d05d8d422cd34a067056c61bbf1e3483f",
+      "choiceIds": [
+        "patch-seal-sink",
+        "patch-follow-write"
+      ],
+      "vote": null,
+      "codeBeat": null,
+      "ending": null,
+      "alt": "A technician’s hands patching a brass descriptor ring while a steady leak of light runs along a copper conduit into a dark null-sink."
+    },
+    {
+      "id": "ch-03-trace",
+      "chapter": 3,
+      "entry": "ch-04",
+      "anchorEntry": "ch-04",
+      "prototypeOnly": false,
+      "prototypeOnlyReason": null,
+      "relation": "trace-staging",
+      "sceneFamily": "F3",
+      "prototypeSceneFamily": "F3",
+      "background": "assets/novel/backgrounds/f3-null-sink-relay.svg",
+      "portrait": "assets/novel/portraits/echo-murmur.svg",
+      "sourcePortrait": "echo-murmur",
+      "mood": "red-amber",
+      "ambient": "relay-hum",
+      "proseSha256": "3d6140ce994083b0619ab1537b55f316b464d60a584fc962f8e6f530771e9a16",
+      "sourceTextSha256": "a38d5c576e5c099e504daeccbd584ab9e7f5ea9807c1545ed44ca4f93e321958",
+      "choiceIds": [
+        "trace-seal-sink",
+        "follow-frames"
+      ],
+      "vote": null,
+      "codeBeat": null,
+      "ending": null,
+      "alt": "A dark shadow frame pool submerged in brass racks, three luminous frames floating above it marked with a credential, an old timestamp, and a failing quorum seal."
+    },
+    {
+      "id": "ch-03-bridge",
+      "chapter": 3,
+      "entry": "ch-05",
+      "anchorEntry": "ch-05",
+      "prototypeOnly": true,
+      "prototypeOnlyReason": "Prototype-only bridge to the wider Simulation; its exits are client-side links to graph chapters 6/8.",
+      "relation": "simulation-bridge",
+      "sceneFamily": "F3",
+      "prototypeSceneFamily": "F3",
+      "background": "assets/novel/backgrounds/f3-null-sink-relay.svg",
+      "portrait": "assets/novel/portraits/witness-neutral.svg",
+      "sourcePortrait": "neutral-witness",
+      "mood": "red-amber",
+      "ambient": "relay-hum",
+      "proseSha256": "868ad7957c4a5bf58cc8764ec5ad3af61aaabb6202dc066d348805539ddbe427",
+      "sourceTextSha256": "03dd5156d95f713939e3b892d7cc1f2eae07275c59c19e21de9433c0903da6f5",
+      "choiceIds": [
+        "open-simulation-6",
+        "open-simulation-8",
+        "return-to-quorum"
+      ],
+      "vote": null,
+      "codeBeat": null,
+      "ending": null,
+      "alt": "A brass doorway with two labelled handles in a dark relay room, one handle marked Chapter 6 and the other Chapter 8, a faint null-sink glow behind the glass."
+    },
+    {
+      "id": "ch-04-office",
+      "chapter": 4,
+      "entry": "ch-04",
+      "anchorEntry": "ch-04",
+      "prototypeOnly": false,
+      "prototypeOnlyReason": null,
+      "relation": "centralization-setup",
+      "sceneFamily": "F4",
+      "prototypeSceneFamily": "F4",
+      "background": "assets/novel/backgrounds/f4-glass-office.svg",
+      "portrait": "assets/novel/portraits/witness-neutral.svg",
+      "sourcePortrait": "neutral-witness",
+      "mood": "copper-blue",
+      "ambient": "office-hum",
+      "proseSha256": "ed33dd95a5dc03a867507f30f9a33e2443cf48eac2394b915f10482e0734242d",
+      "sourceTextSha256": "4b12234d18e8818ffa8ff57e6724384b8a1ec8adecc450eec9686bc0364cedfb",
+      "choiceIds": [
+        "accept-efficiency",
+        "ask-cost"
+      ],
+      "vote": null,
+      "codeBeat": null,
+      "ending": null,
+      "alt": "A polished brass-and-black control room with glass panels, copper pipes behind the glass, and rows of monitors showing one small efficient number while a holographic silhouette flickers at the edge."
+    },
+    {
+      "id": "ch-04-ledger",
+      "chapter": 4,
+      "entry": "ch-04",
+      "anchorEntry": "ch-04",
+      "prototypeOnly": false,
+      "prototypeOnlyReason": null,
+      "relation": "ending-4",
+      "sceneFamily": "F4",
+      "prototypeSceneFamily": "F4",
+      "background": "assets/novel/backgrounds/f4-glass-office.svg",
+      "portrait": "assets/novel/portraits/witness-neutral.svg",
+      "sourcePortrait": "neutral-witness",
+      "mood": "copper-blue",
+      "ambient": "office-hum",
+      "proseSha256": "27d94397509c78cb98054e0a16d16b089a10630481cc4b317b42f34526c8da93",
+      "sourceTextSha256": "63a0a161820287bdbd6479def2a93c9cb3b68a55abd595de70d3611bd76d13e2",
+      "choiceIds": [],
+      "vote": null,
+      "codeBeat": null,
+      "ending": 4,
+      "alt": "A glowing ledger of brass ink and brass gears in a dark office, entries for a lowered threshold and accepted efficiency, with thin proof lines beneath a final brass seal."
+    },
+    {
+      "id": "ch-05-engine",
+      "chapter": 5,
+      "entry": "ch-05",
+      "anchorEntry": "ch-05",
+      "prototypeOnly": false,
+      "prototypeOnlyReason": null,
+      "relation": "resilience-setup",
+      "sceneFamily": "F5",
+      "prototypeSceneFamily": "F5",
+      "background": "assets/novel/backgrounds/f5-green-engine-room.svg",
+      "portrait": "assets/novel/portraits/elias-focused.svg",
+      "sourcePortrait": "elias-focused",
+      "mood": "green-amber",
+      "ambient": "engine-roar",
+      "proseSha256": "de83c2f2ef9e8e8a24743bc246fd735dacf41646b96c2daeb31d2aa5f0b7f2f9",
+      "sourceTextSha256": "974eb087aab7c8e8b7fb59faed0caa08f867e01cc07127662030bfa127a30819",
+      "choiceIds": [
+        "accept-cost",
+        "ask-latency"
+      ],
+      "vote": null,
+      "codeBeat": null,
+      "ending": null,
+      "alt": "Overloaded green gauges in a hot engine room, brass conduits sweating steam, Elias Vance with both hands flat on a console while nodes stay lit."
+    },
+    {
+      "id": "ch-05-ledger",
+      "chapter": 5,
+      "entry": "ch-05",
+      "anchorEntry": "ch-05",
+      "prototypeOnly": false,
+      "prototypeOnlyReason": null,
+      "relation": "ending-5",
+      "sceneFamily": "F5",
+      "prototypeSceneFamily": "F5",
+      "background": "assets/novel/backgrounds/f5-green-engine-room.svg",
+      "portrait": "assets/novel/portraits/witness-neutral.svg",
+      "sourcePortrait": "neutral-witness",
+      "mood": "green-amber",
+      "ambient": "engine-roar",
+      "proseSha256": "071a6c82a6563f0b62eefe3d8babd3983e20cb6e18a56356af5490b715c34e15",
+      "sourceTextSha256": "b38eb8f92d002824993e154b24446ae364d6fe66d44dd5dc88fa36561b7b34b1",
+      "choiceIds": [],
+      "vote": null,
+      "codeBeat": null,
+      "ending": 5,
+      "alt": "A cooling green engine room with brass gauges settling, a thick ledger of brass ink glowing above a final brass seal, warm amber light fading to teal."
+    }
+  ],
+  "prototypeChoices": [
+    {
+      "id": "ask-elias",
+      "scene": "ch-01-open",
+      "sceneChapter": 1,
+      "text": "Ask Elias about the leak",
+      "next": "ch-01-elias",
+      "targetKind": "scene",
+      "targetId": "ch-01-elias",
+      "flags": [
+        "elias-trust"
+      ],
+      "voteOption": null,
+      "graphChoice": "g-ch-01-c0",
+      "graphChapter": 1,
+      "prototypeOnly": false,
+      "mappingNote": "Same text as graph ch1 c0; the prototype retargets the beat to scene ch-01-elias."
+    },
+    {
+      "id": "examine-terminal",
+      "scene": "ch-01-open",
+      "sceneChapter": 1,
+      "text": "Examine the terminal yourself",
+      "next": "ch-01-console",
+      "targetKind": "scene",
+      "targetId": "ch-01-console",
+      "flags": [],
+      "voteOption": null,
+      "graphChoice": "g-ch-01-c1",
+      "graphChapter": 1,
+      "prototypeOnly": false,
+      "mappingNote": "Same text as graph ch1 c1; the prototype retargets the beat to scene ch-01-console."
+    },
+    {
+      "id": "ask-mechanism",
+      "scene": "ch-01-elias",
+      "sceneChapter": 1,
+      "text": "Ask how the FramePool lost its buffers",
+      "next": "ch-01-console",
+      "targetKind": "scene",
+      "targetId": "ch-01-console",
+      "flags": [
+        "elias-trust"
+      ],
+      "voteOption": null,
+      "graphChoice": null,
+      "graphChapter": null,
+      "prototypeOnly": false,
+      "mappingNote": "VN-only exposition beat; no graph equivalent in prototype scope."
+    },
+    {
+      "id": "ask-risk",
+      "scene": "ch-01-elias",
+      "sceneChapter": 1,
+      "text": "Ask what happens if the leak is not stopped",
+      "next": "ch-01-console",
+      "targetKind": "scene",
+      "targetId": "ch-01-console",
+      "flags": [
+        "elias-worry"
+      ],
+      "voteOption": null,
+      "graphChoice": null,
+      "graphChapter": null,
+      "prototypeOnly": false,
+      "mappingNote": "VN-only exposition beat; no graph equivalent in prototype scope."
+    },
+    {
+      "id": "follow-leak",
+      "scene": "ch-01-console",
+      "sceneChapter": 1,
+      "text": "Follow the leak to the consensus layer",
+      "next": "ch-02-warning",
+      "targetKind": "scene",
+      "targetId": "ch-02-warning",
+      "flags": [
+        "followed-leak"
+      ],
+      "voteOption": null,
+      "graphChoice": null,
+      "graphChapter": null,
+      "prototypeOnly": false,
+      "mappingNote": "VN-only exposition beat; no graph equivalent in prototype scope."
+    },
+    {
+      "id": "seal-pool",
+      "scene": "ch-01-console",
+      "sceneChapter": 1,
+      "text": "Seal the FramePool and restart the service",
+      "next": "ch-01-seal",
+      "targetKind": "scene",
+      "targetId": "ch-01-seal",
+      "flags": [
+        "sealed-pool"
+      ],
+      "voteOption": null,
+      "graphChoice": null,
+      "graphChapter": null,
+      "prototypeOnly": false,
+      "mappingNote": "VN-only consequence beat; no graph equivalent in prototype scope."
+    },
+    {
+      "id": "console-trace-null-sink",
+      "scene": "ch-01-console",
+      "sceneChapter": 1,
+      "text": "Trace the leak to the null-sink",
+      "next": "ch-03-alert",
+      "targetKind": "scene",
+      "targetId": "ch-03-alert",
+      "flags": [
+        "traced-null-sink"
+      ],
+      "voteOption": null,
+      "graphChoice": null,
+      "graphChapter": null,
+      "prototypeOnly": false,
+      "mappingNote": "VN-only trace beat; the graph equivalent is the ch3 insertion, already mapped above."
+    },
+    {
+      "id": "report-seal",
+      "scene": "ch-01-seal",
+      "sceneChapter": 1,
+      "text": "Tell Elias what you found before you sealed it",
+      "next": "ch-02-warning",
+      "targetKind": "scene",
+      "targetId": "ch-02-warning",
+      "flags": [
+        "elias-trust"
+      ],
+      "voteOption": null,
+      "graphChoice": null,
+      "graphChapter": null,
+      "prototypeOnly": false,
+      "mappingNote": "VN-only consequence beat; no graph equivalent in prototype scope."
+    },
+    {
+      "id": "inspect-seal",
+      "scene": "ch-01-seal",
+      "sceneChapter": 1,
+      "text": "Stay and inspect the seal yourself",
+      "next": "ch-01-console",
+      "targetKind": "scene",
+      "targetId": "ch-01-console",
+      "flags": [
+        "sealed-inspected"
+      ],
+      "voteOption": null,
+      "graphChoice": null,
+      "graphChapter": null,
+      "prototypeOnly": false,
+      "mappingNote": "VN-only consequence beat; no graph equivalent in prototype scope."
+    },
+    {
+      "id": "ask-bft",
+      "scene": "ch-02-warning",
+      "sceneChapter": 2,
+      "text": "Ask what a Byzantine failure is",
+      "next": "ch-02-quorum",
+      "targetKind": "scene",
+      "targetId": "ch-02-quorum",
+      "flags": [
+        "bft-explained"
+      ],
+      "voteOption": null,
+      "graphChoice": null,
+      "graphChapter": null,
+      "prototypeOnly": false,
+      "mappingNote": "VN-only exposition beat; no graph equivalent in prototype scope."
+    },
+    {
+      "id": "ask-threshold",
+      "scene": "ch-02-warning",
+      "sceneChapter": 2,
+      "text": "Ask what happens if the threshold is too tight",
+      "next": "ch-02-quorum",
+      "targetKind": "scene",
+      "targetId": "ch-02-quorum",
+      "flags": [
+        "threshold-risk"
+      ],
+      "voteOption": null,
+      "graphChoice": null,
+      "graphChapter": null,
+      "prototypeOnly": false,
+      "mappingNote": "VN-only exposition beat; no graph equivalent in prototype scope."
+    },
+    {
+      "id": "lower-threshold",
+      "scene": "ch-02-quorum",
+      "sceneChapter": 2,
+      "text": "Lower to 40% for speed",
+      "next": "ch-04-office",
+      "targetKind": "scene",
+      "targetId": "ch-04-office",
+      "flags": [
+        "lowered-threshold"
+      ],
+      "voteOption": 1,
+      "graphChoice": "g-ch-02-c0",
+      "graphChapter": 2,
+      "prototypeOnly": false,
+      "mappingNote": "Graph ch2 c0 is the lower-threshold branch; the prototype realizes it as vote option 1."
+    },
+    {
+      "id": "maintain-threshold",
+      "scene": "ch-02-quorum",
+      "sceneChapter": 2,
+      "text": "Maintain the 55.5% threshold",
+      "next": "ch-05-engine",
+      "targetKind": "scene",
+      "targetId": "ch-05-engine",
+      "flags": [
+        "maintained-threshold"
+      ],
+      "voteOption": 2,
+      "graphChoice": "g-ch-02-c1",
+      "graphChapter": 2,
+      "prototypeOnly": false,
+      "mappingNote": "Graph ch2 c1 is the resilience branch; the prototype realizes it as vote option 2."
+    },
+    {
+      "id": "alert-elias",
+      "scene": "ch-03-alert",
+      "sceneChapter": 3,
+      "text": "Alert Elias immediately",
+      "next": "ch-02-quorum",
+      "targetKind": "scene",
+      "targetId": "ch-02-quorum",
+      "flags": [
+        "elias-alerted"
+      ],
+      "voteOption": null,
+      "graphChoice": "g-ch-03-c0",
+      "graphChapter": 3,
+      "prototypeOnly": false,
+      "mappingNote": "Same text as graph ch3 c0; the prototype loops back to ch-02-quorum."
+    },
+    {
+      "id": "patch-manually",
+      "scene": "ch-03-alert",
+      "sceneChapter": 3,
+      "text": "Try to patch the leak manually",
+      "next": "ch-03-patch",
+      "targetKind": "scene",
+      "targetId": "ch-03-patch",
+      "flags": [
+        "manual-patch"
+      ],
+      "voteOption": null,
+      "graphChoice": "g-ch-03-c1",
+      "graphChapter": 3,
+      "prototypeOnly": false,
+      "mappingNote": "Same text as graph ch3 c1; the prototype continues to ch-03-patch."
+    },
+    {
+      "id": "alert-trace-null-sink",
+      "scene": "ch-03-alert",
+      "sceneChapter": 3,
+      "text": "Trace the leak to the null-sink",
+      "next": "ch-03-trace",
+      "targetKind": "scene",
+      "targetId": "ch-03-trace",
+      "flags": [
+        "traced-null-sink"
+      ],
+      "voteOption": null,
+      "graphChoice": "g-ch-03-c2",
+      "graphChapter": 3,
+      "prototypeOnly": false,
+      "mappingNote": "Same text as the graph ch3 insertion c2; the prototype traces to ch-03-trace."
+    },
+    {
+      "id": "patch-seal-sink",
+      "scene": "ch-03-patch",
+      "sceneChapter": 3,
+      "text": "Seal the sink and finish the patch",
+      "next": "ch-03-bridge",
+      "targetKind": "scene",
+      "targetId": "ch-03-bridge",
+      "flags": [
+        "sealed-sink"
+      ],
+      "voteOption": null,
+      "graphChoice": null,
+      "graphChapter": null,
+      "prototypeOnly": false,
+      "mappingNote": "VN-only patch outcome; the graph ch7 seal choice is the later bridge link."
+    },
+    {
+      "id": "patch-follow-write",
+      "scene": "ch-03-patch",
+      "sceneChapter": 3,
+      "text": "Follow the write into the null-sink",
+      "next": "ch-03-trace",
+      "targetKind": "scene",
+      "targetId": "ch-03-trace",
+      "flags": [
+        "followed-write"
+      ],
+      "voteOption": null,
+      "graphChoice": null,
+      "graphChapter": null,
+      "prototypeOnly": false,
+      "mappingNote": "VN-only patch outcome; the graph ch7 follow choice is the later bridge link."
+    },
+    {
+      "id": "trace-seal-sink",
+      "scene": "ch-03-trace",
+      "sceneChapter": 3,
+      "text": "Seal the sink and finish the patch",
+      "next": "ch-03-bridge",
+      "targetKind": "scene",
+      "targetId": "ch-03-bridge",
+      "flags": [
+        "sealed-sink"
+      ],
+      "voteOption": null,
+      "graphChoice": null,
+      "graphChapter": null,
+      "prototypeOnly": false,
+      "mappingNote": "VN-only trace outcome; the graph ch7 seal choice is the later bridge link."
+    },
+    {
+      "id": "follow-frames",
+      "scene": "ch-03-trace",
+      "sceneChapter": 3,
+      "text": "Follow the staged frames",
+      "next": "ch-03-bridge",
+      "targetKind": "scene",
+      "targetId": "ch-03-bridge",
+      "flags": [
+        "followed-frames"
+      ],
+      "voteOption": null,
+      "graphChoice": null,
+      "graphChapter": null,
+      "prototypeOnly": false,
+      "mappingNote": "VN-only trace outcome; the graph ch7 follow choice is the later bridge link."
+    },
+    {
+      "id": "open-simulation-6",
+      "scene": "ch-03-bridge",
+      "sceneChapter": 3,
+      "text": "Open the Simulation at Chapter 6",
+      "next": {
+        "type": "link",
+        "href": "/",
+        "label": "Simulation · Chapter 6 — seal the sink and finish the patch"
+      },
+      "targetKind": "link",
+      "targetId": "/",
+      "flags": [],
+      "voteOption": null,
+      "graphChoice": "g-ch-07-c1",
+      "graphChapter": 7,
+      "prototypeOnly": true,
+      "mappingNote": "Graph ch7 c1 (seal -> 6) realized as the bridge link to Chapter 6."
+    },
+    {
+      "id": "open-simulation-8",
+      "scene": "ch-03-bridge",
+      "sceneChapter": 3,
+      "text": "Open the Simulation at Chapter 8",
+      "next": {
+        "type": "link",
+        "href": "/",
+        "label": "Simulation · Chapter 8 — bring the frames to Elias"
+      },
+      "targetKind": "link",
+      "targetId": "/",
+      "flags": [],
+      "voteOption": null,
+      "graphChoice": "g-ch-07-c0",
+      "graphChapter": 7,
+      "prototypeOnly": true,
+      "mappingNote": "Graph ch7 c0 (follow frames -> 8) realized as the bridge link to Chapter 8."
+    },
+    {
+      "id": "return-to-quorum",
+      "scene": "ch-03-bridge",
+      "sceneChapter": 3,
+      "text": "Return to the quorum and the vote",
+      "next": "ch-02-quorum",
+      "targetKind": "scene",
+      "targetId": "ch-02-quorum",
+      "flags": [
+        "returned-to-quorum"
+      ],
+      "voteOption": null,
+      "graphChoice": null,
+      "graphChapter": null,
+      "prototypeOnly": false,
+      "mappingNote": "VN-only loop back to the vote; no graph equivalent in prototype scope."
+    },
+    {
+      "id": "accept-efficiency",
+      "scene": "ch-04-office",
+      "sceneChapter": 4,
+      "text": "Accept the efficiency and the centralization",
+      "next": "ch-04-ledger",
+      "targetKind": "scene",
+      "targetId": "ch-04-ledger",
+      "flags": [
+        "accepted-efficiency"
+      ],
+      "voteOption": null,
+      "graphChoice": null,
+      "graphChapter": null,
+      "prototypeOnly": false,
+      "mappingNote": "VN-only centralization beat; graph ch4 is a terminal with no choices."
+    },
+    {
+      "id": "ask-cost",
+      "scene": "ch-04-office",
+      "sceneChapter": 4,
+      "text": "Ask what the sliver of vulnerability costs",
+      "next": "ch-04-ledger",
+      "targetKind": "scene",
+      "targetId": "ch-04-ledger",
+      "flags": [
+        "asked-cost"
+      ],
+      "voteOption": null,
+      "graphChoice": null,
+      "graphChapter": null,
+      "prototypeOnly": false,
+      "mappingNote": "VN-only centralization beat; graph ch4 is a terminal with no choices."
+    },
+    {
+      "id": "accept-cost",
+      "scene": "ch-05-engine",
+      "sceneChapter": 5,
+      "text": "Accept the cost and keep the integrity",
+      "next": "ch-05-ledger",
+      "targetKind": "scene",
+      "targetId": "ch-05-ledger",
+      "flags": [
+        "accepted-cost"
+      ],
+      "voteOption": null,
+      "graphChoice": null,
+      "graphChapter": null,
+      "prototypeOnly": false,
+      "mappingNote": "VN-only resilience beat; graph ch5 is a terminal with no choices."
+    },
+    {
+      "id": "ask-latency",
+      "scene": "ch-05-engine",
+      "sceneChapter": 5,
+      "text": "Ask what the latency is costing the users",
+      "next": "ch-05-ledger",
+      "targetKind": "scene",
+      "targetId": "ch-05-ledger",
+      "flags": [
+        "asked-latency"
+      ],
+      "voteOption": null,
+      "graphChoice": null,
+      "graphChapter": null,
+      "prototypeOnly": false,
+      "mappingNote": "VN-only resilience beat; graph ch5 is a terminal with no choices."
+    }
+  ],
+  "handoffChoices": [
+    {
+      "id": "enter-core",
+      "from": "prologue",
+      "to": "ch-01-open",
+      "targetKind": "scene",
+      "text": "Enter the Aegis Core",
+      "layer": "canonical-prologue",
+      "note": "Canonical manuscript prologue cold open; hands off to the VN prototype scene ch-01-open."
+    }
+  ],
+  "edges": [
+    {
+      "from": "prologue",
+      "to": "ch-01-open",
+      "kind": "scene",
+      "choiceId": "enter-core",
+      "scope": "prototype"
+    },
+    {
+      "from": "ch-01-open",
+      "to": "ch-01-elias",
+      "kind": "scene",
+      "choiceId": "ask-elias",
+      "scope": "prototype"
+    },
+    {
+      "from": "ch-01-open",
+      "to": "ch-01-console",
+      "kind": "scene",
+      "choiceId": "examine-terminal",
+      "scope": "prototype"
+    },
+    {
+      "from": "ch-01-elias",
+      "to": "ch-01-console",
+      "kind": "scene",
+      "choiceId": "ask-mechanism",
+      "scope": "prototype"
+    },
+    {
+      "from": "ch-01-elias",
+      "to": "ch-01-console",
+      "kind": "scene",
+      "choiceId": "ask-risk",
+      "scope": "prototype"
+    },
+    {
+      "from": "ch-01-console",
+      "to": "ch-02-warning",
+      "kind": "scene",
+      "choiceId": "follow-leak",
+      "scope": "prototype"
+    },
+    {
+      "from": "ch-01-console",
+      "to": "ch-01-seal",
+      "kind": "scene",
+      "choiceId": "seal-pool",
+      "scope": "prototype"
+    },
+    {
+      "from": "ch-01-console",
+      "to": "ch-03-alert",
+      "kind": "scene",
+      "choiceId": "console-trace-null-sink",
+      "scope": "prototype"
+    },
+    {
+      "from": "ch-01-seal",
+      "to": "ch-02-warning",
+      "kind": "scene",
+      "choiceId": "report-seal",
+      "scope": "prototype"
+    },
+    {
+      "from": "ch-01-seal",
+      "to": "ch-01-console",
+      "kind": "scene",
+      "choiceId": "inspect-seal",
+      "scope": "prototype"
+    },
+    {
+      "from": "ch-02-warning",
+      "to": "ch-02-quorum",
+      "kind": "scene",
+      "choiceId": "ask-bft",
+      "scope": "prototype"
+    },
+    {
+      "from": "ch-02-warning",
+      "to": "ch-02-quorum",
+      "kind": "scene",
+      "choiceId": "ask-threshold",
+      "scope": "prototype"
+    },
+    {
+      "from": "ch-02-quorum",
+      "to": "ch-04-office",
+      "kind": "scene",
+      "choiceId": "lower-threshold",
+      "scope": "prototype"
+    },
+    {
+      "from": "ch-02-quorum",
+      "to": "ch-05-engine",
+      "kind": "scene",
+      "choiceId": "maintain-threshold",
+      "scope": "prototype"
+    },
+    {
+      "from": "ch-03-alert",
+      "to": "ch-02-quorum",
+      "kind": "scene",
+      "choiceId": "alert-elias",
+      "scope": "prototype"
+    },
+    {
+      "from": "ch-03-alert",
+      "to": "ch-03-patch",
+      "kind": "scene",
+      "choiceId": "patch-manually",
+      "scope": "prototype"
+    },
+    {
+      "from": "ch-03-alert",
+      "to": "ch-03-trace",
+      "kind": "scene",
+      "choiceId": "alert-trace-null-sink",
+      "scope": "prototype"
+    },
+    {
+      "from": "ch-03-patch",
+      "to": "ch-03-bridge",
+      "kind": "scene",
+      "choiceId": "patch-seal-sink",
+      "scope": "prototype"
+    },
+    {
+      "from": "ch-03-patch",
+      "to": "ch-03-trace",
+      "kind": "scene",
+      "choiceId": "patch-follow-write",
+      "scope": "prototype"
+    },
+    {
+      "from": "ch-03-trace",
+      "to": "ch-03-bridge",
+      "kind": "scene",
+      "choiceId": "trace-seal-sink",
+      "scope": "prototype"
+    },
+    {
+      "from": "ch-03-trace",
+      "to": "ch-03-bridge",
+      "kind": "scene",
+      "choiceId": "follow-frames",
+      "scope": "prototype"
+    },
+    {
+      "from": "ch-03-bridge",
+      "to": "/",
+      "kind": "link",
+      "choiceId": "open-simulation-6",
+      "scope": "prototype-only"
+    },
+    {
+      "from": "ch-03-bridge",
+      "to": "/",
+      "kind": "link",
+      "choiceId": "open-simulation-8",
+      "scope": "prototype-only"
+    },
+    {
+      "from": "ch-03-bridge",
+      "to": "ch-02-quorum",
+      "kind": "scene",
+      "choiceId": "return-to-quorum",
+      "scope": "prototype"
+    },
+    {
+      "from": "ch-04-office",
+      "to": "ch-04-ledger",
+      "kind": "scene",
+      "choiceId": "accept-efficiency",
+      "scope": "prototype"
+    },
+    {
+      "from": "ch-04-office",
+      "to": "ch-04-ledger",
+      "kind": "scene",
+      "choiceId": "ask-cost",
+      "scope": "prototype"
+    },
+    {
+      "from": "ch-05-engine",
+      "to": "ch-05-ledger",
+      "kind": "scene",
+      "choiceId": "accept-cost",
+      "scope": "prototype"
+    },
+    {
+      "from": "ch-05-engine",
+      "to": "ch-05-ledger",
+      "kind": "scene",
+      "choiceId": "ask-latency",
+      "scope": "prototype"
+    },
+    {
+      "from": "graph-ch-1",
+      "to": "graph-ch-2",
+      "kind": "graph-choice",
+      "choiceId": "g-ch-01-c0",
+      "scope": "prototype"
+    },
+    {
+      "from": "graph-ch-1",
+      "to": "graph-ch-3",
+      "kind": "graph-choice",
+      "choiceId": "g-ch-01-c1",
+      "scope": "prototype"
+    },
+    {
+      "from": "graph-ch-2",
+      "to": "graph-ch-4",
+      "kind": "graph-choice",
+      "choiceId": "g-ch-02-c0",
+      "scope": "prototype"
+    },
+    {
+      "from": "graph-ch-2",
+      "to": "graph-ch-5",
+      "kind": "graph-choice",
+      "choiceId": "g-ch-02-c1",
+      "scope": "prototype"
+    },
+    {
+      "from": "graph-ch-3",
+      "to": "graph-ch-2",
+      "kind": "graph-choice",
+      "choiceId": "g-ch-03-c0",
+      "scope": "prototype"
+    },
+    {
+      "from": "graph-ch-3",
+      "to": "graph-ch-6",
+      "kind": "graph-choice",
+      "choiceId": "g-ch-03-c1",
+      "scope": "prototype"
+    },
+    {
+      "from": "graph-ch-3",
+      "to": "graph-ch-7",
+      "kind": "graph-choice",
+      "choiceId": "g-ch-03-c2",
+      "scope": "prototype"
+    },
+    {
+      "from": "graph-ch-6",
+      "to": "graph-ch-2",
+      "kind": "graph-choice",
+      "choiceId": "g-ch-06-c0",
+      "scope": "full-only"
+    },
+    {
+      "from": "graph-ch-6",
+      "to": "graph-ch-8",
+      "kind": "graph-choice",
+      "choiceId": "g-ch-06-c1",
+      "scope": "full-only"
+    },
+    {
+      "from": "graph-ch-7",
+      "to": "graph-ch-8",
+      "kind": "graph-choice",
+      "choiceId": "g-ch-07-c0",
+      "scope": "prototype"
+    },
+    {
+      "from": "graph-ch-7",
+      "to": "graph-ch-6",
+      "kind": "graph-choice",
+      "choiceId": "g-ch-07-c1",
+      "scope": "prototype"
+    },
+    {
+      "from": "graph-ch-8",
+      "to": "graph-ch-2",
+      "kind": "graph-choice",
+      "choiceId": "g-ch-08-c0",
+      "scope": "full-only"
+    },
+    {
+      "from": "graph-ch-8",
+      "to": "graph-ch-5",
+      "kind": "graph-choice",
+      "choiceId": "g-ch-08-c1",
+      "scope": "full-only"
+    },
+    {
+      "from": "graph-ch-8",
+      "to": "graph-ch-9",
+      "kind": "graph-choice",
+      "choiceId": "g-ch-08-c2",
+      "scope": "full-only"
+    },
+    {
+      "from": "graph-ch-9",
+      "to": "graph-ch-10",
+      "kind": "graph-choice",
+      "choiceId": "g-ch-09-c0",
+      "scope": "full-only"
+    },
+    {
+      "from": "graph-ch-9",
+      "to": "graph-ch-11",
+      "kind": "graph-choice",
+      "choiceId": "g-ch-09-c1",
+      "scope": "full-only"
+    },
+    {
+      "from": "graph-ch-9",
+      "to": "graph-ch-12",
+      "kind": "graph-choice",
+      "choiceId": "g-ch-09-c2",
+      "scope": "full-only"
+    },
+    {
+      "from": "graph-ch-10",
+      "to": "graph-ch-11",
+      "kind": "graph-choice",
+      "choiceId": "g-ch-10-c0",
+      "scope": "full-only"
+    },
+    {
+      "from": "graph-ch-10",
+      "to": "graph-ch-12",
+      "kind": "graph-choice",
+      "choiceId": "g-ch-10-c1",
+      "scope": "full-only"
+    },
+    {
+      "from": "graph-ch-11",
+      "to": "graph-ch-12",
+      "kind": "graph-choice",
+      "choiceId": "g-ch-11-c0",
+      "scope": "full-only"
+    },
+    {
+      "from": "graph-ch-11",
+      "to": "graph-ch-12",
+      "kind": "graph-choice",
+      "choiceId": "g-ch-11-c1",
+      "scope": "full-only"
+    },
+    {
+      "from": "graph-ch-11",
+      "to": "graph-ch-12",
+      "kind": "graph-choice",
+      "choiceId": "g-ch-11-c2",
+      "scope": "full-only"
+    },
+    {
+      "from": "graph-ch-12",
+      "to": "graph-ch-13",
+      "kind": "graph-choice",
+      "choiceId": "g-ch-12-c0",
+      "scope": "full-only"
+    },
+    {
+      "from": "graph-ch-13",
+      "to": "graph-ch-14",
+      "kind": "graph-choice",
+      "choiceId": "g-ch-13-c0",
+      "scope": "full-only"
+    },
+    {
+      "from": "graph-ch-13",
+      "to": "graph-ch-15",
+      "kind": "graph-choice",
+      "choiceId": "g-ch-13-c1",
+      "scope": "full-only"
+    },
+    {
+      "from": "graph-ch-15",
+      "to": "graph-ch-16",
+      "kind": "graph-choice",
+      "choiceId": "g-ch-15-c0",
+      "scope": "full-only"
+    },
+    {
+      "from": "graph-ch-16",
+      "to": "graph-ch-17",
+      "kind": "graph-choice",
+      "choiceId": "g-ch-16-c0",
+      "scope": "full-only"
+    },
+    {
+      "from": "graph-ch-16",
+      "to": "graph-ch-18",
+      "kind": "graph-choice",
+      "choiceId": "g-ch-16-c1",
+      "scope": "full-only"
+    },
+    {
+      "from": "graph-ch-17",
+      "to": "graph-ch-18",
+      "kind": "graph-choice",
+      "choiceId": "g-ch-17-c0",
+      "scope": "full-only"
+    },
+    {
+      "from": "graph-ch-17",
+      "to": "graph-ch-19",
+      "kind": "graph-choice",
+      "choiceId": "g-ch-17-c1",
+      "scope": "full-only"
+    },
+    {
+      "from": "graph-ch-18",
+      "to": "graph-ch-19",
+      "kind": "graph-choice",
+      "choiceId": "g-ch-18-c0",
+      "scope": "full-only"
+    },
+    {
+      "from": "graph-ch-18",
+      "to": "graph-ch-20",
+      "kind": "graph-choice",
+      "choiceId": "g-ch-18-c1",
+      "scope": "full-only"
+    },
+    {
+      "from": "graph-ch-19",
+      "to": "graph-ch-20",
+      "kind": "graph-choice",
+      "choiceId": "g-ch-19-c0",
+      "scope": "full-only"
+    },
+    {
+      "from": "graph-ch-19",
+      "to": "graph-ch-20",
+      "kind": "graph-choice",
+      "choiceId": "g-ch-19-c1",
+      "scope": "full-only"
+    }
+  ],
+  "orphans": {
+    "sceneChoices": [],
+    "choiceTargets": [],
+    "graphChoices": [],
+    "duplicateEntryIds": false,
+    "duplicateSceneIds": false,
+    "duplicateChoiceIds": false
+  },
+  "prototypeOnly": [
+    {
+      "kind": "scene",
+      "id": "ch-03-bridge",
+      "reason": "Prototype-only bridge to the wider Simulation; its exits are client-side links to graph chapters 6/8."
+    },
+    {
+      "kind": "choice",
+      "id": "open-simulation-6",
+      "reason": "Client-side link to the Simulation; not a unified entry."
+    },
+    {
+      "kind": "choice",
+      "id": "open-simulation-8",
+      "reason": "Client-side link to the Simulation; not a unified entry."
+    },
+    {
+      "kind": "graph-choice",
+      "id": "g-ch-06-c0",
+      "reason": "Outside the ch1-5 prototype; full scope only."
+    },
+    {
+      "kind": "graph-choice",
+      "id": "g-ch-06-c1",
+      "reason": "Outside the ch1-5 prototype; full scope only."
+    },
+    {
+      "kind": "graph-choice",
+      "id": "g-ch-08-c0",
+      "reason": "Outside the ch1-5 prototype; full scope only."
+    },
+    {
+      "kind": "graph-choice",
+      "id": "g-ch-08-c1",
+      "reason": "Outside the ch1-5 prototype; full scope only."
+    },
+    {
+      "kind": "graph-choice",
+      "id": "g-ch-08-c2",
+      "reason": "Outside the ch1-5 prototype; full scope only."
+    },
+    {
+      "kind": "graph-choice",
+      "id": "g-ch-09-c0",
+      "reason": "Outside the ch1-5 prototype; full scope only."
+    },
+    {
+      "kind": "graph-choice",
+      "id": "g-ch-09-c1",
+      "reason": "Outside the ch1-5 prototype; full scope only."
+    },
+    {
+      "kind": "graph-choice",
+      "id": "g-ch-09-c2",
+      "reason": "Outside the ch1-5 prototype; full scope only."
+    },
+    {
+      "kind": "graph-choice",
+      "id": "g-ch-10-c0",
+      "reason": "Outside the ch1-5 prototype; full scope only."
+    },
+    {
+      "kind": "graph-choice",
+      "id": "g-ch-10-c1",
+      "reason": "Outside the ch1-5 prototype; full scope only."
+    },
+    {
+      "kind": "graph-choice",
+      "id": "g-ch-11-c0",
+      "reason": "Outside the ch1-5 prototype; full scope only."
+    },
+    {
+      "kind": "graph-choice",
+      "id": "g-ch-11-c1",
+      "reason": "Outside the ch1-5 prototype; full scope only."
+    },
+    {
+      "kind": "graph-choice",
+      "id": "g-ch-11-c2",
+      "reason": "Outside the ch1-5 prototype; full scope only."
+    },
+    {
+      "kind": "graph-choice",
+      "id": "g-ch-12-c0",
+      "reason": "Outside the ch1-5 prototype; full scope only."
+    },
+    {
+      "kind": "graph-choice",
+      "id": "g-ch-13-c0",
+      "reason": "Outside the ch1-5 prototype; full scope only."
+    },
+    {
+      "kind": "graph-choice",
+      "id": "g-ch-13-c1",
+      "reason": "Outside the ch1-5 prototype; full scope only."
+    },
+    {
+      "kind": "graph-choice",
+      "id": "g-ch-15-c0",
+      "reason": "Outside the ch1-5 prototype; full scope only."
+    },
+    {
+      "kind": "graph-choice",
+      "id": "g-ch-16-c0",
+      "reason": "Outside the ch1-5 prototype; full scope only."
+    },
+    {
+      "kind": "graph-choice",
+      "id": "g-ch-16-c1",
+      "reason": "Outside the ch1-5 prototype; full scope only."
+    },
+    {
+      "kind": "graph-choice",
+      "id": "g-ch-17-c0",
+      "reason": "Outside the ch1-5 prototype; full scope only."
+    },
+    {
+      "kind": "graph-choice",
+      "id": "g-ch-17-c1",
+      "reason": "Outside the ch1-5 prototype; full scope only."
+    },
+    {
+      "kind": "graph-choice",
+      "id": "g-ch-18-c0",
+      "reason": "Outside the ch1-5 prototype; full scope only."
+    },
+    {
+      "kind": "graph-choice",
+      "id": "g-ch-18-c1",
+      "reason": "Outside the ch1-5 prototype; full scope only."
+    },
+    {
+      "kind": "graph-choice",
+      "id": "g-ch-19-c0",
+      "reason": "Outside the ch1-5 prototype; full scope only."
+    },
+    {
+      "kind": "graph-choice",
+      "id": "g-ch-19-c1",
+      "reason": "Outside the ch1-5 prototype; full scope only."
+    },
+    {
+      "kind": "graph-ending",
+      "id": "ending-14",
+      "reason": "Full-scope terminal; not reachable in the ch1-5 prototype."
+    },
+    {
+      "kind": "graph-ending",
+      "id": "ending-20",
+      "reason": "Full-scope terminal; not reachable in the ch1-5 prototype."
+    },
+    {
+      "kind": "vote",
+      "id": "vote-G-2029-051",
+      "reason": "Full-scope governance vote; not in the prototype."
+    },
+    {
+      "kind": "code-beat",
+      "id": "beat-chapter7_null_triage",
+      "reason": "Full-scope code beat; not in the prototype."
+    },
+    {
+      "kind": "code-beat",
+      "id": "beat-chapter8_frozen_loop",
+      "reason": "Full-scope code beat; not in the prototype."
+    },
+    {
+      "kind": "code-beat",
+      "id": "beat-chapter9_frozen_quorum",
+      "reason": "Full-scope code beat; not in the prototype."
+    },
+    {
+      "kind": "code-beat",
+      "id": "beat-chapter11_evidence_ledger",
+      "reason": "Full-scope code beat; not in the prototype."
+    },
+    {
+      "kind": "code-beat",
+      "id": "beat-chapter12_pattern_check",
+      "reason": "Full-scope code beat; not in the prototype."
+    },
+    {
+      "kind": "code-beat",
+      "id": "beat-chapter13_frame_sequence",
+      "reason": "Full-scope code beat; not in the prototype."
+    },
+    {
+      "kind": "code-beat",
+      "id": "beat-chapter14_quorum_reconciliation",
+      "reason": "Full-scope code beat; not in the prototype."
+    },
+    {
+      "kind": "code-beat",
+      "id": "beat-chapter15_ring_drain",
+      "reason": "Full-scope code beat; not in the prototype."
+    },
+    {
+      "kind": "code-beat",
+      "id": "beat-chapter16_correction_window",
+      "reason": "Full-scope code beat; not in the prototype."
+    },
+    {
+      "kind": "code-beat",
+      "id": "beat-chapter17_unregistered_voters",
+      "reason": "Full-scope code beat; not in the prototype."
+    },
+    {
+      "kind": "code-beat",
+      "id": "beat-chapter18_backpressure",
+      "reason": "Full-scope code beat; not in the prototype."
+    },
+    {
+      "kind": "code-beat",
+      "id": "beat-chapter19_hash_chain",
+      "reason": "Full-scope code beat; not in the prototype."
+    },
+    {
+      "kind": "code-beat",
+      "id": "beat-chapter20_gap_audit",
+      "reason": "Full-scope code beat; not in the prototype."
+    },
+    {
+      "kind": "manuscript-entry",
+      "id": "manuscript-ch-06",
+      "reason": "Full-scope manuscript chapter; not in the ch1-5 prototype."
+    },
+    {
+      "kind": "manuscript-entry",
+      "id": "manuscript-ch-07",
+      "reason": "Full-scope manuscript chapter; not in the ch1-5 prototype."
+    },
+    {
+      "kind": "manuscript-entry",
+      "id": "manuscript-ch-08",
+      "reason": "Full-scope manuscript chapter; not in the ch1-5 prototype."
+    },
+    {
+      "kind": "manuscript-entry",
+      "id": "manuscript-ch-09",
+      "reason": "Full-scope manuscript chapter; not in the ch1-5 prototype."
+    },
+    {
+      "kind": "manuscript-entry",
+      "id": "manuscript-ch-10",
+      "reason": "Full-scope manuscript chapter; not in the ch1-5 prototype."
+    },
+    {
+      "kind": "manuscript-entry",
+      "id": "manuscript-ch-11",
+      "reason": "Full-scope manuscript chapter; not in the ch1-5 prototype."
+    },
+    {
+      "kind": "manuscript-entry",
+      "id": "manuscript-ch-12",
+      "reason": "Full-scope manuscript chapter; not in the ch1-5 prototype."
+    },
+    {
+      "kind": "manuscript-entry",
+      "id": "manuscript-ch-13",
+      "reason": "Full-scope manuscript chapter; not in the ch1-5 prototype."
+    },
+    {
+      "kind": "manuscript-entry",
+      "id": "manuscript-ch-14",
+      "reason": "Full-scope manuscript chapter; not in the ch1-5 prototype."
+    },
+    {
+      "kind": "manuscript-entry",
+      "id": "manuscript-ch-15",
+      "reason": "Full-scope manuscript chapter; not in the ch1-5 prototype."
+    },
+    {
+      "kind": "manuscript-entry",
+      "id": "manuscript-ch-16",
+      "reason": "Full-scope manuscript chapter; not in the ch1-5 prototype."
+    },
+    {
+      "kind": "manuscript-entry",
+      "id": "manuscript-ch-17",
+      "reason": "Full-scope manuscript chapter; not in the ch1-5 prototype."
+    },
+    {
+      "kind": "manuscript-entry",
+      "id": "manuscript-ch-18",
+      "reason": "Full-scope manuscript chapter; not in the ch1-5 prototype."
+    },
+    {
+      "kind": "manuscript-entry",
+      "id": "manuscript-ch-19",
+      "reason": "Full-scope manuscript chapter; not in the ch1-5 prototype."
+    },
+    {
+      "kind": "manuscript-entry",
+      "id": "manuscript-ch-20",
+      "reason": "Full-scope manuscript chapter; not in the ch1-5 prototype."
+    },
+    {
+      "kind": "manuscript-entry",
+      "id": "manuscript-ch-21",
+      "reason": "Full-scope manuscript chapter; not in the ch1-5 prototype."
+    },
+    {
+      "kind": "manuscript-entry",
+      "id": "manuscript-ch-22",
+      "reason": "Full-scope manuscript chapter; not in the ch1-5 prototype."
+    },
+    {
+      "kind": "manuscript-entry",
+      "id": "manuscript-ch-23",
+      "reason": "Full-scope manuscript chapter; not in the ch1-5 prototype."
+    },
+    {
+      "kind": "manuscript-entry",
+      "id": "manuscript-ch-24",
+      "reason": "Full-scope manuscript chapter; not in the ch1-5 prototype."
+    },
+    {
+      "kind": "manuscript-entry",
+      "id": "manuscript-ch-25",
+      "reason": "Full-scope manuscript chapter; not in the ch1-5 prototype."
+    },
+    {
+      "kind": "manuscript-entry",
+      "id": "manuscript-ch-26",
+      "reason": "Full-scope manuscript chapter; not in the ch1-5 prototype."
+    },
+    {
+      "kind": "manuscript-entry",
+      "id": "manuscript-ch-27",
+      "reason": "Full-scope manuscript chapter; not in the ch1-5 prototype."
+    },
+    {
+      "kind": "manuscript-entry",
+      "id": "manuscript-ch-28",
+      "reason": "Full-scope manuscript chapter; not in the ch1-5 prototype."
+    },
+    {
+      "kind": "manuscript-entry",
+      "id": "manuscript-ch-29",
+      "reason": "Full-scope manuscript chapter; not in the ch1-5 prototype."
+    },
+    {
+      "kind": "manuscript-entry",
+      "id": "manuscript-ch-30",
+      "reason": "Full-scope manuscript chapter; not in the ch1-5 prototype."
+    },
+    {
+      "kind": "manuscript-entry",
+      "id": "manuscript-ch-31",
+      "reason": "Full-scope manuscript chapter; not in the ch1-5 prototype."
+    },
+    {
+      "kind": "manuscript-entry",
+      "id": "manuscript-ch-32",
+      "reason": "Full-scope manuscript chapter; not in the ch1-5 prototype."
+    },
+    {
+      "kind": "manuscript-entry",
+      "id": "manuscript-ch-33",
+      "reason": "Full-scope manuscript chapter; not in the ch1-5 prototype."
+    },
+    {
+      "kind": "manuscript-entry",
+      "id": "manuscript-ch-34",
+      "reason": "Full-scope manuscript chapter; not in the ch1-5 prototype."
+    },
+    {
+      "kind": "manuscript-entry",
+      "id": "manuscript-ch-35",
+      "reason": "Full-scope manuscript chapter; not in the ch1-5 prototype."
+    },
+    {
+      "kind": "manuscript-entry",
+      "id": "manuscript-ch-36",
+      "reason": "Full-scope manuscript chapter; not in the ch1-5 prototype."
+    },
+    {
+      "kind": "manuscript-entry",
+      "id": "manuscript-ch-37",
+      "reason": "Full-scope manuscript chapter; not in the ch1-5 prototype."
+    },
+    {
+      "kind": "manuscript-entry",
+      "id": "manuscript-ch-38",
+      "reason": "Full-scope manuscript chapter; not in the ch1-5 prototype."
+    },
+    {
+      "kind": "manuscript-entry",
+      "id": "manuscript-ch-epilogue",
+      "reason": "Full-scope manuscript chapter; not in the ch1-5 prototype."
+    }
+  ],
+  "hashChecks": {
+    "bodies": {
+      "manuscript-prologue": {
+        "source": "8c3884751d6c8aab4220f97fa4feedc0c27644bd447af1704660b76a4a4113fc",
+        "unified": "8c3884751d6c8aab4220f97fa4feedc0c27644bd447af1704660b76a4a4113fc",
+        "bodyDeclared": "8c3884751d6c8aab4220f97fa4feedc0c27644bd447af1704660b76a4a4113fc",
+        "ok": true
+      },
+      "manuscript-ch-01": {
+        "source": "c63238a4f49e3cc899c6b0bef40c7a0478258289315da98abf83a3ef5a677ace",
+        "unified": "c63238a4f49e3cc899c6b0bef40c7a0478258289315da98abf83a3ef5a677ace",
+        "bodyDeclared": "c63238a4f49e3cc899c6b0bef40c7a0478258289315da98abf83a3ef5a677ace",
+        "ok": true
+      },
+      "manuscript-ch-02": {
+        "source": "0f2f3aed2a20159b6c3a6f8dce90da3979564432a433c57e43646d326aedb9c1",
+        "unified": "0f2f3aed2a20159b6c3a6f8dce90da3979564432a433c57e43646d326aedb9c1",
+        "bodyDeclared": "0f2f3aed2a20159b6c3a6f8dce90da3979564432a433c57e43646d326aedb9c1",
+        "ok": true
+      },
+      "manuscript-ch-03": {
+        "source": "05ccff4f6e5eecb04ca779195bd9c3ebffe87c7a268d28a4f7a06cba6bde0c6c",
+        "unified": "05ccff4f6e5eecb04ca779195bd9c3ebffe87c7a268d28a4f7a06cba6bde0c6c",
+        "bodyDeclared": "05ccff4f6e5eecb04ca779195bd9c3ebffe87c7a268d28a4f7a06cba6bde0c6c",
+        "ok": true
+      },
+      "manuscript-ch-04": {
+        "source": "cc28ebfeb706a01b411bb45fb164b6e0e8d6f47de8617398c7f0a161539d022e",
+        "unified": "cc28ebfeb706a01b411bb45fb164b6e0e8d6f47de8617398c7f0a161539d022e",
+        "bodyDeclared": "cc28ebfeb706a01b411bb45fb164b6e0e8d6f47de8617398c7f0a161539d022e",
+        "ok": true
+      },
+      "manuscript-ch-05": {
+        "source": "92d2c41be1cea22eac7412564e192060e9628eb9c5253fad4a9021a9d62e08b0",
+        "unified": "92d2c41be1cea22eac7412564e192060e9628eb9c5253fad4a9021a9d62e08b0",
+        "bodyDeclared": "92d2c41be1cea22eac7412564e192060e9628eb9c5253fad4a9021a9d62e08b0",
+        "ok": true
+      }
+    },
+    "prose": {
+      "ch-01-open": {
+        "sourceText": "9ff03d7eae1e9a77aa30d07ac608387818aba169f46fab8dfbcb41412ef5be6e",
+        "normalized": "001272a237228480ff71126ab15bca36f23aa3dda0393d0d6f5883e1fa496033",
+        "declaredSource": "9ff03d7eae1e9a77aa30d07ac608387818aba169f46fab8dfbcb41412ef5be6e",
+        "declaredProse": "001272a237228480ff71126ab15bca36f23aa3dda0393d0d6f5883e1fa496033",
+        "ok": true
+      },
+      "ch-01-elias": {
+        "sourceText": "ba1095fb3c5316edf86caecc71636b7ea419ec69a9961e729f3e6e635fbe4ac2",
+        "normalized": "bb3b7c9812ba0389361a2e03370fe78e1f80e484c9ad40dfdc222f35c26a0467",
+        "declaredSource": "ba1095fb3c5316edf86caecc71636b7ea419ec69a9961e729f3e6e635fbe4ac2",
+        "declaredProse": "bb3b7c9812ba0389361a2e03370fe78e1f80e484c9ad40dfdc222f35c26a0467",
+        "ok": true
+      },
+      "ch-01-console": {
+        "sourceText": "8e5485f987ccd7cd9ee21ba0f20c2c6fb06affedd0387a3429294d06cd893ce4",
+        "normalized": "8a6d796c8cad6f0f431271be8ed01ccd54c3c3e75882b969da8ef9dbe3aedc1a",
+        "declaredSource": "8e5485f987ccd7cd9ee21ba0f20c2c6fb06affedd0387a3429294d06cd893ce4",
+        "declaredProse": "8a6d796c8cad6f0f431271be8ed01ccd54c3c3e75882b969da8ef9dbe3aedc1a",
+        "ok": true
+      },
+      "ch-01-seal": {
+        "sourceText": "4db61cba1ffbbcf88ec85fa97c10bd11927ba91fd7e61e55edeeca03e93ef4e3",
+        "normalized": "b2c60488ccea3aa05b1b23a35a069e8c84febaf29a3bb9e69382eba93840a91c",
+        "declaredSource": "4db61cba1ffbbcf88ec85fa97c10bd11927ba91fd7e61e55edeeca03e93ef4e3",
+        "declaredProse": "b2c60488ccea3aa05b1b23a35a069e8c84febaf29a3bb9e69382eba93840a91c",
+        "ok": true
+      },
+      "ch-02-warning": {
+        "sourceText": "807ca766ed98dcb7ce49128a6cf580bcd8e2f6f10b2fae64e07e7732e7f4c7a2",
+        "normalized": "a95de7c64366d1d95124d24250b4e4d8ae9e21874874c618824415d0757b07cc",
+        "declaredSource": "807ca766ed98dcb7ce49128a6cf580bcd8e2f6f10b2fae64e07e7732e7f4c7a2",
+        "declaredProse": "a95de7c64366d1d95124d24250b4e4d8ae9e21874874c618824415d0757b07cc",
+        "ok": true
+      },
+      "ch-02-quorum": {
+        "sourceText": "f5f6bc43aa99e8228d275a49684bf5142d66a5adda8fc9ce43bbdf34bc1ad249",
+        "normalized": "c0fa266f71d6ef1b8e470c1654f925e815fbfd6bb9425b0834f96614293939bd",
+        "declaredSource": "f5f6bc43aa99e8228d275a49684bf5142d66a5adda8fc9ce43bbdf34bc1ad249",
+        "declaredProse": "c0fa266f71d6ef1b8e470c1654f925e815fbfd6bb9425b0834f96614293939bd",
+        "ok": true
+      },
+      "ch-03-alert": {
+        "sourceText": "b9b2f7d7dc1b62703a287ba0686ef4efae0de205bad4fd3a23ebe6a0a3e53563",
+        "normalized": "700cf2de547e06873b95be450c943fe9982a62607b0cac3e2a430f2aeb4c821d",
+        "declaredSource": "b9b2f7d7dc1b62703a287ba0686ef4efae0de205bad4fd3a23ebe6a0a3e53563",
+        "declaredProse": "700cf2de547e06873b95be450c943fe9982a62607b0cac3e2a430f2aeb4c821d",
+        "ok": true
+      },
+      "ch-03-patch": {
+        "sourceText": "e2ef38738be555ab2022fd1d146d4a3d05d8d422cd34a067056c61bbf1e3483f",
+        "normalized": "42f0f84cc12aa5db04d4c310fe3bff9bc996fca9b3a5df48ee94bbe2f257b2f3",
+        "declaredSource": "e2ef38738be555ab2022fd1d146d4a3d05d8d422cd34a067056c61bbf1e3483f",
+        "declaredProse": "42f0f84cc12aa5db04d4c310fe3bff9bc996fca9b3a5df48ee94bbe2f257b2f3",
+        "ok": true
+      },
+      "ch-03-trace": {
+        "sourceText": "a38d5c576e5c099e504daeccbd584ab9e7f5ea9807c1545ed44ca4f93e321958",
+        "normalized": "3d6140ce994083b0619ab1537b55f316b464d60a584fc962f8e6f530771e9a16",
+        "declaredSource": "a38d5c576e5c099e504daeccbd584ab9e7f5ea9807c1545ed44ca4f93e321958",
+        "declaredProse": "3d6140ce994083b0619ab1537b55f316b464d60a584fc962f8e6f530771e9a16",
+        "ok": true
+      },
+      "ch-03-bridge": {
+        "sourceText": "03dd5156d95f713939e3b892d7cc1f2eae07275c59c19e21de9433c0903da6f5",
+        "normalized": "868ad7957c4a5bf58cc8764ec5ad3af61aaabb6202dc066d348805539ddbe427",
+        "declaredSource": "03dd5156d95f713939e3b892d7cc1f2eae07275c59c19e21de9433c0903da6f5",
+        "declaredProse": "868ad7957c4a5bf58cc8764ec5ad3af61aaabb6202dc066d348805539ddbe427",
+        "ok": true
+      },
+      "ch-04-office": {
+        "sourceText": "4b12234d18e8818ffa8ff57e6724384b8a1ec8adecc450eec9686bc0364cedfb",
+        "normalized": "ed33dd95a5dc03a867507f30f9a33e2443cf48eac2394b915f10482e0734242d",
+        "declaredSource": "4b12234d18e8818ffa8ff57e6724384b8a1ec8adecc450eec9686bc0364cedfb",
+        "declaredProse": "ed33dd95a5dc03a867507f30f9a33e2443cf48eac2394b915f10482e0734242d",
+        "ok": true
+      },
+      "ch-04-ledger": {
+        "sourceText": "63a0a161820287bdbd6479def2a93c9cb3b68a55abd595de70d3611bd76d13e2",
+        "normalized": "27d94397509c78cb98054e0a16d16b089a10630481cc4b317b42f34526c8da93",
+        "declaredSource": "63a0a161820287bdbd6479def2a93c9cb3b68a55abd595de70d3611bd76d13e2",
+        "declaredProse": "27d94397509c78cb98054e0a16d16b089a10630481cc4b317b42f34526c8da93",
+        "ok": true
+      },
+      "ch-05-engine": {
+        "sourceText": "974eb087aab7c8e8b7fb59faed0caa08f867e01cc07127662030bfa127a30819",
+        "normalized": "de83c2f2ef9e8e8a24743bc246fd735dacf41646b96c2daeb31d2aa5f0b7f2f9",
+        "declaredSource": "974eb087aab7c8e8b7fb59faed0caa08f867e01cc07127662030bfa127a30819",
+        "declaredProse": "de83c2f2ef9e8e8a24743bc246fd735dacf41646b96c2daeb31d2aa5f0b7f2f9",
+        "ok": true
+      },
+      "ch-05-ledger": {
+        "sourceText": "b38eb8f92d002824993e154b24446ae364d6fe66d44dd5dc88fa36561b7b34b1",
+        "normalized": "071a6c82a6563f0b62eefe3d8babd3983e20cb6e18a56356af5490b715c34e15",
+        "declaredSource": "b38eb8f92d002824993e154b24446ae364d6fe66d44dd5dc88fa36561b7b34b1",
+        "declaredProse": "071a6c82a6563f0b62eefe3d8babd3983e20cb6e18a56356af5490b715c34e15",
+        "ok": true
+      }
+    },
+    "sources": {
+      "walkthroughManifest": "2ad146c8cdd07d924ed93047c7b52876760d6943ebbffff68343c11b667613a3",
+      "manuscript": "ed0fbd5c8dde6f0a09c7aa5a47b7bddc7a184909030480f6976c868fa4974098",
+      "vnManifest": "87faed5afae74a945ad8d9ecd5f0de2eb126365f1c674cc9f801d5f7b36522f3",
+      "narrativeData": "89862239669f9191a4938eb673e45f581648f5a82080cab826fe0cfdab93529a",
+      "expansionsPackage": "411f67ecff92bb41da199eb05c7a01c0d520d0f3ae480f17594645007c543cb7",
+      "artManifest": "333110eb16bd0891c54e538019d659acfdd3712cc24393ae850b0aab61379ff7"
+    }
+  },
+  "counts": {
+    "manuscriptEntries": 40,
+    "manuscriptInPrototype": 6,
+    "manuscriptFullOnly": 34,
+    "graphChapters": 20,
+    "graphChoices": 34,
+    "graphChoicesPrototype": 9,
+    "graphChoicesFullOnly": 25,
+    "graphEndings": 4,
+    "graphEndingsPrototype": 2,
+    "graphCodeBeats": 14,
+    "graphCodeBeatsPrototype": 1,
+    "graphCodeBeatsFullOnly": 13,
+    "votes": 2,
+    "votesPrototype": 1,
+    "vnScenes": 14,
+    "vnChoices": 27,
+    "vnChoicesMappedToGraph": 9,
+    "vnChoicesWithoutGraph": 18,
+    "handoffChoices": 1,
+    "prototypeOnlyScenes": 1,
+    "prototypeOnlyChoices": 2,
+    "edges": 62,
+    "prototypeOnlyMarkers": 78
+  }
+}

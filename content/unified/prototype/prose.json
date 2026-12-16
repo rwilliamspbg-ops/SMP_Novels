@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "normalization": {
+    "from": "second-person",
+    "to": "third-person",
+    "protagonist": "the witness",
+    "rule": "Narration is rewritten in third person; direct speech retains 'you' as quoted address and is recorded as exception DS-1.",
+    "exceptions": [
+      "DS-1: direct speech retains second-person address (for example, 'You felt it too'). This is quoted speech, not narration."
+    ]
+  },
+  "scenes": [
+    {
+      "id": "ch-01-open",
+      "prose": "The Aegis Core wakes the witness before the witness's eyes do. A brass ceiling of pipes ticks overhead, and the floor is warm through the witness's soles, as if the building has been running all night. The witness is in the machine hall, not the apartment. Elias Vance stands at a terminal the size of a door, his brass goggles pushed up into his hair, his coat smelling of ozone and cold oil.\n\n‘The FramePool is leaking,’ he says, not looking up. ‘If we cannot stabilize the memory allocation, the entire Cognoscent Echo will collapse into noise.’\n\nOn the screen, a forest of frames scrolls past. One is missing. The hum under the floor changes pitch, just slightly, like a held breath. Somewhere above, a gear turns with a sound like a key in a lock. The witness remembers the blackout from last night, the building block gone dark and the emergency lights stuttering. Now the Core is awake, and it is asking the witness to help it remember. A diagnostic pane lowers over the terminal, patient and bright, waiting for a FramePool implementation.",
+      "exception": "DS-1",
+      "notes": "Cold open. Narration third person; Elias's dialogue retains quoted second-person address.",
+      "proseSha256": "001272a237228480ff71126ab15bca36f23aa3dda0393d0d6f5883e1fa496033",
+      "sourceTextSha256": "9ff03d7eae1e9a77aa30d07ac608387818aba169f46fab8dfbcb41412ef5be6e"
+    },
+    {
+      "id": "ch-01-elias",
+      "prose": "Elias finally looks at the witness. ‘You felt it too,’ he says. ‘The FramePool is not a bug in the code. It is a buffer that forgot it was borrowed. Every frame that should have been reused is being handed out twice, and the allocator is counting the second hand as a new one.’\n\nHe taps the screen. A stack of memory blocks tilts, then collapses into a single bright line. ‘If we patch the symptom, the leak waits. If we follow it, we find out what it is feeding on.’\n\nThe witness asks which one he would choose. He smiles without humor. ‘I would follow it. But you are the one with the terminal.’ The holographic rings above the console pulse in time with the witness's heartbeat, or maybe the witness's pulse is shaping the light.",
+      "exception": "DS-1",
+      "notes": "Character beat. Narration third person; two direct-speech passages retain quoted address.",
+      "proseSha256": "bb3b7c9812ba0389361a2e03370fe78e1f80e484c9ad40dfdc222f35c26a0467",
+      "sourceTextSha256": "ba1095fb3c5316edf86caecc71636b7ea419ec69a9961e729f3e6e635fbe4ac2"
+    },
+    {
+      "id": "ch-01-console",
+      "prose": "The witness pulls the keyboard toward them. The terminal answers in a calm monospace, listing frames in batches of sixty-four. Most are healthy. A few are marked REUSED but still checked out, their reference counts stuck at one. The leak is not in the network. It is in the memory fabric, where a pool keeps handing back a buffer that someone still holds.\n\nThe code challenge waits in the middle of the screen: a FramePool implementation with an empty acquire and release. Elias watches the witness's hands, not their face. The lesson is called FramePool: zero-copy buffer reuse, and the objective is simple enough to be dangerous—return a frame of the requested size, release it back to the pool, and never hand the same buffer to two borrowers at once.\n\nThe witness starts typing. The first version compiles. The second one reuses a buffer that is still checked out, and the terminal flashes red.",
+      "exception": null,
+      "notes": "Code-beat scene. No direct speech; fully third person.",
+      "proseSha256": "8a6d796c8cad6f0f431271be8ed01ccd54c3c3e75882b969da8ef9dbe3aedc1a",
+      "sourceTextSha256": "8e5485f987ccd7cd9ee21ba0f20c2c6fb06affedd0387a3429294d06cd893ce4"
+    },
+    {
+      "id": "ch-01-seal",
+      "prose": "The witness seals the pool and restarts the service. The hum drops an octave. The frames stop doubling. For a moment the Aegis Core looks stable, almost ordinary.\n\nThen Elias reads the log and goes quiet. ‘You cut the trace,’ he says. ‘The leak is gone, but we no longer know where it came from.’\n\nThe seal holds. The question is what the witness is willing to leave unknown. Outside the hall, the building's emergency lights dim one by one, as if the night is waiting for the witness's answer.",
+      "exception": "DS-1",
+      "notes": "Consequence beat. Narration third person; Elias's line is quoted speech.",
+      "proseSha256": "b2c60488ccea3aa05b1b23a35a069e8c84febaf29a3bb9e69382eba93840a91c",
+      "sourceTextSha256": "4db61cba1ffbbcf88ec85fa97c10bd11927ba91fd7e61e55edeeca03e93ef4e3"
+    },
+    {
+      "id": "ch-02-warning",
+      "prose": "Elias pulls the witness into the quorum chamber, a round room of brass voting rings and holographic arcs. The lights are amber, the air tastes of copper. On the far ring, six nodes blink in disagreeing colors.\n\n‘It is a Byzantine failure in the consensus layer,’ he says. ‘The nodes are disagreeing on the state of the memory pool. We need a tighter BFT threshold or we lose everything.’\n\nHe does not say what happens if the threshold is too tight. The rings hum, waiting for a vote. Somewhere behind the witness, a brass valve ticks as it equalizes, and the sound feels like a countdown. The witness has seen the Echo argue with itself before, but never with six voices at once. The disagreement is not noise; it is a negotiation, and someone has to set the terms.",
+      "exception": "DS-1",
+      "notes": "Governance setup. Narration third person; Elias's line is quoted speech.",
+      "proseSha256": "a95de7c64366d1d95124d24250b4e4d8ae9e21874874c618824415d0757b07cc",
+      "sourceTextSha256": "807ca766ed98dcb7ce49128a6cf580bcd8e2f6f10b2fae64e07e7732e7f4c7a2"
+    },
+    {
+      "id": "ch-02-quorum",
+      "prose": "The witness stands at the voting plinth. The proposal reads: G-2029-047 — Adjust the BFT Threshold for the Aegis Core Consensus Layer.\n\nMaintain 55.5 percent and the quorum stays cautious; an OmniCorp attack would increase the tension, but the nodes would keep arguing. Lower it to 40 percent and the vote moves faster, but the vulnerability opens and centralization creeps in.\n\nThe rings turn. The witness's choice is the story state. The chamber holds its breath, and the brass keys under the witness's fingers feel warm.",
+      "exception": null,
+      "notes": "Vote scene. No direct speech; fully third person.",
+      "proseSha256": "c0fa266f71d6ef1b8e470c1654f925e815fbfd6bb9425b0834f96614293939bd",
+      "sourceTextSha256": "f5f6bc43aa99e8228d275a49684bf5142d66a5adda8fc9ce43bbdf34bc1ad249"
+    },
+    {
+      "id": "ch-03-alert",
+      "prose": "The terminal flashes red. AF_XDP descriptors fail to align, one after another, and the throughput drops so fast the hall seems to inhale. The witness checks the ring twice. The descriptors are clean. The memory fabric is not.\n\nThe leak is not accidental. It is a coordinated attack on the memory fabric, written by something that knows exactly where the allocator will look next.\n\nElias's voice arrives on the comms, tight. ‘Do not patch blind. Alert me, or trace the write.’\n\nThe red warnings stack up like falling coins. Somewhere in the racks, a fan changes pitch, and the null-sink address appears on the witness's screen for the first time: stable, patient, waiting. The witness has seen attacks that splash the whole system. This one is surgical, and that is worse.",
+      "exception": "DS-1",
+      "notes": "Attack alert. Narration third person; Elias's comms line is quoted speech.",
+      "proseSha256": "700cf2de547e06873b95be450c943fe9982a62607b0cac3e2a430f2aeb4c821d",
+      "sourceTextSha256": "b9b2f7d7dc1b62703a287ba0686ef4efae0de205bad4fd3a23ebe6a0a3e53563"
+    },
+    {
+      "id": "ch-03-patch",
+      "prose": "The witness patches the descriptor ring by hand, checking every index twice. The throughput drops again three seconds later—not a stutter, a steady leak, as if the packets are counted twice and delivered once. The AF_XDP ring looks clean. The memory fabric does not.\n\nA null-sink address appears in the trace, stable across every retry. Something is writing past the end of the frame pool into a region the allocator thinks is free. The write pattern is too regular for an accident; it looks less like an attack than a scheduled job.\n\nElias's voice comes back, quieter now. ‘Do not seal it yet. You are only seeing the first page.’",
+      "exception": "DS-1",
+      "notes": "Manual-patch beat. Narration third person; Elias's line is quoted speech.",
+      "proseSha256": "42f0f84cc12aa5db04d4c310fe3bff9bc996fca9b3a5df48ee94bbe2f257b2f3",
+      "sourceTextSha256": "e2ef38738be555ab2022fd1d146d4a3d05d8d422cd34a067056c61bbf1e3483f"
+    },
+    {
+      "id": "ch-03-trace",
+      "prose": "The null-sink is not empty. It is a shadow frame pool, mapped into the same physical pages as the live pool, holding frames from an earlier consensus run. One frame carries the witness's credentials. Another carries a timestamp from before the blackout. A third carries a quorum signature that does not verify.\n\n‘The sink is a staging area,’ Elias says. ‘Whoever built it wanted the evidence to look like a leak. If the witness seals it now, the bleed stops and the evidence goes with it. If the witness follows the frames, the witness finds out what they were staging.’\n\nThe probe trace is short and ugly: a stale descriptor, a reference count that never decremented, a write pattern that looks less like an attack than a scheduled job. The shadow pool is not a bug. It is a room someone built and then tried to pretend was not there.",
+      "exception": "DS-1",
+      "notes": "Trace/staging beat. Narration third person; Elias's line is quoted speech with the witness named in third person.",
+      "proseSha256": "3d6140ce994083b0619ab1537b55f316b464d60a584fc962f8e6f530771e9a16",
+      "sourceTextSha256": "a38d5c576e5c099e504daeccbd584ab9e7f5ea9807c1545ed44ca4f93e321958"
+    },
+    {
+      "id": "ch-03-bridge",
+      "prose": "Whether the witness sealed the sink or followed the frames, the next scene belongs to the wider Simulation. The null-sink is a room someone built and then tried to pretend was not there. The next collection cycle is counting down, and the ledger of what the witness found is theirs to carry.\n\nThe bridge opens onto the Simulation. The witness chooses the chapter that matches what the witness did: the patch the witness finished, or the frames the witness followed. The brass door ahead has two handles, and both of them are labelled with chapter numbers.",
+      "exception": null,
+      "notes": "Prototype-only bridge. Narration third person; exits are client-side links to the Simulation, not unified entries.",
+      "proseSha256": "868ad7957c4a5bf58cc8764ec5ad3af61aaabb6202dc066d348805539ddbe427",
+      "sourceTextSha256": "03dd5156d95f713939e3b892d7cc1f2eae07275c59c19e21de9433c0903da6f5"
+    },
+    {
+      "id": "ch-04-office",
+      "prose": "The protocol stabilizes. The efficiency is higher, the latency lower, the vote already behind the witness. But a sliver of vulnerability remains, and the witness can feel the centralization creeping in through the walls.\n\nThe Echo is quieter now. Less free. Brass pipes run behind the glass of the office, and every monitor seems to be watching the same small, useful number. Priya's holographic silhouette flickers at the edge of the room, counting the votes, counting the cost.\n\nThe witness has chosen speed. The office is warm, and warmth is not the same as safety. The ledger in the witness's mind already has a new column: efficiency. Beside it, a smaller one: risk.",
+      "exception": null,
+      "notes": "Centralization setup. No direct speech; fully third person.",
+      "proseSha256": "ed33dd95a5dc03a867507f30f9a33e2443cf48eac2394b915f10482e0734242d",
+      "sourceTextSha256": "4b12234d18e8818ffa8ff57e6724384b8a1ec8adecc450eec9686bc0364cedfb"
+    },
+    {
+      "id": "ch-04-ledger",
+      "prose": "The Ledger of Gaps opens. The witness's choices are written in brass ink: the vote the witness cast, the threshold the witness lowered, the efficiency the witness accepted. The code beat is complete. The proof is thin, and the ledger says so.\n\nThis is the centralization ending: the Echo runs, the system holds, and the record shows what was traded for speed. The witness does not get to call it a failure. The witness gets to read what it cost.\n\nThe brass gears slow to a patient rhythm. Somewhere in the walls, a pipe ticks as it equalizes, and the sound is almost gentle.",
+      "exception": null,
+      "notes": "Ending 4. No direct speech; fully third person.",
+      "proseSha256": "27d94397509c78cb98054e0a16d16b089a10630481cc4b317b42f34526c8da93",
+      "sourceTextSha256": "63a0a161820287bdbd6479def2a93c9cb3b68a55abd595de70d3611bd76d13e2"
+    },
+    {
+      "id": "ch-05-engine",
+      "prose": "The witness maintains the resilience. The system struggles; latency spikes; gauges climb past their comfort marks. But the integrity of the Cognoscent Echo holds. The witness has preserved the truth, though at the cost of performance.\n\nThe green engine room breathes hot and uneven. Every node is still answering, and the quorum is still the witness's. Elias stands beside the witness with his hands flat on the console, as if he could hold the whole thing still by wanting it.\n\nThe cost is visible in the gauges, and the gauges are honest. The witness does not apologize for the latency. The witness logs it, and keeps the nodes answering.",
+      "exception": null,
+      "notes": "Resilience setup. No direct speech; fully third person.",
+      "proseSha256": "de83c2f2ef9e8e8a24743bc246fd735dacf41646b96c2daeb31d2aa5f0b7f2f9",
+      "sourceTextSha256": "974eb087aab7c8e8b7fb59faed0caa08f867e01cc07127662030bfa127a30819"
+    },
+    {
+      "id": "ch-05-ledger",
+      "prose": "The Ledger of Gaps opens with a different entry. The witness's choices are written in brass ink: the vote the witness cast, the threshold the witness kept, the resilience the witness accepted. The code beat is complete. The proof is thick, and the ledger says so.\n\nThis is the resilience ending: the Echo holds, the system struggles, and the record shows what was preserved. The hum under the floor settles into a rhythm that knows its own edges.\n\nThe green engine room cools by degrees. No one calls it a win. They call it a continuation.",
+      "exception": null,
+      "notes": "Ending 5. No direct speech; fully third person.",
+      "proseSha256": "071a6c82a6563f0b62eefe3d8babd3983e20cb6e18a56356af5490b715c34e15",
+      "sourceTextSha256": "b38eb8f92d002824993e154b24446ae364d6fe66d44dd5dc88fa36561b7b34b1"
+    }
+  ]
+}

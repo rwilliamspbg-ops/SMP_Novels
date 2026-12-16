@@ -1,0 +1,6 @@
+{
+  "id": "ch-03-patch",
+  "sha256": "42f0f84cc12aa5db04d4c310fe3bff9bc996fca9b3a5df48ee94bbe2f257b2f3",
+  "text": "The witness patches the descriptor ring by hand, checking every index twice. The throughput drops again three seconds later—not a stutter, a steady leak, as if the packets are counted twice and delivered once. The AF_XDP ring looks clean. The memory fabric does not.\n\nA null-sink address appears in the trace, stable across every retry. Something is writing past the end of the frame pool into a region the allocator thinks is free. The write pattern is too regular for an accident; it looks less like an attack than a scheduled job.\n\nElias's voice comes back, quieter now. ‘Do not seal it yet. You are only seeing the first page.’",
+  "sourceTextSha256": "e2ef38738be555ab2022fd1d146d4a3d05d8d422cd34a067056c61bbf1e3483f"
+}

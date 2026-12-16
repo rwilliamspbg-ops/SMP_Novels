@@ -1,0 +1,6 @@
+{
+  "id": "ch-01-console",
+  "sha256": "8a6d796c8cad6f0f431271be8ed01ccd54c3c3e75882b969da8ef9dbe3aedc1a",
+  "text": "The witness pulls the keyboard toward them. The terminal answers in a calm monospace, listing frames in batches of sixty-four. Most are healthy. A few are marked REUSED but still checked out, their reference counts stuck at one. The leak is not in the network. It is in the memory fabric, where a pool keeps handing back a buffer that someone still holds.\n\nThe code challenge waits in the middle of the screen: a FramePool implementation with an empty acquire and release. Elias watches the witness's hands, not their face. The lesson is called FramePool: zero-copy buffer reuse, and the objective is simple enough to be dangerous—return a frame of the requested size, release it back to the pool, and never hand the same buffer to two borrowers at once.\n\nThe witness starts typing. The first version compiles. The second one reuses a buffer that is still checked out, and the terminal flashes red.",
+  "sourceTextSha256": "8e5485f987ccd7cd9ee21ba0f20c2c6fb06affedd0387a3429294d06cd893ce4"
+}
