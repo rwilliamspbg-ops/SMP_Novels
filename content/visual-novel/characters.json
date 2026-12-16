@@ -1,0 +1,37 @@
+[
+  {
+    "id": "elias",
+    "name": "Elias Vance",
+    "role": "Lead Architect",
+    "portrait": "assets/visual-novel/portraits/elias-neutral.svg",
+    "description": "Brass-goggled engineer, coat, tools. Patient, exacting, and better at reading a memory fault than a room full of people."
+  },
+  {
+    "id": "priya",
+    "name": "Priya",
+    "role": "Holographic archivist / techno oracle",
+    "portrait": "assets/visual-novel/portraits/priya-holo.svg",
+    "description": "The building’s original architect, present as a flickering holographic projection. Speaks in consensus language and notices what the ledger omits."
+  },
+  {
+    "id": "marcus",
+    "name": "Marcus",
+    "role": "Pilot / mechanic",
+    "portrait": "assets/visual-novel/portraits/marcus-helm.svg",
+    "description": "Pilot and mechanic with oil under his nails and a habit of fixing what the diagram says is unfixable."
+  },
+  {
+    "id": "thorne",
+    "name": "Thorne",
+    "role": "OmniCorp antagonist",
+    "portrait": "assets/visual-novel/portraits/thorne-coat.svg",
+    "description": "OmniCorp’s representative in the Aegis Core. Calm, well-dressed, and always three steps ahead of the quorum."
+  },
+  {
+    "id": "echo",
+    "name": "The Echo",
+    "role": "Machine intelligence / witness",
+    "portrait": "assets/visual-novel/portraits/echo-murmur.svg",
+    "description": "The Cognoscent Echo’s murmuring machine intelligence. It remembers in frames and speaks in the voices of the people it has learned."
+  }
+]

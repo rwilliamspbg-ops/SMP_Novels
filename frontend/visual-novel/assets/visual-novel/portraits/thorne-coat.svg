@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="800" viewBox="0 0 640 800" role="img" aria-labelledby="thorne-title thorne-desc">
+  <title id="thorne-title">Thorne portrait</title>
+  <desc id="thorne-desc">Thorne, OmniCorp's representative, in a long dark coat with a wide-brim hat, brass-rimmed glasses, and a calm, well-dressed silhouette against a dark oil background.</desc>
+  <defs>
+    <linearGradient id="thorneBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#17131f"/>
+      <stop offset="1" stop-color="#07080b"/>
+    </linearGradient>
+    <radialGradient id="thorneLight" cx="0.5" cy="0.32" r="0.6">
+      <stop offset="0" stop-color="#A78BFA" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#0B0E10" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="800" fill="url(#thorneBg)"/>
+  <rect width="640" height="800" fill="url(#thorneLight)"/>
+  <circle cx="320" cy="360" r="230" fill="none" stroke="#A78BFA" stroke-width="2" opacity="0.3"/>
+  <path d="M235 390 L210 250 L430 250 L405 390 Z" fill="#0B0E10" stroke="#C9A227" stroke-width="4"/>
+  <path d="M250 250 L320 190 L390 250" fill="none" stroke="#C9A227" stroke-width="5" stroke-linecap="round"/>
+  <path d="M245 330 Q320 290 395 330" fill="none" stroke="#F0B36A" stroke-width="6" stroke-linecap="round" opacity="0.8"/>
+  <rect x="270" y="315" width="100" height="34" rx="17" fill="#0B0E10" stroke="#C9A227" stroke-width="3"/>
+  <circle cx="296" cy="332" r="12" fill="none" stroke="#63E0D0" stroke-width="3"/>
+  <circle cx="344" cy="332" r="12" fill="none" stroke="#63E0D0" stroke-width="3"/>
+  <path d="M286 365 Q320 380 354 365" fill="none" stroke="#E8DCC8" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+  <path d="M220 410 L190 660 L450 660 L420 410 Z" fill="#0B0E10" stroke="#C9A227" stroke-width="4"/>
+  <path d="M255 470 L385 470 L410 800 L230 800 Z" fill="#14111c" stroke="#B87333" stroke-width="3"/>
+  <rect x="286" y="540" width="68" height="40" rx="8" fill="#C9A227" opacity="0.9"/>
+  <text x="320" y="566" text-anchor="middle" font-family="monospace" font-size="20" fill="#0B0E10">OMNI</text>
+  <path d="M180 680 Q320 760 460 680" fill="none" stroke="#A78BFA" stroke-width="2" opacity="0.3"/>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="800" viewBox="0 0 640 800" role="img" aria-labelledby="elias-title elias-desc">
+<title id="elias-title">Elias Vance</title>
+<desc id="elias-desc">Portrait of Elias Vance, a brass-goggled engineer in a dark coat, with a copper-hued face, short dark hair, brass goggles with cyan lens glints, a determined expression, and a brass gear badge on his coat. Transparent background.</desc>
+<defs><filter id="soft12" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="12"/></filter></defs>
+<path d="M282,500 L358,500 L368,650 L272,650 Z" fill="#F0B36A"/>
+<path d="M70,800 C90,660 170,600 245,575 L400,575 C475,600 555,660 575,800 Z" fill="#0B0E10" stroke="#B87333" stroke-width="6"/>
+<path d="M245,575 L320,700 L395,575" fill="none" stroke="#B87333" stroke-width="10" opacity="0.9"/>
+<path d="M210,640 L320,800 L430,640" fill="none" stroke="#B87333" stroke-width="6" opacity="0.7"/>
+<circle cx="320" cy="620" r="8" fill="#C9A227" stroke="#B87333" stroke-width="3"/>
+<circle cx="320" cy="680" r="8" fill="#C9A227" stroke="#B87333" stroke-width="3"/>
+<circle cx="320" cy="740" r="8" fill="#C9A227" stroke="#B87333" stroke-width="3"/>
+<circle cx="214" cy="372" r="24" fill="#F0B36A" stroke="#B87333" stroke-width="4"/>
+<circle cx="426" cy="372" r="24" fill="#F0B36A" stroke="#B87333" stroke-width="4"/>
+<path d="M320,225 C245,225 210,285 212,365 C214,445 255,505 320,505 C385,505 426,445 428,365 C430,285 395,225 320,225 Z" fill="#F0B36A"/>
+<path d="M214,365 C216,450 258,500 320,505 C290,470 275,410 278,340 C250,320 230,335 214,365 Z" fill="#B87333" opacity="0.35"/>
+<path d="M210,340 C205,240 255,185 320,185 C385,185 435,240 430,340 C420,275 392,245 320,245 C248,245 220,275 210,340 Z" fill="#0B0E10"/>
+<path d="M220,330 C230,250 270,215 320,215 C370,215 410,250 420,330" fill="none" stroke="#B87333" stroke-width="8" opacity="0.7"/>
+<path d="M212,330 L214,390 L232,385 L232,330 Z" fill="#0B0E10"/>
+<path d="M428,330 L426,390 L408,385 L408,330 Z" fill="#0B0E10"/>
+<path d="M206,310 Q320,235 434,310" fill="none" stroke="#C9A227" stroke-width="14"/>
+<circle cx="268" cy="282" r="44" fill="#0B0E10" stroke="#C9A227" stroke-width="16"/>
+<circle cx="268" cy="282" r="32" fill="#F0B36A" opacity="0.55" stroke="#B87333" stroke-width="4"/>
+<path d="M250,268 Q264,258 282,270" fill="none" stroke="#63E0D0" stroke-width="5" opacity="0.9"/>
+<circle cx="372" cy="282" r="44" fill="#0B0E10" stroke="#C9A227" stroke-width="16"/>
+<circle cx="372" cy="282" r="32" fill="#F0B36A" opacity="0.55" stroke="#B87333" stroke-width="4"/>
+<path d="M354,268 Q368,258 386,270" fill="none" stroke="#63E0D0" stroke-width="5" opacity="0.9"/>
+<path d="M310,282 Q320,268 330,282" fill="none" stroke="#C9A227" stroke-width="12"/>
+<path d="M224,282 L206,278 M416,282 L434,278" stroke="#C9A227" stroke-width="12" stroke-linecap="round"/>
+<path d="M232,342 Q260,330 290,342" fill="none" stroke="#B87333" stroke-width="7" stroke-linecap="round"/>
+<path d="M350,342 Q380,330 408,342" fill="none" stroke="#B87333" stroke-width="7" stroke-linecap="round"/>
+<path d="M236,368 Q262,348 288,368 Q262,388 236,368 Z" fill="#0B0E10"/>
+<path d="M352,368 Q378,348 404,368 Q378,388 352,368 Z" fill="#0B0E10"/>
+<circle cx="262" cy="368" r="7" fill="#F0B36A"/>
+<circle cx="378" cy="368" r="7" fill="#F0B36A"/>
+<path d="M320,380 L312,432 Q320,444 330,432" fill="none" stroke="#B87333" stroke-width="6" stroke-linecap="round"/>
+<path d="M292,470 Q320,486 348,470" fill="none" stroke="#0B0E10" stroke-width="7" stroke-linecap="round"/>
+<line x1="250" y1="450" x2="258" y2="454" stroke="#B87333" stroke-width="3" opacity="0.6"/>
+<line x1="270" y1="465" x2="278" y2="469" stroke="#B87333" stroke-width="3" opacity="0.6"/>
+<line x1="290" y1="478" x2="298" y2="482" stroke="#B87333" stroke-width="3" opacity="0.6"/>
+<line x1="350" y1="478" x2="358" y2="482" stroke="#B87333" stroke-width="3" opacity="0.6"/>
+<line x1="370" y1="465" x2="378" y2="469" stroke="#B87333" stroke-width="3" opacity="0.6"/>
+<line x1="390" y1="450" x2="398" y2="454" stroke="#B87333" stroke-width="3" opacity="0.6"/>
+<path d="M412,290 C428,350 426,440 404,492" fill="none" stroke="#F0B36A" stroke-width="10" opacity="0.75" stroke-linecap="round"/>
+<path d="M220,420 C232,480 270,510 320,515" fill="none" stroke="#B87333" stroke-width="8" opacity="0.6"/>
+<g transform="translate(505,700)">
+<circle r="42" fill="none" stroke="#C9A227" stroke-width="10"/>
+<rect x="-6" y="-56" width="12" height="28" rx="4" fill="#B87333" transform="rotate(0)"/>
+<rect x="-6" y="-56" width="12" height="28" rx="4" fill="#B87333" transform="rotate(45)"/>
+<rect x="-6" y="-56" width="12" height="28" rx="4" fill="#B87333" transform="rotate(90)"/>
+<rect x="-6" y="-56" width="12" height="28" rx="4" fill="#B87333" transform="rotate(135)"/>
+<rect x="-6" y="-56" width="12" height="28" rx="4" fill="#B87333" transform="rotate(180)"/>
+<rect x="-6" y="-56" width="12" height="28" rx="4" fill="#B87333" transform="rotate(225)"/>
+<rect x="-6" y="-56" width="12" height="28" rx="4" fill="#B87333" transform="rotate(270)"/>
+<rect x="-6" y="-56" width="12" height="28" rx="4" fill="#B87333" transform="rotate(315)"/>
+<circle r="14" fill="#C9A227" stroke="#B87333" stroke-width="4"/>
+</g>
+</svg>

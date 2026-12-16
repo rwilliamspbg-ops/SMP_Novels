@@ -1,0 +1,179 @@
+[
+  {
+    "id": "ch-01-open",
+    "chapter": 1,
+    "scene": "VN-01",
+    "background": "assets/visual-novel/bg/ch-01-machine-hall.svg",
+    "portrait": "assets/visual-novel/portraits/elias-neutral.svg",
+    "alt": "A vast brass-and-glass machine hall at night. Elias Vance, in a coat and brass goggles, stands before a towering terminal while a forest of memory frames scrolls across the screen.",
+    "text": "The Aegis Core wakes you before your eyes do. A brass ceiling of pipes ticks overhead, and the floor is warm through your soles, as if the building has been running all night. You are in the machine hall, not your apartment. Elias Vance stands at a terminal the size of a door, his brass goggles pushed up into his hair, his coat smelling of ozone and cold oil.\n\n‘The FramePool is leaking,’ he says, not looking up. ‘If we cannot stabilize the memory allocation, the entire Cognoscent Echo will collapse into noise.’\n\nOn the screen, a forest of frames scrolls past. One is missing. The hum under the floor changes pitch, just slightly, like a held breath. Somewhere above you, a gear turns with a sound like a key in a lock. You remember the blackout from last night, the building block gone dark and the emergency lights stuttering. Now the Core is awake, and it is asking you to help it remember. A diagnostic pane lowers over the terminal, patient and bright, waiting for a FramePool implementation.",
+    "choices": [
+      {
+        "id": "ask-elias",
+        "text": "Ask Elias about the leak",
+        "next": "ch-01-elias",
+        "flags": [
+          "elias-trust"
+        ]
+      },
+      {
+        "id": "examine-terminal",
+        "text": "Examine the terminal yourself",
+        "next": "ch-01-console"
+      }
+    ],
+    "journal": {
+      "entry": "You wake inside the Aegis Core rather than your apartment. Elias is already at the terminal; the FramePool is leaking and the memory allocation may not stabilize. The hall is warm, brass, and humming with a held-breath tension.",
+      "clues": [
+        "The FramePool is leaking",
+        "memory allocation must stabilize",
+        "the Cognoscent Echo may collapse into noise"
+      ],
+      "terms": [
+        "FramePool",
+        "memory allocation"
+      ],
+      "characters": [
+        "Elias Vance"
+      ]
+    },
+    "codeBeat": "chapter1_framepool"
+  },
+  {
+    "id": "ch-01-elias",
+    "chapter": 1,
+    "scene": "VN-02",
+    "background": "assets/visual-novel/bg/ch-01-machine-hall.svg",
+    "portrait": "assets/visual-novel/portraits/elias-focused.svg",
+    "alt": "Elias Vance leaned over a terminal, brass goggles lowered, his coat reaching toward a collapsing stack of memory blocks that resolves into one bright line.",
+    "text": "Elias finally looks at you. ‘You felt it too,’ he says. ‘The FramePool is not a bug in the code. It is a buffer that forgot it was borrowed. Every frame that should have been reused is being handed out twice, and the allocator is counting the second hand as a new one.’\n\nHe taps the screen. A stack of memory blocks tilts, then collapses into a single bright line. ‘If we patch the symptom, the leak waits. If we follow it, we find out what it is feeding on.’\n\nYou ask which one he would choose. He smiles without humor. ‘I would follow it. But you are the one with the terminal.’ The holographic rings above the console pulse in time with your heartbeat, or maybe your pulse is shaping the light.",
+    "choices": [
+      {
+        "id": "ask-mechanism",
+        "text": "Ask how the FramePool lost its buffers",
+        "next": "ch-01-console",
+        "flags": [
+          "elias-trust"
+        ]
+      },
+      {
+        "id": "ask-risk",
+        "text": "Ask what happens if the leak is not stopped",
+        "next": "ch-01-console",
+        "flags": [
+          "elias-worry"
+        ]
+      }
+    ],
+    "journal": {
+      "entry": "Elias explains the FramePool as a buffer that forgot it was borrowed. Frames are handed out twice while the allocator counts the second hand as new. Patching the symptom only makes the leak wait; following it reveals what it feeds on.",
+      "clues": [
+        "a buffer that forgot it was borrowed",
+        "frames handed out twice",
+        "the allocator counts the second hand as new"
+      ],
+      "terms": [
+        "FramePool",
+        "buffer",
+        "allocator"
+      ],
+      "characters": [
+        "Elias Vance"
+      ]
+    }
+  },
+  {
+    "id": "ch-01-console",
+    "chapter": 1,
+    "scene": "VN-03",
+    "background": "assets/visual-novel/bg/ch-01-machine-hall.svg",
+    "portrait": "assets/visual-novel/portraits/elias-focused.svg",
+    "alt": "A close view of a terminal console listing memory frames in monospace, with one REUSED frame still checked out and a red warning blinking beside the code editor.",
+    "text": "You pull the keyboard toward you. The terminal answers in a calm monospace, listing frames in batches of sixty-four. Most are healthy. A few are marked REUSED but still checked out, their reference counts stuck at one. The leak is not in the network. It is in the memory fabric, where a pool keeps handing back a buffer that someone still holds.\n\nThe code challenge waits in the middle of the screen: a FramePool implementation with an empty acquire and release. Elias watches your hands, not your face. The lesson is called FramePool: zero-copy buffer reuse, and the objective is simple enough to be dangerous—return a frame of the requested size, release it back to the pool, and never hand the same buffer to two borrowers at once.\n\nYou start typing. The first version compiles. The second one reuses a buffer that is still checked out, and the terminal flashes red.",
+    "choices": [
+      {
+        "id": "follow-leak",
+        "text": "Follow the leak to the consensus layer",
+        "next": "ch-02-warning",
+        "flags": [
+          "followed-leak"
+        ]
+      },
+      {
+        "id": "seal-pool",
+        "text": "Seal the FramePool and restart the service",
+        "next": "ch-01-seal",
+        "flags": [
+          "sealed-pool"
+        ]
+      },
+      {
+        "id": "console-trace-null-sink",
+        "text": "Trace the leak to the null-sink",
+        "next": "ch-03-alert",
+        "flags": [
+          "traced-null-sink"
+        ]
+      }
+    ],
+    "journal": {
+      "entry": "The FramePool diagnostic shows healthy frames beside REUSED frames still checked out. The leak lives in the memory fabric, not the network. The FramePool lesson asks for a reusable buffer with no double-borrow; the first compile passes, the second does not.",
+      "clues": [
+        "REUSED but still checked out",
+        "reference counts stuck at one",
+        "the leak is in the memory fabric"
+      ],
+      "terms": [
+        "FramePool",
+        "zero-copy",
+        "reference count"
+      ],
+      "characters": [
+        "Elias Vance"
+      ]
+    }
+  },
+  {
+    "id": "ch-01-seal",
+    "chapter": 1,
+    "scene": "VN-04",
+    "background": "assets/visual-novel/bg/ch-01-machine-hall.svg",
+    "portrait": "assets/visual-novel/portraits/neutral-witness.svg",
+    "alt": "A sealed brass frame pool behind a glass panel, the hall’s emergency lights dimming in the background, a quiet machine no longer doubling its frames.",
+    "text": "You seal the pool and restart the service. The hum drops an octave. The frames stop doubling. For a moment the Aegis Core looks stable, almost ordinary.\n\nThen Elias reads the log and goes quiet. ‘You cut the trace,’ he says. ‘The leak is gone, but we no longer know where it came from.’\n\nThe seal holds. The question is what you are willing to leave unknown. Outside the hall, the building’s emergency lights dim one by one, as if the night is waiting for your answer.",
+    "choices": [
+      {
+        "id": "report-seal",
+        "text": "Tell Elias what you found before you sealed it",
+        "next": "ch-02-warning",
+        "flags": [
+          "elias-trust"
+        ]
+      },
+      {
+        "id": "inspect-seal",
+        "text": "Stay and inspect the seal yourself",
+        "next": "ch-01-console",
+        "flags": [
+          "sealed-inspected"
+        ]
+      }
+    ],
+    "journal": {
+      "entry": "Sealing the FramePool stops the doubling and steadies the Core, but it cuts the trace. Elias confirms the leak is gone while the origin remains unknown. The seal is stable; the unanswered question is not.",
+      "clues": [
+        "the leak is gone",
+        "the origin remains unknown",
+        "the seal holds"
+      ],
+      "terms": [
+        "FramePool",
+        "trace",
+        "seal"
+      ],
+      "characters": [
+        "Elias Vance"
+      ]
+    }
+  }
+]
