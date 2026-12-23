@@ -8,11 +8,11 @@ Interactive narrative prototype: you are a protocol engineer, legal arbiter, and
 
 <p align="center">
   <a href="artifacts/demo/promo-30s.mp4">
-    <img src="artifacts/demo/promo-30s-poster.jpg" alt="31-second promo: Aegis Core prologue, FramePool terminal, Sandbox sign-in, a passed lab, and a blank-lab run" width="900">
+    <img src="artifacts/demo/promo-30s.gif" alt="31-second promo (animated GIF): Aegis Core prologue, FramePool terminal, Sandbox sign-in, a passed lab, and a blank-lab run" width="640">
   </a>
 </p>
 
-The poster is clickable and opens the 31.6s MP4; direct download: [promo-30s.mp4](artifacts/demo/promo-30s.mp4).
+The GIF loops inline; click it (or use the link below) for the full 31.6s MP4. Direct download: [promo-30s.mp4](artifacts/demo/promo-30s.mp4).
 
 The promo follows the prologue, the diegetic FramePool terminal, sign-in and the Sandbox, a passed FramePool lab, and a blank-lab run. A longer ~90s cinematic cut is also available.
 
@@ -116,7 +116,7 @@ Status and gates: [expansion report](docs/walkthrough-pilot-report.md) · [plan]
 
 **Demo video:** [31-second promo (MP4, 5.8 MB)](artifacts/demo/promo-30s.mp4)
 
-The promo is committed so this README renders on GitHub. It is a 31.6s Playwright recording (novel prologue, diegetic FramePool terminal, Sandbox sign-in, a passed FramePool lab, and a blank-lab run) with an instrumental audio bed; poster: `artifacts/demo/promo-30s-poster.jpg`. The longer ~90s cinematic cut remains at [demo-novel-audio.mp4](artifacts/demo/demo-novel-audio.mp4) and regenerates with `bash artifacts/demo/render-demo.sh`; the lightweight 2.6s GIF remains as a quick-preview fallback.
+The promo is committed so this README renders on GitHub. It is a 31.6s Playwright recording (novel prologue, diegetic FramePool terminal, Sandbox sign-in, a passed FramePool lab, and a blank-lab run) with an instrumental audio bed, shipped as a looping GIF and an MP4 (`artifacts/demo/promo-30s.gif`, `artifacts/demo/promo-30s.mp4`). The longer ~90s cinematic cut remains at [demo-novel-audio.mp4](artifacts/demo/demo-novel-audio.mp4) and regenerates with `bash artifacts/demo/render-demo.sh`; the lightweight 2.6s GIF remains as a quick-preview fallback.
 
 Run and verify:
 
