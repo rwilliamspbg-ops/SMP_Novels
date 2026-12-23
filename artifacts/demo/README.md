@@ -23,6 +23,15 @@ Final long take (default holds, records):
 node artifacts/demo/demo-film.cjs
 ```
 
+One-command render (records, rebuilds the audio bed, and muxes the MP4):
+
+```sh
+bash artifacts/demo/render-demo.sh
+```
+
+The MP4 is a local artifact and is intentionally not committed; the silent
+WebM/WAV sources remain available for inspection/regeneration.
+
 Smoke, no video:
 
 ```sh
@@ -101,17 +110,21 @@ failing beat can be inspected.
 
 ## Final render
 
-- `artifacts/demo/demo-film.webm` — silent 1440x900/25fps VP8, **90.680s**.
-- `artifacts/demo/audio/demo-bed.wav` — **90.680s**, 48 kHz/16-bit stereo, peak -1.5 dBFS, built from the three cues at the section boundaries below.
-- `artifacts/demo/demo-novel-audio.mp4` — H.264 1440x900/25fps + AAC 48 kHz stereo, **90.680s**, ~11.07 MB. Full decode, stream durations, per-section `volumedetect`, and head/tail frame checks pass.
+Latest verified render (the recorder writes `demo-film.timeline.json`; the bed
+builder resamples the cues to that exact cut, so durations can shift slightly
+on re-run):
+
+- `artifacts/demo/demo-film.webm` — silent 1440x900/25fps VP8, **90.280s**.
+- `artifacts/demo/audio/demo-bed.wav` — **90.280s**, 48 kHz/16-bit stereo, peak -1.5 dBFS, built from the three cues at the boundaries below.
+- `artifacts/demo/demo-novel-audio.mp4` — H.264 1440x900/25fps + AAC 48 kHz stereo, **90.280s**, ~10.66 MB. Full decode, stream durations, per-section `volumedetect`, and head/tail frame checks pass.
 
 | # | Film section | Start | End | Audio source |
 | --- | --- | ---: | ---: | --- |
-| 1 | `/novel/` prologue | 0.00 | 21.24 | `prologue.wav` 0–21.24 |
-| 2 | `/novel/` ch-01-open / FramePool | 21.24 | 41.79 | `chapter1.wav` 0–20.55 (+4 dB) |
-| 3 | root app register/login + Sandbox | 41.79 | 51.52 | `chapter1.wav` 20.55–30.28 (+1 dB) |
-| 4 | root app Sandbox free lab | 51.52 | 72.32 | `labs.wav` 0–20.80 |
-| 5 | root app blank lab | 72.32 | 90.68 | `labs.wav` 11.64–30.00 |
+| 1 | `/novel/` prologue | 0.00 | 21.36 | `prologue.wav` 0–21.36 |
+| 2 | `/novel/` ch-01-open / FramePool | 21.36 | 41.90 | `chapter1.wav` 0–20.54 (+4 dB) |
+| 3 | root app register/login + Sandbox | 41.90 | 51.65 | `chapter1.wav` 20.54–30.29 (+1 dB) |
+| 4 | root app Sandbox free lab | 51.65 | 72.25 | `labs.wav` 0–20.60 |
+| 5 | root app blank lab | 72.25 | 90.28 | `labs.wav` 11.97–30.00 |
 
 Rebuild the bed from the repo root:
 
@@ -156,7 +169,7 @@ waits for health/root, and kills the ones it started unless `--keep-servers`.
 
 A short smoke (`--smoke --no-video`) and a short video smoke (`--smoke --out
 ...`) passed against the running servers: 1440x900 VP8, ~17s, no audio stream.
-The final strict smoke (`--smoke --strict-ui --no-video`) and the full 90.68s
-render also pass with the Sandbox success-label fix; `node test/e2e-ux.cjs`
-is 15/15. The final MP4 is verified by full decode, stream durations, and
-per-section audio levels.
+The final strict smoke (`--smoke --strict-ui --no-video`) and the full ~90s
+(latest 90.28s) render also pass with the Sandbox success-label fix;
+`node test/e2e-ux.cjs` is 15/15. The final MP4 is verified by full decode,
+stream durations, and per-section audio levels.

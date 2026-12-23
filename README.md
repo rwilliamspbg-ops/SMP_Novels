@@ -102,21 +102,21 @@ Status and gates: [expansion report](docs/walkthrough-pilot-report.md) · [plan]
 
 `/novel/` is one app, not a reader plus a visual novel: one content adapter, one renderer, one art pipeline, one save model. It ships the prologue + 14 VN scenes, 28 choices (27 VN + 1 prologue handoff), endings 4/5, the FramePool terminal, G-2029-047 vote, journal/codex/chapter map, save/export/import, audio off by default, and a 31-asset procedural art set (13 backgrounds, 16 portraits, 2 fallbacks). The content system carries all 40 manuscript entries and the 20-chapter/34-choice/4-ending canon map; the prototype plays the first five chapters and marks chapters 6–38 and endings 14/20 as full-only.
 
-![Unified novel demo](docs/novel-demo.gif)
+**Demo video:** [~90s cinematic demo (MP4, 11 MB)](artifacts/demo/demo-novel-audio.mp4)
 
-*Playwright capture of `/novel/`: prologue, FramePool terminal, the reused-memory console, and the quorum chamber with integrated backgrounds/portraits (2.6s, ~1MB).*
+The MP4 stays local in `artifacts/demo/` and is intentionally not committed. It is the silent Playwright WebM plus the original instrumental audio bed; regenerate with `bash artifacts/demo/render-demo.sh` or the commands in `artifacts/demo/README.md`. The lightweight 2.6s GIF remains in the repo as a quick-preview fallback.
 
 Run and verify:
 
 ```bash
 npm run serve:novel            # http://127.0.0.1:4175/novel/
-npm run demo:novel             # regenerate docs/novel-demo.gif (2.6s, ~1MB)
+bash artifacts/demo/render-demo.sh   # regenerate the ~90s MP4 (local artifact)
 npm run test:novel:all         # content/assets/unit + Playwright E2E
 node content/unified/validate.cjs   # 325 checks (or npm run test:novel:content)
 python3 scripts/novel-assets/validate.py  # 710 checks (or npm run test:novel:assets)
 ```
 
-The prototype is local-first: saves live in the browser with export/import; backend persistence/API and full 40/20 integration are Phase 2. Playable ch1–5 uses the VN pilot's 14 scenes normalized to third person; the manuscript prologue/ch1–5 prose is carried as canonical entries with hashes. Known limits: full 40/20 integration, backend persistence, composed audio, and final art/audio pass are not in this prototype; Docker is stopped/pruned; the checked-in local `.env` Postgres password mismatch is pre-existing and integration uses peer auth/test DB. See [the unified plan](docs/unified-novel-plan.md) and [the art bible](docs/art/unified-style.md).
+The prototype is local-first: saves live in the browser with export/import; backend persistence/API and full 40/20 integration are Phase 2. Playable ch1–5 uses the VN pilot's 14 scenes normalized to third person; the manuscript prologue/ch1–5 prose is carried as canonical entries with hashes. Known limits: full 40/20 integration and backend persistence are not in this prototype; the app's built-in audio remains off by default (the separate ~90s demo film has an original instrumental bed). Final art/audio pass for the prototype is still pending. Docker is stopped/pruned; the checked-in local `.env` Postgres password mismatch is pre-existing and integration uses peer auth/test DB. See [the unified plan](docs/unified-novel-plan.md) and [the art bible](docs/art/unified-style.md).
 
 ## Project layout
 

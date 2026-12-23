@@ -60,8 +60,9 @@ secrets/
 .DS_Store
 Thumbs.db
 
-# Demo renders (large media; regenerate with the documented commands)
+# Demo renders (large media and per-run timelines; local-only by request)
 artifacts/demo/*.wav
 artifacts/demo/*.mp4
 artifacts/demo/*.webm
+artifacts/demo/*.timeline.json
 artifacts/demo/audio/*.wav

@@ -62,13 +62,15 @@ crossfaded, not butt-spliced; internal level dips are musical entrances
 
 demo-bed.wav / final film
 ------------------------
-`demo-bed.wav` is 90.680000 s, 48 kHz/16-bit stereo, peak -1.5 dBFS, built by
-`artifacts/demo/build-audio-bed.sh` from the three cues at the film's section
-boundaries: prologue 0-21.24, chapter1 0-20.55 (+4 dB), chapter1 20.55-30.28
-(+1 dB), labs 0-20.80, and labs 11.64-30.00. It is muxed with the silent
-`demo-film.webm` into `demo-novel-audio.mp4` (H.264/AAC, 90.680 s). Per-section
-levels: prologue mean -15.3 dB, chapter1-a -19.2 dB, chapter1-b -17.4 dB,
-labs-free -17.8 dB, labs-blank -17.0 dB; full-scale peak -1.5 dBFS.
+`demo-bed.wav` is the current build: 90.280000 s, 48 kHz/16-bit stereo, peak
+-1.5 dBFS, built by `artifacts/demo/build-audio-bed.sh` from the three cues at
+the film's section boundaries: prologue 0-21.36, chapter1 0-20.54 (+4 dB),
+chapter1 20.54-30.29 (+1 dB), labs 0-20.60, and labs 11.97-30.00. It is muxed
+with the silent `demo-film.webm` into `demo-novel-audio.mp4` (H.264/AAC,
+90.280 s). Per-section levels: prologue mean -15.3 dB, chapter1-a -19.2 dB,
+chapter1-b -17.4 dB, labs-free -17.8 dB, labs-blank -17.0 dB; full-scale peak
+-1.5 dBFS. Re-run `render-demo.sh` after re-recording; the builder trims the
+final segment to the WebM duration.
 
 Production and verification
 --------------------------
