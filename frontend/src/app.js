@@ -504,6 +504,8 @@ async function askSandboxAssist(payload, { signal } = {}) {
   return data.content;
 }
 
+const TERMINAL_STATUS = 'Run complete. Start a new session to explore again.';
+
 function handleLessonChecked(detail) {
   if (!detail || !detail.lessonId) return;
   state.sandboxProgress = {
@@ -514,11 +516,11 @@ function handleLessonChecked(detail) {
     }
   };
   persistSandboxProgress();
-  if (detail.passed) {
-    setStatus(`Lesson checked: ${detail.lessonId}. Story progression is unaffected.`);
-  } else {
-    setStatus(`Check failed: ${detail.lessonId}. Refine the practice code and try again.`);
-  }
+  const isTerminal = !state.chapter || (state.chapter.choices || []).length === 0;
+  const result = detail.passed
+    ? `Lesson checked: ${detail.lessonId}. Story progression is unaffected.`
+    : `Check failed: ${detail.lessonId}. Refine the practice code and try again.`;
+  setStatus(isTerminal ? `${TERMINAL_STATUS} ${result}` : result);
 }
 
 function renderLegacyCodeSnippet(interactive, zone) {
@@ -1017,7 +1019,7 @@ function renderChapter(chapter) {
     end.className = 'status';
     end.textContent = 'End of this path. Choose a different option earlier to explore another branch.';
     choices.append(end);
-    setStatus('Run complete. Start a new session to explore again.');
+    setStatus(TERMINAL_STATUS);
     return;
   }
 
@@ -1076,7 +1078,7 @@ async function choose(index, button) {
     } else {
       clearStory();
       el('story-text').textContent = 'The path ends here. Your choices are saved.';
-      setStatus('Run complete. Start a new session to explore again.');
+      setStatus(TERMINAL_STATUS);
     }
     focusStory();
   } catch (error) {
