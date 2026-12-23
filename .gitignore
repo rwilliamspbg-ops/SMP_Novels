@@ -60,9 +60,7 @@ secrets/
 .DS_Store
 Thumbs.db
 
-# Demo renders (large media and per-run timelines; local-only by request)
-artifacts/demo/*.wav
-artifacts/demo/*.mp4
+# Silent renders and per-run timelines remain local; the final MP4 is committed.
 artifacts/demo/*.webm
 artifacts/demo/*.timeline.json
 artifacts/demo/audio/*.wav

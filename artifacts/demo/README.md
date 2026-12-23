@@ -29,8 +29,7 @@ One-command render (records, rebuilds the audio bed, and muxes the MP4):
 bash artifacts/demo/render-demo.sh
 ```
 
-The MP4 is a local artifact and is intentionally not committed; the silent
-WebM/WAV sources remain available for inspection/regeneration.
+The MP4 is committed so the README renders; the silent WebM/WAV sources remain local/ignored.
 
 Smoke, no video:
 

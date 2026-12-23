@@ -104,13 +104,13 @@ Status and gates: [expansion report](docs/walkthrough-pilot-report.md) · [plan]
 
 **Demo video:** [~90s cinematic demo (MP4, 11 MB)](artifacts/demo/demo-novel-audio.mp4)
 
-The MP4 stays local in `artifacts/demo/` and is intentionally not committed. It is the silent Playwright WebM plus the original instrumental audio bed; regenerate with `bash artifacts/demo/render-demo.sh` or the commands in `artifacts/demo/README.md`. The lightweight 2.6s GIF remains in the repo as a quick-preview fallback.
+The MP4 is committed so this README renders on GitHub. It is the silent Playwright WebM plus the original instrumental audio bed; regenerate with `bash artifacts/demo/render-demo.sh` or the commands in `artifacts/demo/README.md`. The lightweight 2.6s GIF remains in the repo as a quick-preview fallback.
 
 Run and verify:
 
 ```bash
 npm run serve:novel            # http://127.0.0.1:4175/novel/
-bash artifacts/demo/render-demo.sh   # regenerate the ~90s MP4 (local artifact)
+bash artifacts/demo/render-demo.sh   # regenerate the ~90s MP4 (tracked artifact)
 npm run test:novel:all         # content/assets/unit + Playwright E2E
 node content/unified/validate.cjs   # 325 checks (or npm run test:novel:content)
 python3 scripts/novel-assets/validate.py  # 710 checks (or npm run test:novel:assets)
