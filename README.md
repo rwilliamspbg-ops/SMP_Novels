@@ -4,6 +4,17 @@ Interactive narrative prototype: you are a protocol engineer, legal arbiter, and
 
 **Status:** prototype/demo, not a production SaaS. Phase 1 sandbox execution is browser-only JavaScript in a Web Worker (no Go/WASM/server-side execution), and AI assist is optional, read-only tutoring. There is no Monaco editor or React build. The unified `/novel/` prototype is one app with one renderer and one art pipeline; `/walkthrough/` is the full 40-entry backgrounded read, and `/visual-novel/` is legacy/reference during transition. The live interactive graph is 20 chapters and 34 choices by default, with four terminal endings (4, 5, 14, and 20); the original 6-chapter, 7-choice baseline remains available behind `EXPANSIONS_ENABLED=0`. The 40-entry manuscript is canonical prose (prologue, 1–38, epilogue); the PDF remains an export.
 
+### 31-second promo
+
+<p align="center">
+  <video controls preload="metadata" width="900" poster="artifacts/demo/promo-30s-poster.jpg">
+    <source src="artifacts/demo/promo-30s.mp4" type="video/mp4">
+    <a href="artifacts/demo/promo-30s.mp4">Download the 31-second promo (MP4)</a>.
+  </video>
+</p>
+
+The promo follows the prologue, the diegetic FramePool terminal, sign-in and the Sandbox, a passed FramePool lab, and a blank-lab run. The full ~90s cinematic demo is linked further down.
+
 ## What works (verified)
 
 - Fastify 5 API + PostgreSQL 15; one image serves the API, the static frontend, and the PDF.
