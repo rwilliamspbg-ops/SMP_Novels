@@ -234,6 +234,29 @@ async function section(name, fn) {
   }
 }
 
+function writeTimeline(failed) {
+  if (!opts.video || failed) return;
+  const videoPath = path.resolve(opts.out);
+  const base = path.basename(videoPath, path.extname(videoPath));
+  const timelinePath = path.join(path.dirname(videoPath), `${base}.timeline.json`);
+  const total = timeline.reduce((sum, item) => sum + (item.duration || 0), 0);
+  const payload = {
+    generatedAt: new Date().toISOString(),
+    video: videoPath,
+    sections: timeline.map((item, index) => ({
+      index: index + 1,
+      name: item.name,
+      start: new Date(item.start).toISOString(),
+      end: item.end ? new Date(item.end).toISOString() : null,
+      duration: item.duration,
+      note: item.note || null
+    })),
+    totalSectionSeconds: total
+  };
+  fs.writeFileSync(timelinePath, `${JSON.stringify(payload, null, 2)}\n`);
+  console.log(`\nTimeline: ${timelinePath}`);
+}
+
 function printTimeline() {
   console.log('\nSection timeline');
   for (const item of timeline) {
@@ -722,6 +745,7 @@ async function main() {
   }
 
   printTimeline();
+  writeTimeline(failure);
 
   if (videoPath) {
     const stat = fs.statSync(videoPath);
