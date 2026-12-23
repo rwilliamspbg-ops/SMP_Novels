@@ -131,6 +131,10 @@ ffmpeg -i artifacts/demo/demo-film.webm -i artifacts/demo/audio/demo-bed.wav \
 
 The working tree includes a fix in `sandbox-console.js` (`classifyFailure` returns null for an ok result with no error; `renderExecution` falls back to `ok`) and `sandbox-worker.js` (includes `errorName` on failure). `node test/e2e-ux.cjs` passes **15/15**, and `demo-film.cjs --smoke --strict-ui --no-video` passes. Keep `--strict-ui` as the regression gate; the old mislabel is resolved.
 
+## Known limitation
+
+The root app's best-effort `PUT /api/progress/sandbox` returns 404 because that backend route does not exist yet. Local Sandbox progress remains authoritative and all UX E2E checks pass; implementing the route is a separate backend task and does not affect the film.
+
 ## Servers
 
 By default the script expects both servers and exits 2 with the URLs if either
