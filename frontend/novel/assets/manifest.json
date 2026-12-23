@@ -2,7 +2,6 @@
   "schemaVersion": "2.0.0",
   "project": "The Brass Protocol — unified novel art",
   "mode": "novel",
-  "generatedAt": "2026-12-16T20:24:03.206Z",
   "generator": "scripts/novel-assets/generate.mjs",
   "palette": {
     "brass": "#C9A227",
@@ -69,6 +68,62 @@
       "sceneFamily": "F5",
       "motif": "turbine, twelve blades, green-energy core, heat shimmer, grated floor",
       "ambient": "engine-roar",
+      "accent": "#F0B36A"
+    },
+    "f6-quorum-rings": {
+      "type": "background",
+      "file": "backgrounds/f6-quorum-rings.svg",
+      "sceneFamily": "F6",
+      "motif": "ballot rings, quorum arcs, tally bars, ledger columns, gold light",
+      "ambient": "quorum-hum",
+      "accent": "#F0B36A"
+    },
+    "f7-mirror-shards": {
+      "type": "background",
+      "file": "backgrounds/f7-mirror-shards.svg",
+      "sceneFamily": "F7",
+      "motif": "mirrors, byte-grid, reflections, fractured shards, data halo",
+      "ambient": "mirror-hum",
+      "accent": "#63E0D0"
+    },
+    "f8-triage-grid": {
+      "type": "background",
+      "file": "backgrounds/f8-triage-grid.svg",
+      "sceneFamily": "F8",
+      "motif": "triage-grid, firewall, scan, relay units, hazard floor",
+      "ambient": "triage-hum",
+      "accent": "#F0B36A"
+    },
+    "f9-audit-stack": {
+      "type": "background",
+      "file": "backgrounds/f9-audit-stack.svg",
+      "sceneFamily": "F9",
+      "motif": "audit-stack, seals, certification pages, trail, desk",
+      "ambient": "audit-hum",
+      "accent": "#F0B36A"
+    },
+    "f10-ledger-graph": {
+      "type": "background",
+      "file": "backgrounds/f10-ledger-graph.svg",
+      "sceneFamily": "F10",
+      "motif": "ledger, hash-chain, node-graph, constellation, core",
+      "ambient": "ledger-hum",
+      "accent": "#A78BFA"
+    },
+    "f11-quantum-fringe": {
+      "type": "background",
+      "file": "backgrounds/f11-quantum-fringe.svg",
+      "sceneFamily": "F11",
+      "motif": "fringes, bit-grid, interference, orbiting shards, quantum core",
+      "ambient": "quantum-hum",
+      "accent": "#A78BFA"
+    },
+    "f12-court-sunrise": {
+      "type": "background",
+      "file": "backgrounds/f12-court-sunrise.svg",
+      "sceneFamily": "F12",
+      "motif": "columns, wood, harbor, sunrise, dock",
+      "ambient": "court-hum",
       "accent": "#F0B36A"
     }
   },
@@ -309,6 +364,217 @@
       "animatedLayers": 3,
       "sceneFamily": "F5",
       "ambient": "engine-roar",
+      "accent": "#F0B36A"
+    },
+    "f6-quorum-rings": {
+      "key": "f6-quorum-rings",
+      "type": "background",
+      "file": "backgrounds/f6-quorum-rings.svg",
+      "alt": "A gold-lit quorum chamber with ledger columns, a massive ring of brass and amber, three floating ballot rings, tally bars on a stepped dais, steam, and a cyan data halo.",
+      "motif": "ballot rings, quorum arcs, tally bars, ledger columns, gold light",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "viewBox": "0 0 1920 1080",
+      "aspectRatio": "16:9",
+      "format": "image/svg+xml",
+      "bytes": 21034,
+      "sha256": "429192a0122c590e71d522494c67441bac50ed730b34b0dafbacd4a8bfd6fc8e",
+      "palette": [
+        "#C9A227",
+        "#B87333",
+        "#F0B36A",
+        "#0B0E10",
+        "#63E0D0",
+        "#A78BFA"
+      ],
+      "transparent": false,
+      "reducedMotionSafe": true,
+      "animatedLayers": 3,
+      "sceneFamily": "F6",
+      "ambient": "quorum-hum",
+      "accent": "#F0B36A"
+    },
+    "f7-mirror-shards": {
+      "key": "f7-mirror-shards",
+      "type": "background",
+      "file": "backgrounds/f7-mirror-shards.svg",
+      "alt": "A cyan-and-violet mirror hall with a byte grid, mirrored server racks, fractured glass shards, a central brass ring, orbiting shards, and a foreground glass frame.",
+      "motif": "mirrors, byte-grid, reflections, fractured shards, data halo",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "viewBox": "0 0 1920 1080",
+      "aspectRatio": "16:9",
+      "format": "image/svg+xml",
+      "bytes": 19242,
+      "sha256": "9e7d9ccf9f31175a6f14b62acb6b24e43f40fd1a9423337a28ffd864bb972497",
+      "palette": [
+        "#C9A227",
+        "#B87333",
+        "#F0B36A",
+        "#0B0E10",
+        "#63E0D0",
+        "#A78BFA"
+      ],
+      "transparent": false,
+      "reducedMotionSafe": true,
+      "animatedLayers": 3,
+      "sceneFamily": "F7",
+      "ambient": "mirror-hum",
+      "accent": "#63E0D0"
+    },
+    "f8-triage-grid": {
+      "key": "f8-triage-grid",
+      "type": "background",
+      "file": "backgrounds/f8-triage-grid.svg",
+      "alt": "An amber-cyan triage hall with wall panels, a firewall lattice, a central audit scanner, relay units, a striped hazard floor, and a foreground counter.",
+      "motif": "triage-grid, firewall, scan, relay units, hazard floor",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "viewBox": "0 0 1920 1080",
+      "aspectRatio": "16:9",
+      "format": "image/svg+xml",
+      "bytes": 36188,
+      "sha256": "fcfb48c77b4c3ad6772469b9bcf2321ed4d71b7d016133a17cd4cf286f70aa62",
+      "palette": [
+        "#C9A227",
+        "#B87333",
+        "#F0B36A",
+        "#0B0E10",
+        "#63E0D0",
+        "#FF6B57",
+        "#A78BFA"
+      ],
+      "transparent": false,
+      "reducedMotionSafe": true,
+      "animatedLayers": 3,
+      "sceneFamily": "F8",
+      "ambient": "triage-hum",
+      "accent": "#F0B36A"
+    },
+    "f9-audit-stack": {
+      "key": "f9-audit-stack",
+      "type": "background",
+      "file": "backgrounds/f9-audit-stack.svg",
+      "alt": "An amber-cyan audit hall with stacked shelves and certification pages, a large brass seal, a layered page stack, dust, and a foreground desk.",
+      "motif": "audit-stack, seals, certification pages, trail, desk",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "viewBox": "0 0 1920 1080",
+      "aspectRatio": "16:9",
+      "format": "image/svg+xml",
+      "bytes": 13778,
+      "sha256": "df73dc2f4356ee1711245f45b01ac3be658fd42d975060a291ad520fd635b1e0",
+      "palette": [
+        "#C9A227",
+        "#B87333",
+        "#F0B36A",
+        "#0B0E10",
+        "#63E0D0",
+        "#A78BFA"
+      ],
+      "transparent": false,
+      "reducedMotionSafe": true,
+      "animatedLayers": 3,
+      "sceneFamily": "F9",
+      "ambient": "audit-hum",
+      "accent": "#F0B36A"
+    },
+    "f10-ledger-graph": {
+      "key": "f10-ledger-graph",
+      "type": "background",
+      "file": "backgrounds/f10-ledger-graph.svg",
+      "alt": "A violet-and-cyan ledger room with a constellation, floating pages, a node-and-hash-chain graph, a central core, and a foreground console.",
+      "motif": "ledger, hash-chain, node-graph, constellation, core",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "viewBox": "0 0 1920 1080",
+      "aspectRatio": "16:9",
+      "format": "image/svg+xml",
+      "bytes": 20597,
+      "sha256": "6f7b61459d4be951133543caeed2d945ac09636b7d363f44a4827c1009aeb5a4",
+      "palette": [
+        "#C9A227",
+        "#B87333",
+        "#F0B36A",
+        "#0B0E10",
+        "#63E0D0",
+        "#A78BFA"
+      ],
+      "transparent": false,
+      "reducedMotionSafe": true,
+      "animatedLayers": 3,
+      "sceneFamily": "F10",
+      "ambient": "ledger-hum",
+      "accent": "#A78BFA"
+    },
+    "f11-quantum-fringe": {
+      "key": "f11-quantum-fringe",
+      "type": "background",
+      "file": "backgrounds/f11-quantum-fringe.svg",
+      "alt": "A violet-and-cyan quantum hall with a bit grid, a brass horizon, overlapping interference fringes, orbiting shards, a central core, and a foreground glass frame.",
+      "motif": "fringes, bit-grid, interference, orbiting shards, quantum core",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "viewBox": "0 0 1920 1080",
+      "aspectRatio": "16:9",
+      "format": "image/svg+xml",
+      "bytes": 15939,
+      "sha256": "b7ba2d2c2696a0d6dc8db10da0045b64b6f91bcf6ade186b65796192f85b35f2",
+      "palette": [
+        "#C9A227",
+        "#B87333",
+        "#F0B36A",
+        "#0B0E10",
+        "#63E0D0",
+        "#A78BFA"
+      ],
+      "transparent": false,
+      "reducedMotionSafe": true,
+      "animatedLayers": 3,
+      "sceneFamily": "F11",
+      "ambient": "quantum-hum",
+      "accent": "#A78BFA"
+    },
+    "f12-court-sunrise": {
+      "key": "f12-court-sunrise",
+      "type": "background",
+      "file": "backgrounds/f12-court-sunrise.svg",
+      "alt": "An amber-copper court hall with wood paneling, a colonnade, a harbor sunrise, a dock, moored silhouettes, a foreground floor, and warm haze.",
+      "motif": "columns, wood, harbor, sunrise, dock",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "viewBox": "0 0 1920 1080",
+      "aspectRatio": "16:9",
+      "format": "image/svg+xml",
+      "bytes": 10552,
+      "sha256": "b80cf8b5016dc69e26b9666a3104012f46c582cfb470267b670bad6cfda4b7b4",
+      "palette": [
+        "#C9A227",
+        "#B87333",
+        "#F0B36A",
+        "#0B0E10",
+        "#63E0D0",
+        "#A78BFA"
+      ],
+      "transparent": false,
+      "reducedMotionSafe": true,
+      "animatedLayers": 3,
+      "sceneFamily": "F12",
+      "ambient": "court-hum",
       "accent": "#F0B36A"
     },
     "elias-neutral": {
@@ -844,8 +1110,8 @@
   "review": {
     "contactSheet": {
       "file": "contact-sheet.svg",
-      "bytes": 11725,
-      "sha256": "24ff01fab1004305e4a74a0b8884cd1aaf733f4f8026a059d2975c5253716c09"
+      "bytes": 14979,
+      "sha256": "d77a686b39bce2384641a243ea100001e5aa7385d351eb5b5c7c3d53649c6bb7"
     }
   }
 }

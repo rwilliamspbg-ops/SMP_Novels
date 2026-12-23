@@ -3,7 +3,7 @@
   "novelId": "the-brass-protocol",
   "generatedBy": "content/unified/tools/build.mjs",
   "unifiedDigest": "81a643076351d76b36b2a9ec5b7b274062bd61a436ee306b22ad5a08c10596ca",
-  "manifestSha256": "739a0cf7980db398b10f5e15eb5ccdecfa271c361400f5de27d6cb3eede41885",
+  "manifestSha256": "675877cac7ce0152c14f2ec2a7968ce97e8815f73901b3eae562ed6d6f2bd894",
   "sources": {
     "walkthroughManifest": {
       "path": "content/walkthrough/manifest.json",
@@ -27,7 +27,7 @@
     },
     "artManifest": {
       "path": "frontend/novel/assets/manifest.json",
-      "sha256": "333110eb16bd0891c54e538019d659acfdd3712cc24393ae850b0aab61379ff7"
+      "sha256": "8c168ea40d9b63c67db3bf63de814c5dbcafb66975c81608ae0cfa1ea4922375"
     },
     "graph": {
       "baseline": {
@@ -4568,7 +4568,7 @@
       "vnManifest": "87faed5afae74a945ad8d9ecd5f0de2eb126365f1c674cc9f801d5f7b36522f3",
       "narrativeData": "89862239669f9191a4938eb673e45f581648f5a82080cab826fe0cfdab93529a",
       "expansionsPackage": "411f67ecff92bb41da199eb05c7a01c0d520d0f3ae480f17594645007c543cb7",
-      "artManifest": "333110eb16bd0891c54e538019d659acfdd3712cc24393ae850b0aab61379ff7"
+      "artManifest": "8c168ea40d9b63c67db3bf63de814c5dbcafb66975c81608ae0cfa1ea4922375"
     }
   },
   "counts": {

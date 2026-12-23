@@ -8,6 +8,10 @@ This directory is the content owner's deliverable. `frontend/**` is owned by
 the app child and consumes this manifest; `content/walkthrough` and
 `content/visual-novel` are read-only canon sources.
 
+Runtime art now includes the full prologue + F1–F12 background set (13
+backgrounds, 16 portraits, 2 fallbacks); `/walkthrough/` consumes all 13
+backgrounds, while the `/novel/` playable prototype remains ch1–5.
+
 ## Files
 
 | Path | Purpose |
