@@ -106,9 +106,14 @@ function createApp(options = {}) {
   // Fail fast (rather than serving a broken graph) when the expansion flag is on.
   loadNarrativeGraph();
 
+  const rawLogLevel = (process.env.LOG_LEVEL || 'info').toLowerCase();
+  // pino names the level "warn"; accept the common "warning" alias so a
+  // operator-supplied LOG_LEVEL=warning does not fail startup.
+  const logLevel = rawLogLevel === 'warning' ? 'warn' : rawLogLevel;
+
   const app = Fastify({
     logger: {
-      level: process.env.LOG_LEVEL || 'info',
+      level: logLevel,
       transport: process.env.ENABLE_JSON_LOGGING === 'true'
         ? { target: 'pino-pretty', options: { colorize: true, translateTime: 'SYS:standard' } }
         : undefined
