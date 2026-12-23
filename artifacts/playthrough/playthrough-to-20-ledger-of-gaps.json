@@ -1,0 +1,207 @@
+{
+  "mode": "a",
+  "username": "play_a_my0f7rgh",
+  "startChapter": 1,
+  "steps": [
+    {
+      "chapter": 1,
+      "lab": "chapter1_framepool",
+      "result": "pass",
+      "passed": 3,
+      "total": 3,
+      "status": "Passed 3/3"
+    },
+    {
+      "chapter": 1,
+      "choice": "Examine the terminal yourself",
+      "nextChapter": 3
+    },
+    {
+      "chapter": 3,
+      "lab": null,
+      "result": "none"
+    },
+    {
+      "chapter": 3,
+      "choice": "Trace the leak to the null-sink",
+      "nextChapter": 7
+    },
+    {
+      "chapter": 7,
+      "lab": "chapter7_null_triage",
+      "result": "pass",
+      "passed": 4,
+      "total": 4,
+      "status": "Passed 4/4"
+    },
+    {
+      "chapter": 7,
+      "choice": "Seal the sink and finish the patch",
+      "nextChapter": 6
+    },
+    {
+      "chapter": 6,
+      "lab": null,
+      "result": "none"
+    },
+    {
+      "chapter": 6,
+      "choice": "Ask Elias about the Mirror Layer",
+      "nextChapter": 8
+    },
+    {
+      "chapter": 8,
+      "lab": "chapter8_frozen_loop",
+      "result": "pass",
+      "passed": 4,
+      "total": 4,
+      "status": "Passed 4/4"
+    },
+    {
+      "chapter": 8,
+      "choice": "Wake the Mirror Layer and ask what it remembers",
+      "nextChapter": 9
+    },
+    {
+      "chapter": 9,
+      "lab": "chapter9_frozen_quorum",
+      "result": "pass",
+      "passed": 4,
+      "total": 4,
+      "status": "Passed 4/4"
+    },
+    {
+      "chapter": 9,
+      "choice": "Convene the living nodes over the frozen quorum",
+      "nextChapter": 10
+    },
+    {
+      "chapter": 10,
+      "lab": null,
+      "result": "none"
+    },
+    {
+      "chapter": 10,
+      "choice": "Adopt the test vector as acceptance",
+      "nextChapter": 11
+    },
+    {
+      "chapter": 11,
+      "lab": "chapter11_evidence_ledger",
+      "result": "pass",
+      "passed": 4,
+      "total": 4,
+      "status": "Passed 4/4"
+    },
+    {
+      "chapter": 11,
+      "choice": "Read the room aloud to the Echo",
+      "nextChapter": 12
+    },
+    {
+      "chapter": 12,
+      "lab": "chapter12_pattern_check",
+      "result": "pass",
+      "passed": 4,
+      "total": 4,
+      "status": "Passed 4/4"
+    },
+    {
+      "chapter": 12,
+      "choice": "Ask the Echo for the next frame",
+      "nextChapter": 13
+    },
+    {
+      "chapter": 13,
+      "lab": "chapter13_frame_sequence",
+      "result": "pass",
+      "passed": 4,
+      "total": 4,
+      "status": "Passed 4/4"
+    },
+    {
+      "chapter": 13,
+      "choice": "Hold the frame and ask the Mirror Layer to confirm",
+      "nextChapter": 15
+    },
+    {
+      "chapter": 15,
+      "lab": "chapter15_ring_drain",
+      "result": "pass",
+      "passed": 5,
+      "total": 5,
+      "status": "Passed 5/5"
+    },
+    {
+      "chapter": 15,
+      "choice": "Pass the witness record to the next cycle",
+      "nextChapter": 16
+    },
+    {
+      "chapter": 16,
+      "lab": "chapter16_correction_window",
+      "result": "pass",
+      "passed": 5,
+      "total": 5,
+      "status": "Passed 5/5"
+    },
+    {
+      "chapter": 16,
+      "choice": "Fold the correction into the sealed ledger",
+      "nextChapter": 17
+    },
+    {
+      "chapter": 17,
+      "lab": "chapter17_unregistered_voters",
+      "result": "pass",
+      "passed": 5,
+      "total": 5,
+      "status": "Passed 5/5"
+    },
+    {
+      "chapter": 17,
+      "choice": "Quarantine the unregistered node and continue",
+      "nextChapter": 18
+    },
+    {
+      "chapter": 18,
+      "lab": "chapter18_backpressure",
+      "result": "pass",
+      "passed": 5,
+      "total": 5,
+      "status": "Passed 5/5"
+    },
+    {
+      "chapter": 18,
+      "choice": "Apply backpressure and keep the ring intact",
+      "nextChapter": 19
+    },
+    {
+      "chapter": 19,
+      "lab": "chapter19_hash_chain",
+      "result": "pass",
+      "passed": 4,
+      "total": 4,
+      "status": "Passed 4/4"
+    },
+    {
+      "chapter": 19,
+      "choice": "Sign the witness record and close the cycle",
+      "nextChapter": 20
+    },
+    {
+      "chapter": 20,
+      "lab": "chapter20_gap_audit",
+      "result": "pass",
+      "passed": 5,
+      "total": 5,
+      "status": "Passed 5/5"
+    }
+  ],
+  "errors": [],
+  "end": {
+    "chapter": 20,
+    "text": "The audit is boring, which is the point. You walk the chain from genesis to the last entry, number by number, and compare what is there with what should be there. One sequence is missing—a record the correction replaced but never removed—and one entry is duplicated, a retry that was mistaken for a new frame. Everything else lines up.\n\nYou do not patch the audit. You report it. The ledger stays as it is, gaps and all, because a ledger that has been cleaned to hide its gaps is no longer a record but a story. The missing sequence stays missing; the duplicate stays visible; the verdict is that the log is complete except where it says it is not.\n\nThe Echo writes the report into the living log and closes the window. The ring drains one last time, the sink stays sealed, and the Mirror Layer goes quiet without being shut down. The hum under the floor settles into the rhythm of a system that knows its own edges.\n\nYou are the witness now, and the record is yours to read. The next frame will bring a new question. The ledger will be there, with its gaps intact, waiting to be checked.",
+    "status": "Run complete. Start a new session to explore again. Lesson checked: chapter20_gap_audit. Story progression is unaffected."
+  }
+}

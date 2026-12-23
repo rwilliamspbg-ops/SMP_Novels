@@ -1,0 +1,142 @@
+{
+  "mode": "b",
+  "username": "play_b_my0f87i9",
+  "startChapter": 1,
+  "steps": [
+    {
+      "chapter": 1,
+      "lab": "chapter1_framepool",
+      "result": "pass",
+      "passed": 3,
+      "total": 3,
+      "status": "Passed 3/3"
+    },
+    {
+      "chapter": 1,
+      "choice": "Examine the terminal yourself",
+      "nextChapter": 3
+    },
+    {
+      "chapter": 3,
+      "lab": null,
+      "result": "none"
+    },
+    {
+      "chapter": 3,
+      "choice": "Trace the leak to the null-sink",
+      "nextChapter": 7
+    },
+    {
+      "chapter": 7,
+      "lab": "chapter7_null_triage",
+      "result": "pass",
+      "passed": 4,
+      "total": 4,
+      "status": "Passed 4/4"
+    },
+    {
+      "chapter": 7,
+      "choice": "Seal the sink and finish the patch",
+      "nextChapter": 6
+    },
+    {
+      "chapter": 6,
+      "lab": null,
+      "result": "none"
+    },
+    {
+      "chapter": 6,
+      "choice": "Ask Elias about the Mirror Layer",
+      "nextChapter": 8
+    },
+    {
+      "chapter": 8,
+      "lab": "chapter8_frozen_loop",
+      "result": "pass",
+      "passed": 4,
+      "total": 4,
+      "status": "Passed 4/4"
+    },
+    {
+      "chapter": 8,
+      "choice": "Wake the Mirror Layer and ask what it remembers",
+      "nextChapter": 9
+    },
+    {
+      "chapter": 9,
+      "lab": "chapter9_frozen_quorum",
+      "result": "pass",
+      "passed": 4,
+      "total": 4,
+      "status": "Passed 4/4"
+    },
+    {
+      "chapter": 9,
+      "choice": "Convene the living nodes over the frozen quorum",
+      "nextChapter": 10
+    },
+    {
+      "chapter": 10,
+      "lab": null,
+      "result": "none"
+    },
+    {
+      "chapter": 10,
+      "choice": "Adopt the test vector as acceptance",
+      "nextChapter": 11
+    },
+    {
+      "chapter": 11,
+      "lab": "chapter11_evidence_ledger",
+      "result": "pass",
+      "passed": 4,
+      "total": 4,
+      "status": "Passed 4/4"
+    },
+    {
+      "chapter": 11,
+      "choice": "Read the room aloud to the Echo",
+      "nextChapter": 12
+    },
+    {
+      "chapter": 12,
+      "lab": "chapter12_pattern_check",
+      "result": "pass",
+      "passed": 4,
+      "total": 4,
+      "status": "Passed 4/4"
+    },
+    {
+      "chapter": 12,
+      "choice": "Ask the Echo for the next frame",
+      "nextChapter": 13
+    },
+    {
+      "chapter": 13,
+      "lab": "chapter13_frame_sequence",
+      "result": "pass",
+      "passed": 4,
+      "total": 4,
+      "status": "Passed 4/4"
+    },
+    {
+      "chapter": 13,
+      "choice": "Read the frame against the quorum",
+      "nextChapter": 14
+    },
+    {
+      "chapter": 14,
+      "lab": "chapter14_quorum_reconciliation",
+      "result": "pass",
+      "passed": 4,
+      "total": 4,
+      "status": "Passed 4/4"
+    }
+  ],
+  "errors": [],
+  "end": {
+    "chapter": 14,
+    "text": "The living nodes take the frame seriously. They merge the partial vote lists, drop the duplicate witness, and recompute the threshold from the nodes that can still answer. The quorum is smaller than the old one, but it is honest: four yes votes out of six active nodes, with the frozen three excluded and the ghost's ballot discarded.\n\nThe Mirror Layer's testimony is sealed as an appendix, not a vote. It remembers the gap, but memory is not a standing invitation. The Echo writes the reconciliation into the living log, and the frame becomes a correction rather than a law. The null sink stays sealed; the proof stays where the next reader can find it.\n\nFor a moment the Aegis Core sounds like itself again—steady, bored, alive. Then the next frame arrives, smaller than the last, and the protocol goes on. The consensus is reborn not as a single yes but as a habit of checking: what changed, who counted it, and what the record still cannot show.\n\nThe room settles into its new rhythm. The shadow waits in the dark, no longer mistaken for the living pool. The story continues because the ledger does.",
+    "status": "Run complete. Start a new session to explore again. Lesson checked: chapter14_quorum_reconciliation. Story progression is unaffected."
+  }
+}
