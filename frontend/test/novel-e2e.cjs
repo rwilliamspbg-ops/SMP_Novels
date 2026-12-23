@@ -250,7 +250,9 @@ async function main() {
   await waitForServer();
   const health = await (await fetch(`${BASE}/api/novel/health`)).json();
   const unifiedAvailable = health.source === 'unified';
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({
+    ...(process.env.CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.CHROMIUM_EXECUTABLE_PATH } : {}),
+  });
   const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'brass-novel-e2e-'));
 
   try {

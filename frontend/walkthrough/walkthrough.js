@@ -5,6 +5,22 @@ import { createWalkthroughStore } from '/src/walkthrough/store.mjs';
 
 const store = createWalkthroughStore();
 
+const BACKGROUND_KEYS = {
+  prologue: 'prologue',
+  F1: 'f1-machine-hall',
+  F2: 'f2-quorum-chamber',
+  F3: 'f3-null-sink-relay',
+  F4: 'f4-glass-office',
+  F5: 'f5-green-engine-room',
+  F6: 'f6-quorum-rings',
+  F7: 'f7-mirror-shards',
+  F8: 'f8-triage-grid',
+  F9: 'f9-audit-stack',
+  F10: 'f10-ledger-graph',
+  F11: 'f11-quantum-fringe',
+  F12: 'f12-court-sunrise',
+};
+
 const state = {
   manifest: null,
   beats: null,
@@ -22,6 +38,7 @@ const els = {
   rail: $('[data-rail]'),
   railCount: $('[data-rail-count]'),
   scene: $('[data-scene]'),
+  sceneBg: $('[data-scene-bg]'),
   reader: $('[data-reader], #reader'),
   prose: $('[data-prose]'),
   title: $('[data-title]'),
@@ -359,6 +376,10 @@ async function loadEntry(id, options = {}) {
   store.setCurrentEntry(entry.id);
 
   els.scene.dataset.scene = entry.scene;
+  const bgKey = entry.id === 'prologue' ? 'prologue' : BACKGROUND_KEYS[entry.scene] || 'generic-background';
+  els.sceneBg.src = `/novel/assets/backgrounds/${bgKey}.svg`;
+  els.sceneBg.dataset.key = bgKey;
+  els.scene.classList.add('has-bg');
   els.title.textContent = displayTitle(entry);
   els.chapterLabel.textContent = `Chapter ${entry.number} · ${entry.words} words`;
   els.sceneLabel.textContent = `Scene ${entry.scene}`;

@@ -1,6 +1,7 @@
 # The Brass Protocol — Unified Novel Plan
 
-**Status:** approved direction; Phase 1 ch1–5 prototype integrated, Phase 2 pending
+**Status:** approved direction; Phase 1 ch1–5 prototype integrated, F6–F12
+background slice delivered, full 40/20 play integration pending
 **Date:** 2026-12-16
 **Branch:** `feat/unified-techno-thriller`
 **Authoritative working plan:** `/home/ryan/.hermes/plans/2026-12-16_unified-techno-thriller.md`
@@ -28,7 +29,7 @@ One full, visual, art-directed techno-thriller novel — not a reader plus a sep
 
 ## Parallel workstreams (Phase 1)
 
-- **Art:** `docs/art/unified-style.md`, `frontend/novel/assets/**`, `scripts/novel-assets/**`; style bible, prologue/F1–F5 backgrounds, 5 character/expression sets, manifest/hashes, contact sheet.
+- **Art:** `docs/art/unified-style.md`, `frontend/novel/assets/**`, `scripts/novel-assets/**`; style bible, prologue/F1–F12 backgrounds, 5 character/expression sets, manifest/hashes, contact sheet.
 - **Content:** `content/unified/**`; schema, prologue/ch1–5 mapping, canon map, validator, hashes/targets/art keys, choices/endings/code beats/votes.
 - **App:** `frontend/novel/**` except assets, plus `frontend/test/novel*.{mjs,cjs}`; one shell/renderer, content adapter, immersive scenes/transitions, journal/codex/map, terminal, save/load, a11y/perf, real E2E.
 - **Parent:** integration, branch/commit/PR, final QA, backend/progress design, playtest coordination. Children do not commit/push or edit outside ownership.
@@ -36,10 +37,14 @@ One full, visual, art-directed techno-thriller novel — not a reader plus a sep
 ## Phase 1 delivery
 
 - Content: `content/unified/` — schema, 15 playable entries (prologue + 14 VN scenes), 28 choices, endings 4/5, canonical 40-entry/20-chapter/4-ending canon map, 325-check validator. PASS.
-- Art: `frontend/novel/assets/` — 24 runtime assets (6 backgrounds, 16 portraits, 2 fallbacks), manifest/SHA-256, contact sheet, style bible; 549-check validator. PASS.
+- Art: `frontend/novel/assets/` — 31 runtime assets (13 backgrounds, 16 portraits, 2 fallbacks), manifest/SHA-256, contact sheet, style bible; 710-check validator. PASS.
 - App: `frontend/novel/` — one shell/renderer/content adapter, full-bleed scenes, integrated portraits, cinematic text panel, HUD, journal/codex/map, terminal, save/export/import, audio off, a11y/perf. 12/12 unit; E2E PASS at 1440×900/360×640, axe 0, real assets/perf, forced VN fallback, portrait/text visibility regression assertions.
 - Integration: landing CTA `/novel/`; root scripts `test:novel*`, `serve:novel`; README/CHANGELOG updated. Shared suites: frontend 43/43, walkthrough 14/14, backend 87/87 with peer-auth/test DB.
-- Known limits: ch1–5 only; playable VN text normalized third person with manuscript prologue/ch1–5 as canonical hashed entries; full 40/20, backend persistence, composed audio, final art/audio pass remain Phase 2; local-first saves; Docker/env caveats unchanged.
+- Known limits: playable `/novel/` scope is ch1–5; F1–F12 art exists and `/walkthrough/`
+  uses all 13 backgrounds. Playable VN text is normalized third person with
+  manuscript prologue/ch1–5 as canonical hashed entries; full 40/20 play,
+  backend persistence, composed audio, and the final art/audio pass remain open;
+  local-first saves; Docker/env caveats unchanged.
 
 ## Next
 

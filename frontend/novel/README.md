@@ -15,7 +15,7 @@ The dev server serves `frontend/novel` at `/novel/`, real unified content from `
 ```bash
 npm run test:novel:all        # content + assets + unit + Playwright E2E
 npm run test:novel:content    # content/unified build + 325-check validator
-npm run test:novel:assets     # regenerate 24 assets + 549-check validator
+npm run test:novel:assets     # regenerate 31 assets + 710-check validator
 node --test frontend/test/novel.test.mjs
 node frontend/test/novel-e2e.cjs
 ```
@@ -28,7 +28,7 @@ The E2E uses a real static server, real content/assets, fresh browser contexts, 
 - `src/novel/main.js`, `renderer.js`, `ui.js` — views, scene director, panels, choices, terminal.
 - `src/novel/content-adapter.js` — prefers `content/unified`, falls back to the VN pilot.
 - `src/novel/state.js`, `save-sync`/local storage, `settings.js`, `audio.js`, `a11y.js`, `art.js`, `terminal.js`.
-- `assets/` — 24 runtime assets (6 backgrounds, 16 portraits, 2 fallbacks), manifest/SHA-256, contact sheet, README.
+- `assets/` — 31 runtime assets (13 backgrounds, 16 portraits, 2 fallbacks), manifest/SHA-256, contact sheet, README. The 13 backgrounds include F6–F12 for `/walkthrough/`; the `/novel/` playable prototype remains ch1–5.
 - `tools/serve.cjs` — static dev server and `/api/novel/health`.
 - `content/unified/` — schema, prologue/ch1–5 playable content, canon map, validator, canonical manuscript entries.
 - `scripts/novel-assets/` — deterministic generator and validator.
@@ -40,7 +40,9 @@ The E2E uses a real static server, real content/assets, fresh browser contexts, 
 - Playable ch1–5 uses the VN pilot's 14 scenes normalized to third person; the manuscript prologue/ch1–5 prose is carried as canonical hashed entries. Full 40/20 text integration is Phase 2.
 - Local-first saves; no backend `/api/novel` persistence/migrations in this prototype. Export/import covers moving a JSON run.
 - Audio is a working off-by-default toggle/pad, not a composed score.
-- The art is procedural flat vector/Canvas, not commissioned painting; the style bible defines the Phase 2 path.
+- The art is procedural flat vector/Canvas, not commissioned painting; F1–F12
+  backgrounds are generated, while the style bible defines the remaining full
+  40/20 art/audio pass.
 - Docker is stopped/pruned; the checked-in local `.env` Postgres password mismatch is pre-existing; verification uses peer auth/test DB. No credentials are printed/committed.
 
 ## Full direction

@@ -59,3 +59,8 @@ secrets/
 *.swo
 .DS_Store
 Thumbs.db
+
+# Silent renders and per-run timelines remain local; the final MP4 is committed.
+artifacts/demo/*.webm
+artifacts/demo/*.timeline.json
+artifacts/demo/audio/*.wav

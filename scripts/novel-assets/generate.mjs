@@ -6,6 +6,8 @@
  *   frontend/novel/assets/backgrounds/prologue.svg
  *   frontend/novel/assets/backgrounds/f1-machine-hall.svg
  *   ... f2-quorum-chamber, f3-null-sink-relay, f4-glass-office, f5-green-engine-room
+ *   ... f6-quorum-rings, f7-mirror-shards, f8-triage-grid, f9-audit-stack,
+ *       f10-ledger-graph, f11-quantum-fringe, f12-court-sunrise
  *   frontend/novel/assets/portraits/*.svg (5 characters x 3 expressions + witness-neutral)
  *   frontend/novel/assets/fallbacks/generic-background.svg
  *   frontend/novel/assets/fallbacks/generic-portrait.svg
@@ -15,7 +17,8 @@
  * Rules:
  *   - Palette is exactly seven hex values; no other colors, no raster images,
  *     no external references, no scripts, no runtime fonts.
- *   - SVG bytes are deterministic (no timestamps or random values).
+ *   - SVG bytes and manifest.json are deterministic (no timestamps or random
+ *     values; the manifest has no generatedAt field).
  *   - Manifest hashes are computed over the exact bytes written.
  *
  * Usage: node scripts/novel-assets/generate.mjs
@@ -780,6 +783,500 @@ function f5Body(p) {
 }
 
 /* ------------------------------------------------------------------ */
+/* F6 — quorum rings / ballot tally                                    */
+/* ------------------------------------------------------------------ */
+
+function f6Body(p) {
+  const ledgerColumns = Array.from({ length: 5 }, (_, i) => {
+    const x = 140 + i * 360;
+    return `<g opacity="0.9">
+      <rect x="${x}" y="170" width="250" height="740" fill="${P.oil}" stroke="${P.brass}" stroke-width="4"/>
+      <rect x="${x + 18}" y="196" width="${250 - 36}" height="690" fill="none" stroke="${P.copper}" stroke-width="2" opacity="0.7"/>
+      ${Array.from({ length: 9 }, (_, j) => `<line x1="${x + 38}" y1="${260 + j * 64}" x2="${x + 212}" y2="${260 + j * 64}" stroke="${j % 3 === 0 ? P.cyan : P.copper}" stroke-width="3" opacity="${0.3 + (j % 3) * 0.14}"/>`).join('')}
+      <circle cx="${x + 125}" cy="900" r="28" fill="none" stroke="${P.amber}" stroke-width="4"/>
+      <circle cx="${x + 125}" cy="900" r="10" fill="${P.amber}" opacity="0.7"/>
+    </g>`;
+  }).join('');
+
+  const rings = `
+    <g>
+      <ellipse cx="960" cy="470" rx="560" ry="420" fill="url(#${p}-glowAmber)"/>
+      <circle cx="960" cy="460" r="320" fill="none" stroke="${P.brass}" stroke-width="22" opacity="0.92"/>
+      <circle cx="960" cy="460" r="272" fill="none" stroke="${P.copper}" stroke-width="8"/>
+      <circle cx="960" cy="460" r="220" fill="none" stroke="${P.cyan}" stroke-width="5" stroke-dasharray="14 22" opacity="0.85"/>
+      <circle cx="960" cy="460" r="156" fill="${P.oil}" stroke="${P.amber}" stroke-width="7"/>
+      <circle cx="960" cy="460" r="96" fill="${P.amber}" opacity="0.34"/>
+      <circle cx="960" cy="460" r="48" fill="${P.cyan}" opacity="0.8"/>
+      ${Array.from({ length: 3 }, (_, i) => {
+        const cx = 960 + (i - 1) * 390;
+        const cy = 340 + i * 110;
+        return `<g>
+          <circle cx="${cx}" cy="${cy}" r="112" fill="none" stroke="${P.brass}" stroke-width="14" opacity="0.9"/>
+          <circle cx="${cx}" cy="${cy}" r="82" fill="none" stroke="${i === 1 ? P.cyan : P.amber}" stroke-width="5" opacity="0.9"/>
+          ${gear(cx, cy, 48, 10, P.brass, P.copper, 3, 0.85)}
+        </g>`;
+      }).join('')}
+      ${Array.from({ length: 12 }, (_, i) => {
+        const a = (i / 12) * Math.PI * 2;
+        return `<line x1="${n(960 + Math.cos(a) * 250)}" y1="${n(460 + Math.sin(a) * 250)}" x2="${n(960 + Math.cos(a) * 360)}" y2="${n(460 + Math.sin(a) * 360)}" stroke="${P.brass}" stroke-width="5" opacity="0.7"/>`;
+      }).join('')}
+      ${Array.from({ length: 24 }, (_, i) => {
+        const a = (i / 24) * Math.PI * 2 + 0.2;
+        return `<circle cx="${n(960 + Math.cos(a) * 300)}" cy="${n(460 + Math.sin(a) * 300)}" r="${i % 5 === 0 ? 10 : 5}" fill="${i % 5 === 0 ? P.amber : P.cyan}" opacity="0.8"/>`;
+      }).join('')}
+    </g>
+  `;
+
+  const tallies = `
+    <g>
+      <path d="M360 1080 L360 820 Q 960 720 1560 820 L1560 1080 Z" fill="${P.oil}" stroke="${P.brass}" stroke-width="8"/>
+      <path d="M520 1080 L520 900 Q 960 810 1400 900 L1400 1080 Z" fill="${P.copper}" opacity="0.28"/>
+      ${Array.from({ length: 7 }, (_, i) => {
+        const h = 120 + ((i * 97) % 220);
+        const x = 560 + i * 110;
+        return `<rect x="${x}" y="${1080 - h}" width="58" height="${h}" fill="${i % 3 === 0 ? P.cyan : i % 3 === 1 ? P.amber : P.brass}" opacity="0.82"/>
+          <rect x="${x - 8}" y="${1080 - h - 18}" width="74" height="18" fill="${P.oil}" stroke="${P.copper}" stroke-width="2"/>`;
+      }).join('')}
+      <path d="M0 1080 L0 980 Q 960 880 1920 980 L1920 1080 Z" fill="${P.oil}" opacity="0.92"/>
+    </g>
+  `;
+
+  const foreground = `
+    <path d="M0 1080 L0 920 Q 960 820 1920 920 L1920 1080 Z" fill="${P.oil}"/>
+    <line x1="0" y1="920" x2="1920" y2="920" stroke="${P.brass}" stroke-width="6" opacity="0.45"/>
+    ${steam(720, 900, 1.4, 0.1)}
+    ${steam(1220, 900, 1.4, 0.09)}
+    ${rain(30, 61, P.cyan, 0.05)}
+  `;
+
+  return `
+<g data-layer="back">
+  <rect width="1920" height="1080" fill="url(#${p}-base)"/>
+  <ellipse cx="960" cy="500" rx="940" ry="620" fill="url(#${p}-glowAmber)"/>
+  <ellipse cx="960" cy="420" rx="760" ry="460" fill="url(#${p}-glowCyan)"/>
+  ${ledgerColumns}
+</g>
+<g data-layer="mid">
+  ${rings}
+  ${tallies}
+</g>
+<g data-layer="front">
+  ${foreground}
+</g>`;
+}
+
+/* ------------------------------------------------------------------ */
+/* F7 — mirror shards / byte grid                                      */
+/* ------------------------------------------------------------------ */
+
+function f7Body(p) {
+  const grid = `
+    <g opacity="0.34">
+      ${Array.from({ length: 24 }, (_, i) => `<line x1="${i * 84}" y1="0" x2="${i * 84}" y2="1080" stroke="${P.cyan}" stroke-width="2" opacity="0.28"/>`).join('')}
+      ${Array.from({ length: 14 }, (_, i) => `<line x1="0" y1="${i * 84}" x2="1920" y2="${i * 84}" stroke="${P.violet}" stroke-width="2" opacity="0.22"/>`).join('')}
+    </g>
+  `;
+
+  const racks = `
+    <g opacity="0.8">
+      <rect x="120" y="180" width="420" height="720" fill="${P.oil}" stroke="${P.brass}" stroke-width="6"/>
+      <rect x="150" y="210" width="360" height="660" fill="none" stroke="${P.copper}" stroke-width="3"/>
+      ${Array.from({ length: 8 }, (_, row) => Array.from({ length: 5 }, (_, col) => `<rect x="${190 + col * 62}" y="${270 + row * 70}" width="40" height="44" fill="${row % 3 === 0 ? P.cyan : P.violet}" opacity="0.42"/>`).join('')).join('')}
+      <rect x="1380" y="240" width="420" height="660" fill="${P.oil}" stroke="${P.brass}" stroke-width="6"/>
+      <rect x="1410" y="270" width="360" height="600" fill="none" stroke="${P.copper}" stroke-width="3"/>
+      ${Array.from({ length: 7 }, (_, row) => Array.from({ length: 4 }, (_, col) => `<rect x="${1470 + col * 76}" y="${340 + row * 80}" width="46" height="50" fill="${row % 4 === 0 ? P.amber : P.cyan}" opacity="0.36"/>`).join('')).join('')}
+    </g>
+  `;
+
+  const shards = `
+    <g>
+      <ellipse cx="960" cy="540" rx="620" ry="440" fill="url(#${p}-glowCyan)"/>
+      <polygon points="960,180 1320,420 1180,760 760,700 560,420" fill="${P.cyan}" opacity="0.16" stroke="${P.cyan}" stroke-width="6"/>
+      <polygon points="960,260 1210,440 1100,710 820,660 690,430" fill="${P.violet}" opacity="0.18" stroke="${P.violet}" stroke-width="5"/>
+      <polygon points="960,360 1110,500 1040,690 880,650 810,490" fill="${P.amber}" opacity="0.18" stroke="${P.amber}" stroke-width="4"/>
+      <polygon points="960,140 1120,360 1040,620 880,560" fill="none" stroke="${P.cyan}" stroke-width="4" opacity="0.8"/>
+      <polygon points="960,300 1240,520 1120,820 760,760" fill="none" stroke="${P.violet}" stroke-width="3" stroke-dasharray="12 18" opacity="0.8"/>
+      <circle cx="960" cy="540" r="150" fill="${P.oil}" stroke="${P.brass}" stroke-width="12"/>
+      <circle cx="960" cy="540" r="104" fill="none" stroke="${P.cyan}" stroke-width="5"/>
+      <circle cx="960" cy="540" r="58" fill="${P.cyan}" opacity="0.55"/>
+      ${Array.from({ length: 8 }, (_, i) => {
+        const a = (i / 8) * Math.PI * 2 + 0.3;
+        const x = 960 + Math.cos(a) * 430;
+        const y = 540 + Math.sin(a) * 320;
+        return `<polygon points="${n(x)},${n(y - 34)} ${n(x + 46)},${n(y + 12)} ${n(x - 8)},${n(y + 46)}" fill="${i % 3 === 0 ? P.amber : P.cyan}" opacity="0.7" stroke="${P.oil}" stroke-width="3"/>`;
+      }).join('')}
+    </g>
+  `;
+
+  const foreground = `
+    <g opacity="0.8">
+      <rect x="0" y="0" width="90" height="1080" fill="${P.oil}" opacity="0.85"/>
+      <rect x="1830" y="0" width="90" height="1080" fill="${P.oil}" opacity="0.85"/>
+      <line x1="90" y1="0" x2="90" y2="1080" stroke="${P.brass}" stroke-width="4" opacity="0.5"/>
+      <line x1="1830" y1="0" x2="1830" y2="1080" stroke="${P.brass}" stroke-width="4" opacity="0.5"/>
+    </g>
+    ${rain(40, 71, P.cyan, 0.06)}
+    ${steam(500, 940, 1.2, 0.07)}
+  `;
+
+  return `
+<g data-layer="back">
+  <rect width="1920" height="1080" fill="url(#${p}-base)"/>
+  <ellipse cx="960" cy="520" rx="900" ry="620" fill="url(#${p}-glowCyan)"/>
+  <ellipse cx="960" cy="520" rx="700" ry="500" fill="url(#${p}-glowViolet)"/>
+  ${grid}
+  ${racks}
+</g>
+<g data-layer="mid">
+  ${shards}
+</g>
+<g data-layer="front">
+  ${foreground}
+</g>`;
+}
+
+/* ------------------------------------------------------------------ */
+/* F8 — triage grid / audit scanner                                    */
+/* ------------------------------------------------------------------ */
+
+function f8Body(p) {
+  const wallPanels = Array.from({ length: 6 }, (_, row) => Array.from({ length: 8 }, (_, col) => {
+    const x = 90 + col * 220;
+    const y = 130 + row * 130;
+    return `<g opacity="${0.45 + (row % 3) * 0.12}">
+      <rect x="${x}" y="${y}" width="170" height="96" fill="${P.oil}" stroke="${P.brass}" stroke-width="3"/>
+      <rect x="${x + 12}" y="${y + 12}" width="${170 - 24}" height="${96 - 24}" fill="none" stroke="${row % 2 === 0 ? P.cyan : P.amber}" stroke-width="2" opacity="0.65"/>
+      <circle cx="${x + 42}" cy="${y + 42}" r="14" fill="${row % 3 === 0 ? P.amber : P.cyan}" opacity="0.75"/>
+      <path d="M${x + 76} ${y + 64} h${90}" stroke="${P.copper}" stroke-width="4" opacity="0.6"/>
+    </g>`;
+  }).join('')).join('');
+
+  const firewall = `
+    <g opacity="0.5">
+      ${Array.from({ length: 32 }, (_, i) => `<line x1="${(i % 8) * 240}" y1="${Math.floor(i / 8) * 120}" x2="${(i % 8) * 240 + 120}" y2="${Math.floor(i / 8) * 120 + 120}" stroke="${P.cyan}" stroke-width="4" opacity="0.35"/>`).join('')}
+    </g>
+  `;
+
+  const scanner = `
+    <g>
+      <path d="M960 720 L360 1080 L1560 1080 Z" fill="${P.amber}" opacity="0.12"/>
+      <path d="M960 720 L560 1080 L1360 1080 Z" fill="none" stroke="${P.cyan}" stroke-width="5" opacity="0.7"/>
+      <ellipse cx="960" cy="700" rx="460" ry="340" fill="url(#${p}-glowAmber)"/>
+      <circle cx="960" cy="690" r="250" fill="none" stroke="${P.brass}" stroke-width="18" opacity="0.9"/>
+      <circle cx="960" cy="690" r="204" fill="none" stroke="${P.cyan}" stroke-width="6" stroke-dasharray="14 22" opacity="0.9"/>
+      <circle cx="960" cy="690" r="140" fill="${P.oil}" stroke="${P.amber}" stroke-width="7"/>
+      <circle cx="960" cy="690" r="82" fill="${P.cyan}" opacity="0.55"/>
+      ${Array.from({ length: 16 }, (_, i) => {
+        const a = (i / 16) * Math.PI * 2;
+        return `<line x1="${n(960 + Math.cos(a) * 210)}" y1="${n(690 + Math.sin(a) * 210)}" x2="${n(960 + Math.cos(a) * 310)}" y2="${n(690 + Math.sin(a) * 310)}" stroke="${P.brass}" stroke-width="5" opacity="0.7"/>`;
+      }).join('')}
+      ${relayUnit(300, 760, 300, 360, P.cyan)}
+      ${relayUnit(1620, 760, 300, 360, P.violet)}
+    </g>
+  `;
+
+  const floorGrid = `
+    <g>
+      <path d="M0 980 L1920 980 L1920 1080 L0 1080 Z" fill="${P.oil}"/>
+      ${Array.from({ length: 18 }, (_, i) => `<line x1="${(i * 110) % 1920}" y1="980" x2="${(i * 110) % 1920 + 240}" y2="1080" stroke="${P.brass}" stroke-width="4" opacity="0.24"/>`).join('')}
+      <path d="M0 1040 H1920" stroke="${P.red}" stroke-width="6" opacity="0.3" stroke-dasharray="26 18"/>
+    </g>
+  `;
+
+  const foreground = `
+    <path d="M0 1080 L0 940 Q 960 850 1920 940 L1920 1080 Z" fill="${P.oil}"/>
+    ${floorGrid}
+    ${steam(660, 900, 1.4, 0.1)}
+    ${steam(1260, 900, 1.4, 0.09)}
+    ${rain(30, 81, P.cyan, 0.05)}
+  `;
+
+  return `
+<g data-layer="back">
+  <rect width="1920" height="1080" fill="url(#${p}-base)"/>
+  <ellipse cx="960" cy="520" rx="920" ry="620" fill="url(#${p}-glowAmber)"/>
+  <ellipse cx="960" cy="480" rx="760" ry="520" fill="url(#${p}-glowCyan)"/>
+  ${wallPanels}
+  ${firewall}
+</g>
+<g data-layer="mid">
+  ${scanner}
+  ${floorGrid}
+</g>
+<g data-layer="front">
+  ${foreground}
+</g>`;
+}
+
+/* ------------------------------------------------------------------ */
+/* F9 — audit stack / certification                                    */
+/* ------------------------------------------------------------------ */
+
+function f9Body(p) {
+  const shelves = `
+    <g opacity="0.9">
+      ${Array.from({ length: 4 }, (_, row) => {
+        const y = 220 + row * 170;
+        return `<g>
+          <rect x="160" y="${y}" width="1600" height="26" fill="${P.oil}" stroke="${P.brass}" stroke-width="5"/>
+          ${Array.from({ length: 8 }, (_, col) => {
+            const x = 220 + col * 190;
+            const h = 140 + ((row * 37 + col * 53) % 120);
+            return `<rect x="${x}" y="${y - h}" width="118" height="${h}" fill="${col % 4 === 0 ? P.copper : P.oil}" stroke="${P.brass}" stroke-width="3" opacity="${0.82 - row * 0.08}"/>`;
+          }).join('')}
+        </g>`;
+      }).join('')}
+      <path d="M0 1080 L0 900 Q 960 820 1920 900 L1920 1080 Z" fill="${P.oil}" opacity="0.95"/>
+    </g>
+  `;
+
+  const seals = `
+    <g>
+      <ellipse cx="960" cy="560" rx="600" ry="440" fill="url(#${p}-glowAmber)"/>
+      <circle cx="960" cy="560" r="330" fill="none" stroke="${P.brass}" stroke-width="20" opacity="0.92"/>
+      <circle cx="960" cy="560" r="282" fill="none" stroke="${P.copper}" stroke-width="8"/>
+      <circle cx="960" cy="560" r="230" fill="none" stroke="${P.cyan}" stroke-width="4" stroke-dasharray="12 24" opacity="0.85"/>
+      <circle cx="960" cy="560" r="170" fill="${P.oil}" stroke="${P.amber}" stroke-width="7"/>
+      <circle cx="960" cy="560" r="112" fill="${P.amber}" opacity="0.3"/>
+      <circle cx="960" cy="560" r="60" fill="${P.cyan}" opacity="0.6"/>
+      ${Array.from({ length: 12 }, (_, i) => {
+        const a = (i / 12) * Math.PI * 2;
+        return `<line x1="${n(960 + Math.cos(a) * 250)}" y1="${n(560 + Math.sin(a) * 250)}" x2="${n(960 + Math.cos(a) * 360)}" y2="${n(560 + Math.sin(a) * 360)}" stroke="${P.brass}" stroke-width="6" opacity="0.7"/>`;
+      }).join('')}
+      <path d="M880 560 H1040 M960 480 V640" stroke="${P.oil}" stroke-width="12" opacity="0.8"/>
+      <path d="M900 560 H1020 M960 500 V620" stroke="${P.cyan}" stroke-width="4" opacity="0.8"/>
+    </g>
+  `;
+
+  const stack = `
+    <g>
+      ${Array.from({ length: 7 }, (_, i) => `<rect x="${560 + i * 22}" y="${760 - i * 26}" width="800" height="180" fill="${i % 2 === 0 ? P.oil : P.copper}" stroke="${P.brass}" stroke-width="4" opacity="0.94" transform="rotate(${-2 + i * 2} 960 850)"/>`).join('')}
+      <path d="M0 1080 L0 980 Q 960 890 1920 980 L1920 1080 Z" fill="${P.oil}" opacity="0.92"/>
+    </g>
+  `;
+
+  const foreground = `
+    <path d="M0 1080 L0 960 Q 960 880 1920 960 L1920 1080 Z" fill="${P.oil}"/>
+    ${steam(700, 920, 1.3, 0.09)}
+    ${steam(1240, 920, 1.3, 0.08)}
+    ${rain(24, 91, P.cyan, 0.04)}
+  `;
+
+  return `
+<g data-layer="back">
+  <rect width="1920" height="1080" fill="url(#${p}-base)"/>
+  <ellipse cx="960" cy="540" rx="920" ry="620" fill="url(#${p}-glowAmber)"/>
+  <ellipse cx="960" cy="500" rx="760" ry="520" fill="url(#${p}-glowCyan)"/>
+  ${shelves}
+</g>
+<g data-layer="mid">
+  ${seals}
+  ${stack}
+</g>
+<g data-layer="front">
+  ${foreground}
+</g>`;
+}
+
+/* ------------------------------------------------------------------ */
+/* F10 — ledger graph / hash chain                                     */
+/* ------------------------------------------------------------------ */
+
+function f10Body(p) {
+  const constellation = `
+    <g opacity="0.8">
+      ${Array.from({ length: 34 }, (_, i) => {
+        const x = rnd(i + 401) * 1920;
+        const y = rnd(i + 501) * 1080;
+        return `<circle cx="${n(x)}" cy="${n(y)}" r="${i % 6 === 0 ? 9 : 4}" fill="${i % 5 === 0 ? P.amber : P.cyan}" opacity="0.7"/>`;
+      }).join('')}
+      ${Array.from({ length: 30 }, (_, i) => {
+        const x1 = rnd(i + 601) * 1920;
+        const y1 = rnd(i + 701) * 1080;
+        const x2 = rnd(i + 801) * 1920;
+        const y2 = rnd(i + 901) * 1080;
+        return `<line x1="${n(x1)}" y1="${n(y1)}" x2="${n(x2)}" y2="${n(y2)}" stroke="${i % 4 === 0 ? P.violet : P.cyan}" stroke-width="2" opacity="0.22"/>`;
+      }).join('')}
+    </g>
+  `;
+
+  const ledgerPages = `
+    <g opacity="0.8">
+      ${Array.from({ length: 5 }, (_, i) => `<rect x="${180 + i * 340}" y="${220 + (i % 2) * 80}" width="240" height="620" fill="${P.oil}" stroke="${P.brass}" stroke-width="4" transform="rotate(${-3 + i * 3} ${300 + i * 340} ${530})"/>`).join('')}
+      <path d="M0 1080 L0 940 Q 960 860 1920 940 L1920 1080 Z" fill="${P.oil}" opacity="0.95"/>
+    </g>
+  `;
+
+  const graph = `
+    <g>
+      <ellipse cx="960" cy="540" rx="620" ry="430" fill="url(#${p}-glowViolet)"/>
+      <circle cx="960" cy="540" r="320" fill="none" stroke="${P.brass}" stroke-width="18" opacity="0.9"/>
+      <circle cx="960" cy="540" r="260" fill="none" stroke="${P.cyan}" stroke-width="5" stroke-dasharray="10 20" opacity="0.85"/>
+      ${Array.from({ length: 18 }, (_, i) => {
+        const a = (i / 18) * Math.PI * 2;
+        const x = 960 + Math.cos(a) * 290;
+        const y = 540 + Math.sin(a) * 250;
+        return `<g>
+          <circle cx="${n(x)}" cy="${n(y)}" r="16" fill="${P.oil}" stroke="${i % 3 === 0 ? P.amber : P.cyan}" stroke-width="5"/>
+          <circle cx="${n(x)}" cy="${n(y)}" r="6" fill="${i % 3 === 0 ? P.amber : P.cyan}" opacity="0.9"/>
+        </g>`;
+      }).join('')}
+      ${Array.from({ length: 24 }, (_, i) => {
+        const a1 = (i / 18) * Math.PI * 2;
+        const a2 = ((i * 7 + 3) % 18 / 18) * Math.PI * 2;
+        return `<line x1="${n(960 + Math.cos(a1) * 290)}" y1="${n(540 + Math.sin(a1) * 250)}" x2="${n(960 + Math.cos(a2) * 290)}" y2="${n(540 + Math.sin(a2) * 250)}" stroke="${i % 3 === 0 ? P.violet : P.cyan}" stroke-width="2" opacity="0.35"/>`;
+      }).join('')}
+      <circle cx="960" cy="540" r="120" fill="${P.oil}" stroke="${P.amber}" stroke-width="8"/>
+      <circle cx="960" cy="540" r="72" fill="${P.violet}" opacity="0.45"/>
+      <circle cx="960" cy="540" r="34" fill="${P.cyan}" opacity="0.8"/>
+      ${Array.from({ length: 8 }, (_, i) => {
+        const a = (i / 8) * Math.PI * 2;
+        return `<line x1="${n(960 + Math.cos(a) * 120)}" y1="${n(540 + Math.sin(a) * 120)}" x2="${n(960 + Math.cos(a) * 240)}" y2="${n(540 + Math.sin(a) * 240)}" stroke="${P.brass}" stroke-width="4" opacity="0.7"/>`;
+      }).join('')}
+    </g>
+  `;
+
+  const foreground = `
+    <path d="M0 1080 L0 960 Q 960 880 1920 960 L1920 1080 Z" fill="${P.oil}"/>
+    ${rain(34, 101, P.cyan, 0.05)}
+    ${steam(600, 920, 1.2, 0.07)}
+  `;
+
+  return `
+<g data-layer="back">
+  <rect width="1920" height="1080" fill="url(#${p}-base)"/>
+  <ellipse cx="960" cy="540" rx="940" ry="620" fill="url(#${p}-glowViolet)"/>
+  <ellipse cx="960" cy="500" rx="760" ry="520" fill="url(#${p}-glowCyan)"/>
+  ${constellation}
+  ${ledgerPages}
+</g>
+<g data-layer="mid">
+  ${graph}
+</g>
+<g data-layer="front">
+  ${foreground}
+</g>`;
+}
+
+/* ------------------------------------------------------------------ */
+/* F11 — quantum fringe / interference                                */
+/* ------------------------------------------------------------------ */
+
+function f11Body(p) {
+  const bitGrid = `
+    <g opacity="0.36">
+      ${Array.from({ length: 30 }, (_, i) => `<line x1="${i * 66}" y1="0" x2="${i * 66}" y2="1080" stroke="${P.violet}" stroke-width="2" opacity="0.3"/>`).join('')}
+      ${Array.from({ length: 18 }, (_, i) => `<line x1="0" y1="${i * 66}" x2="1920" y2="${i * 66}" stroke="${P.cyan}" stroke-width="2" opacity="0.24"/>`).join('')}
+    </g>
+  `;
+
+  const horizon = `
+    <g>
+      <path d="M0 720 Q 480 620 960 700 T 1920 680 L1920 1080 L0 1080 Z" fill="${P.oil}" opacity="0.96"/>
+      <path d="M0 720 Q 480 620 960 700 T 1920 680" fill="none" stroke="${P.brass}" stroke-width="8" opacity="0.6"/>
+      <path d="M0 780 Q 480 700 960 780 T 1920 760" fill="none" stroke="${P.violet}" stroke-width="4" opacity="0.5"/>
+      ${Array.from({ length: 16 }, (_, i) => `<circle cx="${(i * 137) % 1920}" cy="${620 + (i % 5) * 40}" r="${i % 4 === 0 ? 12 : 5}" fill="${i % 3 === 0 ? P.amber : P.cyan}" opacity="0.55"/>`).join('')}
+    </g>
+  `;
+
+  const fringes = `
+    <g>
+      <ellipse cx="960" cy="560" rx="620" ry="440" fill="url(#${p}-glowViolet)"/>
+      ${Array.from({ length: 7 }, (_, i) => {
+        const r = 150 + i * 74;
+        return `<ellipse cx="960" cy="560" rx="${r}" ry="${r * 0.62}" fill="none" stroke="${i % 2 === 0 ? P.violet : P.cyan}" stroke-width="${i === 3 ? 10 : 4}" opacity="${0.75 - i * 0.07}" transform="rotate(${i * 9} 960 560)"/>`;
+      }).join('')}
+      <circle cx="960" cy="560" r="190" fill="${P.oil}" stroke="${P.brass}" stroke-width="14"/>
+      <circle cx="960" cy="560" r="132" fill="none" stroke="${P.cyan}" stroke-width="5"/>
+      <circle cx="960" cy="560" r="76" fill="${P.violet}" opacity="0.5"/>
+      <circle cx="960" cy="560" r="34" fill="${P.amber}" opacity="0.85"/>
+      ${Array.from({ length: 10 }, (_, i) => {
+        const a = (i / 10) * Math.PI * 2 + 0.4;
+        return `<polygon points="${n(960 + Math.cos(a) * 430)},${n(560 + Math.sin(a) * 320)} ${n(960 + Math.cos(a + 0.18) * 470)},${n(560 + Math.sin(a + 0.18) * 350)} ${n(960 + Math.cos(a - 0.12) * 470)},${n(560 + Math.sin(a - 0.12) * 350)}" fill="${i % 3 === 0 ? P.amber : P.violet}" opacity="0.65"/>`;
+      }).join('')}
+    </g>
+  `;
+
+  const foreground = `
+    <path d="M0 1080 L0 980 Q 960 900 1920 980 L1920 1080 Z" fill="${P.oil}"/>
+    ${rain(40, 111, P.cyan, 0.05)}
+    ${steam(760, 930, 1.2, 0.07)}
+  `;
+
+  return `
+<g data-layer="back">
+  <rect width="1920" height="1080" fill="url(#${p}-base)"/>
+  <ellipse cx="960" cy="540" rx="940" ry="620" fill="url(#${p}-glowViolet)"/>
+  <ellipse cx="960" cy="500" rx="760" ry="520" fill="url(#${p}-glowCyan)"/>
+  ${bitGrid}
+  ${horizon}
+</g>
+<g data-layer="mid">
+  ${fringes}
+</g>
+<g data-layer="front">
+  ${foreground}
+</g>`;
+}
+
+/* ------------------------------------------------------------------ */
+/* F12 — court sunrise / harbor                                        */
+/* ------------------------------------------------------------------ */
+
+function f12Body(p) {
+  const wood = `
+    <g opacity="0.9">
+      ${Array.from({ length: 9 }, (_, i) => `<line x1="${i * 220}" y1="0" x2="${i * 220 - 120}" y2="1080" stroke="${P.copper}" stroke-width="18" opacity="0.5"/>`).join('')}
+      <path d="M0 0 H1920 V180 H0 Z" fill="${P.copper}" opacity="0.35"/>
+      <path d="M0 1080 V900 H1920 V1080 Z" fill="${P.oil}" opacity="0.95"/>
+    </g>
+  `;
+
+  const harbor = `
+    <g>
+      <path d="M0 760 Q 480 680 960 760 T 1920 740 L1920 1080 L0 1080 Z" fill="${P.oil}" opacity="0.98"/>
+      <path d="M0 760 Q 480 680 960 760 T 1920 740" fill="none" stroke="${P.brass}" stroke-width="8" opacity="0.65"/>
+      <path d="M0 820 Q 480 750 960 820 T 1920 800" fill="none" stroke="${P.copper}" stroke-width="4" opacity="0.5"/>
+      <path d="M620 760 V560 H1300 V760" fill="none" stroke="${P.brass}" stroke-width="14" opacity="0.8"/>
+      <path d="M680 560 H1240" stroke="${P.brass}" stroke-width="10" opacity="0.8"/>
+      <path d="M720 560 L960 380 L1200 560" fill="none" stroke="${P.copper}" stroke-width="8" opacity="0.8"/>
+      <circle cx="960" cy="420" r="110" fill="${P.amber}" opacity="0.85"/>
+      <circle cx="960" cy="420" r="170" fill="none" stroke="${P.amber}" stroke-width="4" opacity="0.5"/>
+      ${Array.from({ length: 12 }, (_, i) => `<rect x="${260 + i * 130}" y="${820 + (i % 3) * 40}" width="70" height="260" fill="${P.oil}" stroke="${P.copper}" stroke-width="4" opacity="0.8"/>`).join('')}
+    </g>
+  `;
+
+  const columns = `
+    <g>
+      <path d="M420 1080 V360 Q 960 180 1500 360 V1080 Z" fill="${P.oil}" stroke="${P.brass}" stroke-width="14"/>
+      <path d="M560 1080 V420 Q 960 260 1360 420 V1080 Z" fill="${P.copper}" opacity="0.35"/>
+      <path d="M0 1080 V760 Q 960 620 1920 760 V1080 Z" fill="${P.oil}" opacity="0.92"/>
+      ${Array.from({ length: 12 }, (_, i) => `<line x1="${n(960 + (i - 6) * 240)}" y1="1080" x2="${n(960 + (i - 6) * 460)}" y2="1080" stroke="${P.brass}" stroke-width="3" opacity="0.22"/>`).join('')}
+    </g>
+  `;
+
+  const foreground = `
+    <path d="M0 1080 L0 980 Q 960 900 1920 980 L1920 1080 Z" fill="${P.oil}"/>
+    ${steam(700, 940, 1.2, 0.08)}
+    ${rain(24, 121, P.cyan, 0.04)}
+  `;
+
+  return `
+<g data-layer="back">
+  <rect width="1920" height="1080" fill="url(#${p}-base)"/>
+  <ellipse cx="960" cy="620" rx="940" ry="620" fill="url(#${p}-glowAmber)"/>
+  ${wood}
+  ${harbor}
+</g>
+<g data-layer="mid">
+  ${columns}
+</g>
+<g data-layer="front">
+  ${foreground}
+</g>`;
+}
+
+/* ------------------------------------------------------------------ */
 /* Fallbacks                                                          */
 /* ------------------------------------------------------------------ */
 
@@ -1284,6 +1781,83 @@ const BACKGROUNDS = [
     accent: P.amber,
     body: f5Body,
   },
+  {
+    key: 'f6-quorum-rings',
+    file: 'backgrounds/f6-quorum-rings.svg',
+    title: 'The Brass Protocol — F6: Quorum Rings',
+    desc: 'A gold-lit quorum chamber with ledger columns, a massive ring of brass and amber, three floating ballot rings, tally bars on a stepped dais, steam, and a cyan data halo.',
+    family: 'F6',
+    motif: 'ballot rings, quorum arcs, tally bars, ledger columns, gold light',
+    ambient: 'quorum-hum',
+    accent: P.amber,
+    body: f6Body,
+  },
+  {
+    key: 'f7-mirror-shards',
+    file: 'backgrounds/f7-mirror-shards.svg',
+    title: 'The Brass Protocol — F7: Mirror Shards',
+    desc: 'A cyan-and-violet mirror hall with a byte grid, mirrored server racks, fractured glass shards, a central brass ring, orbiting shards, and a foreground glass frame.',
+    family: 'F7',
+    motif: 'mirrors, byte-grid, reflections, fractured shards, data halo',
+    ambient: 'mirror-hum',
+    accent: P.cyan,
+    body: f7Body,
+  },
+  {
+    key: 'f8-triage-grid',
+    file: 'backgrounds/f8-triage-grid.svg',
+    title: 'The Brass Protocol — F8: Triage Grid',
+    desc: 'An amber-cyan triage hall with wall panels, a firewall lattice, a central audit scanner, relay units, a striped hazard floor, and a foreground counter.',
+    family: 'F8',
+    motif: 'triage-grid, firewall, scan, relay units, hazard floor',
+    ambient: 'triage-hum',
+    accent: P.amber,
+    body: f8Body,
+  },
+  {
+    key: 'f9-audit-stack',
+    file: 'backgrounds/f9-audit-stack.svg',
+    title: 'The Brass Protocol — F9: Audit Stack',
+    desc: 'An amber-cyan audit hall with stacked shelves and certification pages, a large brass seal, a layered page stack, dust, and a foreground desk.',
+    family: 'F9',
+    motif: 'audit-stack, seals, certification pages, trail, desk',
+    ambient: 'audit-hum',
+    accent: P.amber,
+    body: f9Body,
+  },
+  {
+    key: 'f10-ledger-graph',
+    file: 'backgrounds/f10-ledger-graph.svg',
+    title: 'The Brass Protocol — F10: Ledger Graph',
+    desc: 'A violet-and-cyan ledger room with a constellation, floating pages, a node-and-hash-chain graph, a central core, and a foreground console.',
+    family: 'F10',
+    motif: 'ledger, hash-chain, node-graph, constellation, core',
+    ambient: 'ledger-hum',
+    accent: P.violet,
+    body: f10Body,
+  },
+  {
+    key: 'f11-quantum-fringe',
+    file: 'backgrounds/f11-quantum-fringe.svg',
+    title: 'The Brass Protocol — F11: Quantum Fringe',
+    desc: 'A violet-and-cyan quantum hall with a bit grid, a brass horizon, overlapping interference fringes, orbiting shards, a central core, and a foreground glass frame.',
+    family: 'F11',
+    motif: 'fringes, bit-grid, interference, orbiting shards, quantum core',
+    ambient: 'quantum-hum',
+    accent: P.violet,
+    body: f11Body,
+  },
+  {
+    key: 'f12-court-sunrise',
+    file: 'backgrounds/f12-court-sunrise.svg',
+    title: 'The Brass Protocol — F12: Court Sunrise',
+    desc: 'An amber-copper court hall with wood paneling, a colonnade, a harbor sunrise, a dock, moored silhouettes, a foreground floor, and warm haze.',
+    family: 'F12',
+    motif: 'columns, wood, harbor, sunrise, dock',
+    ambient: 'court-hum',
+    accent: P.amber,
+    body: f12Body,
+  },
 ];
 
 const CHARACTERS = [
@@ -1498,14 +2072,15 @@ for (const fb of FALLBACKS) {
 
 function contactSheet() {
   const W = 1920;
-  const bgW = 560;
-  const bgH = 315;
-  const bgX = [60, 680, 1300];
-  const bgY = [210, 560];
+  const bgW = 420;
+  const bgH = 236;
+  const bgX = [60, 504, 948, 1392];
+  const bgY = [240, 550, 860, 1170];
   const portW = 160;
   const portH = 200;
   const portX = 60;
-  const portY = 980;
+  const portY = 1540;
+  const fbY = 2140;
   const gap = 24;
 
   const bgTiles = BACKGROUNDS.map((bg, i) => {
@@ -1536,7 +2111,7 @@ function contactSheet() {
 
   const fbTiles = FALLBACKS.map((fb, i) => {
     const x = portX + i * (portW + gap);
-    const y = portY + 2 * (portH + 74);
+    const y = fbY;
     return `<g>
       <rect x="${x}" y="${y}" width="${portW}" height="${portH}" fill="${P.oil}" stroke="${P.red}" stroke-width="2" stroke-dasharray="8 6"/>
       <image href="${fb.file}" x="${x + 6}" y="${y + 6}" width="${portW - 12}" height="${portH - 12}" preserveAspectRatio="xMidYMid meet"/>
@@ -1549,20 +2124,20 @@ function contactSheet() {
       <text x="${75 + i * 180}" y="142" font-family="monospace" font-size="14" fill="${k === 'oil' ? P.brass : P.oil}">${k}</text>`)
     .join('');
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="1850" viewBox="0 0 ${W} 1850" role="img" aria-labelledby="cs-title cs-desc">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="2550" viewBox="0 0 ${W} 2550" role="img" aria-labelledby="cs-title cs-desc">
 <title id="cs-title">The Brass Protocol — unified art contact sheet</title>
-<desc id="cs-desc">Contact sheet of six prologue/F1-F5 backgrounds, sixteen character expressions including the neutral witness, and two deterministic fallbacks.</desc>
-<rect width="${W}" height="1850" fill="${P.oil}"/>
+<desc id="cs-desc">Contact sheet of thirteen prologue/F1-F12 backgrounds, sixteen character expressions including the neutral witness, and two deterministic fallbacks.</desc>
+<rect width="${W}" height="2550" fill="${P.oil}"/>
 <text x="60" y="70" font-family="monospace" font-size="40" fill="${P.amber}">THE BRASS PROTOCOL — UNIFIED ART CONTACT SHEET</text>
-<text x="60" y="104" font-family="monospace" font-size="18" fill="${P.copper}">prologue + F1–F5 backgrounds · 5 characters × 3 expressions + neutral witness · 2 fallbacks</text>
+<text x="60" y="104" font-family="monospace" font-size="18" fill="${P.copper}">prologue + F1–F12 backgrounds · 5 characters × 3 expressions + neutral witness · 2 fallbacks</text>
 ${paletteChips}
-<text x="60" y="196" font-family="monospace" font-size="18" fill="${P.cyan}">BACKGROUNDS · PROLOGUE + F1–F5</text>
+<text x="60" y="214" font-family="monospace" font-size="18" fill="${P.cyan}">BACKGROUNDS · PROLOGUE + F1–F12</text>
 ${bgTiles}
-<text x="60" y="962" font-family="monospace" font-size="18" fill="${P.cyan}">CHARACTERS · 5 × 3 EXPRESSIONS + NEUTRAL WITNESS</text>
+<text x="60" y="1500" font-family="monospace" font-size="18" fill="${P.cyan}">CHARACTERS · 5 × 3 EXPRESSIONS + NEUTRAL WITNESS</text>
 ${portTiles}
-<text x="60" y="1512" font-family="monospace" font-size="16" fill="${P.red}">FALLBACKS · DETERMINISTIC PLACEHOLDERS</text>
+<text x="60" y="2400" font-family="monospace" font-size="16" fill="${P.red}">FALLBACKS · DETERMINISTIC PLACEHOLDERS</text>
 ${fbTiles}
-<text x="60" y="1810" font-family="monospace" font-size="16" fill="${P.cyan}">Generated by scripts/novel-assets/generate.mjs · manifest: manifest.json · review artifact, not a runtime asset</text>
+<text x="60" y="2460" font-family="monospace" font-size="16" fill="${P.cyan}">Generated by scripts/novel-assets/generate.mjs · manifest: manifest.json · review artifact, not a runtime asset</text>
 </svg>`;
 }
 
@@ -1581,7 +2156,6 @@ const manifest = {
   schemaVersion: '2.0.0',
   project: 'The Brass Protocol — unified novel art',
   mode: 'novel',
-  generatedAt: new Date().toISOString(),
   generator: 'scripts/novel-assets/generate.mjs',
   palette: P,
   canonicalPalette: Object.values(P),

@@ -22,6 +22,21 @@ const PORT = 4175;
 const BASE = `http://127.0.0.1:${PORT}`;
 const ROOT = path.resolve(__dirname, '../../..');
 const SCREENSHOTS = path.join(__dirname, '..', 'screenshots');
+const BACKGROUND_KEYS = {
+  prologue: 'prologue',
+  F1: 'f1-machine-hall',
+  F2: 'f2-quorum-chamber',
+  F3: 'f3-null-sink-relay',
+  F4: 'f4-glass-office',
+  F5: 'f5-green-engine-room',
+  F6: 'f6-quorum-rings',
+  F7: 'f7-mirror-shards',
+  F8: 'f8-triage-grid',
+  F9: 'f9-audit-stack',
+  F10: 'f10-ledger-graph',
+  F11: 'f11-quantum-fringe',
+  F12: 'f12-court-sunrise',
+};
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 fs.mkdirSync(SCREENSHOTS, { recursive: true });
@@ -99,7 +114,10 @@ async function openWalkthrough(page) {
   try {
     await waitForServer();
 
-    const browser = await chromium.launch({ headless: true });
+    const browser = await chromium.launch({
+      headless: true,
+      ...(process.env.CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.CHROMIUM_EXECUTABLE_PATH } : {}),
+    });
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const page = await context.newPage();
     const consoleErrors = [];
@@ -125,6 +143,44 @@ async function openWalkthrough(page) {
       assert.equal(await page.locator('[data-scene]').getAttribute('data-scene'), 'F1');
       assert.match(await page.locator('[data-cue-label]').innerText(), /cue/i);
       assert.match(await page.locator('[data-progress-text]').innerText(), /Entry 2 of 40/);
+    });
+
+    await check('F6-F12 scenes load the matching artwork', async () => {
+      const cases = [
+        ['prologue', 'F1', 'prologue'],
+        ['8', 'F6', 'f6-quorum-rings'],
+        ['10', 'F6', 'f6-quorum-rings'],
+        ['12', 'F7', 'f7-mirror-shards'],
+        ['13', 'F8', 'f8-triage-grid'],
+        ['19', 'F10', 'f10-ledger-graph'],
+        ['21', 'F11', 'f11-quantum-fringe'],
+        ['23', 'F12', 'f12-court-sunrise'],
+        ['37', 'F6', 'f6-quorum-rings'],
+        ['epilogue', 'F12', 'f12-court-sunrise'],
+      ];
+      for (const [id, scene, key] of cases) {
+        await page.locator(`.wt-chapter[data-id="${id}"]`).click();
+        await page.waitForFunction(
+          ({ expectedKey, expectedScene }) => {
+            const img = document.querySelector('[data-scene-bg]');
+            const sceneEl = document.querySelector('[data-scene]');
+            return Boolean(
+              img &&
+              img.dataset.key === expectedKey &&
+              img.complete &&
+              img.naturalWidth > 0 &&
+              sceneEl?.dataset.scene === expectedScene
+            );
+          },
+          { expectedKey: key, expectedScene: scene },
+          { timeout: 10000 }
+        );
+        const box = await page.locator('[data-scene-bg]').evaluate((el) => {
+          const rect = el.getBoundingClientRect();
+          return { width: rect.width, height: rect.height };
+        });
+        assert.ok(box.width > 0 && box.height > 0, `${key} has a visible layout box`);
+      }
     });
 
     await check('line mode switches prose to sentence rows', async () => {
@@ -419,6 +475,18 @@ await page.locator('[data-action-check]').click();
             5000,
             `title for ${entry.id}`
           );
+          const scene = await page.locator('[data-scene]').getAttribute('data-scene');
+          const expectedKey = entry.id === 'prologue' ? 'prologue' : BACKGROUND_KEYS[scene];
+          assert.ok(expectedKey, `no background mapping for scene ${scene}`);
+          await page.waitForFunction(
+            (key) => {
+              const img = document.querySelector('[data-scene-bg]');
+              return Boolean(img && img.dataset.key === key && img.complete && img.naturalWidth > 0);
+            },
+            expectedKey,
+            { timeout: 10000 }
+          );
+          assert.equal(await page.locator('[data-scene-bg]').getAttribute('data-key'), expectedKey);
           const prose = await page.locator('[data-prose]').innerText();
           assert.ok(prose.trim().length > 200, `prose too short for ${entry.id} (${prose.length} chars)`);
           assert.ok((await page.locator('.wt-paragraph').count()) > 0, `no paragraphs for ${entry.id}`);

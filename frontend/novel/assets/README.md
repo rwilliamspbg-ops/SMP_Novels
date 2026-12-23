@@ -1,13 +1,15 @@
 # Unified novel art assets — The Brass Protocol
 
-Canonical prototype art root for `frontend/novel/` (art workstream ownership). This
-directory contains the prologue + F1–F5 backgrounds, five character
+Canonical art root for `frontend/novel/` (art workstream ownership). This
+directory contains the prologue + F1–F12 backgrounds, five character
 portrait/expression sets, one neutral-witness stand-in, and deterministic
 fallbacks. All runtime art is self-contained SVG using only the seven-color plan
 palette.
 
-**Status:** Phase 1 ch1–5/prologue art set, generated and validated 2026-12-16.
-**Scope:** prologue + F1–F5 only. F6–F12, audio, and optional key art are Phase 2.
+**Status:** Phase 1 ch1–5 plus the F6–F12 background slice, generated and
+validated 2026-12-22.
+**Scope:** prologue + F1–F12 backgrounds (13). Audio, optional key art, and full
+40-entry playable integration remain.
 **Ownership:** `frontend/novel/assets/**` and `docs/art/unified-style.md` are the
 art child's. `frontend/visual-novel/**` (including its 22 assets) is read-only
 reference and was not modified.
@@ -18,14 +20,14 @@ reference and was not modified.
 
 | Path | Count | Notes |
 |---|---:|---|
-| `backgrounds/` | 6 | `prologue` + F1–F5, 1920×1080, 16:9, full-bleed |
+| `backgrounds/` | 13 | `prologue` + F1–F12, 1920×1080, 16:9, full-bleed |
 | `portraits/` | 16 | 5 characters × 3 expressions + `witness-neutral`, 640×800, 4:5, transparent |
 | `fallbacks/` | 2 | deterministic generic background + generic portrait |
-| `manifest.json` | — | 24 runtime assets with bytes/SHA-256, palette, families, characters, contact-sheet hash |
+| `manifest.json` | — | 31 runtime assets with bytes/SHA-256, palette, families, characters, contact-sheet hash |
 | `contact-sheet.svg` | 1 | visual review/contact sheet, not a runtime asset |
 | `README.md` | — | this file |
 
-Total runtime payload: **276,175 bytes (269.7 KiB)** across 24 assets.
+Total runtime payload: **413,505 bytes (403.8 KiB)** across 31 assets.
 Largest background: `prologue` at 48,653 B. Largest portrait: `echo-cascade` at
 8,760 B.
 
@@ -53,9 +55,9 @@ Top-level fields:
 - `schemaVersion` — `2.0.0`
 - `project`, `mode` (`novel`), `generatedAt`, `generator`
 - `palette` / `canonicalPalette` — the seven canonical hex values
-- `families` — prologue + F1–F5 metadata (`sceneFamily`, `motif`, `ambient`, `accent`)
+- `families` — prologue + F1–F12 metadata (`sceneFamily`, `motif`, `ambient`, `accent`)
 - `characters` — character metadata and expression lists (including `witness`)
-- `assets` — 24 runtime entries
+- `assets` — 31 runtime entries
 - `review.contactSheet` — `contact-sheet.svg` size/SHA-256 (review artifact)
 
 Each runtime entry carries: `key`, `type` (`background` | `portrait` | `fallback`),
@@ -83,6 +85,13 @@ digests. Full hashes are authoritative.
 | `f3-null-sink-relay` | `backgrounds/f3-null-sink-relay.svg` | background | 1920×1080 | 28,851 | `9624f601b1dc4883` |
 | `f4-glass-office` | `backgrounds/f4-glass-office.svg` | background | 1920×1080 | 15,007 | `ce8e30f3ad0001e4` |
 | `f5-green-engine-room` | `backgrounds/f5-green-engine-room.svg` | background | 1920×1080 | 27,301 | `6ad1f9d7223c2c91` |
+| `f6-quorum-rings` | `backgrounds/f6-quorum-rings.svg` | background | 1920×1080 | 21,034 | `429192a0122c` |
+| `f7-mirror-shards` | `backgrounds/f7-mirror-shards.svg` | background | 1920×1080 | 19,242 | `9e7d9ccf9f31` |
+| `f8-triage-grid` | `backgrounds/f8-triage-grid.svg` | background | 1920×1080 | 36,188 | `fcfb48c77b4c` |
+| `f9-audit-stack` | `backgrounds/f9-audit-stack.svg` | background | 1920×1080 | 13,778 | `df73dc2f4356` |
+| `f10-ledger-graph` | `backgrounds/f10-ledger-graph.svg` | background | 1920×1080 | 20,597 | `6f7b61459d4b` |
+| `f11-quantum-fringe` | `backgrounds/f11-quantum-fringe.svg` | background | 1920×1080 | 15,939 | `b7ba2d2c2696` |
+| `f12-court-sunrise` | `backgrounds/f12-court-sunrise.svg` | background | 1920×1080 | 10,552 | `b80cf8b5016d` |
 | `elias-neutral` | `portraits/elias-neutral.svg` | portrait | 640×800 | 5,046 | `a3fc5c6cc5350888` |
 | `elias-focused` | `portraits/elias-focused.svg` | portrait | 640×800 | 5,047 | `87b5d6a4d3cb7afe` |
 | `elias-alert` | `portraits/elias-alert.svg` | portrait | 640×800 | 5,428 | `6818fda3386f138d` |
@@ -184,13 +193,13 @@ node scripts/novel-assets/generate.mjs
 python3 scripts/novel-assets/validate.py
 ```
 
-Last run (2026-12-16):
+Last run (2026-12-22):
 
 ```
 The Brass Protocol — unified art validation
-  runtime assets: 24 (6 backgrounds, 16 portraits, 2 fallbacks)
+  runtime assets: 31 (13 backgrounds, 16 portraits, 2 fallbacks)
   review artifacts: contactSheet
-  checks run: 549
+  checks run: 710
   RESULT: PASS — 0 errors, 0 warnings
 ```
 
@@ -198,7 +207,7 @@ The validator checks manifest JSON shape, byte sizes, SHA-256, XML well-formedne
 declared dimensions/viewBox, `role="img"`, `aria-labelledby` target existence,
 non-empty `<title>`/`<desc>`, no external hrefs/network URLs, no runtime
 `<image>`/`<script>`/`<foreignObject>`, seven-color-only palettes, portrait
-transparency (no full-canvas rect), background full-bleed, coverage (6
+transparency (no full-canvas rect), background full-bleed, coverage (13
 backgrounds, 16 portraits, 2 fallbacks), family/character metadata, and the
 contact-sheet hash.
 
@@ -231,7 +240,7 @@ contact-sheet hash.
 - No decorative motion behind critical text; backgrounds include a bottom scrim
   for dialogue legibility.
 - No autoplay audio; audio is optional/default off per the plan.
-- Total runtime payload is 269.7 KiB; lazy-load offscreen scenes and cap
+- Total runtime payload is 403.8 KiB; lazy-load offscreen scenes and cap
   simultaneous blur filters on low-end mobile. See `docs/art/unified-style.md`
   §13 for budgets and §12 for motion/a11y rules.
 
@@ -242,6 +251,10 @@ contact-sheet hash.
 - **F5 "green" hue:** the plan's seven-color palette has no green. F5 is rendered
   in amber/cyan as the diegetic green-energy core. Adding a literal green would
   require a palette amendment (candidate `#4FA96F`), not a per-asset exception.
+- **F6–F12 scene naming:** the same seven-color rule applies. F6 gold, F8
+  triage/green, and F10 ledger/blue are rendered with amber/cyan/violet
+  substitutes; no literal green or blue hex was added. This keeps the runtime
+  set strictly palette-compliant.
 - **`thorne-offer`:** the extended hand is deliberately stylized/mechanical
   (brass cuff, amber palm, copper fingers), consistent with OmniCorp's
   precisionist read; it is not a naturalistic hand.

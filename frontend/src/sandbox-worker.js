@@ -318,6 +318,7 @@ self.onmessage = (event) => {
       passed: false,
       result: null,
       error: error?.message || String(error),
+      errorName: error?.name,
       durationMs: Date.now() - started
     });
   }

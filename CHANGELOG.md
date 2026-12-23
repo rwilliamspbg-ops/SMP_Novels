@@ -1,10 +1,18 @@
 # Changelog - Cognoscent Echo
 
-Last updated: 2026-12-16
+Last updated: 2026-12-22
 
-## Unreleased — 2026-12-16
+## Unreleased — 2026-12-22
 
-### Unified visual novel prototype: one `/novel/` experience, ch1–5
+### F6–F12 background slice + full walkthrough backgrounds
+
+- Added F6–F12 cinematic vector backgrounds (quorum rings, mirror shards, triage grid, audit stack, ledger graph, quantum fringe, court sunrise) to the existing unified art pipeline: 31 runtime assets (13 backgrounds, 16 portraits, 2 fallbacks), 710-check validator, regenerated contact sheet/manifest, and content/canon art hashes.
+- Removed the manifest timestamp so asset and content regeneration is byte-stable; verified two consecutive builds produce identical hashes.
+- `/walkthrough/` now loads a matching 1920×1080 background for every one of its 40 entries, with a bottom scrim and existing grain/hum treatment. E2E asserts the F6–F12 mappings plus full 40-entry rail traversal, line mode, mobile layout, code studio, and completion.
+- Verification: content 325/325, art 710/710, novel unit 12/12, novel E2E OK, walkthrough 15/15, frontend 43/43.
+- Known limits: `/novel/` playable scope remains ch1–5; this slice adds F6–F12 art and a backgrounded walkthrough, not full 40/20 play integration, backend persistence, or composed audio.
+
+### Unified visual novel prototype: one `/novel/` experience, ch1–5 (2026-12-16)
 
 - New `/novel/` app replaces the separate reader/visual-novel split for the prototype: one content adapter, one renderer, one art pipeline, one save model. Prologue + 14 VN scenes, 28 choices (27 VN + 1 prologue handoff), endings 4/5, FramePool terminal, G-2029-047 vote, journal/codex/chapter map, save/export/import, audio off by default, keyboard/reduced-motion/mobile support.
 - One content system at `content/unified/` carries all 40 manuscript entries, the 20-chapter/34-choice/4-ending canon map, prologue/ch1–5 playable content, schema, hashes, and a 325-check validator. Chapters 6–38 and endings 14/20 are full-only markers.

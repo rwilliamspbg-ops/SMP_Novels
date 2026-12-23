@@ -1,0 +1,80 @@
+{
+  "username": "labcheck_1797995382755",
+  "timestamp": "2026-12-23T03:11:19.275Z",
+  "checks": [
+    {
+      "name": "register via /auth/register",
+      "detail": "HTTP 201 user=labcheck_1797995382755",
+      "pass": true
+    },
+    {
+      "name": "session visible after register",
+      "detail": true,
+      "pass": true
+    },
+    {
+      "name": "catalog loaded",
+      "detail": "19 lessons (14 story, 5 free)",
+      "pass": true
+    },
+    {
+      "name": "free labs present",
+      "detail": "blank_lab, descriptor_ring_wrap, frame_pool_bounds, quorum_threshold, ring_buffer",
+      "pass": true
+    },
+    {
+      "name": "free lab opened (not blank)",
+      "detail": true,
+      "pass": "Free lab · Ring buffer: wrap without losing writes"
+    },
+    {
+      "name": "free lab run + output",
+      "detail": "status=Complete (281ms); header=\"Run complete\"; stdout has free-lab-ok/sum=10/no-throw",
+      "pass": true
+    },
+    {
+      "name": "blank lab opened",
+      "detail": true,
+      "pass": "Free lab · Blank lab"
+    },
+    {
+      "name": "blank lab has no automated checks",
+      "detail": "check-results hidden",
+      "pass": true
+    },
+    {
+      "name": "blank lab run -> Complete",
+      "detail": "status=Complete (278ms); header=\"Run complete\"; stdout has sandbox-ok",
+      "pass": true
+    },
+    {
+      "name": "catalog progress updated",
+      "detail": "blank=\"Attempted · no checks · 1 run\"; ring=\"Attempted · best 0/3 · 1 run\"",
+      "pass": true
+    },
+    {
+      "name": "chapter1 lesson opened",
+      "detail": true,
+      "pass": "Chapter 1 · FramePool: zero-copy buffer reuse"
+    },
+    {
+      "name": "chapter1 languages",
+      "detail": "reference=go practice=javascript",
+      "pass": true
+    },
+    {
+      "name": "chapter1 JS solution Check",
+      "detail": "status=Passed 3/3; summary=\"3/3 checks passed\"; header=\"Check results\"",
+      "pass": true
+    },
+    {
+      "name": "progress summary",
+      "detail": "\"1 of 19 labs completed · 3 attempted\"",
+      "pass": true
+    }
+  ],
+  "consoleLogs": [
+    "[http 404] http://127.0.0.1:3001/api/progress/sandbox",
+    "[console:error] Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+}

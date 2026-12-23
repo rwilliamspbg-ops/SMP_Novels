@@ -48,9 +48,15 @@
 
   function classifyFailure(result) {
     if (result.timedOut) return 'timeout';
-    const message = String(result?.error || '');
-    if (/^SyntaxError\s*:?/.test(message)) return 'syntax';
-    if (/^(ReferenceError|TypeError|RangeError|EvalError|URIError|AggregateError|Error)\s*:?/.test(message)) {
+    const name = String(result?.errorName || '');
+    const message = String(result?.error || '').trim();
+    // A successful run carries no error field; without this guard the empty
+    // message falls through to 'execution' and the report would claim the
+    // run failed even though it produced output and completed.
+    if (result.ok !== false && !message) return null;
+    if (/^SyntaxError\s*:?/.test(name) || /^SyntaxError\s*:?/.test(message)) return 'syntax';
+    if (/^(ReferenceError|TypeError|RangeError|EvalError|URIError|AggregateError|Error)\s*:?/.test(name)
+      || /^(ReferenceError|TypeError|RangeError|EvalError|URIError|AggregateError|Error)\s*:?/.test(message)) {
       return 'runtime';
     }
     return 'execution';
@@ -608,7 +614,7 @@
     }
 
     function renderExecution(result, mode, failedToStart = false) {
-      const kind = failedToStart ? 'worker' : classifyFailure(result);
+      const kind = failedToStart ? 'worker' : classifyFailure(result) || 'ok';
       const tone = kind === 'timeout'
         ? 'warn'
         : ['syntax', 'runtime', 'worker', 'execution'].includes(kind)

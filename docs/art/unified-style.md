@@ -1,7 +1,7 @@
 # The Brass Protocol — Unified Art Direction Bible
 
-**Status:** approved for the ch1–5/prologue prototype (Phase 1)
-**Date:** 2026-12-16
+**Status:** art direction approved; F1–F12 background slice delivered 2026-12-22
+**Date:** 2026-12-16 (updated 2026-12-22)
 **Owner:** Art workstream (Ryan Williams / Sovereign Mohawk Proto LLC)
 **Branch:** `feat/unified-techno-thriller`
 **Companion docs:** [`frontend/novel/assets/README.md`](../frontend/novel/assets/README.md) (asset-level usage, manifest, fallbacks, validation output)
@@ -12,12 +12,13 @@
 
 *The Brass Protocol* is one full, art-directed techno-thriller novel: third-person
 manuscript prose, direct player choices, diegetic engineering beats, and immersive
-scene art. This bible governs the first deliverable: **prologue + chapters 1–5**
-(F1–F5) with five characters and a neutral-witness stand-in.
+scene art. This bible governs the art deliverable: **prologue + F1–F12 backgrounds**
+(13) with five characters and a neutral-witness stand-in. The playable ch1–5
+prototype remains the first interactive slice.
 
-The full novel later adds F6–F12, chapters 6–38, the graph's endings 14/20, full
-portrait/expressions, audio, and backend persistence. This document is written so
-Phase 2 can extend rather than reboot the style.
+F6–F12 backgrounds are delivered; chapters 6–38, endings 14/20, full
+portrait/expressions, audio, and backend persistence remain. This document is
+written so Phase 2 can extend rather than reboot the style.
 
 **Non-negotiable:** one product, one content model, one renderer, one art pipeline,
 one save/progress system, one entry URL. `/walkthrough/` and `/visual-novel/` are
@@ -132,6 +133,14 @@ Three VN portrait pairs are byte-identical duplicates (`elias`/`elias-focused`,
 `priya`/`priya-holo`, `marcus`/`marcus-helm`). The unified set has distinct
 expression art for each state.
 
+### 4.3 F6–F12 scene-name substitutes
+
+F6 "gold", F8 "triage/green", and F10 "ledger/blue" are rendered with the
+existing seven-color palette: brass/amber for gold, amber/cyan for triage, and
+violet/cyan for the ledger graph. No literal green or blue hex was added. If the
+full build requires literal hue, that is a single palette amendment applied to
+the manifest and this bible, not a per-asset exception.
+
 ---
 
 ## 5. Motifs and asset language
@@ -205,13 +214,20 @@ the set and let background/lighting carry beats.
 | `f3-null-sink-relay` | F3 | violet | null-sink ring, relay units, packet streams, conduits, warning stripes | relay-hum | 3 |
 | `f4-glass-office` | F4 | amber | glass windows, monitor hierarchy, red alert panel, desk, reflective floor | office-hum | 3 |
 | `f5-green-engine-room` | F5 | amber | turbine, twelve blades, green-energy core, heat shimmer, grated floor | engine-roar | 3 |
+| `f6-quorum-rings` | F6 | amber | ballot rings, quorum arcs, tally bars, ledger columns, gold light | quorum-hum | 3 |
+| `f7-mirror-shards` | F7 | cyan | mirrors, byte-grid, reflections, fractured shards, data halo | mirror-hum | 3 |
+| `f8-triage-grid` | F8 | amber | triage-grid, firewall, scan, relay units, hazard floor | triage-hum | 3 |
+| `f9-audit-stack` | F9 | amber | audit-stack, seals, certification pages, trail, desk | audit-hum | 3 |
+| `f10-ledger-graph` | F10 | violet | ledger, hash-chain, node-graph, constellation, core | ledger-hum | 3 |
+| `f11-quantum-fringe` | F11 | violet | fringes, bit-grid, interference, orbiting shards, quantum core | quantum-hum | 3 |
+| `f12-court-sunrise` | F12 | amber | columns, wood, harbor, sunrise, dock | court-hum | 3 |
 
 Each background: oil base → atmospheric glow → back architecture → mid focal core/
-machinery → floor/foreground → bottom scrim → grain/scan. The five F backgrounds
-map to VN chapters 1–5; `prologue` is the added atmospheric cold open.
+machinery → floor/foreground → bottom scrim → grain/scan. The twelve F backgrounds
+map to manuscript chapters 2–38; `prologue` is the added atmospheric cold open.
 
-**Phase 2:** F6–F12 use the same contract (1920×1080, three layers, one accent,
-bottom scrim), with new motifs from the plan's family list.
+**Delivered slice:** F6–F12 use the same contract (1920×1080, three layers, one
+accent, bottom scrim), with motifs from the plan's family list.
 
 ---
 
@@ -266,7 +282,7 @@ mismatch.
 
 ### 9.3 Naming and keys
 
-- Background keys: `prologue`, `f1-machine-hall`, … `f5-green-engine-room`.
+- Background keys: `prologue`, `f1-machine-hall`, … `f12-court-sunrise`.
 - Portrait keys: `<character-id>-<expression>` (for example `elias-focused`,
   `thorne-offer`); witness is `witness-neutral`.
 - Fallbacks: `generic-background`, `generic-portrait`.
@@ -307,7 +323,7 @@ mismatch.
 
 | Metric | Budget |
 |---|---|
-| Total runtime payload (24 assets) | ≤ 350 KiB (actual 269.7 KiB) |
+| Total runtime payload (31 assets) | ≤ 450 KiB (actual 403.8 KiB) |
 | Largest background | ≤ 60 KiB (actual 47.5 KiB) |
 | Largest portrait | ≤ 12 KiB (actual 8.6 KiB) |
 | External runtime requests | 0 |
@@ -335,9 +351,9 @@ Last run:
 
 ```
 The Brass Protocol — unified art validation
-  runtime assets: 24 (6 backgrounds, 16 portraits, 2 fallbacks)
+  runtime assets: 31 (13 backgrounds, 16 portraits, 2 fallbacks)
   review artifacts: contactSheet
-  checks run: 549
+  checks run: 710
   RESULT: PASS — 0 errors, 0 warnings
 ```
 
@@ -345,14 +361,14 @@ Validator coverage: manifest JSON/shape/palette; per-asset bytes + SHA-256; XML
 well-formedness; root/svg dimensions/viewBox; `role="img"`; `aria-labelledby`
 targets; non-empty title/desc; no external hrefs/network URLs; no runtime
 `<image>`/`<script>`/`<foreignObject>`; seven-color-only; portrait transparency /
-background full-bleed; coverage (6/16/2); family/character metadata; contact-sheet
+background full-bleed; coverage (13/16/2); family/character metadata; contact-sheet
 hash; no orphan files.
 
 ### 13.2 Visual review evidence
 
 Rendered in headless Chromium (Playwright) and reviewed:
 
-- `contact-sheet.svg` at 1920×1850: six distinct backgrounds, balanced 8+8 portrait
+- `contact-sheet.svg` at 1920×2550: thirteen distinct backgrounds, balanced 8+8 portrait
   grid, fallbacks under a header, all seven palette swatches labeled, no clipping
   or overlapping labels.
 - 16-tile portrait close-up (300×375 per tile): Elias/Priya/Marcus/Echo/Thorne/
@@ -364,7 +380,11 @@ Rendered in headless Chromium (Playwright) and reviewed:
      mechanical hand (OmniCorp precision read), not a naturalistic hand.
   3. `witness-neutral` had a fragmented neck/floating ledger → rebuilt with a
      connected head/neck/torso, collar, and a clipped clipboard on the chest.
-- Re-render after fixes; validator still PASS (549 checks).
+- Re-render after fixes; validator still PASS (710 checks).
+
+**Verified slice:** the walkthrough E2E now loads every entry's mapped background
+and asserts the image is complete with a non-zero natural size; 15/15 checks pass.
+Axe, real-device performance, and audio remain unverified.
 
 **Not verified by the art child:** app/content integration, E2E playability, axe
 WCAG, real-device performance, and audio. Those belong to the app/content children
@@ -410,20 +430,25 @@ and parent integration.
 - Phase 1 acceptance: valid SVG/PNG, manifest matches, no external refs, scene/
   character coverage, reduced-motion/perf notes, visual contact sheet, deterministic
   fallbacks.
-- Phase 2: F6–F12, remaining expressions, audio, optional key art (rights review),
-  backend persistence integration, full 12-family set.
+- Slice acceptance: prologue + F1–F12 backgrounds (13), 16 portraits, 2 fallbacks,
+  31 runtime assets, 710 validator checks, and walkthrough background-load E2E.
+- Remaining: audio, optional key art (rights review), backend persistence
+  integration, full 40/20 playable integration.
 
 ---
 
 ## 16. Open questions / risks
 
-- **F5 green hue:** literal green requires a palette amendment (candidate
-  `#4FA96F`); current choice preserves the plan's seven-color discipline.
+- **F5/F8/F10 scene-name hues:** literal green/blue requires a palette amendment
+  (candidate `#4FA96F` for green); current choices preserve the seven-color
+  discipline with amber/cyan/violet substitutes.
 - **Art consistency:** procedural vector can look geometric; mitigated by the
   style bible, layered shading, and human review. Optional key art later.
 - **Performance:** rich backgrounds vs low-end mobile; mitigated by budgets, lazy
   loading, filter caps, reduced motion. Real-device numbers not yet measured.
-- **Integration:** app/content readiness is concurrent; deterministic fallbacks
-  prevent a blocked prototype, but integration is not proven by this deliverable.
-- **Content mapping:** 40 entries / 20 graph chapters / 14 VN scenes still need the
-  content child's canon map and validator; art keys are ready to consume.
+- **Integration:** walkthrough background loading is proven by E2E for all 40
+  entries; full app/content integration, axe WCAG, real-device performance, and
+  audio remain unverified. Deterministic fallbacks prevent a blocked player.
+- **Content mapping:** the walkthrough consumes all 13 art keys; the 20-chapter
+  playable graph, endings 14/20, and backend persistence still need the app/content
+  child's integration.

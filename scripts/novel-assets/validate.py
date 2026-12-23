@@ -10,7 +10,7 @@ Checks, in order:
      <foreignObject>, no network URLs, and only the seven canonical colors.
   4. Portraits are transparent (no full-canvas background rect); backgrounds
      are full-bleed.
-  5. Coverage is complete: prologue + F1-F5, 5 characters x 3 expressions,
+  5. Coverage is complete: prologue + F1-F12, 5 characters x 3 expressions,
      the neutral witness, and 2 fallbacks, with no missing or orphan files.
   6. The contact sheet review artifact exists, parses, and matches its hash.
 
@@ -56,6 +56,13 @@ FAMILIES = {
     "f3-null-sink-relay": "F3",
     "f4-glass-office": "F4",
     "f5-green-engine-room": "F5",
+    "f6-quorum-rings": "F6",
+    "f7-mirror-shards": "F7",
+    "f8-triage-grid": "F8",
+    "f9-audit-stack": "F9",
+    "f10-ledger-graph": "F10",
+    "f11-quantum-fringe": "F11",
+    "f12-court-sunrise": "F12",
 }
 FALLBACKS = {"generic-background", "generic-portrait"}
 
@@ -228,7 +235,7 @@ def main() -> int:
 
     # Family metadata.
     families = manifest.get("families", {})
-    rep.check(set(families) == set(FAMILIES), "families: keys do not match prologue + F1-F5")
+    rep.check(set(families) == set(FAMILIES), "families: keys do not match prologue + F1-F12")
     for key, family in FAMILIES.items():
         entry = assets.get(key, {})
         rep.check(entry.get("sceneFamily") == family, f"{key}: sceneFamily {entry.get('sceneFamily')!r} != {family!r}")
