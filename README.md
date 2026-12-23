@@ -7,11 +7,12 @@ Interactive narrative prototype: you are a protocol engineer, legal arbiter, and
 ### 31-second promo
 
 <p align="center">
-  <video controls preload="metadata" width="900" poster="artifacts/demo/promo-30s-poster.jpg">
-    <source src="artifacts/demo/promo-30s.mp4" type="video/mp4">
-    <a href="artifacts/demo/promo-30s.mp4">Download the 31-second promo (MP4)</a>.
-  </video>
+  <a href="artifacts/demo/promo-30s.mp4">
+    <img src="artifacts/demo/promo-30s-poster.jpg" alt="31-second promo: Aegis Core prologue, FramePool terminal, Sandbox sign-in, a passed lab, and a blank-lab run" width="900">
+  </a>
 </p>
+
+The poster is clickable and opens the 31.6s MP4; direct download: [promo-30s.mp4](artifacts/demo/promo-30s.mp4).
 
 The promo follows the prologue, the diegetic FramePool terminal, sign-in and the Sandbox, a passed FramePool lab, and a blank-lab run. A longer ~90s cinematic cut is also available.
 
