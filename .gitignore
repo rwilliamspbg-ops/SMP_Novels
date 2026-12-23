@@ -59,3 +59,9 @@ secrets/
 *.swo
 .DS_Store
 Thumbs.db
+
+# Demo renders (large media; regenerate with the documented commands)
+artifacts/demo/*.wav
+artifacts/demo/*.mp4
+artifacts/demo/*.webm
+artifacts/demo/audio/*.wav
