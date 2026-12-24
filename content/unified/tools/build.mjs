@@ -739,6 +739,7 @@ const fullGraphEntry = (id) => {
     codeBeat: interactive?.type === 'code_snippet' ? interactive.id || interactive.lessonId || null : null,
     manuscriptCodeBeat: null,
     vote,
+    ...(Array.isArray(data.weave) ? { weave: data.weave } : {}),
     ending: id === 14 || id === 20 ? id : null,
     scenes: [],
     prototypeOnlyScenes: [],

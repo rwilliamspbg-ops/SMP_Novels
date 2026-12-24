@@ -5917,7 +5917,7 @@
       "source": {
         "path": "backend/src/content/expansions/chapter-20-the-ledger-of-gaps.json",
         "entryId": 20,
-        "sha256": "57f657e6d318f02868f92e0cd405d6a774a107662c80387d2ecbc81537e66fea"
+        "sha256": "e246cfbf0eeefc356b62ecf0445022f0a0cef7c4d8a86d16aa4434628eb379ef"
       },
       "art": {
         "background": "assets/novel/backgrounds/f12-court-sunrise.svg",
@@ -5939,6 +5939,45 @@
       "codeBeat": "chapter20_gap_audit",
       "manuscriptCodeBeat": null,
       "vote": null,
+      "weave": [
+        {
+          "id": "weave-ch18-c1-restart-cycle",
+          "when": {
+            "choice": "ch-18-c1"
+          },
+          "text": "You dropped the backlog and restarted the cycle, and for a moment the ledger looked cleaner than it ever had. The restart cleared the queue, not the record: the gap stays where the correction left it, and the duplicate stays visible because a restart does not erase what the record already holds."
+        },
+        {
+          "id": "weave-ch19-c0-sign-record",
+          "when": {
+            "choice": "ch-19-c0"
+          },
+          "text": "You signed the witness record and closed the cycle, which turned the ledger's gaps into an act of judgment rather than an oversight. The record you signed now reads as a statement: what the audit found, what it left standing, and what the next reader is expected to check."
+        },
+        {
+          "id": "weave-ch19-c1-publish-record",
+          "when": {
+            "choice": "ch-19-c1"
+          },
+          "text": "You published the record to the living nodes, so the gaps traveled with it instead of staying local. Every node now carries the same incomplete account, and the next audit question is whether a shared gap can be agreed on before it becomes a shared error."
+        },
+        {
+          "id": "weave-g2029-051-option-1-adopt",
+          "when": {
+            "vote": "G-2029-051",
+            "option": 1
+          },
+          "text": "You adopted the test vector as acceptance, and the ledger now measures itself against a standard inherited from the first run. The standard's blind spots are the criterion, so the gaps that look obvious here are judged by a test that was never built to see them."
+        },
+        {
+          "id": "weave-g2029-051-option-2-reject",
+          "when": {
+            "vote": "G-2029-051",
+            "option": 2
+          },
+          "text": "You rejected the test vector and sealed the mirror, keeping the reproducible account of the blackout intact but out of reach of the living pool. In ledger terms, the seal is the finding: what cannot be tested is not thereby proven, only protected."
+        }
+      ],
       "ending": 20,
       "scenes": [],
       "prototypeOnlyScenes": [],
@@ -8524,7 +8563,7 @@
         "17": "f90bd1533018717f01f15491b70ddc6d728bcbe86f4b9683df945f1133520086",
         "18": "8b69dc15eb046877a065a3e7e962b61ed89b9e346a63312c41ce0f124663421e",
         "19": "fddb4a3ffdcfe9043ccae214da881bf84ce5da7c8105a906b13e8d4e19ef9f85",
-        "20": "57f657e6d318f02868f92e0cd405d6a774a107662c80387d2ecbc81537e66fea"
+        "20": "e246cfbf0eeefc356b62ecf0445022f0a0cef7c4d8a86d16aa4434628eb379ef"
       }
     }
   },

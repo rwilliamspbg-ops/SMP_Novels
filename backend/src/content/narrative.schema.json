@@ -24,6 +24,51 @@
       "minLength": 200,
       "maxLength": 20000
     },
+    "weave": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "when", "text"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "when": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "choice": {
+                "type": "string",
+                "minLength": 1
+              },
+              "vote": {
+                "type": "string",
+                "minLength": 1
+              },
+              "option": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "anyOf": [
+              {
+                "required": ["choice"]
+              },
+              {
+                "required": ["vote"]
+              }
+            ]
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        }
+      }
+    },
     "choices": {
       "type": "array",
       "minItems": 0,

@@ -3,7 +3,7 @@
   "novelId": "the-brass-protocol",
   "generatedBy": "content/unified/tools/build.mjs",
   "unifiedDigest": "81a643076351d76b36b2a9ec5b7b274062bd61a436ee306b22ad5a08c10596ca",
-  "manifestSha256": "4406e10f3efcff4d0648d7a069584b2aaba27faabab67c88127cfcc1cb5e3fb5",
+  "manifestSha256": "a1ae36a6f9a18412cd763150278db0b2d48cd44de9b4616fd364e75d7b8f6178",
   "sources": {
     "walkthroughManifest": {
       "path": "content/walkthrough/manifest.json",
@@ -52,7 +52,7 @@
         "17": "f90bd1533018717f01f15491b70ddc6d728bcbe86f4b9683df945f1133520086",
         "18": "8b69dc15eb046877a065a3e7e962b61ed89b9e346a63312c41ce0f124663421e",
         "19": "fddb4a3ffdcfe9043ccae214da881bf84ce5da7c8105a906b13e8d4e19ef9f85",
-        "20": "57f657e6d318f02868f92e0cd405d6a774a107662c80387d2ecbc81537e66fea"
+        "20": "e246cfbf0eeefc356b62ecf0445022f0a0cef7c4d8a86d16aa4434628eb379ef"
       },
       "chapterCount": 20,
       "choiceCount": 34,
@@ -4598,8 +4598,8 @@
   },
   "fullScope": {
     "manifest": "manifest.full.json",
-    "manifestSha256": "6fa055b2232ebd142e801ff9cfc851454c58cd507335798d0b833c36c0961a5f",
-    "unifiedDigest": "75df8576ed9f71f12d342f55b4fbe4e51c086885906b4a9b85a5348fce93cdbe",
+    "manifestSha256": "d61a9d2218bcff8dbd21a6869a9b5f9882ce5a3a1d56bc749c1a906453160e8f",
+    "unifiedDigest": "3388f71f226df3c038efe4db113a05f638c63fc990d4e9c433e08427865d7ff4",
     "entries": 63,
     "chapters": 54,
     "manuscriptEntries": 34,

@@ -276,6 +276,7 @@ export async function normalizeUnifiedContent(manifest, options = {}) {
       journal: normalizeJournal(raw.journal),
       codeBeat: raw.codeBeat || raw.codeBeatId || null,
       vote: raw.vote || null,
+      ...(Array.isArray(raw.weave) ? { weave: raw.weave } : {}),
       ending: raw.ending ? String(raw.ending) : null,
       continueTo: raw.continueTo ? String(raw.continueTo) : null,
       prototype: Boolean(raw.prototype || raw.legacy),
