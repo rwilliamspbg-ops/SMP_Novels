@@ -4,17 +4,17 @@ Interactive narrative prototype: you are a protocol engineer, legal arbiter, and
 
 **Status:** prototype/demo, not a production SaaS. Phase 1 sandbox execution is browser-only JavaScript in a Web Worker (no Go/WASM/server-side execution), and AI assist is optional, read-only tutoring. There is no Monaco editor or React build. The unified `/novel/` prototype is one app with one renderer and one art pipeline; `/walkthrough/` is the full 40-entry backgrounded read, and `/visual-novel/` is legacy/reference during transition. The live interactive graph is 20 chapters and 34 choices by default, with four terminal endings (4, 5, 14, and 20); the original 6-chapter, 7-choice baseline remains available behind `EXPANSIONS_ENABLED=0`. The 40-entry manuscript is canonical prose (prologue, 1–38, epilogue); the PDF remains an export.
 
-### 31-second promo
+### Novel explainer
 
 <p align="center">
-  <a href="artifacts/demo/promo-30s.mp4">
-    <img src="artifacts/demo/promo-30s.gif" alt="31-second promo (animated GIF): Aegis Core prologue, FramePool terminal, Sandbox sign-in, a passed lab, and a blank-lab run" width="640">
+  <a href="artifacts/demo/novel-explainer.mp4">
+    <img src="artifacts/demo/novel-explainer.gif" alt="Novel explainer (animated GIF excerpt): title and read mode, the FramePool terminal, the five-way bridge, the ch6–38 novel path, a Simulation ending, and the chapter map." width="640">
   </a>
 </p>
 
-The GIF loops inline; click it (or use the link below) for the full 31.6s MP4. Direct download: [promo-30s.mp4](artifacts/demo/promo-30s.mp4).
+The GIF loops inline; click it (or use the link below) for the full 113s MP4. Direct download: [novel-explainer.mp4](artifacts/demo/novel-explainer.mp4).
 
-The promo follows the prologue, the diegetic FramePool terminal, sign-in and the Sandbox, a passed FramePool lab, and a blank-lab run. A longer ~90s cinematic cut is also available.
+The explainer walks through the real `/novel/` app: the title and help, Read mode across all 40 chapters, Play from the prologue through the FramePool terminal and the five-way bridge, the ch6–38/epilogue manuscript path, the Simulation ch7–20 with the G-2029-051 vote and endings 14/20, and the 58-row chapter map. It is a 113s Playwright recording with on-screen captions and an instrumental bed; the GIF is a 30s excerpt.
 
 ## What works (verified)
 
@@ -118,14 +118,13 @@ The title screen also opens **Read mode**, which renders the full 40-chapter man
 
 Consolidation status: `/walkthrough/` and `/visual-novel/` still serve normally. Set `LEGACY_REDIRECTS=1` to 301 them to `/novel/?mode=read` and `/novel/?mode=visual` (Phase 0, opt-in). `node scripts/canon-audit.cjs` checks the manuscript ↔ unified scene ↔ narrative map and body hashes.
 
-**Demo video:** [31-second promo (MP4, 5.8 MB)](artifacts/demo/promo-30s.mp4)
-
-The promo is committed so this README renders on GitHub. It is a 31.6s Playwright recording (novel prologue, diegetic FramePool terminal, Sandbox sign-in, a passed FramePool lab, and a blank-lab run) with an instrumental audio bed, shipped as a looping GIF and an MP4 (`artifacts/demo/promo-30s.gif`, `artifacts/demo/promo-30s.mp4`). The longer ~90s cinematic cut remains at [demo-novel-audio.mp4](artifacts/demo/demo-novel-audio.mp4) and regenerates with `bash artifacts/demo/render-demo.sh`; the lightweight 2.6s GIF remains as a quick-preview fallback.
+**Explainer demo:** [Novel explainer (MP4, ~24 MiB, 1:53)](artifacts/demo/novel-explainer.mp4) — a 113s Playwright recording of the real `/novel/` app with on-screen captions and an instrumental bed, plus a 30s GIF (`artifacts/demo/novel-explainer.gif`). It covers Read mode (40 chapters), Play ch1–5 and the bridge, the ch6–38/epilogue path, the Simulation ch7–20 with endings 14/20, and the chapter map. This replaces the earlier 31s promo as the README demo; the older promo and ~90s cut remain in `artifacts/demo/` for reference.
 
 Run and verify:
 
 ```bash
 npm run serve:novel            # http://127.0.0.1:4175/novel/
+bash artifacts/demo/render-novel-explainer.sh   # regenerate the novel explainer MP4/GIF (tracked artifacts)
 bash artifacts/demo/render-demo.sh   # regenerate the ~90s longer cut (tracked artifact)
 npm run build:novel:manuscript # regenerate frontend/novel/content/manuscript.json from the canonical manuscript
 npm run test:novel:all         # content/assets/unit + prototype and full 40/20 Playwright E2Es (play and read modes)
