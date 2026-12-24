@@ -57,6 +57,64 @@ function paragraphs(text) {
     .map((part) => el('p', 'novel-paragraph', part));
 }
 
+/**
+ * Conditional weave rules shown before the ledger body text.
+ *
+ * Rule shape: { when: { choice } | { vote, option? }, text | paragraphs[] }
+ * A rule also works without the `when` wrapper ({ choice | vote, text }).
+ * A rule with no condition at all is unconditional; a condition carrying an
+ * unrecognized key never matches (fail closed).
+ */
+function hasOwn(object, key) {
+  return Object.prototype.hasOwnProperty.call(object, key);
+}
+
+function weaveCondition(rule) {
+  if (hasOwn(rule, 'when')) return rule.when ?? {};
+  if (hasOwn(rule, 'choice') || hasOwn(rule, 'vote')) return rule;
+  return {};
+}
+
+function evaluatesWeaveCondition(condition, run) {
+  if (!condition || typeof condition !== 'object') return true;
+
+  const hasChoice = hasOwn(condition, 'choice');
+  const hasVote = hasOwn(condition, 'vote');
+  if (!hasChoice && !hasVote) return Object.keys(condition).length === 0;
+
+  if (hasChoice) {
+    const log = Array.isArray(run?.log) ? run.log : [];
+    return log.some((record) => record?.choiceId === condition.choice);
+  }
+
+  const vote = run?.votes?.[condition.vote];
+  if (!vote) return false;
+  if (condition.option === undefined || condition.option === null) return true;
+  return Number(vote.option) === Number(condition.option);
+}
+
+function weaveParagraphs(rule) {
+  const text = Array.isArray(rule.paragraphs)
+    ? rule.paragraphs.map((part) => String(part ?? '')).filter((part) => part.trim()).join('\n\n')
+    : rule.text ?? rule.body ?? rule.prose;
+  if (typeof text !== 'string' || !text.trim()) return [];
+  return paragraphs(text).map((node) => {
+    node.classList.add('novel-ledger-weave');
+    return node;
+  });
+}
+
+function matchingWeaveParagraphs(weave, run) {
+  if (!Array.isArray(weave)) return [];
+  const nodes = [];
+  for (const rule of weave) {
+    if (!rule || typeof rule !== 'object') continue;
+    if (!evaluatesWeaveCondition(weaveCondition(rule), run)) continue;
+    nodes.push(...weaveParagraphs(rule));
+  }
+  return nodes;
+}
+
 function mountArt(container, scene, kind) {
   const isPortrait = kind === 'portrait';
   const src = isPortrait ? scene.art?.portrait : scene.art?.background;
@@ -513,7 +571,7 @@ export class Renderer {
     const heading = el('h2', 'novel-ledger-title', ending.title);
 
     const story = el('div', 'novel-ledger-story');
-    append(story, ...paragraphs(current?.text));
+    append(story, ...matchingWeaveParagraphs(current?.weave, run), ...paragraphs(current?.text));
 
     const record = el('aside', 'novel-ledger-record');
     record.setAttribute('aria-labelledby', 'novel-record-heading');

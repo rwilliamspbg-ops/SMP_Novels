@@ -678,6 +678,74 @@ ok('full graph entries map to expansion sources and canon choices', (() => {
       });
   }) && graphEntries.reduce((sum, entry) => sum + entry.choices.length, 0) === canon.graphChoices.filter((choice) => choice.scope === 'full-only').length;
 })());
+
+// ------------------------------------------------------------ ending 20 conditional weave
+const ch20Entry = fullEntryById.get('ch-20');
+const ch20Weave = ch20Entry?.weave;
+const weaveRules = Array.isArray(ch20Weave) ? ch20Weave : [];
+const ch20IncomingChoices = fullManifest.entries
+  .flatMap((entry) => (entry.choices ?? []).map((choice) => ({ sourceId: entry.id, choice })))
+  .filter(({ choice }) => choice.next === 'ch-20');
+const expectedCh20Incoming = ['ch-18-c1', 'ch-19-c0', 'ch-19-c1'];
+const expectedCh20ConditionKeys = new Set([
+  ...expectedCh20Incoming.map((id) => `choice:${id}`),
+  'vote:G-2029-051:1',
+  'vote:G-2029-051:2'
+]);
+const g2029051Vote = fullManifest.votes.find((vote) => vote.proposalId === 'G-2029-051');
+const g2029051Options = new Set((g2029051Vote?.options ?? []).map((option) => option.voteOption));
+
+const weaveConditionKey = (rule) => {
+  const when = rule?.when;
+  if (!when || typeof when !== 'object') return null;
+  if (typeof when.choice === 'string') return `choice:${when.choice}`;
+  if (typeof when.vote === 'string' && Number.isInteger(when.option)) return `vote:${when.vote}:${when.option}`;
+  return null;
+};
+const weaveConditionKeys = weaveRules.map(weaveConditionKey);
+const isSupportedWeaveCondition = (key) => {
+  if (key === null) return false;
+  if (key.startsWith('choice:')) return expectedCh20Incoming.includes(key.slice('choice:'.length));
+  const voteMatch = /^vote:G-2029-051:([12])$/.exec(key);
+  return Boolean(voteMatch) && g2029051Options.has(Number(voteMatch[1]));
+};
+const weaveTextProblems = weaveRules
+  .map((rule, index) => ({ index, text: rule?.text }))
+  .filter(({ text }) => typeof text !== 'string' || text.length === 0 || !/^You\b/.test(text) || /\b(?:i|me|my|we|us|our)\b/i.test(text));
+
+ok('ending 20 weave is an array of exactly five rules',
+  Array.isArray(ch20Weave) && weaveRules.length === 5,
+  Array.isArray(ch20Weave) ? `${weaveRules.length} weave rules` : 'weave is missing or not an array');
+ok('ending 20 weave ids are unique and non-empty',
+  weaveRules.length > 0 &&
+  new Set(weaveRules.map((rule) => rule?.id)).size === weaveRules.length &&
+  weaveRules.every((rule) => typeof rule?.id === 'string' && rule.id.trim().length > 0));
+ok('ending 20 weave texts start with You and contain no first-person pronouns',
+  weaveTextProblems.length === 0,
+  weaveTextProblems.length ? `rules ${weaveTextProblems.map((problem) => problem.index).join(', ')}` : '');
+ok('ending 20 incoming choices are exactly ch-18-c1, ch-19-c0, and ch-19-c1',
+  ch20IncomingChoices.length === 3 &&
+  ch20IncomingChoices.every(({ choice }) => expectedCh20Incoming.includes(choice.id)) &&
+  new Set(ch20IncomingChoices.map(({ choice }) => choice.id)).size === 3,
+  ch20IncomingChoices.map(({ sourceId, choice }) => `${sourceId}:${choice.id}`).join(', '));
+ok('ending 20 weave conditions reference only real incoming choices or G-2029-051 options 1/2',
+  weaveConditionKeys.every(isSupportedWeaveCondition),
+  weaveConditionKeys.map((key) => key ?? '(invalid condition)').join(', '));
+ok('ending 20 weave conditions have no duplicates',
+  new Set(weaveConditionKeys).size === weaveRules.length,
+  weaveConditionKeys.filter((key, index) => weaveConditionKeys.indexOf(key) !== index).join(', '));
+ok('every incoming choice to ch-20 has at least one weave rule',
+  expectedCh20Incoming.every((id) => weaveConditionKeys.includes(`choice:${id}`)),
+  expectedCh20Incoming.map((id) => `${id}:${weaveConditionKeys.filter((key) => key === `choice:${id}`).length}`).join(', '));
+ok('both G-2029-051 vote options have a weave rule',
+  weaveConditionKeys.includes('vote:G-2029-051:1') && weaveConditionKeys.includes('vote:G-2029-051:2'),
+  `options present: ${[...g2029051Options].sort((a, b) => a - b).join(', ') || '(none)'}`);
+ok('ending 20 weave covers exactly the three incoming choices plus G-2029-051 options 1/2',
+  setsEqual(new Set(weaveConditionKeys.filter(Boolean)), expectedCh20ConditionKeys),
+  `weave: ${[...new Set(weaveConditionKeys.filter(Boolean))].sort().join(', ') || '(none)'}; expected: ${[...expectedCh20ConditionKeys].sort().join(', ')}`);
+ok('ending 20 still has zero outgoing choices', (ch20Entry?.choices ?? []).length === 0,
+  `${(ch20Entry?.choices ?? []).length} outgoing choices`);
+
 ok('full art keys resolve in the art manifest', (() => {
   const keys = new Set();
   for (const entry of fullManifest.entries) {
