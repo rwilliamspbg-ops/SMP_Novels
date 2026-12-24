@@ -49,6 +49,8 @@ const { SecurityAlerts } = require('./security-alerts');
 const { createFastifyStoreAdapter, createRateLimitStore } = require('./rate-limit-store');
 const { loadVnContentSafe } = require('./vn/content');
 const vnRoutes = require('./vn/routes');
+const novelRoutes = require('./novel/routes');
+const { legacyRedirectTarget, isLegacyRedirectEnabled } = require('./legacy-redirects');
 
 const SESSION_COOKIE = 'ce_session';
 const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000;
@@ -199,11 +201,58 @@ function createApp(options = {}) {
     }
   });
 
+  // The novel app syncs only when the backend marks its page; the static
+  // preview/E2E servers serve the same files without the flag, so they stay
+  // offline/local-only without generating failed /api requests.
+  async function serveNovelPage(request, reply) {
+    const file = path.join(FRONTEND_ROOT, 'novel/index.html');
+    let html = await fs.promises.readFile(file, 'utf8');
+    if (!html.includes('name="novel-api"')) {
+      html = html.replace('</head>', '<meta name="novel-api" content="/api/novel/run"></head>');
+    }
+    return reply.type('text/html; charset=utf-8').send(html);
+  }
+
+  app.get('/novel/', serveNovelPage);
+  app.get('/novel/index.html', serveNovelPage);
+  app.get('/novel', (request, reply) => reply.redirect('/novel/'));
+
   app.register(staticPlugin, {
     root: FRONTEND_ROOT,
     index: ['index.html'],
     prefix: '/',
     serveDotFiles: false
+  });
+
+  // The /novel/ content adapter reads canonical content from /content/... . Serve
+  // the repo's content tree on that prefix so the single app works when the
+  // backend is the static origin; the files are public game content.
+  const contentRoot = path.join(__dirname, '../../content');
+  app.register(async function contentStaticRoutes(app) {
+    if (fs.existsSync(contentRoot)) {
+      app.register(staticPlugin, {
+        root: contentRoot,
+        prefix: '/content/',
+        serveDotFiles: false
+      });
+    }
+  });
+
+  // The novel app syncs only when the backend marks its page; the static
+  // preview/E2E servers serve the same files without the flag, so they stay
+  // offline/local-only without generating failed /api requests.
+
+  // Phase 0: opt-in legacy URL redirects. When LEGACY_REDIRECTS=1 the retired
+  // /walkthrough and /visual-novel shells permanently move to /novel/. The flag
+  // defaults off, so existing behavior and the static mounts are unchanged
+  // unless the operator explicitly enables it. The onRequest phase runs before
+  // the static handlers that serve these paths.
+  // Fastify 5 signature: reply.redirect(url, statusCode).
+  app.addHook('onRequest', async (request, reply) => {
+    if (!isLegacyRedirectEnabled()) return;
+    const target = legacyRedirectTarget(new URL(request.url, 'http://localhost').pathname);
+    if (!target) return;
+    return reply.redirect(target, 301);
   });
 
   app.addHook('onRequest', async (request, reply) => {
@@ -481,6 +530,7 @@ function createApp(options = {}) {
   });
 
   app.register(vnRoutes, { content: vnContent, requireUser });
+  app.register(novelRoutes, { requireUser });
 
   app.setNotFoundHandler((request, reply) => {
     return reply.code(404).send({

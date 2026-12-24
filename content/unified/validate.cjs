@@ -21,6 +21,7 @@ const crypto = require('node:crypto');
 const ROOT = path.resolve(__dirname, '../..');
 const UNIFIED = __dirname;
 const MANIFEST_PATH = path.join(UNIFIED, 'manifest.json');
+const FULL_MANIFEST_PATH = path.join(UNIFIED, 'manifest.full.json');
 const CANON_PATH = path.join(UNIFIED, 'canon-map.json');
 const SCHEMA_PATH = path.join(UNIFIED, 'schema/content.schema.json');
 const PROSE_PATH = path.join(UNIFIED, 'prototype/prose.json');
@@ -160,6 +161,7 @@ function validateSchema(instance, schema, root, pointer, defects) {
 // ---------------------------------------------------------------- inputs
 section('1. inputs and schema');
 let manifest = null;
+let fullManifest = null;
 let canon = null;
 let proseDoc = null;
 let artManifest = null;
@@ -168,6 +170,12 @@ try {
   ok('manifest.json parses', true, rel(MANIFEST_PATH));
 } catch (error) {
   ok('manifest.json parses', false, error.message);
+}
+try {
+  fullManifest = readJson(FULL_MANIFEST_PATH);
+  ok('manifest.full.json parses', true, rel(FULL_MANIFEST_PATH));
+} catch (error) {
+  ok('manifest.full.json parses', false, error.message);
 }
 try {
   canon = readJson(CANON_PATH);
@@ -197,8 +205,15 @@ if (manifest && canon) {
   ok('manifest validates against content.schema.json', defects.length === 0, defects.slice(0, 3).join('; '));
   if (defects.length) lines.push(...defects.slice(0, 20).map((defect) => `     ${defect}`));
 }
+if (fullManifest) {
+  const schema = readJson(SCHEMA_PATH);
+  const fullDefects = [];
+  validateSchema(fullManifest, schema, schema, '$', fullDefects);
+  ok('manifest.full.json validates against content.schema.json', fullDefects.length === 0, fullDefects.slice(0, 3).join('; '));
+  if (fullDefects.length) lines.push(...fullDefects.slice(0, 20).map((defect) => `     ${defect}`));
+}
 
-if (!manifest || !canon || !proseDoc || !artManifest) {
+if (!manifest || !fullManifest || !canon || !proseDoc || !artManifest) {
   console.log(lines.join('\n'));
   console.log(`\nFAIL — aborted: ${errors.length} error(s), ${warnings.length} warning(s)`);
   process.exit(1);
@@ -557,6 +572,150 @@ ok('prototype bodies are the normalized prose, not the second-person source', ma
   const row = proseDoc.scenes.find((item) => item.id === entry.id);
   return body.text === row.prose && sha256Text(body.text) === entry.body.sha256;
 }));
+
+// ------------------------------------------------------------ full 40/20
+section('11. full 40/20 manifest (manifest.full.json)');
+const fullEntryById = new Map(fullManifest.entries.map((entry) => [entry.id, entry]));
+const fullLayers = fullManifest.entries.reduce((acc, entry) => {
+  acc[entry.layer] = (acc[entry.layer] || 0) + 1;
+  return acc;
+}, {});
+const fullSceneIds = fullManifest.chapters.flatMap((chapter) => chapter.scenes);
+const pad2Checked = (value) => String(value).padStart(2, '0');
+ok('full manifest has 63 entries', fullManifest.entries.length === 63, String(fullManifest.entries.length));
+ok('full entry ids are unique', new Set(fullManifest.entries.map((entry) => entry.id)).size === 63);
+ok('full layers are 15 prototype / 34 manuscript / 14 graph',
+  fullLayers['canonical-prologue'] === 1 && fullLayers['vn-prototype'] === 13 && fullLayers['full-bridge'] === 1 &&
+  fullLayers['full-manuscript'] === 34 && fullLayers['full-graph'] === 14,
+  JSON.stringify(fullLayers));
+ok('full chapters are 54 and cover every entry exactly once',
+  fullManifest.chapters.length === 54 && fullSceneIds.length === 63 && new Set(fullSceneIds).size === 63 &&
+  fullSceneIds.every((id) => fullEntryById.has(id)),
+  `${fullManifest.chapters.length} chapters / ${new Set(fullSceneIds).size} entries`);
+ok('full bridge is a scene with novel/simulation handoffs', (() => {
+  const bridge = fullEntryById.get('ch-03-bridge');
+  return bridge && bridge.choices.map((choice) => choice.id).join(',') === 'continue-novel-ch06,enter-simulation-ch07,see-ending-4,see-ending-5,return-to-quorum' &&
+    bridge.choices.every((choice) => choice.targetKind === 'scene' && fullEntryById.has(choice.targetId)) &&
+    !bridge.choices.some((choice) => choice.targetKind === 'link' || choice.prototypeOnly);
+})());
+ok('full manuscript chain is linear from ch06 through the epilogue', (() => {
+  const ids = fullManifest.entries.filter((entry) => entry.layer === 'full-manuscript').map((entry) => entry.id);
+  const expected = Array.from({ length: 33 }, (_, index) => `msch-${pad2Checked(6 + index)}`).concat('msepilogue');
+  const chainOk = ids.length === 34 && ids.join(',') === expected.join(',') &&
+    fullEntryById.get('msch-06').choices[0].targetId === 'msch-07' &&
+    fullEntryById.get('msch-38').choices[0].targetId === 'msepilogue' &&
+    fullEntryById.get('msepilogue').choices[0].targetId === 'prologue';
+  return chainOk;
+})());
+ok('full graph entries are ch07-ch20 with terminals 14/20', (() => {
+  const graphEntries = fullManifest.entries.filter((entry) => entry.layer === 'full-graph');
+  const ids = graphEntries.map((entry) => entry.id).join(',');
+  const ch14 = fullEntryById.get('ch-14');
+  const ch20 = fullEntryById.get('ch-20');
+  return ids === Array.from({ length: 14 }, (_, index) => `ch-${pad2Checked(7 + index)}`).join(',') &&
+    ch14.ending === 14 && ch14.choices.length === 0 && ch20.ending === 20 && ch20.choices.length === 0 &&
+    fullEntryById.get('ch-07').choices.some((choice) => choice.targetId === 'ch-08') &&
+    fullEntryById.get('ch-07').choices.some((choice) => choice.targetId === 'ch-03-bridge') &&
+    fullEntryById.get('ch-08').choices.some((choice) => choice.targetId === 'ch-02-quorum') &&
+    fullEntryById.get('ch-08').choices.some((choice) => choice.targetId === 'ch-05-engine') &&
+    fullEntryById.get('ch-08').choices.some((choice) => choice.targetId === 'ch-09');
+})());
+ok('full endings are exactly 4/5/14/20 and terminal', (() => {
+  const keys = Object.keys(fullManifest.endings).join(',');
+  const entries = keys.split(',').map((entryKey) => ({ key: entryKey, entry: fullEntryById.get(fullManifest.endings[entryKey].entry) }));
+  return keys === '4,5,14,20' && entries.every(({ key, entry }) => entry && entry.ending === Number(key) && entry.choices.length === 0);
+})());
+ok('full votes are G-2029-047/051 and registered on ch-02-quorum/ch-10', (() => {
+  const votes = fullManifest.votes;
+  const quorum = fullEntryById.get('ch-02-quorum');
+  const testVector = fullEntryById.get('ch-10');
+  return votes.length === 2 &&
+    votes[0].proposalId === 'G-2029-047' && votes[0].scene === 'ch-02-quorum' &&
+    votes[1].proposalId === 'G-2029-051' && votes[1].scene === 'ch-10' &&
+    quorum.vote?.proposalId === 'G-2029-047' && testVector.vote?.proposalId === 'G-2029-051' &&
+    votes[1].options.every((option) => option.choiceIds.every((id) => testVector.choices.some((choice) => choice.id === id)));
+})());
+ok('full code beats are 14 and registered', (() => {
+  const beats = fullManifest.codeBeats;
+  const registered = fullManifest.entries.every((entry) => !entry.codeBeat || beats.some((beat) => beat.id === entry.codeBeat));
+  return beats.length === 14 && beats.some((beat) => beat.id === 'chapter1_framepool') &&
+    beats.filter((beat) => beat.scope === 'full-only').length === 13 && registered &&
+    fullEntryById.get('ch-10').codeBeat === null;
+})());
+ok('full characters are the 5-person cast', fullManifest.characters.length === 5 && fullManifest.characters.every((character) => character.fullCast === true));
+ok('full bodies and hashes resolve', (() => {
+  const bodiesOk = fullManifest.entries.every((entry) => {
+    const file = bodyPath(entry.body.ref);
+    return exists(file) && sha256Text(readJson(file).text) === entry.body.sha256 && fullManifest.hashes.bodies[entry.id] === entry.body.sha256;
+  });
+  return bodiesOk;
+})());
+ok('full choices are scene-only and resolve', (() => {
+  const choices = fullManifest.entries.flatMap((entry) => entry.choices);
+  return choices.length === 89 && choices.every((choice) =>
+    choice.targetKind === 'scene' && fullEntryById.has(choice.targetId) &&
+    !choice.prototypeOnly && fullManifest.entries.some((entry) => entry.choiceIds.includes(choice.id)));
+})());
+ok('full manuscript entries map to walkthrough sources 6-38/epilogue', (() => {
+  const manuscript = fullManifest.entries.filter((entry) => entry.layer === 'full-manuscript');
+  const sourceIds = manuscript.map((entry) => entry.source.entryId).sort();
+  const expected = Array.from({ length: 33 }, (_, index) => String(6 + index)).concat('epilogue').sort();
+  return manuscript.length === 34 && sourceIds.join(',') === expected.join(',') && manuscript.every((entry) => {
+    const source = walkManifest.entries.find((row) => row.id === entry.source.entryId);
+    return source && source.title === entry.title && source.sha256 === entry.body.sha256;
+  });
+})());
+ok('full graph entries map to expansion sources and canon choices', (() => {
+  const graphEntries = fullManifest.entries.filter((entry) => entry.layer === 'full-graph');
+  const graphChoices = new Map(canon.graphChoices.map((choice) => [choice.id, choice]));
+  return graphEntries.length === 14 && graphEntries.every((entry) => {
+    const source = readJson(path.join(ROOT, entry.source.path));
+    const body = readJson(bodyPath(entry.body.ref));
+    return source.title === entry.title && sha256Text(source.text) === entry.body.sha256 && body.text === source.text &&
+      entry.choices.every((choice) => {
+        const canonChoice = graphChoices.get(choice.graphChoice);
+        return canonChoice && canonChoice.nextChapter === Number(choice.targetId === 'ch-03-bridge' ? 6 : choice.targetId === 'ch-02-quorum' ? 2 : choice.targetId === 'ch-05-engine' ? 5 : Number(choice.targetId.slice(3)));
+      });
+  }) && graphEntries.reduce((sum, entry) => sum + entry.choices.length, 0) === canon.graphChoices.filter((choice) => choice.scope === 'full-only').length;
+})());
+ok('full art keys resolve in the art manifest', (() => {
+  const keys = new Set();
+  for (const entry of fullManifest.entries) {
+    if (entry.art?.backgroundKey) keys.add(entry.art.backgroundKey);
+    if (entry.art?.portraitKey) keys.add(entry.art.portraitKey);
+  }
+  const missing = [...keys].filter((key) => {
+    const asset = artManifest.assets?.[key];
+    return !asset || !exists(path.join(ROOT, 'frontend/novel/assets', asset.file)) || sha256File(path.join(ROOT, 'frontend/novel/assets', asset.file)) !== asset.sha256;
+  });
+  return missing.length === 0;
+})());
+ok('full audio keys resolve', fullManifest.entries.every((entry) =>
+  (!entry.audio?.music || fullManifest.audioKeys[entry.audio.music]) &&
+  (!entry.audio?.ambient || fullManifest.audioKeys[entry.audio.ambient]) &&
+  (!entry.audio?.sfx || fullManifest.audioKeys[entry.audio.sfx])));
+ok('full manifest fullScope/counts match canon and have no full-only markers', (() => {
+  const fullScope = fullManifest.fullScope;
+  const counts = fullManifest.counts;
+  const canonScope = canon.fullScope;
+  return fullScope.entries === 63 && fullScope.chapters === 54 && fullScope.manuscriptEntries === 34 &&
+    fullScope.graphEntries === 14 && fullScope.endings === 4 && fullScope.votes === 2 && fullScope.codeBeats === 14 &&
+    fullScope.choices === 89 && fullScope.fullOnlyMarkers === 0 &&
+    counts.entries === 63 && counts.chapters === 54 && counts.choices === 89 && counts.endings === 4 &&
+    counts.votes === 2 && counts.codeBeats === 14 && counts.prototypeOnlyScenes === 0 && counts.prototypeOnlyChoices === 0 &&
+    fullManifest.prototype.markers.fullScopeExcluded.length === 0 && fullManifest.prototype.markers.prototypeOnly === false &&
+    canonScope.manifestSha256 === sha256File(FULL_MANIFEST_PATH) &&
+    canonScope.entries === 63 && canonScope.chapters === 54 && canonScope.endings === 4 &&
+    canonScope.votes === 2 && canonScope.codeBeats === 14 && canonScope.choices === 89 && canonScope.fullOnlyMarkers === 0 &&
+    !fullManifest.entries.some((entry) => entry.prototypeOnly) &&
+    !fullManifest.entries.some((entry) => entry.choices.some((choice) => choice.targetKind === 'link'));
+})());
+ok('full manifest unified digest matches canon', canon.fullScope.unifiedDigest === sha256Text(stableStringify({
+  entries: fullManifest.entries,
+  canonicalEntries: fullManifest.canonicalEntries,
+  chapters: fullManifest.chapters,
+  prototype: fullManifest.prototype
+})));
 
 // ---------------------------------------------------------------- output
 lines.push('');

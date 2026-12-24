@@ -234,7 +234,7 @@ export function loadFromStorage(storage, content) {
       return { error: 'Save belongs to a different novel.' };
     }
     if (!getEntry(content, run.currentEntry)) return { error: 'Save points to a missing scene.' };
-    return { run };
+    return { run, savedAt: payload.savedAt || run.updatedAt };
   } catch (error) {
     return { error: `Save could not be read: ${error.message}` };
   }

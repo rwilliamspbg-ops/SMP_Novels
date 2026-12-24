@@ -88,7 +88,7 @@
         "number": { "type": ["string", "integer"] },
         "title": { "type": "string", "minLength": 1 },
         "sceneFamily": { "type": "string", "pattern": "^(prologue|F(1[0-2]|[1-9]))$" },
-        "prototypeSceneFamily": { "type": "string", "pattern": "^F[1-5]$" },
+        "prototypeSceneFamily": { "type": "string", "pattern": "^F(1[0-2]|[1-9])$" },
         "body": { "$ref": "#/definitions/bodyRef" },
         "source": { "type": "object" },
         "art": { "$ref": "#/definitions/artRef" },
@@ -100,7 +100,7 @@
         "prototypeOnlyScenes": { "type": "array", "items": { "type": "string" } },
         "choiceIds": { "type": "array", "items": { "type": "string" } },
         "choices": { "type": "array", "items": { "$ref": "#/definitions/choice" } },
-        "prototypeStatus": { "enum": ["in-prototype", "full-only"] },
+        "prototypeStatus": { "enum": ["in-prototype", "full-only", "full"] },
         "notes": { "type": ["string", "null"] }
       },
       "additionalProperties": true
@@ -135,7 +135,7 @@
         "number": { "type": ["string", "integer"] },
         "title": { "type": "string", "minLength": 1 },
         "sceneFamily": { "type": "string", "pattern": "^(prologue|F(1[0-2]|[1-9]))$" },
-        "prototypeSceneFamily": { "type": "string", "pattern": "^F[1-5]$" },
+        "prototypeSceneFamily": { "type": "string", "pattern": "^F(1[0-2]|[1-9])$" },
         "body": { "$ref": "#/definitions/bodyRef" },
         "source": { "type": "object" },
         "art": { "$ref": "#/definitions/artRef" },
@@ -147,7 +147,7 @@
         "prototypeOnlyScenes": { "type": "array", "items": { "type": "string" } },
         "choiceIds": { "type": "array", "items": { "type": "string" } },
         "choices": { "type": "array", "items": { "$ref": "#/definitions/choice" } },
-        "prototypeStatus": { "enum": ["in-prototype", "full-only"] },
+        "prototypeStatus": { "enum": ["in-prototype", "full-only", "full"] },
         "notes": { "type": ["string", "null"] }
       },
       "additionalProperties": true
@@ -265,7 +265,7 @@
         "chapter": { "type": "integer", "minimum": 1, "maximum": 5 },
         "title": { "type": "string", "minLength": 1 },
         "sceneFamily": { "type": "string", "pattern": "^(prologue|F(1[0-2]|[1-9]))$" },
-        "prototypeSceneFamily": { "type": "string", "pattern": "^F[1-5]$" },
+        "prototypeSceneFamily": { "type": "string", "pattern": "^F(1[0-2]|[1-9])$" },
         "entry": { "type": ["string", "null"] },
         "anchorEntry": { "type": ["string", "null"] },
         "relation": { "type": "string", "minLength": 1 },
@@ -282,7 +282,7 @@
         "choiceIds": { "type": "array", "items": { "type": "string" } },
         "codeBeat": { "type": ["string", "null"] },
         "vote": { "type": ["object", "null"] },
-        "ending": { "type": ["integer", "null"], "enum": [4, 5, null] },
+        "ending": { "type": ["integer", "null"], "enum": [4, 5, 14, 20, null] },
         "normalization": { "type": "object" },
         "mappingNote": { "type": "string" }
       },

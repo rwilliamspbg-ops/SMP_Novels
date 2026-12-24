@@ -240,7 +240,7 @@ export class UI {
     const currentEntry = getEntry(this.content, current);
     const visited = new Set(run?.path || []);
 
-    const note = el('p', 'novel-panel-note', 'Endings 4 and 5 are reached through the G-2029-047 quorum vote. Visited chapters are marked; locked chapters are sealed in this prototype.');
+    const note = el('p', 'novel-panel-note', 'Endings 4, 5, 14, and 20 are reachable. The novel path runs Chapter 6 through 38 and the epilogue; the Simulation branches from the bridge and terminates at 14 or 20. Visited chapters are marked; the full scope unlocks every chapter.');
     body.append(note);
 
     const listNode = el('ol', 'novel-map');
@@ -451,7 +451,7 @@ export class UI {
         'How to play',
         el('p', null, 'Read the scene, then choose an action. Choices move the story, set flags, and can cast the G-2029-047 governance vote. The FramePool terminal is part of Chapter 1: write a createPool implementation, then run the diagnostic.'),
         el('p', null, 'There is no separate read mode or CodeStudio. The terminal is diegetic and runs only in this tab.'),
-        el('p', null, `Content source: ${source}. Prototype scope: prologue plus chapters 1–5, 14 VN scenes, 27 prototype choices plus the prologue handoff, endings 4/5.`)
+        el('p', null, `Content source: ${source}. Full scope: prologue plus chapters 1–38 and the epilogue, Simulation chapters 7–20, endings 4/5/14/20, votes G-2029-047/051, and 14 code beats.`)
       ),
       section(
         'Keyboard and accessibility',

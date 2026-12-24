@@ -1225,3 +1225,250 @@ html {
     animation: none !important;
   }
 }
+/* Read mode: the full 40-chapter manuscript inside the one novel shell. */
+.read-topbar {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 1rem clamp(1rem, 4vw, 2.5rem);
+  border-bottom: 1px solid var(--line);
+  background: rgba(11, 14, 16, 0.92);
+}
+
+.read-back {
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  color: var(--amber);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.55rem 0.8rem;
+  cursor: pointer;
+}
+
+.read-back:hover {
+  border-color: var(--brass);
+  color: var(--ink);
+}
+
+.read-title {
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0;
+}
+
+.read-progress {
+  margin: 0 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--brass);
+  white-space: nowrap;
+}
+
+.read-progress-bar {
+  height: 2px;
+  background: var(--oil-3);
+}
+
+.read-progress-bar span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--brass), var(--cyan));
+  transition: width 0.2s ease;
+}
+
+.read-layout {
+  display: grid;
+  grid-template-columns: minmax(190px, 260px) minmax(0, 1fr);
+  gap: clamp(1.25rem, 4vw, 3.5rem);
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(1.25rem, 4vw, 3rem);
+}
+
+.read-rail {
+  align-self: start;
+  position: sticky;
+  top: 1rem;
+  max-height: calc(100vh - 4rem);
+  overflow: auto;
+  padding-right: 0.5rem;
+}
+
+.read-rail-label {
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 0.6rem;
+}
+
+.read-select {
+  display: none;
+  width: 100%;
+  margin-bottom: 0.75rem;
+  padding: 0.6rem;
+  font-family: var(--font-ui);
+  color: var(--ink);
+  background: var(--oil-3);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.read-rail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.read-rail-item {
+  display: grid;
+  grid-template-columns: 3.2rem 1fr;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.55rem 0.65rem;
+  text-align: left;
+  font: inherit;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.read-rail-item:hover {
+  color: var(--ink);
+  background: var(--oil-3);
+}
+
+.read-rail-item.is-active {
+  color: var(--ink);
+  background: rgba(201, 162, 39, 0.12);
+  border-color: var(--line);
+}
+
+.read-rail-number {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--brass);
+}
+
+.read-rail-title {
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+
+.read-main {
+  min-width: 0;
+  max-width: 72ch;
+}
+
+.read-article {
+  outline: none;
+}
+
+.read-eyebrow {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+.read-title {
+  margin: 0 0 1.4rem;
+  font-family: var(--font-body);
+  font-size: clamp(1.9rem, 4vw, 2.9rem);
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.read-text {
+  font-family: var(--font-body);
+  font-size: clamp(1.05rem, 1.5vw, 1.22rem);
+  line-height: 1.72;
+  color: var(--ink);
+}
+
+.read-paragraph {
+  margin: 0 0 1.1em;
+}
+
+.read-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line-soft);
+}
+
+.read-nav-button {
+  font-family: var(--font-ui);
+  font-size: 0.86rem;
+  color: var(--ink);
+  background: var(--oil-3);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.7rem 1rem;
+  cursor: pointer;
+}
+
+.read-nav-button:hover:not(:disabled) {
+  border-color: var(--brass);
+}
+
+.read-nav-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.read-back:focus-visible,
+.read-rail-item:focus-visible,
+.read-select:focus-visible,
+.read-nav-button:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+  .read-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .read-rail {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .read-rail-label,
+  .read-rail-list {
+    display: none;
+  }
+
+  .read-select {
+    display: block;
+  }
+
+  .read-topbar {
+    flex-wrap: wrap;
+  }
+
+  .read-progress {
+    margin-left: 0;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .read-progress-bar span {
+    transition: none;
+  }
+}

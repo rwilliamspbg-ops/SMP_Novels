@@ -5,6 +5,24 @@ novel and the Cognoscent Echo root-app Sandbox. It is a reusable,
 single-context recorder: one browser context, one page, five sections, Playwright
 WebM output with no audio track.
 
+## Novel explainer (current README demo)
+
+`render-novel-explainer.cjs` records the real `/novel/` app in six sections: title/help,
+Read mode across all 40 chapters, Play ch1–5 with the FramePool terminal and five-way bridge,
+the ch6–38/epilogue manuscript path, Simulation endings 14 and 20, and the 58-row
+chapter map/closing. It asserts section state, HUD visibility, no page/console errors,
+and the 58-row map. The render shell adds the instrumental bed, muxes H.264/AAC,
+and encodes a 30s GIF.
+
+```sh
+bash artifacts/demo/render-novel-explainer.sh
+```
+
+Outputs: `artifacts/demo/novel-explainer.mp4` (113.280s, 1440x900, H.264/AAC,
+~24.4 MiB) and `artifacts/demo/novel-explainer.gif` (30s, 640px, ~8.9 MiB). The raw
+WebM/timeline are written to a temporary directory and removed; the MP4/GIF are
+committed for GitHub. `ffprobe` verifies both outputs.
+
 ## Requirements
 
 - Node 20+ and the repo's Playwright 1.60 (`node_modules/playwright`).

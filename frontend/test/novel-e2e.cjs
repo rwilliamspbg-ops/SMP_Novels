@@ -24,6 +24,7 @@ const os = require('node:os');
 const path = require('node:path');
 
 const ROOT = path.resolve(__dirname, '..', '..');
+const prototypeManifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/unified/manifest.json'), 'utf8'));
 const PORT = Number(process.env.NOVEL_E2E_PORT || 4181);
 const BASE = `http://127.0.0.1:${PORT}`;
 const { chromium } = require(path.join(ROOT, 'node_modules', 'playwright'));
@@ -119,7 +120,7 @@ async function waitEntry(page, entryId) {
 }
 
 async function begin(page) {
-  await page.getByRole('button', { name: /Begin the prototype|Continue saved run/ }).click();
+  await page.getByRole('button', { name: /Begin the (?:prototype|full story)|Continue saved run/ }).click();
   await waitPlay(page);
 }
 
@@ -215,7 +216,8 @@ async function runFallbackSmoke(browser) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
   const page = await context.newPage();
   const collector = collect(page);
-  // Force the deterministic VN adapter by returning an invalid unified manifest.
+  // Force the deterministic VN adapter by returning invalid unified manifests.
+  await page.route('**/content/unified/manifest.full.json', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: '{}' }));
   await page.route('**/content/unified/manifest.json', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: '{}' }));
   await gotoNovel(page);
   assert.equal(await page.evaluate(() => window.brassProtocolNovel.source), 'visual-novel');
@@ -260,6 +262,13 @@ async function main() {
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const page = await context.newPage();
     const collector = collect(page);
+    // The main E2E is the ch1-5 prototype regression; serve the prototype slice
+    // under the full URL so the app's full-manifest preference still loads 15 entries.
+    await page.route('**/content/unified/manifest.full.json', (route) => route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify(prototypeManifest)
+    }));
 
     await gotoNovel(page);
     assert.equal(await page.evaluate(() => window.brassProtocolNovel.source), unifiedAvailable ? 'unified' : 'visual-novel');

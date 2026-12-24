@@ -590,6 +590,411 @@ const manifest = {
 
 const unifiedDigest = sha256Text(stableStringify({ entries: manifest.entries, canonicalEntries: manifest.canonicalEntries, chapters: manifest.chapters, prototype: manifest.prototype }));
 
+// --------------------------------------------------------------- full 40/20 manifest
+const pad2 = (value) => String(value).padStart(2, '0');
+const manuscriptEntryId = (source) => (source.id === 'epilogue' ? 'msepilogue' : `msch-${pad2(source.id)}`);
+const graphEntryId = (id) => `ch-${pad2(id)}`;
+const nextManuscriptId = (source) => {
+  const index = walkManifest.entries.indexOf(source);
+  const next = walkManifest.entries[index + 1];
+  return next ? manuscriptEntryId(next) : 'prologue';
+};
+
+const fullManuscriptEntry = (source) => {
+  const id = manuscriptEntryId(source);
+  const body = readJson(path.join(ROOT, 'backend/src/content/manuscript', source.body));
+  if (body.sha256 !== source.sha256) throw new Error(`full manuscript body hash mismatch for ${source.id}`);
+  const isEpilogue = source.id === 'epilogue';
+  const nextId = nextManuscriptId(source);
+  const choices = isEpilogue
+    ? [{
+        id: 'return-to-title',
+        text: 'Return to the title',
+        next: 'prologue',
+        targetKind: 'scene',
+        targetId: 'prologue',
+        flags: [],
+        voteOption: null,
+        graphChoice: null,
+        graphChapter: null,
+        prototypeOnly: false,
+        mappingNote: 'Full-scope epilogue handoff back to the title.',
+        scene: id,
+        sceneChapter: 0
+      }]
+    : [{
+        id: `continue-${nextId}`,
+        text: 'Continue',
+        next: nextId,
+        targetKind: 'scene',
+        targetId: nextId,
+        flags: [],
+        voteOption: null,
+        graphChoice: null,
+        graphChapter: null,
+        prototypeOnly: false,
+        mappingNote: 'Linear manuscript continuation.',
+        scene: id,
+        sceneChapter: isEpilogue ? 0 : source.number
+      }];
+  return {
+    id,
+    kind: source.kind,
+    number: source.number,
+    chapterNumber: source.number,
+    title: source.title,
+    chapterTitle: isEpilogue ? 'Epilogue: The Hum Returns' : source.title,
+    sceneLabel: isEpilogue ? 'Epilogue' : `Chapter ${source.number}`,
+    sceneFamily: source.scene,
+    prototypeSceneFamily: source.scene,
+    body: { ref: `content/unified/bodies/${id}.json`, sha256: source.sha256 },
+    source: { path: 'content/walkthrough/manifest.json', entryId: source.id, sha256: source.sourceSha256 },
+    art: artForFamily(source.scene, 'elias-neutral'),
+    audio: audioFor(source.scene, null),
+    choices,
+    choiceIds: choices.map((choice) => choice.id),
+    codeBeat: null,
+    manuscriptCodeBeat: source.codeBeatId || null,
+    vote: null,
+    ending: null,
+    scenes: [],
+    prototypeOnlyScenes: [],
+    prototypeOnly: false,
+    anchorEntry: null,
+    relation: 'full-manuscript',
+    prototypeOnlyReason: null,
+    normalization: { from: 'third-person', to: 'third-person', exception: null, notes: 'Canonical manuscript prose, already third person.' },
+    mappingNote: isEpilogue ? 'Full-scope epilogue.' : 'Full-scope manuscript chapter.',
+    journal: {
+      entry: source.title,
+      clues: [],
+      terms: source.guide?.terms || [],
+      characters: []
+    },
+    alt: null,
+    prototypeStatus: 'full',
+    layer: 'full-manuscript'
+  };
+};
+
+const fullGraphEntry = (id) => {
+  const data = expansionChapters.get(id);
+  const chapter = graphChapters.get(id);
+  if (!data || !chapter) throw new Error(`missing expansion chapter ${id}`);
+  const entryId = graphEntryId(id);
+  const family = `F${Math.min(12, Math.max(6, id))}`;
+  const choices = chapter.choices.map((choice, index) => {
+    const target = Number(choice.nextChapter);
+    const targetId = target === 6 ? 'ch-03-bridge' : target === 2 ? 'ch-02-quorum' : target === 5 ? 'ch-05-engine' : graphEntryId(target);
+    const choiceId = `${entryId}-c${index}`;
+    return {
+      id: choiceId,
+      text: choice.text,
+      next: targetId,
+      targetKind: 'scene',
+      targetId,
+      flags: [],
+      voteOption: choice.optionId ?? null,
+      graphChoice: `g-ch-${pad2(id)}-c${index}`,
+      graphChapter: id,
+      prototypeOnly: false,
+      mappingNote: 'Full-scope simulation choice.',
+      scene: entryId,
+      sceneChapter: id
+    };
+  });
+  const interactive = chapter.interactiveElement;
+  const vote = interactive?.type === 'governance_vote'
+    ? {
+        proposalId: interactive.proposalId,
+        description: interactive.description,
+        options: chapter.choices.map((choice, index) => ({
+          voteOption: choice.optionId ?? index + 1,
+          text: choice.text,
+          impact: interactive.options[index]?.impact || '',
+          choiceIds: [`${entryId}-c${index}`]
+        }))
+      }
+    : null;
+  return {
+    id: entryId,
+    kind: 'chapter',
+    number: `S${id}`,
+    chapterNumber: `S${id}`,
+    title: data.title || chapter.title || `Chapter ${id}`,
+    chapterTitle: data.title || chapter.title || `Chapter ${id}`,
+    sceneLabel: `Simulation · Chapter ${id}`,
+    sceneFamily: family,
+    prototypeSceneFamily: family,
+    body: { ref: `content/unified/bodies/${entryId}.json`, sha256: sha256Text(data.text) },
+    source: {
+      path: `backend/src/content/expansions/${expansionsPkg.chapters.find((entry) => entry.id === id).file}`,
+      entryId: id,
+      sha256: sha256(readText(path.join(EXPANSIONS, expansionsPkg.chapters.find((entry) => entry.id === id).file)))
+    },
+    art: artForFamily(family, 'elias-neutral'),
+    audio: audioFor(family, null),
+    choices,
+    choiceIds: choices.map((choice) => choice.id),
+    codeBeat: interactive?.type === 'code_snippet' ? interactive.id || interactive.lessonId || null : null,
+    manuscriptCodeBeat: null,
+    vote,
+    ending: id === 14 || id === 20 ? id : null,
+    scenes: [],
+    prototypeOnlyScenes: [],
+    prototypeOnly: false,
+    anchorEntry: null,
+    relation: 'full-graph',
+    prototypeOnlyReason: null,
+    normalization: { from: 'third-person', to: 'third-person', exception: null, notes: 'Expansion chapter prose, third person.' },
+    mappingNote: 'Full-scope simulation chapter.',
+    journal: { entry: data.title, clues: [], terms: [], characters: [] },
+    alt: null,
+    prototypeStatus: 'full',
+    layer: 'full-graph'
+  };
+};
+
+const fullBridgeEntry = (entry) => {
+  const choices = [
+    {
+      id: 'continue-novel-ch06',
+      text: 'Continue the novel at Chapter 6',
+      next: 'msch-06',
+      targetKind: 'scene',
+      targetId: 'msch-06',
+      flags: [],
+      voteOption: null,
+      graphChoice: null,
+      graphChapter: null,
+      prototypeOnly: false,
+      mappingNote: 'Full-scope handoff to the linear manuscript chapter 6.',
+      scene: 'ch-03-bridge',
+      sceneChapter: 3
+    },
+    {
+      id: 'enter-simulation-ch07',
+      text: 'Enter the Simulation at Chapter 7',
+      next: 'ch-07',
+      targetKind: 'scene',
+      targetId: 'ch-07',
+      flags: [],
+      voteOption: null,
+      graphChoice: null,
+      graphChapter: null,
+      prototypeOnly: false,
+      mappingNote: 'Full-scope handoff to the interactive simulation chapter 7.',
+      scene: 'ch-03-bridge',
+      sceneChapter: 3
+    },
+    {
+      id: 'see-ending-4',
+      text: 'See Ending 4 — Centralization',
+      next: 'ch-04-office',
+      targetKind: 'scene',
+      targetId: 'ch-04-office',
+      flags: [],
+      voteOption: null,
+      graphChoice: null,
+      graphChapter: null,
+      prototypeOnly: false,
+      mappingNote: 'Full-scope handoff to the centralization ledger.',
+      scene: 'ch-03-bridge',
+      sceneChapter: 3
+    },
+    {
+      id: 'see-ending-5',
+      text: 'See Ending 5 — Resilience',
+      next: 'ch-05-engine',
+      targetKind: 'scene',
+      targetId: 'ch-05-engine',
+      flags: [],
+      voteOption: null,
+      graphChoice: null,
+      graphChapter: null,
+      prototypeOnly: false,
+      mappingNote: 'Full-scope handoff to the resilience ledger.',
+      scene: 'ch-03-bridge',
+      sceneChapter: 3
+    },
+    ...entry.choices.filter((choice) => choice.id === 'return-to-quorum')
+  ];
+  return {
+    ...entry,
+    choices,
+    choiceIds: choices.map((choice) => choice.id),
+    prototypeOnly: false,
+    prototypeStatus: 'full',
+    layer: 'full-bridge',
+    mappingNote: 'Full-scope bridge with scene targets to the novel and simulation.',
+    prototypeOnlyReason: null
+  };
+};
+
+const fullEntries = [
+  ...playableEntries.map((entry) => (entry.id === 'ch-03-bridge' ? fullBridgeEntry(entry) : entry)),
+  ...walkManifest.entries.filter((source) => source.id === 'epilogue' || Number(source.id) > 5).map(fullManuscriptEntry),
+  ...expansionChapters.keys().map(fullGraphEntry)
+];
+
+const fullChapters = [
+  ...manifest.chapters,
+  { number: 6, title: 'Chapter 6 — Novel', scenes: ['msch-06'], ending: null },
+  ...Array.from({ length: 14 }, (_, index) => {
+    const number = 7 + index;
+    return [
+      { number, title: `Chapter ${number} — Novel`, scenes: [`msch-${pad2(number)}`], ending: null },
+      { number: `S${number}`, title: `Simulation · Chapter ${number}`, scenes: [graphEntryId(number)], ending: number === 14 || number === 20 ? number : null }
+    ];
+  }).flat(),
+  ...Array.from({ length: 18 }, (_, index) => {
+    const number = 21 + index;
+    return { number, title: `Chapter ${number} — Novel`, scenes: [`msch-${pad2(number)}`], ending: null };
+  }),
+  { number: 'Epilogue', title: 'Epilogue: The Hum Returns', scenes: ['msepilogue'], ending: null }
+];
+
+const fullEndings = {
+  '4': { entry: 'ch-04-ledger', scene: 'ch-04-ledger', title: 'Ending 4 — Centralization', graphEnding: 4, terminal: true, scope: 'full' },
+  '5': { entry: 'ch-05-ledger', scene: 'ch-05-ledger', title: 'Ending 5 — Resilience', graphEnding: 5, terminal: true, scope: 'full' },
+  '14': { entry: 'ch-14', scene: 'ch-14', title: 'Ending 14 — The Consensus Reborn', graphEnding: 14, terminal: true, scope: 'full' },
+  '20': { entry: 'ch-20', scene: 'ch-20', title: 'Ending 20 — The Ledger of Gaps', graphEnding: 20, terminal: true, scope: 'full' }
+};
+
+const fullVotes = [
+  {
+    proposalId: 'G-2029-047',
+    chapter: 2,
+    scene: 'ch-02-quorum',
+    description: 'Adjust the BFT Threshold for the Aegis Core Consensus Layer.',
+    scope: 'full',
+    prototypeOnly: false,
+    options: [
+      { voteOption: 1, text: 'Lower to 40% for speed', impact: 'Vulnerability opens; centralization increases.', choiceIds: ['lower-threshold'] },
+      { voteOption: 2, text: 'Maintain the 55.5% threshold', impact: 'OmniCorp attack increases tension; resilience holds.', choiceIds: ['maintain-threshold'] }
+    ]
+  },
+  {
+    proposalId: 'G-2029-051',
+    chapter: 10,
+    scene: 'ch-10',
+    description: "Adopt the first run's test vector as the FramePool acceptance criterion.",
+    scope: 'full',
+    prototypeOnly: false,
+    options: [
+      { voteOption: 1, text: 'Adopt the test vector as acceptance', impact: "The living pool inherits the first run's blind spots as a standard.", choiceIds: ['ch-10-c0'] },
+      { voteOption: 2, text: 'Reject the test vector and seal the mirror', impact: 'The living Echo stays clean, but the reproducible account of the blackout is sealed.', choiceIds: ['ch-10-c1'] }
+    ]
+  }
+];
+
+const fullCodeBeats = [
+  ...prototypeCodeBeats,
+  ...graphIds.filter((id) => id !== 1).flatMap((id) => {
+    const element = graphChapters.get(id).interactiveElement;
+    if (!element || element.type !== 'code_snippet') return [];
+    return [{
+      id: element.id || element.lessonId,
+      lessonId: element.lessonId || element.id,
+      chapter: id,
+      language: element.language || null,
+      type: element.type,
+      title: element.title || element.lessonId || `Chapter ${id} code`,
+      description: element.description || null,
+      scope: 'full-only',
+      prototypeOnly: false,
+      scene: null,
+      challengeScene: null
+    }];
+  })
+];
+
+const fullCounts = {
+  entries: fullEntries.length,
+  scenes: vnScenes.length,
+  choices: fullEntries.reduce((sum, entry) => sum + entry.choices.length, 0),
+  prototypeChoices: 27,
+  canonicalHandoffChoices: 1,
+  canonicalEntries: 6,
+  endings: 4,
+  votes: 2,
+  codeBeats: 14,
+  characters: characters.length,
+  prototypeOnlyScenes: 0,
+  prototypeOnlyChoices: 0,
+  manuscriptEntries: 34,
+  graphEntries: expansionChapters.size,
+  chapters: fullChapters.length
+};
+
+const fullManifest = {
+  schemaVersion: 1,
+  novelId: 'the-brass-protocol',
+  title: 'The Brass Protocol',
+  perspective: 'third-person',
+  startEntry: 'prologue',
+  startScene: 'prologue',
+  entries: fullEntries,
+  chapters: fullChapters,
+  canonicalEntries,
+  prototype: {
+    ...manifest.prototype,
+    scope: 'prologue + chapters 1-5 (subset of the full manifest)',
+    markers: {
+      prototypeOnly: false,
+      fullScopeExcluded: [],
+      linkPolicy: 'The full manifest replaces client-side links with scene targets to ch-06/ch-07.',
+      handoff: 'The canonical prologue entry hands off to ch-01-open; the bridge hands off to msch-06 and ch-07.'
+    }
+  },
+  endings: fullEndings,
+  votes: fullVotes,
+  codeBeats: fullCodeBeats,
+  characters,
+  artKeys: BACKGROUNDS,
+  portraitKeys: PORTRAITS,
+  moods: MOODS,
+  audioKeys: AUDIO,
+  assets: {
+    root: 'frontend/novel/assets',
+    manifest: 'frontend/novel/assets/manifest.json',
+    fallbacks: 'frontend/novel/assets/fallbacks',
+    note: 'Art keys resolve under frontend/novel/assets; missing files use the deterministic procedural fallback.'
+  },
+  counts: fullCounts,
+  hashes: {
+    bodies: Object.fromEntries(fullEntries.map((entry) => [entry.id, entry.body.sha256])),
+    prose: proseHashes,
+    sceneBodies: sceneBodyHashes,
+    sources: {
+      walkthroughManifest: sha256(readText(path.join(WALK, 'manifest.json'))),
+      manuscript: walkManifest.source.sha256,
+      vnManifest: sha256(readText(path.join(VN, 'manifest.json'))),
+      narrativeData: sha256(readText(GRAPH_BASE)),
+      expansionsPackage: sha256(readText(path.join(EXPANSIONS, 'package.json'))),
+      artManifest: sha256(readText(ART_MANIFEST)),
+      expansionsChapters: Object.fromEntries([...expansionChapters.entries()].map(([id]) => [id, sha256(readText(path.join(EXPANSIONS, expansionsPkg.chapters.find((entry) => entry.id === id).file)))]))
+    }
+  },
+  canonMap: { ref: 'canon-map.json', note: 'Complete 40-entry / 20-chapter / 14-scene canon map; fullScope records the full manifest.' },
+  fullScope: {
+    entries: fullEntries.length,
+    chapters: fullChapters.length,
+    manuscriptEntries: 34,
+    graphEntries: expansionChapters.size,
+    endings: 4,
+    votes: 2,
+    codeBeats: 14,
+    choices: fullCounts.choices,
+    fullOnlyMarkers: 0
+  }
+};
+
+const fullManifestPath = path.join(UNIFIED, 'manifest.full.json');
+fs.writeFileSync(fullManifestPath, `${JSON.stringify(fullManifest, null, 2)}\n`);
+const fullManifestSha256 = sha256(readText(fullManifestPath));
+const fullUnifiedDigest = sha256Text(stableStringify({ entries: fullManifest.entries, canonicalEntries: fullManifest.canonicalEntries, chapters: fullManifest.chapters, prototype: fullManifest.prototype }));
+
 // --------------------------------------------------------------- bodies
 fs.mkdirSync(path.join(UNIFIED, 'bodies', 'scenes'), { recursive: true });
 for (const [unifiedId, sourceId] of Object.entries(prototypeSourceIds)) {
@@ -607,6 +1012,26 @@ for (const scene of vnScenes) {
     path.join(UNIFIED, 'bodies', 'scenes', `${scene.id}.json`),
     `${JSON.stringify({ id: scene.id, sha256: sha256Text(prose.prose), text: prose.prose, sourceTextSha256: sha256Text(scene.text) }, null, 2)}\n`
   );
+}
+fs.mkdirSync(path.join(UNIFIED, 'bodies', 'manuscript'), { recursive: true });
+fs.mkdirSync(path.join(UNIFIED, 'bodies', 'graph'), { recursive: true });
+for (const entry of fullEntries) {
+  if (entry.layer === 'full-manuscript') {
+    const source = walkManifest.entries.find((row) => manuscriptEntryId(row) === entry.id);
+    if (!source) throw new Error(`missing manuscript source for ${entry.id}`);
+    const body = readJson(path.join(ROOT, 'backend/src/content/manuscript', source.body));
+    fs.writeFileSync(
+      path.join(UNIFIED, 'bodies', `${entry.id}.json`),
+      `${JSON.stringify({ id: `manuscript-${source.id}`, sha256: body.sha256, text: body.text }, null, 2)}\n`
+    );
+  } else if (entry.layer === 'full-graph') {
+    const id = Number(entry.id.slice(3));
+    const data = expansionChapters.get(id);
+    fs.writeFileSync(
+      path.join(UNIFIED, 'bodies', `${entry.id}.json`),
+      `${JSON.stringify({ id: entry.id, sha256: sha256Text(data.text), text: data.text }, null, 2)}\n`
+    );
+  }
 }
 
 // --------------------------------------------------------------- canon map
@@ -918,6 +1343,21 @@ const canonMap = {
     prototypeOnlyChoices: prototypeChoiceRecords.filter((choice) => choice.prototypeOnly).length,
     edges: edges.length,
     prototypeOnlyMarkers: prototypeOnlyItems.length
+  },
+  fullScope: {
+    manifest: 'manifest.full.json',
+    manifestSha256: fullManifestSha256,
+    unifiedDigest: fullUnifiedDigest,
+    entries: fullManifest.fullScope.entries,
+    chapters: fullManifest.fullScope.chapters,
+    manuscriptEntries: 34,
+    graphEntries: expansionChapters.size,
+    endings: 4,
+    votes: 2,
+    codeBeats: 14,
+    choices: fullManifest.fullScope.choices,
+    fullOnlyMarkers: 0,
+    note: 'The full manifest includes all 40 manuscript entries and all 20 graph chapters; manifest.json remains the ch1-5 prototype slice.'
   }
 };
 
@@ -926,6 +1366,7 @@ canonMap.manifestSha256 = sha256(readText(path.join(UNIFIED, 'manifest.json')));
 fs.writeFileSync(path.join(UNIFIED, 'canon-map.json'), `${JSON.stringify(canonMap, null, 2)}\n`);
 
 console.log(`wrote manifest.json (${playableEntries.length} playable entries, ${canonicalEntries.length} canonical entries, ${vnScenes.length} scenes, ${[...choiceRecords.values()].length} VN choices + 1 handoff)`);
+console.log(`wrote manifest.full.json (${fullEntries.length} entries, ${fullChapters.length} chapters, ${fullCounts.choices} choices, endings 4/5/14/20)`);
 console.log(`wrote canon-map.json (${manuscriptEntries.length} manuscript entries, ${graphChoiceRecords.length} graph choices, ${vnSceneRecords.length} VN scenes)`);
 console.log(`unifiedDigest ${unifiedDigest}`);
 console.log(`manifestSha256 ${canonMap.manifestSha256}`);

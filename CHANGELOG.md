@@ -1,8 +1,14 @@
 # Changelog - Cognoscent Echo
 
-Last updated: 2026-12-22
+Last updated: 2026-12-24
 
-## Unreleased — 2026-12-22
+## Unreleased — 2026-12-24
+
+### Novel explainer walkthrough demo
+
+- Added `artifacts/demo/render-novel-explainer.cjs` (a six-section Playwright recorder: title/help, Read mode across all 40 chapters, Play ch1–5/FramePool/the five-way bridge, the ch6–38/epilogue manuscript path, Simulation endings 14 and 20, and the 58-row chapter map/closing) and `artifacts/demo/render-novel-explainer.sh` (recorder, audio bed, H.264/AAC MP4, 30s GIF).
+- Generated `artifacts/demo/novel-explainer.mp4` (113.280s, 1440×900, H.264/AAC, ~24.4 MiB) and `artifacts/demo/novel-explainer.gif` (30s, 640px, ~8.9 MiB). The README now links the explainer as its demo.
+- Verification: recorder passes all six sections with no page/console errors, HUD assertions, and the 58-row map; `ffprobe` confirms 113.280s H.264/AAC and 30.000s GIF; `npm run test:novel:all` passes.
 
 ### F6–F12 background slice + full walkthrough backgrounds
 

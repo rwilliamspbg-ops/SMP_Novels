@@ -1,20 +1,20 @@
 # Cognoscent Echo
 
-Interactive narrative prototype: you are a protocol engineer, legal arbiter, and quantum analyst inside the Aegis Core. The current build includes a unified `/novel/` prototype for prologue + chapters 1–5 with one content/renderer/art pipeline, while the 40-entry manuscript remains canonical prose and the 20-chapter graph supplies the choice/endings layer. Full 40/20 integration is Phase 2.
+Interactive narrative prototype: you are a protocol engineer, legal arbiter, and quantum analyst inside the Aegis Core. The current build includes a unified `/novel/` app for the full 40-chapter manuscript plus the 20-chapter Simulation, with one content/renderer/art pipeline; the 40-entry manuscript remains canonical prose and the 20-chapter graph supplies the choice/endings layer.
 
 **Status:** prototype/demo, not a production SaaS. Phase 1 sandbox execution is browser-only JavaScript in a Web Worker (no Go/WASM/server-side execution), and AI assist is optional, read-only tutoring. There is no Monaco editor or React build. The unified `/novel/` prototype is one app with one renderer and one art pipeline; `/walkthrough/` is the full 40-entry backgrounded read, and `/visual-novel/` is legacy/reference during transition. The live interactive graph is 20 chapters and 34 choices by default, with four terminal endings (4, 5, 14, and 20); the original 6-chapter, 7-choice baseline remains available behind `EXPANSIONS_ENABLED=0`. The 40-entry manuscript is canonical prose (prologue, 1–38, epilogue); the PDF remains an export.
 
-### 31-second promo
+### Novel explainer
 
 <p align="center">
-  <a href="artifacts/demo/promo-30s.mp4">
-    <img src="artifacts/demo/promo-30s.gif" alt="31-second promo (animated GIF): Aegis Core prologue, FramePool terminal, Sandbox sign-in, a passed lab, and a blank-lab run" width="640">
+  <a href="artifacts/demo/novel-explainer.mp4">
+    <img src="artifacts/demo/novel-explainer.gif" alt="Novel explainer (animated GIF excerpt): title and read mode, the FramePool terminal, the five-way bridge, the ch6–38 novel path, a Simulation ending, and the chapter map." width="640">
   </a>
 </p>
 
-The GIF loops inline; click it (or use the link below) for the full 31.6s MP4. Direct download: [promo-30s.mp4](artifacts/demo/promo-30s.mp4).
+The GIF loops inline; click it (or use the link below) for the full 113s MP4. Direct download: [novel-explainer.mp4](artifacts/demo/novel-explainer.mp4).
 
-The promo follows the prologue, the diegetic FramePool terminal, sign-in and the Sandbox, a passed FramePool lab, and a blank-lab run. A longer ~90s cinematic cut is also available.
+The explainer walks through the real `/novel/` app: the title and help, Read mode across all 40 chapters, Play from the prologue through the FramePool terminal and the five-way bridge, the ch6–38/epilogue manuscript path, the Simulation ch7–20 with the G-2029-051 vote and endings 14/20, and the 58-row chapter map. It is a 113s Playwright recording with on-screen captions and an instrumental bed; the GIF is a 30s excerpt.
 
 ## What works (verified)
 
@@ -25,7 +25,7 @@ The promo follows the prologue, the diegetic FramePool terminal, sign-in and the
 - Choice → state transition in a transaction: JSONB decisions, event log, optional governance vote; progress survives a full server restart.
 - Governance beat on chapter 2: the choice records a per-user vote for `G-2029-047` and advances the story. The tally endpoint reports per-option counts. It is not a global consensus engine and does not determine an ending.
 - Static frontend (vanilla JS, no build) and `THE_COGNOSCENT_ECHO.pdf` served by the API.
-- Unified `/novel/` prototype: one app/renderer/content adapter with prologue + 14 VN scenes, 28 choices, endings 4/5, FramePool, G-2029-047, journal/codex/map, save/export/import, audio off by default, and a 31-asset procedural art set (13 backgrounds, 16 portraits, 2 fallbacks). It runs from real content/assets on a static server; `npm run test:novel:all` passes the 325-check content validator, 710-check asset validator, 12 unit tests, and the Playwright E2E (including portrait/text visibility, 1440×900, 360×640, reduced motion, keyboard, and axe 0).
+- Unified `/novel/` full scope: one app/renderer/content adapter with the full 40-chapter novel path (ch6–38/epilogue) plus Simulation ch7–20, 89 choices, endings 4/5/14/20, FramePool, G-2029-047/051 votes, journal/codex/map, save/export/import, audio off by default, and a 31-asset procedural art set (13 backgrounds, 16 portraits, 2 fallbacks). It runs from real content/assets on a static server; `npm run test:novel:all` passes the 346-check content validator, 710-check asset validator, 24 unit tests (novel, read, sync), and both the prototype and full 40/20 Playwright E2Es (including portrait/text visibility, 1440×900, 360×640, reduced motion, keyboard, and axe 0). The backend-backed sync E2E (`npm run test:novel:sync:e2e`, needs the test database) covers server-only adopt, local push, and server load.
 - Sandbox (Phase 1): chapter 1 is a live FramePool lesson (Go reference, JavaScript practice editor, Run/Reset/Check, and Elias explain/hint/review/fix), and chapters 7-9 and 11-20 carry chapter-linked JavaScript lessons (null-sink triage, frozen loops and quorums, evidence ledgers, pattern checks, frame sequences, quorum reconciliation, ring drains, correction windows, voter registration, backpressure, hash chains, gap audits). The top-level Sandbox tab also has four free practice labs and a blank lab. Code runs in a Web Worker with a 2.5s hard timeout; the backend never executes user code. AI assist is optional, authenticated, and rate-limited.
 - `npm test`: 68 non-integration tests pass across 7 suites (5 content-contract, 9 demo-seed, 6 error-handling, 8 expansion/schema, 6 manuscript normalization/manifest, 7 narrative-loader/feature-flag, 27 sandbox catalog/assist/budget/abort/rate-limit). `npm test` also runs 5 core-loop integration tests that read `backend/.env.test` and need a reachable PostgreSQL; that file is absent here, so those 5 were not run.
 - Playwright E2E against the default 20-chapter app: register → 1 → 2 (vote panel) → 4 (terminal) → reload still shows chapter 4 → 40-chapter manuscript picker → manifest/body hash checks → train/generate/restart → PDF and anonymous admin checks. A second journey covers the long path `1 → 3 → 7 → 8 → 9 → 10 → 11 → 12 → 13 → 14` (new ending) and the `6 → 8` Mirror Layer insertion, plus the `13 → 15` ending. Loading/retry/error states and mobile/accessibility checks are covered by `npm run test:e2e:ux`.
@@ -110,25 +110,31 @@ Chapter 1 is the proposed pilot fixture (its starter passes 3/3); chapters 2–3
 
 Status and gates: [expansion report](docs/walkthrough-pilot-report.md) · [plan](docs/immersive-walkthrough-plan.md) · [runbook](docs/walkthrough-runbook.md) · [fresh review](docs/walkthrough-review.md). The expansion is complete: 37/37 lesson files, 37 wired beats, backend/E2E 14/14, Docker smoke PASS, and 7/7 review states with 0 axe violations. Remaining: three placeholder guides (prologue/chapter 1/epilogue), desktop CLS 0.19162, full host backend suite/`test:e2e*` not rerun, and human visual/screen-reader sign-off.
 
-## Unified novel (prototype)
+## Unified novel
 
-`/novel/` is one app, not a reader plus a visual novel: one content adapter, one renderer, one art pipeline, one save model. It ships the prologue + 14 VN scenes, 28 choices (27 VN + 1 prologue handoff), endings 4/5, the FramePool terminal, G-2029-047 vote, journal/codex/chapter map, save/export/import, audio off by default, and a 31-asset procedural art set (13 backgrounds, 16 portraits, 2 fallbacks). The content system carries all 40 manuscript entries and the 20-chapter/34-choice/4-ending canon map; the prototype plays the first five chapters and marks chapters 6–38 and endings 14/20 as full-only.
+`/novel/` is one app, not a reader plus a visual novel: one content adapter, one renderer, one art pipeline, one save model. It ships the full 40-chapter novel path (ch6–38/epilogue) plus Simulation ch7–20, 89 choices, endings 4/5/14/20, the FramePool terminal, G-2029-047/051 votes, journal/codex/chapter map, save/export/import, audio off by default, and a 31-asset procedural art set (13 backgrounds, 16 portraits, 2 fallbacks). The content system carries all 40 manuscript entries and the 20-chapter/34-choice/4-ending canon map; the app prefers `manifest.full.json` (63 entries, 54 chapters, 89 choices, endings 4/5/14/20) and falls back to the 15-entry ch1–5 prototype slice.
 
-**Demo video:** [31-second promo (MP4, 5.8 MB)](artifacts/demo/promo-30s.mp4)
+The title screen also opens **Read mode**, which renders the full 40-chapter manuscript (19,818 words) in the same shell: chapter rail/select, per-chapter progress, previous/next, and a progress bar. Read progress is local, and resuming returns you to the last chapter you opened. Play saves are local-first; when a session exists they also sync to `/api/novel/run` (last-write-wins by `run.updatedAt`; the server wins when it is newer, a newer local save wins and is pushed).
 
-The promo is committed so this README renders on GitHub. It is a 31.6s Playwright recording (novel prologue, diegetic FramePool terminal, Sandbox sign-in, a passed FramePool lab, and a blank-lab run) with an instrumental audio bed, shipped as a looping GIF and an MP4 (`artifacts/demo/promo-30s.gif`, `artifacts/demo/promo-30s.mp4`). The longer ~90s cinematic cut remains at [demo-novel-audio.mp4](artifacts/demo/demo-novel-audio.mp4) and regenerates with `bash artifacts/demo/render-demo.sh`; the lightweight 2.6s GIF remains as a quick-preview fallback.
+Consolidation status: `/walkthrough/` and `/visual-novel/` still serve normally. Set `LEGACY_REDIRECTS=1` to 301 them to `/novel/?mode=read` and `/novel/?mode=visual` (Phase 0, opt-in). `node scripts/canon-audit.cjs` checks the manuscript ↔ unified scene ↔ narrative map and body hashes.
+
+**Explainer demo:** [Novel explainer (MP4, ~24 MiB, 1:53)](artifacts/demo/novel-explainer.mp4) — a 113s Playwright recording of the real `/novel/` app with on-screen captions and an instrumental bed, plus a 30s GIF (`artifacts/demo/novel-explainer.gif`). It covers Read mode (40 chapters), Play ch1–5 and the bridge, the ch6–38/epilogue path, the Simulation ch7–20 with endings 14/20, and the chapter map. This replaces the earlier 31s promo as the README demo; the older promo and ~90s cut remain in `artifacts/demo/` for reference.
 
 Run and verify:
 
 ```bash
 npm run serve:novel            # http://127.0.0.1:4175/novel/
+bash artifacts/demo/render-novel-explainer.sh   # regenerate the novel explainer MP4/GIF (tracked artifacts)
 bash artifacts/demo/render-demo.sh   # regenerate the ~90s longer cut (tracked artifact)
-npm run test:novel:all         # content/assets/unit + Playwright E2E
-node content/unified/validate.cjs   # 325 checks (or npm run test:novel:content)
+npm run build:novel:manuscript # regenerate frontend/novel/content/manuscript.json from the canonical manuscript
+npm run test:novel:all         # content/assets/unit + prototype and full 40/20 Playwright E2Es (play and read modes)
+npm run test:novel:read:e2e    # read mode only: 40 chapters, nav, progress, resume, mobile, axe
+npm run test:novel:sync:e2e    # backend + Postgres sync E2E (server push/load, needs test DB)
+node content/unified/validate.cjs   # 346 checks (or npm run test:novel:content)
 python3 scripts/novel-assets/validate.py  # 710 checks (or npm run test:novel:assets)
 ```
 
-The prototype is local-first: saves live in the browser with export/import; backend persistence/API and full 40/20 integration are Phase 2. Playable ch1–5 uses the VN pilot's 14 scenes normalized to third person; the manuscript prologue/ch1–5 prose is carried as canonical entries with hashes. Known limits: full 40/20 integration and backend persistence are not in this prototype; the app's built-in audio remains off by default (the separate demo films have original instrumental beds). Final art/audio pass for the prototype is still pending. Docker is stopped/pruned; the checked-in local `.env` Postgres password mismatch is pre-existing and integration uses peer auth/test DB. See [the unified plan](docs/unified-novel-plan.md) and [the art bible](docs/art/unified-style.md).
+The prototype is local-first: saves and read progress live in the browser with export/import. When a session exists, play saves also sync to `/api/novel/run` (a `novel_runs` Postgres row, last-write-wins by `run.updatedAt`); the server wins when it is newer, and a newer local save wins and is pushed. Read progress remains local. Play is the full 40/20 path: the prologue + ch1–5 prototype scenes (plus ch6–38/epilogue manuscript entries) normalized to third person, with the manuscript prologue/ch1–5 prose carried as canonical entries with hashes. Known limits: Play is full 40/20 (ch6–38/epilogue plus Simulation ch7–20 and endings 4/5/14/20); the remaining work is the 12-family art/audio upgrade and the legacy redirect cutover. The app's built-in audio stays off by default (the separate demo films have original instrumental beds). Docker is stopped/pruned; the checked-in local `.env` Postgres password mismatch is pre-existing and integration uses peer auth/test DB. See [the unified plan](docs/unified-novel-plan.md) and [the art bible](docs/art/unified-style.md).
 
 ## Project layout
 
@@ -181,7 +187,7 @@ frontend/
   walkthrough/            full 40-entry backgrounded linear reader
   smip-demo/              standalone presentation console (start/skip/replay, captions, speech)
 content/
-  unified/                canonical 40-entry/20-chapter canon map, prologue/ch1-5 playable content, schema/validator
+  unified/                canonical 40-entry/20-chapter canon map, prologue/ch1–5 seed plus ch6–38/epilogue playable content, schema/validator
   visual-novel/           legacy VN pilot content
   walkthrough/            40-entry manuscript content/validator
 scripts/
@@ -204,8 +210,8 @@ The narrative is code, not a DB table. There is no `chapters` table in the runti
 - React/Vite build: the frontend is plain JS served statically.
 - Global governance consensus/epilogues: the vote is per-user and the graph has four terminal chapters.
 - Admin authoring UI: `/admin/chapters` is a read-only admin endpoint; there is no editor.
-- Full unified 40/20 integration: `/novel/` ships prologue + ch1–5; chapters 6–38, graph endings 14/20, full 12-family art, composed audio, and backend persistence are Phase 2.
-- Backend persistence for `/novel/`: the prototype is local-first with export/import; a `novel_runs`/migrated `vn_runs` API and migrations remain Phase 2.
+- Full 40/20 play integration is implemented: Read and Play both cover all 40 chapters, the full manifest adds Simulation ch7–20 and endings 14/20, and the bridge hands off to prototype endings 4/5. Full 12-family art and composed audio remain; backend persistence is implemented (`/api/novel/run` + `novel_runs`, with a stale-write guard and sync E2E).
+- Backend migration for pre-existing `/novel/` rows: none exist (the app was local-first); `vn_runs` keeps the pilot's columnar schema. The new `novel_runs` table is created by `initializeSchema` and is the only novel persistence path.
 
 ## Sandbox (Phase 1)
 
@@ -226,7 +232,7 @@ BASE_URL=http://127.0.0.1:3101 npm run test:e2e:expansions
 
 The default graph is the 20-chapter story. `EXPANSIONS_ENABLED=0` starts the 6-chapter baseline if you need to compare it; the default E2E and the story E2E both exercise the expanded graph.
 
-Unified novel verification: `npm run test:novel:all` runs the content validator (325 checks), the asset validator (710 checks), the 12 novel unit tests, and the Playwright E2E (portrait/text visibility, endings 4/5, FramePool, vote, panels, save/export/import, audio, keyboard, 1440×900, 360×640, reduced motion, forced fallback, real assets/perf). The shared frontend suite is 43/43, the walkthrough suite 15/15, and backend 87/87 with the peer-auth/test DB (`DB_HOST=/var/run/postgresql DB_USER=ryan DB_NAME=interactive_novel_test LOG_LEVEL=error`).
+Unified novel verification: `npm run test:novel:all` runs the content validator (346 checks), the asset validator (710 checks), 24 novel unit tests (novel/read/sync), and the Playwright E2Es (prototype ch1–5 plus full 40/20: 63 entries/54 chapters, novel ch06–38/epilogue, simulation endings 14/20, bridge endings 4/5, axe 0, no console errors). `npm run test:novel:full:e2e` runs the full-scope E2E alone. `npm run test:novel:sync:e2e` adds the backend-backed sync E2E (server-only adopt, local push, server load) and `backend/test/novel-runs.test.js` covers the `/api/novel/run` CRUD/auth/stale-conflict/validation surface; both pass with the peer-auth/test DB (`DB_HOST=/var/run/postgresql DB_USER=ryan DB_NAME=interactive_novel_test LOG_LEVEL=error`). The shared frontend suite is 43/43, the walkthrough suite 15/15, and backend 87/87.
 
 `npm run content:manuscript` regenerates the manifest, bodies, and dehyphenation review from `src/content/manuscript.json`; `npm run content:manuscript:check` fails if the committed generated files are stale. The test suite runs the check, so a stale manifest cannot merge.
 

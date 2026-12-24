@@ -69,6 +69,16 @@ function realVNFiles({ includePrologue = true } = {}) {
   return files;
 }
 
+function fullManifestFiles() {
+  const manifest = JSON.parse(readFileSync(path.join(ROOT, 'content/unified/manifest.full.json'), 'utf8'));
+  const files = { '/content/unified/manifest.full.json': manifest };
+  for (const entry of manifest.entries) {
+    const relative = entry.body.ref.replace(/^content\/unified\//, '');
+    files[`/content/unified/${relative}`] = JSON.parse(readFileSync(path.join(ROOT, 'content/unified', relative), 'utf8'));
+  }
+  return files;
+}
+
 const goodPool = `
 function createPool(frameSize) {
   const free = [];
@@ -230,6 +240,48 @@ test('unified adapter resolves bodies, art, choices, links, and endings', async 
   assert.equal(result.content.entries[2].ending, '4');
   assert.deepEqual(Object.keys(result.content.endings), ['4']);
   assert.equal(result.warnings.length, 0);
+});
+
+test('full manifest normalizes to 63 entries, 54 chapters, and endings 4/5/14/20', async () => {
+  const manifest = JSON.parse(readFileSync(path.join(ROOT, 'content/unified/manifest.full.json'), 'utf8'));
+  const result = await normalizeUnifiedContent(manifest, { fetch: memoryFetch(fullManifestFiles()) });
+
+  assert.equal(result.content.entries.length, 63);
+  assert.equal(result.content.chapters.length, 54);
+  assert.deepEqual(Object.keys(result.content.endings).sort(), ['14', '20', '4', '5']);
+
+  const bridge = result.content.entries.find((entry) => entry.id === 'ch-03-bridge');
+  assert.deepEqual(bridge.choices.map((choice) => choice.id), [
+    'continue-novel-ch06',
+    'enter-simulation-ch07',
+    'see-ending-4',
+    'see-ending-5',
+    'return-to-quorum'
+  ]);
+  assert.equal(bridge.choices.some((choice) => choice.link), false);
+
+  assert.equal(result.content.entries.find((entry) => entry.id === 'msch-06').choices[0].next, 'msch-07');
+  assert.equal(result.content.entries.find((entry) => entry.id === 'msepilogue').choices[0].next, 'prologue');
+  assert.equal(result.content.entries.find((entry) => entry.id === 'ch-14').ending, '14');
+  assert.equal(result.content.entries.find((entry) => entry.id === 'ch-20').ending, '20');
+  assert.equal(result.content.entries.find((entry) => entry.id === 'ch-10').vote.proposalId, 'G-2029-051');
+  assert.equal(result.warnings.length, 0);
+});
+
+test('loadNovelContent prefers manifest.full.json over the prototype slice', async () => {
+  const full = JSON.parse(readFileSync(path.join(ROOT, 'content/unified/manifest.full.json'), 'utf8'));
+  const prototype = JSON.parse(readFileSync(path.join(ROOT, 'content/unified/manifest.json'), 'utf8'));
+  const result = await loadNovelContent({
+    fetch: memoryFetch({
+      '/content/unified/manifest.full.json': full,
+      '/content/unified/manifest.json': prototype,
+      ...fullManifestFiles()
+    })
+  });
+
+  assert.equal(result.source, 'unified');
+  assert.equal(result.content.entries.length, 63);
+  assert.equal(result.content.entries.find((entry) => entry.id === 'ch-14')?.ending, '14');
 });
 
 test('unified adapter rejects choices with missing targets', async () => {
