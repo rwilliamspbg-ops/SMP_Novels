@@ -291,6 +291,63 @@ test('ending 14 pilot: exactly one incoming choice from ch-13 and no outgoing ch
   assert.equal((ch14.choices ?? []).length, 0, 'ch-14 must have no outgoing choices');
 });
 
+test('ending 20 weave guard: three incoming choices, zero outgoing, and rules covering exactly those plus G-2029-051 options 1/2', () => {
+  const manifest = JSON.parse(readFileSync(path.join(ROOT, 'content/unified/manifest.full.json'), 'utf8'));
+  const entries = manifest.entries;
+
+  const incoming = entries
+    .flatMap((entry) => (entry.choices ?? []).map((choice) => ({ entryId: entry.id, choice })))
+    .filter(({ choice }) => choice.next === 'ch-20');
+
+  assert.deepEqual(
+    incoming.map(({ entryId, choice }) => [entryId, choice.id, choice.next]).sort((a, b) => a[1].localeCompare(b[1])),
+    [
+      ['ch-18', 'ch-18-c1', 'ch-20'],
+      ['ch-19', 'ch-19-c0', 'ch-20'],
+      ['ch-19', 'ch-19-c1', 'ch-20']
+    ],
+    `expected exactly three incoming choices to ch-20, found ${incoming.map(({ entryId, choice }) => `${entryId}:${choice.id}`).join(', ') || '(none)'}`
+  );
+
+  const ch20 = entries.find((entry) => entry.id === 'ch-20');
+  assert.ok(ch20, 'ch-20 must exist in the manifest');
+  assert.equal(ch20.choices.length, 0, 'ch-20 must have no outgoing choices');
+
+  const vote = manifest.votes.find((item) => item.proposalId === 'G-2029-051');
+  assert.ok(vote, 'G-2029-051 must exist in the manifest');
+  assert.deepEqual(
+    vote.options.map((option) => option.voteOption).sort((a, b) => a - b),
+    [1, 2],
+    'G-2029-051 must define options 1 and 2'
+  );
+
+  const rules = ch20.weave ?? [];
+  assert.equal(rules.length, 5, `ch-20 must have five weave rules, found ${rules.length}`);
+  assert.equal(new Set(rules.map((rule) => rule.id)).size, rules.length, 'ch-20 weave rule ids must be unique');
+
+  const conditionKey = (rule) => {
+    const when = rule?.when ?? {};
+    if (typeof when.choice === 'string') return `choice:${when.choice}`;
+    if (typeof when.vote === 'string' && Number.isInteger(when.option)) return `vote:${when.vote}:${when.option}`;
+    return null;
+  };
+  const keys = rules.map(conditionKey);
+  const expectedKeys = [
+    'choice:ch-18-c1',
+    'choice:ch-19-c0',
+    'choice:ch-19-c1',
+    'vote:G-2029-051:1',
+    'vote:G-2029-051:2'
+  ];
+  assert.deepEqual(
+    keys.filter((key) => key !== null).sort(),
+    expectedKeys.sort(),
+    `ch-20 weave conditions must cover exactly the three incoming choices plus G-2029-051 options 1/2, found ${JSON.stringify(keys)}`
+  );
+  assert.equal(new Set(keys).size, rules.length, 'ch-20 weave conditions must not duplicate');
+  assert.equal(keys.filter((key) => key === null).length, 0, 'every ch-20 weave rule needs a choice or vote condition');
+});
+
 test('loadNovelContent prefers manifest.full.json over the prototype slice', async () => {
   const full = JSON.parse(readFileSync(path.join(ROOT, 'content/unified/manifest.full.json'), 'utf8'));
   const prototype = JSON.parse(readFileSync(path.join(ROOT, 'content/unified/manifest.json'), 'utf8'));
