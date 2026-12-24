@@ -254,6 +254,14 @@ async function main() {
         ['ch-12-c0', 'ch-13'],
         ['ch-13-c0', 'ch-14']
       ], 14);
+      const ledgerStory = page.locator('.novel-ledger-story');
+      await ledgerStory.waitFor({ state: 'visible' });
+      assert.match(await ledgerStory.textContent() ?? '', /You had read the frame against the quorum/i);
+      assert.match(await page.locator('.novel-ledger-title').textContent() ?? '', /The Consensus Reborn/);
+      assert.equal(await page.evaluate(() => window.brassProtocolNovel.run.currentEntry), 'ch-14');
+      const endingEntry = await page.evaluate(() => window.brassProtocolNovel.content.entries.find((entry) => entry.id === 'ch-14'));
+      assert.ok(endingEntry);
+      assert.equal(endingEntry.choices.length, 0);
       assertNoErrors(collector, 'ending 14');
       console.log('[e2e] full simulation ending 14 ok');
       await context.close();
