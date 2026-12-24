@@ -10,6 +10,7 @@ import {
   proceduralPortrait
 } from './art.js';
 import { checkFramePool, FRAME_POOL_BEAT, framePoolScaffold } from './terminal.js';
+import { createReadView, updateReadView } from './read-view.js';
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -322,7 +323,11 @@ export class Renderer {
     this.ledgerView.id = 'novel-ledger-view';
     this.ledgerView.dataset.view = 'ledger';
 
-    for (const view of [this.titleView, this.playView, this.ledgerView]) {
+    this.readView = el('section', 'novel-view novel-view--read');
+    this.readView.id = 'novel-read-view';
+    this.readView.dataset.view = 'read';
+
+    for (const view of [this.titleView, this.playView, this.ledgerView, this.readView]) {
       view.hidden = true;
       this.root.append(view);
     }
@@ -373,7 +378,7 @@ export class Renderer {
   }
 
   hideAll() {
-    for (const view of [this.titleView, this.playView, this.ledgerView]) view.hidden = true;
+    for (const view of [this.titleView, this.playView, this.ledgerView, this.readView]) view.hidden = true;
   }
 
   showTitle({ hasSave = false } = {}) {
@@ -396,6 +401,7 @@ export class Renderer {
     append(
       actions,
       button(hasSave ? 'Continue saved run' : 'Begin the prototype', hasSave ? 'continue-run' : 'begin', 'novel-btn novel-btn--primary'),
+      button('Read the full 40 chapters', 'read-manuscript', 'novel-btn'),
       button('How to play', 'help', 'novel-btn')
     );
 
@@ -405,6 +411,7 @@ export class Renderer {
     const endingIds = Object.keys(this.content?.endings || {}).join('/') || '4/5';
     const rows = [
       ['Scope', 'Prologue + chapters 1–5'],
+      ['Full text', '40 chapters · 19,818 words'],
       ['Content', `${entryCount} entries · ${choiceCount} choices · endings ${endingIds}`],
       ['Checks', 'FramePool · G-2029-047 vote · save/load/export'],
       ['Audio', 'Off by default · optional in-world ambience']
@@ -438,6 +445,28 @@ export class Renderer {
     this.titleView.classList.remove('is-entering');
     void this.titleView.offsetWidth;
     this.titleView.classList.add('is-entering');
+  }
+
+  showRead({ manuscript, state } = {}) {
+    if (!manuscript) return;
+    this.hideAll();
+    this.readManuscript = manuscript;
+    this.readState = state;
+    this.readView.hidden = false;
+    clear(this.readView);
+    this.readView.append(createReadView(manuscript, state, this.onAction));
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    this.readView.querySelector('#read-heading')?.focus({ preventScroll: true });
+  }
+
+  renderReadChapter(manuscript, state) {
+    if (!manuscript || !state) return;
+    this.readManuscript = manuscript;
+    this.readState = state;
+    if (this.readView.hidden) return;
+    updateReadView(this.readView, manuscript, state, this.onAction);
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    this.readView.querySelector('#read-heading')?.focus({ preventScroll: true });
   }
 
   showPlay({ scene, run } = {}) {

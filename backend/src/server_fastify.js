@@ -49,6 +49,7 @@ const { SecurityAlerts } = require('./security-alerts');
 const { createFastifyStoreAdapter, createRateLimitStore } = require('./rate-limit-store');
 const { loadVnContentSafe } = require('./vn/content');
 const vnRoutes = require('./vn/routes');
+const { legacyRedirectTarget, isLegacyRedirectEnabled } = require('./legacy-redirects');
 
 const SESSION_COOKIE = 'ce_session';
 const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000;
@@ -204,6 +205,19 @@ function createApp(options = {}) {
     index: ['index.html'],
     prefix: '/',
     serveDotFiles: false
+  });
+
+  // Phase 0: opt-in legacy URL redirects. When LEGACY_REDIRECTS=1 the retired
+  // /walkthrough and /visual-novel shells permanently move to /novel/. The flag
+  // defaults off, so existing behavior and the static mounts are unchanged
+  // unless the operator explicitly enables it. The onRequest phase runs before
+  // the static handlers that serve these paths.
+  // Fastify 5 signature: reply.redirect(url, statusCode).
+  app.addHook('onRequest', async (request, reply) => {
+    if (!isLegacyRedirectEnabled()) return;
+    const target = legacyRedirectTarget(new URL(request.url, 'http://localhost').pathname);
+    if (!target) return;
+    return reply.redirect(target, 301);
   });
 
   app.addHook('onRequest', async (request, reply) => {

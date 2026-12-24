@@ -8,6 +8,15 @@
 
 import { loadNovelContent } from './content-adapter.js';
 import {
+  loadManuscript,
+  loadReadState,
+  openChapter,
+  nextChapter,
+  previousChapter,
+  readProgress,
+  saveReadState
+} from './read-model.js';
+import {
   advanceFromEntry,
   applyChoice,
  clearStorage,
@@ -51,6 +60,8 @@ class NovelApp {
     this.source = 'error';
     this.warnings = [];
     this.run = null;
+    this.manuscript = null;
+    this.readState = null;
 
     this.bindKeyboard();
     this.bindGlobalClicks();
@@ -81,6 +92,7 @@ class NovelApp {
       }
       this.handleAction(action, {
         choiceId: target.dataset.choiceId,
+        chapterId: target.dataset.chapterId,
         returnTo: target.dataset.returnTo,
         source: this.source
       });
@@ -120,6 +132,12 @@ class NovelApp {
       }
 
       if (this.warnings.length) this.a11y.announce(this.warnings.join(' '));
+
+      // Legacy links land here with ?mode=read; open the manuscript directly
+      // instead of making the reader click through the title screen.
+      if (new URLSearchParams(window.location.search).get('mode') === 'read') {
+        this.openRead();
+      }
     } catch (error) {
       this.renderer.showError(error?.message || 'Content could not be loaded.');
     } finally {
@@ -143,7 +161,15 @@ class NovelApp {
       choose: (choiceId) => app.choose(choiceId),
       startNew: () => app.startNew(),
       continueRun: () => app.continueRun(),
-      exportJson: () => (app.content ? exportSummary(app.content, app.run) : null)
+      exportJson: () => (app.content ? exportSummary(app.content, app.run) : null),
+      openRead: () => app.openRead(),
+      openChapter: (chapterId) => app.openReadChapter(chapterId),
+      get manuscript() {
+        return app.manuscript;
+      },
+      get readState() {
+        return app.readState;
+      }
     };
   }
 
@@ -251,6 +277,57 @@ class NovelApp {
     return { ...values, audioEnabled: enabled };
   }
 
+  async openRead() {
+    if (!this.manuscript) {
+      try {
+        this.manuscript = await loadManuscript();
+      } catch (error) {
+        this.a11y.announce(`Could not load the full manuscript: ${error.message}`);
+        return;
+      }
+    }
+
+    this.readState = loadReadState(window.localStorage, this.manuscript);
+    this.renderer.showRead({ manuscript: this.manuscript, state: this.readState });
+    const { readCount, total } = readProgress(this.manuscript, this.readState);
+    this.a11y.announce(`Full manuscript loaded. ${readCount} of ${total} chapters read.`);
+  }
+
+  openReadChapter(chapterId) {
+    if (!this.manuscript) {
+      this.openRead();
+      return;
+    }
+    const { state, chapter } = openChapter(this.manuscript, this.readState, chapterId);
+    if (!chapter) {
+      this.a11y.announce('That chapter is not available.');
+      return;
+    }
+    this.readState = state;
+    saveReadState(window.localStorage, state);
+    this.renderer.renderReadChapter(this.manuscript, state);
+    this.a11y.announce(`Chapter ${chapter.number}: ${chapter.title}`);
+  }
+
+  openAdjacentRead(direction) {
+    if (!this.manuscript || !this.readState) return;
+    const target = direction === 'prev'
+      ? previousChapter(this.manuscript, this.readState.lastChapterId)
+      : nextChapter(this.manuscript, this.readState.lastChapterId);
+    if (target) this.openReadChapter(target.id);
+  }
+
+  closeRead() {
+    if (this.run) {
+      const entry = getEntry(this.content, this.run.currentEntry);
+      if (entry) this.renderer.showPlay({ scene: entry, run: this.run });
+      else this.renderer.showTitle({ hasSave: true });
+    } else {
+      this.renderer.showTitle({ hasSave: false });
+    }
+    this.a11y.announce('Returned to the novel.');
+  }
+
   exportRun() {
     if (!this.content || !this.run) return;
     const payload = exportSummary(this.content, this.run);
@@ -291,6 +368,21 @@ class NovelApp {
         return true;
       case 'choice':
         this.choose(payload.choiceId);
+        return true;
+      case 'read-manuscript':
+        this.openRead();
+        return true;
+      case 'read-chapter':
+        this.openReadChapter(payload.chapterId);
+        return true;
+      case 'read-prev':
+        this.openAdjacentRead('prev');
+        return true;
+      case 'read-next':
+        this.openAdjacentRead('next');
+        return true;
+      case 'read-back':
+        this.closeRead();
         return true;
       case 'code-status':
         this.handleCodeStatus(payload.beatId, payload.status);

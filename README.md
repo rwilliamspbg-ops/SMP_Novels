@@ -114,6 +114,10 @@ Status and gates: [expansion report](docs/walkthrough-pilot-report.md) · [plan]
 
 `/novel/` is one app, not a reader plus a visual novel: one content adapter, one renderer, one art pipeline, one save model. It ships the prologue + 14 VN scenes, 28 choices (27 VN + 1 prologue handoff), endings 4/5, the FramePool terminal, G-2029-047 vote, journal/codex/chapter map, save/export/import, audio off by default, and a 31-asset procedural art set (13 backgrounds, 16 portraits, 2 fallbacks). The content system carries all 40 manuscript entries and the 20-chapter/34-choice/4-ending canon map; the prototype plays the first five chapters and marks chapters 6–38 and endings 14/20 as full-only.
 
+The title screen also opens **Read mode**, which renders the full 40-chapter manuscript (19,818 words) in the same shell: chapter rail/select, per-chapter progress, previous/next, and a progress bar. Read progress is local, and resuming returns you to the last chapter you opened.
+
+Consolidation status: `/walkthrough/` and `/visual-novel/` still serve normally. Set `LEGACY_REDIRECTS=1` to 301 them to `/novel/?mode=read` and `/novel/?mode=visual` (Phase 0, opt-in). `node scripts/canon-audit.cjs` checks the manuscript ↔ unified scene ↔ narrative map and body hashes.
+
 **Demo video:** [31-second promo (MP4, 5.8 MB)](artifacts/demo/promo-30s.mp4)
 
 The promo is committed so this README renders on GitHub. It is a 31.6s Playwright recording (novel prologue, diegetic FramePool terminal, Sandbox sign-in, a passed FramePool lab, and a blank-lab run) with an instrumental audio bed, shipped as a looping GIF and an MP4 (`artifacts/demo/promo-30s.gif`, `artifacts/demo/promo-30s.mp4`). The longer ~90s cinematic cut remains at [demo-novel-audio.mp4](artifacts/demo/demo-novel-audio.mp4) and regenerates with `bash artifacts/demo/render-demo.sh`; the lightweight 2.6s GIF remains as a quick-preview fallback.
@@ -123,12 +127,14 @@ Run and verify:
 ```bash
 npm run serve:novel            # http://127.0.0.1:4175/novel/
 bash artifacts/demo/render-demo.sh   # regenerate the ~90s longer cut (tracked artifact)
-npm run test:novel:all         # content/assets/unit + Playwright E2E
+npm run build:novel:manuscript # regenerate frontend/novel/content/manuscript.json from the canonical manuscript
+npm run test:novel:all         # content/assets/unit + Playwright E2E (play and read modes)
+npm run test:novel:read:e2e    # read mode only: 40 chapters, nav, progress, resume, mobile, axe
 node content/unified/validate.cjs   # 325 checks (or npm run test:novel:content)
 python3 scripts/novel-assets/validate.py  # 710 checks (or npm run test:novel:assets)
 ```
 
-The prototype is local-first: saves live in the browser with export/import; backend persistence/API and full 40/20 integration are Phase 2. Playable ch1–5 uses the VN pilot's 14 scenes normalized to third person; the manuscript prologue/ch1–5 prose is carried as canonical entries with hashes. Known limits: full 40/20 integration and backend persistence are not in this prototype; the app's built-in audio remains off by default (the separate demo films have original instrumental beds). Final art/audio pass for the prototype is still pending. Docker is stopped/pruned; the checked-in local `.env` Postgres password mismatch is pre-existing and integration uses peer auth/test DB. See [the unified plan](docs/unified-novel-plan.md) and [the art bible](docs/art/unified-style.md).
+The prototype is local-first: saves and read progress live in the browser with export/import; backend persistence/API and full 40/20 play integration are Phase 2. Read mode covers all 40 chapters locally; Play is the prologue + ch1–5 VN scenes normalized to third person, with the manuscript prologue/ch1–5 prose carried as canonical entries with hashes. Known limits: Play remains ch1–5 (chapters 6–38 and endings 14/20 are full-only), read progress is local-first, and the app's built-in audio remains off by default (the separate demo films have original instrumental beds). Final art/audio pass for the prototype is still pending. Docker is stopped/pruned; the checked-in local `.env` Postgres password mismatch is pre-existing and integration uses peer auth/test DB. See [the unified plan](docs/unified-novel-plan.md) and [the art bible](docs/art/unified-style.md).
 
 ## Project layout
 
@@ -204,7 +210,7 @@ The narrative is code, not a DB table. There is no `chapters` table in the runti
 - React/Vite build: the frontend is plain JS served statically.
 - Global governance consensus/epilogues: the vote is per-user and the graph has four terminal chapters.
 - Admin authoring UI: `/admin/chapters` is a read-only admin endpoint; there is no editor.
-- Full unified 40/20 integration: `/novel/` ships prologue + ch1–5; chapters 6–38, graph endings 14/20, full 12-family art, composed audio, and backend persistence are Phase 2.
+- Full 40/20 play integration: Read mode covers all 40 chapters locally; Play ships prologue + ch1–5, so chapters 6–38 and graph endings 14/20 are Phase 2. Full 12-family art, composed audio, and backend persistence are also Phase 2.
 - Backend persistence for `/novel/`: the prototype is local-first with export/import; a `novel_runs`/migrated `vn_runs` API and migrations remain Phase 2.
 
 ## Sandbox (Phase 1)
