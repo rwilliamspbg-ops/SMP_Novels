@@ -33,12 +33,15 @@ The app creates its schema on first boot.
 ## Run the tests
 
 ```bash
-cd backend && npm test        # 73 tests: 68 unit + 5 core-loop
+cd backend
+npm run test:db:setup        # create/validate gitignored .env.test (local peer-auth test DB)
+npm run test:integration     # 5 core-loop tests
+npm test                     # full 87: 82 non-integration + 5 core-loop
 ```
 
-- The 68 unit tests need no database.
-- The 5 `test/core-loop.test.js` tests read `backend/.env.test` and need a reachable PostgreSQL. CI provides one as service credentials `postgres` / `postgres` and passes `DB_*` env vars. If your `.env.test` points at a different host, database, or password, those 5 fail while the other 68 pass — fix the credentials or unset them and export `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD` for the run.
-- `npm test` at the repo root proxies to the same backend suite.
+- The 82 non-integration tests need no database.
+- The 5 `test/core-loop.test.js` tests read `backend/.env.test` and need a reachable PostgreSQL. `npm run test:db:setup` creates it with local defaults (`/var/run/postgresql`, current OS user, `interactive_novel_test`, no password for peer auth) and verifies the connection. Override with `TEST_DB_HOST/PORT/NAME/USER/PASSWORD` (or `PGHOST`/`PGPORT`/`PGUSER`/`PGPASSWORD`); use `--force` to rewrite an existing file and `--check` to validate it. If the database does not exist, create it with `createdb interactive_novel_test` or point `TEST_DB_NAME` at an existing test database. CI passes `DB_*` service credentials and does not need the script.
+- `.env.test` is gitignored; the script never commits it. `npm test` at the repo root proxies to the same backend suite.
 - Secret scanning: `npm run scan:secrets` (scanner) and `npm run test:secrets` (scanner's own tests).
 - Isolated E2E with its own throwaway Postgres and app port: `bash scripts/run-e2e.sh`. Against an already running app: `npm run test:e2e` with `BASE_URL` if it is not on `:3001`.
 - Do not add an npm script that does not exist in `package.json`; document the script you actually ran.

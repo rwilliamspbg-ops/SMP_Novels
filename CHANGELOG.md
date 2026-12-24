@@ -10,6 +10,12 @@ Last updated: 2026-12-24
 - Generated `artifacts/demo/novel-explainer.mp4` (113.280s, 1440×900, H.264/AAC, ~24.4 MiB) and `artifacts/demo/novel-explainer.gif` (30s, 640px, ~8.9 MiB). The README now links the explainer as its demo.
 - Verification: recorder passes all six sections with no page/console errors, HUD assertions, and the 58-row map; `ffprobe` confirms 113.280s H.264/AAC and 30.000s GIF; `npm run test:novel:all` passes.
 
+### Backend integration-test bootstrap
+
+- Added `backend/scripts/setup-test-env.sh` and `backend` npm scripts `test:db:setup`, `test:db:check`, and `test:integration`. The script writes/validates the gitignored `backend/.env.test` using local peer-auth defaults (`/var/run/postgresql`, current OS user, `interactive_novel_test`, no password), supports `TEST_DB_*`/`PG*` overrides, verifies connectivity, and never prints or commits credentials.
+- Documented the bootstrap in `README.md` and `CONTRIBUTING.md`, including the manual fallback and the CI `DB_*` path. Corrected the stale test counts to 82 non-integration + 5 core-loop (87 total).
+- Verification: clean setup/check, idempotent setup, forced regeneration, invalid-DB failure path, `npm run test:integration` 5/5, and `npm test` 87/87.
+
 ### F6–F12 background slice + full walkthrough backgrounds
 
 - Added F6–F12 cinematic vector backgrounds (quorum rings, mirror shards, triage grid, audit stack, ledger graph, quantum fringe, court sunrise) to the existing unified art pipeline: 31 runtime assets (13 backgrounds, 16 portraits, 2 fallbacks), 710-check validator, regenerated contact sheet/manifest, and content/canon art hashes.
