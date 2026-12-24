@@ -1,6 +1,6 @@
 # Expansion package (default)
 
-This directory contains fourteen expansion chapters for the six-chapter Aegis
+This directory contains fifteen expansion chapters for the six-chapter Aegis
 Core baseline. The package is composed onto a validated clone of the baseline by
 default. Only explicit falsey values for `EXPANSIONS_ENABLED` (`0`, `false`,
 `no`, `off`, or an empty string) opt back to the six-chapter baseline. The
@@ -24,8 +24,9 @@ baseline object is never mutated.
 | `chapter-16-the-correction-window.json` | Chapter 16, "The Correction Window" (256 words), with the `chapter16_correction_window` JavaScript lesson. |
 | `chapter-17-the-unregistered-node.json` | Chapter 17, "The Unregistered Node" (228 words), with the `chapter17_unregistered_voters` JavaScript lesson. |
 | `chapter-18-the-backpressure.json` | Chapter 18, "The Backpressure" (204 words), with the `chapter18_backpressure` JavaScript lesson. |
-| `chapter-19-the-second-witness.json` | Chapter 19, "The Second Witness" (209 words), with the `chapter19_hash_chain` JavaScript lesson. |
+| `chapter-19-the-second-witness.json` | Chapter 19, "The Second Witness" (220 words), with the `chapter19_hash_chain` JavaScript lesson. |
 | `chapter-20-the-ledger-of-gaps.json` | Chapter 20, "The Ledger of Gaps" (203 words), terminal, with the `chapter20_gap_audit` JavaScript lesson. |
+| `chapter-21-the-fission-point.json` | Chapter 21, "The Fission Point" (271 words), terminal, with the `chapter21_fission_point` JavaScript lesson. |
 | `package.json` | Package metadata and the additive insertion map. |
 
 ## Composition and insertion map
@@ -42,15 +43,16 @@ Chapter 8's third choice ("Wake the Mirror Layer and ask what it remembers") is
 authored directly in `chapter-08-the-mirror-layer.json` because insertions
 target baseline chapters only.
 
-The composed graph is 20 chapters, 34 choices, and 4 terminals (4, 5, 14, and
-20). The longest path is fifteen edges
+The composed graph is 21 chapters, 35 choices, and 5 terminals (4, 5, 14,
+20, and 21). The longest path is fifteen edges
 (`1 > 3 > 7 > 6 > 8 > 9 > 10 > 11 > 12 > 13 > 15 > 16 > 17 > 18 > 19 > 20`),
-and there are 233 distinct simple paths. Chapters 9-15 add the quorum deadlock,
+and there are 305 distinct simple paths. Chapters 9-15 add the quorum deadlock,
 the test-vector vote, the reading room, the third reading, the next-frame
 continuation, and the ending at 14; chapter 15 now hands the witness record to
 chapter 16 instead of ending. Chapters 16-20 add the correction window, the
 unregistered node, backpressure, the second witness, and the final audit, with
-one new terminal (20). Chapter 10 carries the second governance vote,
+one new terminal (20). Chapter 19 now offers a third choice to chapter 21, and
+chapter 21 is the fifth terminal. Chapter 10 carries the second governance vote,
 `G-2029-051`, with two options and choices that advance to chapters 11 and 12.
 Chapter 12 now carries the pattern-check lesson and a single choice to chapter
 13; chapter 13 branches to 14 and 15. Chapter 8 also carries a JavaScript
@@ -72,7 +74,7 @@ set-piece. Chapters 9-15 turn the quorum deadlock, the first run's test vector,
 the reading room, the third reading, the next-frame continuation, and the two
 new endings into a short final act, with four distinct endings: chapter 4
 (centralization), chapter 5 (resilience), chapter 14 (the consensus reborn),
-and chapter 15 (the Echo's witness). The chapters use the graph's present-tense,
+and chapter 15 (the Echo's witness), and chapter 21 (the Fission Point). The chapters use the graph's present-tense,
 second-person voice and
 the existing technical vocabulary (FramePool, AF_XDP, BFT threshold, eBPF,
 null-sink, mirror layer, observability). Chapter 7 also carries a display-only
@@ -86,11 +88,11 @@ From `backend/`:
 
 ```bash
 npm run content:validate
-# OK: 20 chapters, 34 choices, 4 terminals, longest path 15 edges
+# OK: 21 chapters, 35 choices, 5 terminals, longest path 15 edges
 # (1 > 3 > 7 > 6 > 8 > 9 > 10 > 11 > 12 > 13 > 15 > 16 > 17 > 18 > 19 > 20)
 
 npm run audit-narrative
-# 20 chapters, 34 choices, terminals 4, 5, 14, 20, 20/20 reachable
+# 21 chapters, 35 choices, terminals 4, 5, 14, 20, 21, 21/21 reachable
 # Longest path: 15 edges (16 chapters)
 
 EXPANSIONS_ENABLED=0 npm run audit-narrative

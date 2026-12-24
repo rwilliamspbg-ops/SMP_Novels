@@ -242,13 +242,13 @@ test('unified adapter resolves bodies, art, choices, links, and endings', async 
   assert.equal(result.warnings.length, 0);
 });
 
-test('full manifest normalizes to 63 entries, 54 chapters, and endings 4/5/14/20', async () => {
+test('full manifest normalizes to 64 entries, 55 chapters, and endings 4/5/14/20/21', async () => {
   const manifest = JSON.parse(readFileSync(path.join(ROOT, 'content/unified/manifest.full.json'), 'utf8'));
   const result = await normalizeUnifiedContent(manifest, { fetch: memoryFetch(fullManifestFiles()) });
 
-  assert.equal(result.content.entries.length, 63);
-  assert.equal(result.content.chapters.length, 54);
-  assert.deepEqual(Object.keys(result.content.endings).sort(), ['14', '20', '4', '5']);
+  assert.equal(result.content.entries.length, 64);
+  assert.equal(result.content.chapters.length, 55);
+  assert.deepEqual(Object.keys(result.content.endings).sort(), ['14', '20', '21', '4', '5']);
 
   const bridge = result.content.entries.find((entry) => entry.id === 'ch-03-bridge');
   assert.deepEqual(bridge.choices.map((choice) => choice.id), [
@@ -265,6 +265,11 @@ test('full manifest normalizes to 63 entries, 54 chapters, and endings 4/5/14/20
   assert.equal(result.content.entries.find((entry) => entry.id === 'ch-14').ending, '14');
   assert.equal(result.content.entries.find((entry) => entry.id === 'ch-20').ending, '20');
   assert.equal(result.content.entries.find((entry) => entry.id === 'ch-10').vote.proposalId, 'G-2029-051');
+  const ch21 = result.content.entries.find((entry) => entry.id === 'ch-21');
+  assert.ok(ch21, 'ch-21 must exist in the normalized full manifest');
+  assert.equal(ch21.ending, '21', 'ch-21 must declare ending 21');
+  assert.equal(ch21.choices.length, 0, 'ch-21 must have zero outgoing choices');
+  assert.equal(ch21.weave.length, 3, 'ch-21 must have exactly three weave rules');
   assert.equal(result.warnings.length, 0);
 });
 
@@ -348,6 +353,70 @@ test('ending 20 weave guard: three incoming choices, zero outgoing, and rules co
   assert.equal(keys.filter((key) => key === null).length, 0, 'every ch-20 weave rule needs a choice or vote condition');
 });
 
+test('ending 21 weave guard: one incoming choice (ch-19-c2), zero outgoing, and rules covering exactly that plus G-2029-051 options 1/2', () => {
+  const manifest = JSON.parse(readFileSync(path.join(ROOT, 'content/unified/manifest.full.json'), 'utf8'));
+  const entries = manifest.entries;
+
+  const incoming = entries
+    .flatMap((entry) => (entry.choices ?? []).map((choice) => ({ entryId: entry.id, choice })))
+    .filter(({ choice }) => choice.next === 'ch-21');
+
+  assert.deepEqual(
+    incoming.map(({ entryId, choice }) => [entryId, choice.id, choice.next]).sort((a, b) => a[1].localeCompare(b[1])),
+    [['ch-19', 'ch-19-c2', 'ch-21']],
+    `expected exactly one incoming choice to ch-21 (ch-19-c2), found ${incoming.map(({ entryId, choice }) => `${entryId}:${choice.id}`).join(', ') || '(none)'}`
+  );
+
+  const ch21 = entries.find((entry) => entry.id === 'ch-21');
+  assert.ok(ch21, 'ch-21 must exist in the manifest');
+  assert.equal(ch21.ending, 21, 'ch-21 must be ending 21');
+  assert.equal(ch21.choices.length, 0, 'ch-21 must have no outgoing choices');
+
+  const vote = manifest.votes.find((item) => item.proposalId === 'G-2029-051');
+  assert.ok(vote, 'G-2029-051 must exist in the manifest');
+  assert.deepEqual(
+    vote.options.map((option) => option.voteOption).sort((a, b) => a - b),
+    [1, 2],
+    'G-2029-051 must define options 1 and 2'
+  );
+
+  const rules = ch21.weave ?? [];
+  assert.equal(rules.length, 3, `ch-21 must have three weave rules, found ${rules.length}`);
+  assert.equal(new Set(rules.map((rule) => rule.id)).size, rules.length, 'ch-21 weave rule ids must be unique');
+  assert.ok(
+    rules.every((rule) =>
+      typeof rule.text === 'string' && rule.text.length > 0 &&
+      /^You\b/.test(rule.text) && !/\b(?:i|me|my|we|us|our)\b/i.test(rule.text)
+    ),
+    'ch-21 weave texts must start with You and contain no first-person pronouns'
+  );
+
+  const conditionKey = (rule) => {
+    const when = rule?.when ?? {};
+    if (typeof when.choice === 'string') return `choice:${when.choice}`;
+    if (typeof when.vote === 'string' && Number.isInteger(when.option)) return `vote:${when.vote}:${when.option}`;
+    return null;
+  };
+  const keys = rules.map(conditionKey);
+  const expectedKeys = [
+    'choice:ch-19-c2',
+    'vote:G-2029-051:1',
+    'vote:G-2029-051:2'
+  ];
+  assert.deepEqual(
+    keys.filter((key) => key !== null).sort(),
+    expectedKeys.sort(),
+    `ch-21 weave conditions must cover exactly ch-19-c2 plus G-2029-051 options 1/2, found ${JSON.stringify(keys)}`
+  );
+  assert.equal(new Set(keys).size, rules.length, 'ch-21 weave conditions must not duplicate');
+  assert.equal(keys.filter((key) => key === null).length, 0, 'every ch-21 weave rule needs a choice or vote condition');
+
+  const routes = new Set((entries.find((entry) => entry.id === 'ch-19')?.choices ?? []).map((choice) => `${choice.id}->${choice.next}`));
+  for (const route of ['ch-19-c0->ch-20', 'ch-19-c1->ch-20', 'ch-19-c2->ch-21']) {
+    assert.ok(routes.has(route), `ch-19 must route ${route}; found ${[...routes].join(', ')}`);
+  }
+});
+
 test('loadNovelContent prefers manifest.full.json over the prototype slice', async () => {
   const full = JSON.parse(readFileSync(path.join(ROOT, 'content/unified/manifest.full.json'), 'utf8'));
   const prototype = JSON.parse(readFileSync(path.join(ROOT, 'content/unified/manifest.json'), 'utf8'));
@@ -360,7 +429,7 @@ test('loadNovelContent prefers manifest.full.json over the prototype slice', asy
   });
 
   assert.equal(result.source, 'unified');
-  assert.equal(result.content.entries.length, 63);
+  assert.equal(result.content.entries.length, 64);
   assert.equal(result.content.entries.find((entry) => entry.id === 'ch-14')?.ending, '14');
 });
 

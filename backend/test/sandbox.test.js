@@ -633,13 +633,13 @@ test('the disconnect guard aborts a cut-short response but never a completed one
   assert.equal(lateController.signal.aborted, false);
 });
 
-test('catalog has 12-16 lessons with unique ids and the required labs', () => {
+test('catalog has 20 lessons with unique ids and the required labs', () => {
   const lessons = buildLessonCatalog();
   const ids = lessons.map((lesson) => lesson.id);
 
-  assert.equal(lessons.length, 19, `expected 19 lessons, got ${lessons.length}`);
+  assert.equal(lessons.length, 20, `expected 20 lessons, got ${lessons.length}`);
   assert.equal(new Set(ids).size, ids.length, 'lesson ids must be unique');
-  assert.equal(lessons.filter((lesson) => lesson.kind === 'story').length, 14);
+  assert.equal(lessons.filter((lesson) => lesson.kind === 'story').length, 15);
 
   for (const required of [
     'chapter1_framepool',
@@ -787,7 +787,7 @@ test('every JavaScript story lesson passes its checks and its starter leaves wor
     (lesson) => lesson.kind === 'story' && lesson.referenceLanguage === 'javascript' && lesson.tests.length > 0
   );
 
-  assert.equal(storyLessons.length, 13);
+  assert.equal(storyLessons.length, 14);
   for (const lesson of storyLessons) {
     const reference = loadSolution(lesson.referenceCode);
     const referenceResults = runLessonTests(reference, lesson.tests);

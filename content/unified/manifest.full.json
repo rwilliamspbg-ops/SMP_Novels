@@ -6030,12 +6030,12 @@
       "prototypeSceneFamily": "F11",
       "body": {
         "ref": "content/unified/bodies/ch-21.json",
-        "sha256": "5013b6fafcc2505aa2ce0f4ab04c73379a724ac2cc4d793f383ab9232c6f8d00"
+        "sha256": "60ba0768ec92c77646af7c55ec9de588e59a113c2e61d0e87712ce2d2c586d1f"
       },
       "source": {
         "path": "backend/src/content/expansions/chapter-21-the-fission-point.json",
         "entryId": 21,
-        "sha256": "745730ccc5b39fae667468bcfebdee5a63b421520389dd6d10f56803e8c10327"
+        "sha256": "4b4fbf54c0e749bfc542a7a1395852f26c7ca84a11c0692a0e4096f359789edf"
       },
       "art": {
         "background": "assets/novel/backgrounds/f11-quantum-fringe.svg",
@@ -8642,7 +8642,7 @@
       "ch-18": "7ea04ea001857ba51cf79c907db8926167d2ec69cc670d1bd96634c4e868b8ba",
       "ch-19": "ff19b543cf9573f7919fcf7a5390d0634972d292cd1860c2239cba1c4e0c2df6",
       "ch-20": "eb87a2b4c152e9a0e7eabb9750ddfa97b9a7c7b71b625423f4ae10719d208ca0",
-      "ch-21": "5013b6fafcc2505aa2ce0f4ab04c73379a724ac2cc4d793f383ab9232c6f8d00"
+      "ch-21": "60ba0768ec92c77646af7c55ec9de588e59a113c2e61d0e87712ce2d2c586d1f"
     },
     "prose": {
       "ch-01-open": "001272a237228480ff71126ab15bca36f23aa3dda0393d0d6f5883e1fa496033",
@@ -8698,7 +8698,7 @@
         "18": "8b69dc15eb046877a065a3e7e962b61ed89b9e346a63312c41ce0f124663421e",
         "19": "f705d67839e3853a146525f76f6d5c924dc9684cc2a1ae310cdbb5dc07f8d1e1",
         "20": "e246cfbf0eeefc356b62ecf0445022f0a0cef7c4d8a86d16aa4434628eb379ef",
-        "21": "745730ccc5b39fae667468bcfebdee5a63b421520389dd6d10f56803e8c10327"
+        "21": "4b4fbf54c0e749bfc542a7a1395852f26c7ca84a11c0692a0e4096f359789edf"
       }
     }
   },

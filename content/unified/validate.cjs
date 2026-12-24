@@ -474,30 +474,30 @@ ok('in-prototype manuscript entries map to unified entries', canon.manuscriptEnt
 ok('full-only manuscript entries have no unified entry', canon.manuscriptEntries.filter((entry) => entry.prototypeStatus === 'full-only').every((entry) => entry.unifiedEntry === null));
 ok('prototype scenes are mapped for in-prototype entries', canon.manuscriptEntries.filter((entry) => entry.prototypeStatus === 'in-prototype').every((entry) => entry.prototypeScenes.length > 0 || entry.id === 'manuscript-prologue'));
 
-// ------------------------------------------------------------ canon: graph 20/34/4/14
-section('8. canon map — 20-chapter graph, 34 choices, 4 endings, 14 code beats');
-ok('canon map has 20 graph chapters', canon.graphChapters.length === 20, String(canon.graphChapters.length));
-ok('graph chapters are 1-20 exactly', canon.graphChapters.map((chapter) => chapter.number).join(',') === Array.from({ length: 20 }, (_, i) => i + 1).join(','));
-ok('graph choice counts sum to 34', canon.graphChapters.reduce((sum, chapter) => sum + chapter.choiceCount, 0) === 34, String(canon.graphChoices.length));
-ok('canon map has 34 graph choices', canon.graphChoices.length === 34, String(canon.graphChoices.length));
-ok('graph choice ids are unique', new Set(canon.graphChoices.map((choice) => choice.id)).size === 34);
+// ------------------------------------------------------------ canon: graph 21/35/5/15
+section('8. canon map — 21-chapter graph, 35 choices, 5 endings, 15 code beats');
+ok('canon map has 21 graph chapters', canon.graphChapters.length === 21, String(canon.graphChapters.length));
+ok('graph chapters are 1-21 exactly', canon.graphChapters.map((chapter) => chapter.number).join(',') === Array.from({ length: 21 }, (_, i) => i + 1).join(','));
+ok('graph choice counts sum to 35', canon.graphChapters.reduce((sum, chapter) => sum + chapter.choiceCount, 0) === 35, String(canon.graphChoices.length));
+ok('canon map has 35 graph choices', canon.graphChoices.length === 35, String(canon.graphChoices.length));
+ok('graph choice ids are unique', new Set(canon.graphChoices.map((choice) => choice.id)).size === 35);
 ok('graph choices all target a real chapter', canon.graphChoices.every((choice) => canon.graphChapters.some((chapter) => chapter.number === choice.nextChapter)));
-ok('9 graph choices are prototype / 25 full-only', canon.counts.graphChoicesPrototype === 9 && canon.counts.graphChoicesFullOnly === 25, `${canon.counts.graphChoicesPrototype}/${canon.counts.graphChoicesFullOnly}`);
+ok('9 graph choices are prototype / 26 full-only', canon.counts.graphChoicesPrototype === 9 && canon.counts.graphChoicesFullOnly === 26, `${canon.counts.graphChoicesPrototype}/${canon.counts.graphChoicesFullOnly}`);
 ok('prototype graph choices map to unified choices', canon.graphChoices.filter((choice) => choice.scope === 'prototype').every((choice) => Boolean(choice.unifiedChoice)));
 ok('full-only graph choices have no unified choice', canon.graphChoices.filter((choice) => choice.scope === 'full-only').every((choice) => choice.unifiedChoice === null));
-ok('canon map has 4 graph endings', canon.graphEndings.length === 4, String(canon.graphEndings.length));
-ok('graph endings are 4/5/14/20', canon.graphEndings.map((ending) => ending.number).join(',') === '4,5,14,20');
+ok('canon map has 5 graph endings', canon.graphEndings.length === 5, String(canon.graphEndings.length));
+ok('graph endings are 4/5/14/20/21', canon.graphEndings.map((ending) => ending.number).join(',') === '4,5,14,20,21');
 ok('graph endings 4/5 are prototype with VN scenes', canon.graphEndings.filter((ending) => ending.number <= 5).every((ending) => ending.scope === 'prototype' && ending.prototypeScene && ending.terminal));
-ok('graph endings 14/20 are full-only', canon.graphEndings.filter((ending) => ending.number > 5).every((ending) => ending.scope === 'full-only' && ending.prototypeOnly && ending.prototypeScene === null));
-ok('canon map has 14 graph code beats', canon.codeBeats.length === 14, String(canon.codeBeats.length));
-ok('one code beat is prototype / 13 are full-only', canon.counts.graphCodeBeatsPrototype === 1 && canon.counts.graphCodeBeatsFullOnly === 13, `${canon.counts.graphCodeBeatsPrototype}/${canon.counts.graphCodeBeatsFullOnly}`);
-ok('code beat ids are unique and include chapter1_framepool', new Set(canon.codeBeats.map((beat) => beat.id)).size === 14 && canon.codeBeats.some((beat) => beat.id === 'chapter1_framepool'));
+ok('graph endings 14/20/21 are full-only', canon.graphEndings.filter((ending) => ending.number > 5).every((ending) => ending.scope === 'full-only' && ending.prototypeOnly && ending.prototypeScene === null));
+ok('canon map has 15 graph code beats', canon.codeBeats.length === 15, String(canon.codeBeats.length));
+ok('one code beat is prototype / 14 are full-only', canon.counts.graphCodeBeatsPrototype === 1 && canon.counts.graphCodeBeatsFullOnly === 14, `${canon.counts.graphCodeBeatsPrototype}/${canon.counts.graphCodeBeatsFullOnly}`);
+ok('code beat ids are unique and include chapter1_framepool', new Set(canon.codeBeats.map((beat) => beat.id)).size === 15 && canon.codeBeats.some((beat) => beat.id === 'chapter1_framepool'));
 ok('vote chapters are not counted as code beats', !canon.codeBeats.some((beat) => beat.chapter === 2 || beat.chapter === 10));
 ok('canon map has 2 votes (G-2029-047 prototype, G-2029-051 full-only)', canon.votes.length === 2 && canon.votes[0].proposalId === 'G-2029-047' && canon.votes[0].scope === 'prototype' && canon.votes[1].proposalId === 'G-2029-051' && canon.votes[1].scope === 'full-only');
 ok('graph source pins match the files', canon.sources.graph.baseline.sha256 === sha256File(path.join(ROOT, 'backend/src/narrativeData.js')) &&
   canon.sources.graph.expansionsPackage.sha256 === sha256File(path.join(ROOT, 'backend/src/content/expansions/package.json')));
-ok('graph metrics are 20/34/4 terminals/15 edges/233 paths', canon.sources.graph.chapterCount === 20 && canon.sources.graph.choiceCount === 34 &&
-  canon.sources.graph.terminals.join(',') === '4,5,14,20' && canon.sources.graph.longestPathEdges === 15 && canon.sources.graph.simplePaths === 233);
+ok('graph metrics are 21/35/5 terminals/15 edges/305 paths', canon.sources.graph.chapterCount === 21 && canon.sources.graph.choiceCount === 35 &&
+  canon.sources.graph.terminals.join(',') === '4,5,14,20,21' && canon.sources.graph.longestPathEdges === 15 && canon.sources.graph.simplePaths === 305);
 
 // ------------------------------------------------------------ canon: VN scenes/choices
 section('9. canon map — 14 VN scenes, 27 choices, handoff, edges');
@@ -521,19 +521,19 @@ ok('9 choices map to graph choices / 18 do not', canon.counts.vnChoicesMappedToG
 ok('prototype-only link choices are exactly 2 and are ch-03-bridge links', canon.prototypeChoices.filter((choice) => choice.prototypeOnly).length === 2 &&
   canon.prototypeChoices.filter((choice) => choice.prototypeOnly).every((choice) => choice.targetKind === 'link' && choice.scene === 'ch-03-bridge' && choice.targetId === '/'));
 ok('canon map has the canonical prologue handoff', canon.handoffChoices.length === 1 && canon.handoffChoices[0].id === 'enter-core' && canon.handoffChoices[0].from === 'prologue' && canon.handoffChoices[0].to === 'ch-01-open');
-ok('canon edges are 62 (28 prototype + 34 graph)', canon.edges.length === 62, String(canon.edges.length));
+ok('canon edges are 63 (28 prototype + 35 graph)', canon.edges.length === 63, String(canon.edges.length));
 ok('canon edges have no orphan targets', canon.edges.every((edge) => {
   if (edge.kind === 'graph-choice') return canon.graphChapters.some((chapter) => chapter.number === Number(String(edge.to).replace('graph-ch-', '')));
   return entryById.has(edge.to) || edge.to === '/';
 }));
 ok('canon orphans are empty and duplicates false', Object.values(canon.orphans).every((value) => value === false || (Array.isArray(value) && value.length === 0)));
-ok('canon prototype-only marker count is 78', canon.counts.prototypeOnlyMarkers === 78, String(canon.counts.prototypeOnlyMarkers));
-ok('canon prototype-only items are consistent with scope', canon.prototypeOnly.length === 78 &&
+ok('canon prototype-only marker count is 81', canon.counts.prototypeOnlyMarkers === 81, String(canon.counts.prototypeOnlyMarkers));
+ok('canon prototype-only items are consistent with scope', canon.prototypeOnly.length === 81 &&
   canon.prototypeOnly.filter((item) => item.kind === 'manuscript-entry').length === 34 &&
-  canon.prototypeOnly.filter((item) => item.kind === 'graph-choice').length === 25 &&
-  canon.prototypeOnly.filter((item) => item.kind === 'code-beat').length === 13 &&
+  canon.prototypeOnly.filter((item) => item.kind === 'graph-choice').length === 26 &&
+  canon.prototypeOnly.filter((item) => item.kind === 'code-beat').length === 14 &&
   canon.prototypeOnly.filter((item) => item.kind === 'choice').length === 2 &&
-  canon.prototypeOnly.filter((item) => item.kind === 'graph-ending').length === 2 &&
+  canon.prototypeOnly.filter((item) => item.kind === 'graph-ending').length === 3 &&
   canon.prototypeOnly.filter((item) => item.kind === 'scene').length === 1 &&
   canon.prototypeOnly.filter((item) => item.kind === 'vote').length === 1);
 ok('canon hash checks bodies/prose/sources are ok', Object.values(canon.hashChecks.bodies).every((row) => row.ok) && Object.values(canon.hashChecks.prose).every((row) => row.ok));
@@ -573,8 +573,8 @@ ok('prototype bodies are the normalized prose, not the second-person source', ma
   return body.text === row.prose && sha256Text(body.text) === entry.body.sha256;
 }));
 
-// ------------------------------------------------------------ full 40/20
-section('11. full 40/20 manifest (manifest.full.json)');
+// ------------------------------------------------------------ full 41/21
+section('11. full 41/21 manifest (manifest.full.json)');
 const fullEntryById = new Map(fullManifest.entries.map((entry) => [entry.id, entry]));
 const fullLayers = fullManifest.entries.reduce((acc, entry) => {
   acc[entry.layer] = (acc[entry.layer] || 0) + 1;
@@ -582,14 +582,14 @@ const fullLayers = fullManifest.entries.reduce((acc, entry) => {
 }, {});
 const fullSceneIds = fullManifest.chapters.flatMap((chapter) => chapter.scenes);
 const pad2Checked = (value) => String(value).padStart(2, '0');
-ok('full manifest has 63 entries', fullManifest.entries.length === 63, String(fullManifest.entries.length));
-ok('full entry ids are unique', new Set(fullManifest.entries.map((entry) => entry.id)).size === 63);
-ok('full layers are 15 prototype / 34 manuscript / 14 graph',
+ok('full manifest has 64 entries', fullManifest.entries.length === 64, String(fullManifest.entries.length));
+ok('full entry ids are unique', new Set(fullManifest.entries.map((entry) => entry.id)).size === 64);
+ok('full layers are 15 prototype / 34 manuscript / 15 graph',
   fullLayers['canonical-prologue'] === 1 && fullLayers['vn-prototype'] === 13 && fullLayers['full-bridge'] === 1 &&
-  fullLayers['full-manuscript'] === 34 && fullLayers['full-graph'] === 14,
+  fullLayers['full-manuscript'] === 34 && fullLayers['full-graph'] === 15,
   JSON.stringify(fullLayers));
-ok('full chapters are 54 and cover every entry exactly once',
-  fullManifest.chapters.length === 54 && fullSceneIds.length === 63 && new Set(fullSceneIds).size === 63 &&
+ok('full chapters are 55 and cover every entry exactly once',
+  fullManifest.chapters.length === 55 && fullSceneIds.length === 64 && new Set(fullSceneIds).size === 64 &&
   fullSceneIds.every((id) => fullEntryById.has(id)),
   `${fullManifest.chapters.length} chapters / ${new Set(fullSceneIds).size} entries`);
 ok('full bridge is a scene with novel/simulation handoffs', (() => {
@@ -607,23 +607,25 @@ ok('full manuscript chain is linear from ch06 through the epilogue', (() => {
     fullEntryById.get('msepilogue').choices[0].targetId === 'prologue';
   return chainOk;
 })());
-ok('full graph entries are ch07-ch20 with terminals 14/20', (() => {
+ok('full graph entries are ch07-ch21 with terminals 14/20/21', (() => {
   const graphEntries = fullManifest.entries.filter((entry) => entry.layer === 'full-graph');
   const ids = graphEntries.map((entry) => entry.id).join(',');
   const ch14 = fullEntryById.get('ch-14');
   const ch20 = fullEntryById.get('ch-20');
-  return ids === Array.from({ length: 14 }, (_, index) => `ch-${pad2Checked(7 + index)}`).join(',') &&
-    ch14.ending === 14 && ch14.choices.length === 0 && ch20.ending === 20 && ch20.choices.length === 0 &&
+  const ch21 = fullEntryById.get('ch-21');
+  const isTerminal = (entry, number) => Boolean(entry) && entry.ending === number && entry.choices.length === 0;
+  return ids === Array.from({ length: 15 }, (_, index) => `ch-${pad2Checked(7 + index)}`).join(',') &&
+    isTerminal(ch14, 14) && isTerminal(ch20, 20) && isTerminal(ch21, 21) &&
     fullEntryById.get('ch-07').choices.some((choice) => choice.targetId === 'ch-08') &&
     fullEntryById.get('ch-07').choices.some((choice) => choice.targetId === 'ch-03-bridge') &&
     fullEntryById.get('ch-08').choices.some((choice) => choice.targetId === 'ch-02-quorum') &&
     fullEntryById.get('ch-08').choices.some((choice) => choice.targetId === 'ch-05-engine') &&
     fullEntryById.get('ch-08').choices.some((choice) => choice.targetId === 'ch-09');
 })());
-ok('full endings are exactly 4/5/14/20 and terminal', (() => {
+ok('full endings are exactly 4/5/14/20/21 and terminal', (() => {
   const keys = Object.keys(fullManifest.endings).join(',');
   const entries = keys.split(',').map((entryKey) => ({ key: entryKey, entry: fullEntryById.get(fullManifest.endings[entryKey].entry) }));
-  return keys === '4,5,14,20' && entries.every(({ key, entry }) => entry && entry.ending === Number(key) && entry.choices.length === 0);
+  return keys === '4,5,14,20,21' && entries.every(({ key, entry }) => entry && entry.ending === Number(key) && entry.choices.length === 0);
 })());
 ok('full votes are G-2029-047/051 and registered on ch-02-quorum/ch-10', (() => {
   const votes = fullManifest.votes;
@@ -635,11 +637,11 @@ ok('full votes are G-2029-047/051 and registered on ch-02-quorum/ch-10', (() => 
     quorum.vote?.proposalId === 'G-2029-047' && testVector.vote?.proposalId === 'G-2029-051' &&
     votes[1].options.every((option) => option.choiceIds.every((id) => testVector.choices.some((choice) => choice.id === id)));
 })());
-ok('full code beats are 14 and registered', (() => {
+ok('full code beats are 15 and registered', (() => {
   const beats = fullManifest.codeBeats;
   const registered = fullManifest.entries.every((entry) => !entry.codeBeat || beats.some((beat) => beat.id === entry.codeBeat));
-  return beats.length === 14 && beats.some((beat) => beat.id === 'chapter1_framepool') &&
-    beats.filter((beat) => beat.scope === 'full-only').length === 13 && registered &&
+  return beats.length === 15 && beats.some((beat) => beat.id === 'chapter1_framepool') &&
+    beats.filter((beat) => beat.scope === 'full-only').length === 14 && registered &&
     fullEntryById.get('ch-10').codeBeat === null;
 })());
 ok('full characters are the 5-person cast', fullManifest.characters.length === 5 && fullManifest.characters.every((character) => character.fullCast === true));
@@ -652,7 +654,7 @@ ok('full bodies and hashes resolve', (() => {
 })());
 ok('full choices are scene-only and resolve', (() => {
   const choices = fullManifest.entries.flatMap((entry) => entry.choices);
-  return choices.length === 89 && choices.every((choice) =>
+  return choices.length === 90 && choices.every((choice) =>
     choice.targetKind === 'scene' && fullEntryById.has(choice.targetId) &&
     !choice.prototypeOnly && fullManifest.entries.some((entry) => entry.choiceIds.includes(choice.id)));
 })());
@@ -667,8 +669,11 @@ ok('full manuscript entries map to walkthrough sources 6-38/epilogue', (() => {
 })());
 ok('full graph entries map to expansion sources and canon choices', (() => {
   const graphEntries = fullManifest.entries.filter((entry) => entry.layer === 'full-graph');
+  const ch21 = fullEntryById.get('ch-21');
   const graphChoices = new Map(canon.graphChoices.map((choice) => [choice.id, choice]));
-  return graphEntries.length === 14 && graphEntries.every((entry) => {
+  return graphEntries.length === 15 && ch21 &&
+    ch21.source.path.endsWith('chapter-21-the-fission-point.json') &&
+    graphEntries.every((entry) => {
     const source = readJson(path.join(ROOT, entry.source.path));
     const body = readJson(bodyPath(entry.body.ref));
     return source.title === entry.title && sha256Text(source.text) === entry.body.sha256 && body.text === source.text &&
@@ -746,6 +751,78 @@ ok('ending 20 weave covers exactly the three incoming choices plus G-2029-051 op
 ok('ending 20 still has zero outgoing choices', (ch20Entry?.choices ?? []).length === 0,
   `${(ch20Entry?.choices ?? []).length} outgoing choices`);
 
+// ------------------------------------------------------------ ending 21 conditional weave
+const ch21Entry = fullEntryById.get('ch-21');
+const ch21Weave = ch21Entry?.weave;
+const ch21WeaveRules = Array.isArray(ch21Weave) ? ch21Weave : [];
+const ch21IncomingChoices = fullManifest.entries
+  .flatMap((entry) => (entry.choices ?? []).map((choice) => ({ sourceId: entry.id, choice })))
+  .filter(({ choice }) => choice.next === 'ch-21');
+const expectedCh21Incoming = ['ch-19-c2'];
+const expectedCh21ConditionKeys = new Set([
+  ...expectedCh21Incoming.map((id) => `choice:${id}`),
+  'vote:G-2029-051:1',
+  'vote:G-2029-051:2'
+]);
+const g2029051Vote21 = fullManifest.votes.find((vote) => vote.proposalId === 'G-2029-051');
+const g2029051Options21 = new Set((g2029051Vote21?.options ?? []).map((option) => option.voteOption));
+
+const ch21WeaveConditionKey = (rule) => {
+  const when = rule?.when;
+  if (!when || typeof when !== 'object') return null;
+  if (typeof when.choice === 'string') return `choice:${when.choice}`;
+  if (typeof when.vote === 'string' && Number.isInteger(when.option)) return `vote:${when.vote}:${when.option}`;
+  return null;
+};
+const ch21WeaveConditionKeys = ch21WeaveRules.map(ch21WeaveConditionKey);
+const ch21SupportedWeaveCondition = (key) => {
+  if (key === null) return false;
+  if (key.startsWith('choice:')) return expectedCh21Incoming.includes(key.slice('choice:'.length));
+  const voteMatch = /^vote:G-2029-051:([12])$/.exec(key);
+  return Boolean(voteMatch) && g2029051Options21.has(Number(voteMatch[1]));
+};
+const ch21WeaveTextProblems = ch21WeaveRules
+  .map((rule, index) => ({ index, text: rule?.text }))
+  .filter(({ text }) => typeof text !== 'string' || text.length === 0 || !/^You\b/.test(text) || /\b(?:i|me|my|we|us|our)\b/i.test(text));
+
+ok('ending 21 weave is an array of exactly three rules',
+  Array.isArray(ch21Weave) && ch21WeaveRules.length === 3,
+  Array.isArray(ch21Weave) ? `${ch21WeaveRules.length} weave rules` : 'weave is missing or not an array');
+ok('ending 21 weave ids are unique and non-empty',
+  ch21WeaveRules.length > 0 &&
+  new Set(ch21WeaveRules.map((rule) => rule?.id)).size === ch21WeaveRules.length &&
+  ch21WeaveRules.every((rule) => typeof rule?.id === 'string' && rule.id.trim().length > 0));
+ok('ending 21 weave texts start with You and contain no first-person pronouns',
+  ch21WeaveTextProblems.length === 0,
+  ch21WeaveTextProblems.length ? `rules ${ch21WeaveTextProblems.map((problem) => problem.index).join(', ')}` : '');
+ok('ending 21 incoming choices are exactly ch-19-c2',
+  ch21IncomingChoices.length === 1 &&
+  ch21IncomingChoices.every(({ choice }) => expectedCh21Incoming.includes(choice.id)) &&
+  new Set(ch21IncomingChoices.map(({ choice }) => choice.id)).size === 1,
+  ch21IncomingChoices.map(({ sourceId, choice }) => `${sourceId}:${choice.id}`).join(', ') || '(none)');
+ok('ending 21 weave conditions reference only ch-19-c2 or G-2029-051 options 1/2',
+  ch21WeaveConditionKeys.every(ch21SupportedWeaveCondition),
+  ch21WeaveConditionKeys.map((key) => key ?? '(invalid condition)').join(', '));
+ok('ending 21 weave conditions have no duplicates',
+  new Set(ch21WeaveConditionKeys).size === ch21WeaveRules.length,
+  ch21WeaveConditionKeys.filter((key, index) => ch21WeaveConditionKeys.indexOf(key) !== index).join(', '));
+ok('every incoming choice to ch-21 has at least one weave rule',
+  expectedCh21Incoming.every((id) => ch21WeaveConditionKeys.includes(`choice:${id}`)),
+  expectedCh21Incoming.map((id) => `${id}:${ch21WeaveConditionKeys.filter((key) => key === `choice:${id}`).length}`).join(', '));
+ok('both G-2029-051 vote options have a weave rule',
+  ch21WeaveConditionKeys.includes('vote:G-2029-051:1') && ch21WeaveConditionKeys.includes('vote:G-2029-051:2'),
+  `options present: ${[...g2029051Options21].sort((a, b) => a - b).join(', ') || '(none)'}`);
+ok('ending 21 weave covers exactly ch-19-c2 plus G-2029-051 options 1/2',
+  setsEqual(new Set(ch21WeaveConditionKeys.filter(Boolean)), expectedCh21ConditionKeys),
+  `weave: ${[...new Set(ch21WeaveConditionKeys.filter(Boolean))].sort().join(', ') || '(none)'}; expected: ${[...expectedCh21ConditionKeys].sort().join(', ')}`);
+ok('ending 21 still has zero outgoing choices', (ch21Entry?.choices ?? []).length === 0,
+  `${(ch21Entry?.choices ?? []).length} outgoing choices`);
+ok('ch-19 routes c0/c1 to ch-20 and c2 to ch-21', (() => {
+  const routes = new Set((fullEntryById.get('ch-19')?.choices ?? []).map((choice) => `${choice.id}->${choice.next}`));
+  const expectedRoutes = ['ch-19-c0->ch-20', 'ch-19-c1->ch-20', 'ch-19-c2->ch-21'];
+  return expectedRoutes.every((route) => routes.has(route));
+})());
+
 ok('full art keys resolve in the art manifest', (() => {
   const keys = new Set();
   for (const entry of fullManifest.entries) {
@@ -766,15 +843,15 @@ ok('full manifest fullScope/counts match canon and have no full-only markers', (
   const fullScope = fullManifest.fullScope;
   const counts = fullManifest.counts;
   const canonScope = canon.fullScope;
-  return fullScope.entries === 63 && fullScope.chapters === 54 && fullScope.manuscriptEntries === 34 &&
-    fullScope.graphEntries === 14 && fullScope.endings === 4 && fullScope.votes === 2 && fullScope.codeBeats === 14 &&
-    fullScope.choices === 89 && fullScope.fullOnlyMarkers === 0 &&
-    counts.entries === 63 && counts.chapters === 54 && counts.choices === 89 && counts.endings === 4 &&
-    counts.votes === 2 && counts.codeBeats === 14 && counts.prototypeOnlyScenes === 0 && counts.prototypeOnlyChoices === 0 &&
+  return fullScope.entries === 64 && fullScope.chapters === 55 && fullScope.manuscriptEntries === 34 &&
+    fullScope.graphEntries === 15 && fullScope.endings === 5 && fullScope.votes === 2 && fullScope.codeBeats === 15 &&
+    fullScope.choices === 90 && fullScope.fullOnlyMarkers === 0 &&
+    counts.entries === 64 && counts.chapters === 55 && counts.choices === 90 && counts.endings === 5 &&
+    counts.votes === 2 && counts.codeBeats === 15 && counts.prototypeOnlyScenes === 0 && counts.prototypeOnlyChoices === 0 &&
     fullManifest.prototype.markers.fullScopeExcluded.length === 0 && fullManifest.prototype.markers.prototypeOnly === false &&
     canonScope.manifestSha256 === sha256File(FULL_MANIFEST_PATH) &&
-    canonScope.entries === 63 && canonScope.chapters === 54 && canonScope.endings === 4 &&
-    canonScope.votes === 2 && canonScope.codeBeats === 14 && canonScope.choices === 89 && canonScope.fullOnlyMarkers === 0 &&
+    canonScope.entries === 64 && canonScope.chapters === 55 && canonScope.endings === 5 &&
+    canonScope.votes === 2 && canonScope.codeBeats === 15 && canonScope.choices === 90 && canonScope.fullOnlyMarkers === 0 &&
     !fullManifest.entries.some((entry) => entry.prototypeOnly) &&
     !fullManifest.entries.some((entry) => entry.choices.some((choice) => choice.targetKind === 'link'));
 })());

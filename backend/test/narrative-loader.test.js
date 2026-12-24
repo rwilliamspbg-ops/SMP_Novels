@@ -20,8 +20,8 @@ const {
 const expansionPackage = path.join(__dirname, '..', 'src', 'content', 'expansions', 'package.json');
 
 const baselineSnapshot = structuredClone(baseline);
-const EXPECTED_CHAPTER_IDS = [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20];
-const EXPECTED_TERMINALS = [4, 5, 14, 20];
+const EXPECTED_CHAPTER_IDS = [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21];
+const EXPECTED_TERMINALS = [4, 5, 14, 20, 21];
 const EXPECTED_LONGEST_PATH = [1, 3, 7, 6, 8, 9, 10, 11, 12, 13, 15, 16, 17, 18, 19, 20];
 
 function setExpansionEnv(value) {
@@ -42,8 +42,8 @@ function assertGraphIsCoherent(graph) {
     .filter(Number.isInteger)
     .sort((a, b) => a - b);
 
-  assert.deepEqual(ids, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
-    'expected the composed graph to contain chapters 1-20');
+  assert.deepEqual(ids, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21],
+    'expected the composed graph to contain chapters 1-21');
 
   const reachable = new Set([1]);
   const queue = [1];
@@ -98,7 +98,7 @@ test('the opt-out baseline stays at the six-chapter graph', (t) => {
   });
 });
 
-test('the default graph expands to the twenty-chapter story', (t) => {
+test('the default graph expands to the twenty-one-chapter story', (t) => {
   const previous = process.env.EXPANSIONS_ENABLED;
   t.after(() => restoreExpansionEnv(previous));
 
@@ -107,9 +107,9 @@ test('the default graph expands to the twenty-chapter story', (t) => {
 
   assert.equal(expanded.source, 'expanded');
   assert.equal(expanded.enabled, true);
-  assert.equal(Object.keys(expanded.graph).length, 20);
-  assert.equal(expanded.metrics.chapterCount, 20);
-  assert.equal(expanded.metrics.choiceCount, 34);
+  assert.equal(Object.keys(expanded.graph).length, 21);
+  assert.equal(expanded.metrics.chapterCount, 21);
+  assert.equal(expanded.metrics.choiceCount, 35);
   assert.deepEqual(expanded.metrics.terminals, EXPECTED_TERMINALS);
   assert.equal(expanded.metrics.longestPathEdges, 15);
   assert.deepEqual(expanded.metrics.longestPath, EXPECTED_LONGEST_PATH);
@@ -148,7 +148,7 @@ test('the default graph expands to the twenty-chapter story', (t) => {
   assert.equal(baseline[12], undefined);
 });
 
-test('the expansion flag composes chapters 7-20 additively', (t) => {
+test('the expansion flag composes chapters 7-21 additively', (t) => {
   const previous = process.env.EXPANSIONS_ENABLED;
   t.after(() => restoreExpansionEnv(previous));
 
@@ -157,8 +157,8 @@ test('the expansion flag composes chapters 7-20 additively', (t) => {
 
   assert.equal(expanded.source, 'expanded');
   assert.equal(expanded.enabled, true);
-  assert.equal(expanded.metrics.chapterCount, 20);
-  assert.equal(expanded.metrics.choiceCount, 34);
+  assert.equal(expanded.metrics.chapterCount, 21);
+  assert.equal(expanded.metrics.choiceCount, 35);
   assert.deepEqual(expanded.metrics.terminals, EXPECTED_TERMINALS);
   assert.deepEqual(expanded.metrics.longestPath, EXPECTED_LONGEST_PATH);
   assertGraphIsCoherent(expanded.graph);
@@ -200,11 +200,11 @@ test('the narrative manifest reports the active source and graph size', (t) => {
   const manifest = getNarrativeManifest();
   assert.equal(manifest.source, 'expanded');
   assert.equal(manifest.enabled, true);
-  assert.equal(manifest.chapterCount, 20);
-  assert.equal(manifest.choiceCount, 34);
+  assert.equal(manifest.chapterCount, 21);
+  assert.equal(manifest.choiceCount, 35);
   assert.equal(manifest.baselineChapterCount, 6);
   assert.deepEqual(manifest.expansion.chapters, EXPECTED_CHAPTER_IDS);
-  assert.equal(manifest.expansion.addedChoices, 27);
+  assert.equal(manifest.expansion.addedChoices, 28);
   assert.deepEqual(manifest.expansion.terminals, EXPECTED_TERMINALS);
   assert.deepEqual(manifest.expansion.longestPath, EXPECTED_LONGEST_PATH);
   assert.match(manifest.expansion.package, /package\.json$/);
