@@ -1,6 +1,6 @@
 # One Surface: Consolidation + Graphics Upgrade Plan
 
-**Status:** Phase 0 redirects and Phase 1 read mode implemented (uncommitted); remaining phases not started
+**Status:** Phase 0 redirects and Phase 1 read mode committed; Phase 2 `/api/novel/run` + client sync implemented; remaining: Play expansion and art.
 **Date:** 2026-12-24
 **Repo:** `SMP_Novels` (`main` @ `a2c29d7`)
 **Supersedes:** the "Phase 2/3" next-steps in `docs/unified-novel-plan.md` and
@@ -13,7 +13,7 @@ consolidation and art work. Those remain the record of the ch1–5 prototype.
 
 | Surface | URL | What it is | Content | Assets | Backend |
 |---|---|---|---|---|---|
-| Unified novel | `/novel/` | Prototype shell: one renderer, scene/portrait stage, journal/codex/map, terminal, save/export | `content/unified` 15 entries (prologue + ch1–5, 14 VN scenes, 28 choices, endings 4/5) | 31 procedural SVG (13 bg, 16 portraits, 2 fallbacks) | Local-first only (export/import); no `/api/novel` persistence |
+| Unified novel | `/novel/` | Prototype shell: one renderer, scene/portrait stage, journal/codex/map, terminal, save/export | `content/unified` 15 entries (prologue + ch1–5, 14 VN scenes, 28 choices, endings 4/5) | 31 procedural SVG (13 bg, 16 portraits, 2 fallbacks) | Local-first; `/api/novel/run` sync when signed in (last-write-wins by `run.updatedAt`; server wins when newer) |
 | Walkthrough reader | `/walkthrough/` | 40-entry linear reader: chapter rail, line mode, progress, cues, CodeMirror studio, 37 wired lessons | `content/walkthrough` 40 entries, 19,674 words, 118 cues, F1–F12 | Reuses 13 `/novel/` backgrounds | `/api/walkthrough/*` (manifest, beats, lessons, entry) |
 | Visual novel pilot | `/visual-novel/` | ch1–5 VN engine: scene director, choices, FramePool, vote, journal, save/sync | `content/visual-novel` 5 chapters / 14 scenes / 27 choices / endings 4–5 | 12 files (5 bg, 7 portraits) + flat fallback copies | Claims `/api/visual-novel/*`; those routes do **not** exist in `server_fastify.js` |
 
@@ -68,7 +68,7 @@ Voice: third-person manuscript prose is canonical. VN second-person lines are no
 - Root: update CTAs and remove legacy links; add a one-line "what happened to the old apps" note during transition.
 
 **C. Backend/API**
-- Add `/api/novel/content`, `/api/novel/state`, `/api/novel/choice`, `/api/novel/restart`, `/api/novel/progress` (or a single `/api/novel/run` surface), with migrations.
+- Implemented: a single `/api/novel/run` (GET/PUT/DELETE) with a `novel_runs` table and `initializeSchema` migration; no per-endpoint surface needed.
 - Keep `/api/manuscript` read-only for the PDF/export path; deprecate `/api/walkthrough/*` and any `/api/visual-novel/*` (currently undocumented/absent) after clients move.
 - Preserve auth, rate limits, CSRF/session behavior; add integration tests for migration and rollback.
 
@@ -89,7 +89,7 @@ Voice: third-person manuscript prose is canonical. VN second-person lines are no
 |---|---|---|---|
 | 0 — Freeze & redirect | Tag `pre-one-surface`; inventory (done); add 301 redirects; feature-flag the new shell | 2–3 days | Redirects work; current suites green; rollback = revert flag |
 | 1 — Read mode in `/novel/` | 40 entries, chapter rail, line mode, progress, cues; in-world code panels; legacy reader still live | 1–2 weeks | All 40 entries readable/progress-saving; mobile 360×640; axe 0; E2E; `/walkthrough/` regression green |
-| 2 — Play consolidation | VN engine as Play view; unified content ch1–5 parity; one save model; `/api/novel` + migrations | 2–3 weeks | ch1–5 parity with old VN/novel (FramePool, vote, endings 4/5, journal/map); backend E2E; no console errors; axe 0 |
+| 2 — Play consolidation | VN engine as Play view; unified content ch1–5 parity; one save model; `/api/novel` + migrations | 2–3 weeks | ch1–5 parity with old VN/novel (FramePool, vote, endings 4/5, journal/map); backend E2E/sync E2E pass; no console errors; axe 0. Remaining Phase 2: ch6–38/endings 14–20 Play expansion and art. |
 | 3 — Full 40/20 + art | ch6–38, endings 14/20, 12 families, full portraits/expressions; generator + art upgrade | 4–6 weeks (content/art long pole) | Content/art validators pass; canon complete; visual contact sheet reviewed; perf budgets met |
 | 4 — Cutover & cleanup | Flip default; remove legacy apps/routes/scripts/assets after soak; docs; CI | 1 week + 1–2 week soak | No legacy links; old URLs 301 then 410/removed; single serve/test path; green suites |
 | 5 — Hardening/launch | Perf/a11y/offline/analytics; migration/rollback; launch review | 2 weeks | Launch checklist; monitoring; rollback plan |
@@ -172,7 +172,7 @@ Total rough: **8–12 weeks** to a single full surface with upgraded art, assumi
 1. Tag `pre-one-surface` and add the two legacy redirects behind a flag (1 day).
 2. Build the Read view in `/novel/` from `content/walkthrough` (40 entries) with the walkthrough's reading UX; keep `/walkthrough/` live (1–2 weeks).
 3. Add the canon-map/import pipeline and validators before writing ch6–38 (parallel with content).
-4. Stand up `/api/novel` + save migration against a disposable DB (2–3 days, before Play merge).
+4. Done: `/api/novel/run` + `novel_runs` migration and client sync (server push/load, stale guard, static-offline gate).
 5. Start the art generator upgrade in parallel; deliver the first 12-family + 5-character contact sheet for review (2–3 weeks).
 6. Decision gate: lesson catalog fate (playable beats vs reference) and ch1–5 text source (manuscript vs normalized VN scenes).
 
@@ -180,7 +180,7 @@ Total rough: **8–12 weeks** to a single full surface with upgraded art, assumi
 
 ## 12. Implementation log — 2026-12-24
 
-Phase 1 (read mode) is implemented in the working tree (uncommitted):
+Phase 1 (read mode) is committed. Phase 2 (backend/sync) is implemented:
 
 - `frontend/novel/content/manuscript.json` — generated 40-chapter / 19,818-word bundle from `backend/src/content/manuscript.json` via `scripts/novel-content/build-manuscript.mjs` (`npm run build:novel:manuscript`).
 - `frontend/novel/src/novel/read-model.js` — bundle validation, read ledger (localStorage), progress, chapter adjacency.
@@ -192,10 +192,19 @@ Phase 1 (read mode) is implemented in the working tree (uncommitted):
 
 Verified: `node --test frontend/test/novel-read.test.mjs` 6/6; `node --test frontend/test/novel.test.mjs` 12/12; `novel-e2e.cjs` full pass; `novel-read-e2e.cjs` pass. The read E2E needs `CHROMIUM_EXECUTABLE_PATH` pointing at an installed Chromium in this environment (Playwright's default build path was missing).
 
-Phase 0 and the content audit are also in place (uncommitted):
+Phase 0 and the content audit are committed too:
 
 - `backend/src/legacy-redirects.js` + opt-in `onRequest` hook in `server_fastify.js` + `backend/test/legacy-redirects.test.js` (15/15). Default off; with `LEGACY_REDIRECTS=1`, `/walkthrough[/...]` 301s to `/novel/?mode=read` and `/visual-novel[/...]` to `/novel/?mode=visual`; `/api/walkthrough` is untouched. Fastify 5 uses `reply.redirect(url, statusCode)`.
 - `scripts/canon-audit.cjs` (`npm run canon:audit`): 40 manuscript chapters, 6 with unified scenes (Prologue + ch1–5), 34 without (ch6–38 + epilogue), 15/14 unified entries (13 mapped, 1 intentional prototype-only orphan `ch-03-bridge` — a link into the Simulation at ch6/ch8), 0 duplicate ids, 0 hash mismatches (walkthrough 40/40, unified 15/15), narrative baseline 6/7/2 vs composed 20/34/4, exit 0.
 - Note: `backend/src/narrativeData.js` exports only the 6-chapter baseline; the 20/34/4 graph is composed by `narrative-loader.js` with expansions. The audit reports both rather than guessing.
 
-Remaining: Play expansion to ch6–38 and endings 14/20, `/api/novel` persistence, full canon map/import, legacy redirects/cutover, and the art/graphics upgrade.
+Phase 2 (backend/sync slice) is implemented and uncommitted:
+
+- `backend/src/novel/service.js` / `routes.js` + the `novel_runs` table in `database.js`: authenticated GET/PUT/DELETE, run validation (version, currentEntry, path, ending, updatedAt, 256 KiB), last-write-wins by `run.updatedAt` with a stale-write conflict flag.
+- `frontend/novel/src/novel/sync.js` + `main.js`: local-first save, server-newer load, local-newer push, 401/offline handling, pagehide/visibility flush, read-mode exclusion, and a static-offline gate (`meta[name="novel-api"]`, injected only by the backend) so static preview servers never emit failed `/api` requests.
+- `backend/src/server_fastify.js`: `/api/novel/run` registration, `/content/` static mount for the content adapter, and the `/novel/` HTML marker; `backend/test/novel-runs.test.js` covers auth, empty, put/get, stale conflict, invalid version/body, and delete.
+- `frontend/novel/src/novel/sync.js` unit tests (4) and `frontend/test/novel-sync-e2e.cjs` (server-only adopt, local push, server load; isolated contexts, no console errors, no failed requests); `package.json` scripts.
+
+Verified: 22 unit tests pass; novel-runs/legacy/vn backend tests 20/20; sync E2E PASS; play/read E2Es pass. The sync E2E needs the Postgres test DB and a Chromium binary (`CHROMIUM_EXECUTABLE_PATH` in this environment).
+
+Remaining after this slice: Play expansion to ch6–38 and endings 14/20, full canon map/import, legacy redirect cutover (Phase 0 is opt-in and needs rollout), and the art/graphics upgrade.
