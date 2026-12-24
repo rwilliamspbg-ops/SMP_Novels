@@ -182,9 +182,9 @@ async function main() {
     assert.equal(narrativeManifest.status(), 200, 'narrative manifest should succeed');
     const narrative = await narrativeManifest.json();
     assert.equal(narrative.source, 'expanded', 'the default server should use the expanded graph');
-        assert.equal(narrative.chapterCount, 20);
-        assert.equal(narrative.choiceCount, 34);
-        assert.deepEqual([...narrative.expansion.terminals].sort((a, b) => a - b), [4, 5, 14, 20]);
+        assert.equal(narrative.chapterCount, 21);
+        assert.equal(narrative.choiceCount, 35);
+        assert.deepEqual([...narrative.expansion.terminals].sort((a, b) => a - b), [4, 5, 14, 20, 21]);
 
     step('verify training, generation, and restart');
     await page.click('#view-training');
