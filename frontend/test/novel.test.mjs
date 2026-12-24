@@ -268,6 +268,29 @@ test('full manifest normalizes to 63 entries, 54 chapters, and endings 4/5/14/20
   assert.equal(result.warnings.length, 0);
 });
 
+test('ending 14 pilot: exactly one incoming choice from ch-13 and no outgoing choices', () => {
+  const manifest = JSON.parse(readFileSync(path.join(ROOT, 'content/unified/manifest.full.json'), 'utf8'));
+  const entries = manifest.entries;
+
+  const incoming = entries
+    .flatMap((entry) => (entry.choices ?? []).map((choice) => ({ entryId: entry.id, choice })))
+    .filter(({ choice }) => choice.next === 'ch-14');
+
+  assert.equal(
+    incoming.length,
+    1,
+    `expected exactly one incoming choice to ch-14, found ${incoming.length}: ${incoming.map(({ entryId, choice }) => `${entryId}:${choice.id}`).join(', ') || '(none)'}`
+  );
+  assert.deepEqual(
+    incoming.map(({ entryId, choice }) => [entryId, choice.id, choice.next]),
+    [['ch-13', 'ch-13-c0', 'ch-14']]
+  );
+
+  const ch14 = entries.find((entry) => entry.id === 'ch-14');
+  assert.ok(ch14, 'ch-14 must exist in the manifest');
+  assert.equal((ch14.choices ?? []).length, 0, 'ch-14 must have no outgoing choices');
+});
+
 test('loadNovelContent prefers manifest.full.json over the prototype slice', async () => {
   const full = JSON.parse(readFileSync(path.join(ROOT, 'content/unified/manifest.full.json'), 'utf8'));
   const prototype = JSON.parse(readFileSync(path.join(ROOT, 'content/unified/manifest.json'), 'utf8'));

@@ -3,7 +3,7 @@
   "novelId": "the-brass-protocol",
   "generatedBy": "content/unified/tools/build.mjs",
   "unifiedDigest": "81a643076351d76b36b2a9ec5b7b274062bd61a436ee306b22ad5a08c10596ca",
-  "manifestSha256": "675877cac7ce0152c14f2ec2a7968ce97e8815f73901b3eae562ed6d6f2bd894",
+  "manifestSha256": "4406e10f3efcff4d0648d7a069584b2aaba27faabab67c88127cfcc1cb5e3fb5",
   "sources": {
     "walkthroughManifest": {
       "path": "content/walkthrough/manifest.json",
@@ -46,7 +46,7 @@
         "11": "726efed8c187a0e785f85d11a781f4580bcc3e28cc092ef6895a40d891cc3380",
         "12": "a1b22e090a0946c9bccb4ca72dc93c60920d9646914a009a604c7d36b6644116",
         "13": "c186b5ff76359b7e14578bf99817b232d758833f7640e47ccfa8d1b4285023f9",
-        "14": "1f36366ca94119d419c373cb1b2ca55403c3857530089fa045de3bd9362cee3f",
+        "14": "c0c8ce47ab42976c2eaf40b3d40c8ef95d8caecf7a03ee9adc0bae416819b3ad",
         "15": "36e55a0211d5e0653e9ecb67d8164d2c0b4fc7ea84cab4ee5f0a4222d5bd8b20",
         "16": "018c5384a739e70677c294d860b926bdad2d0fbd6e9ab0669ba3e82a69346a51",
         "17": "f90bd1533018717f01f15491b70ddc6d728bcbe86f4b9683df945f1133520086",
@@ -4598,8 +4598,8 @@
   },
   "fullScope": {
     "manifest": "manifest.full.json",
-    "manifestSha256": "f49114d73edb441947e33e3359d866a13a6e395b3a07c4274c59ccf1449ef1c1",
-    "unifiedDigest": "95b0fee44eba01e000baf30406eea98a4d129139c420cdcd3c700910da807c0c",
+    "manifestSha256": "6fa055b2232ebd142e801ff9cfc851454c58cd507335798d0b833c36c0961a5f",
+    "unifiedDigest": "75df8576ed9f71f12d342f55b4fbe4e51c086885906b4a9b85a5348fce93cdbe",
     "entries": 63,
     "chapters": 54,
     "manuscriptEntries": 34,
