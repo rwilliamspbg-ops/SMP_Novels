@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * Chapter-linked coding lessons for the expansion arc (chapters 7-20).
+ * Chapter-linked coding lessons for the expansion arc (chapters 7-21).
  *
  * The narrative JSON points at these lessons with `lessonId`; the catalog
  * below is the source of truth for the reference, starter, checks, and hints.
@@ -971,7 +971,61 @@ function solution(chain) {
       'Use a Set for the present sequences, then loop from 1 to max and collect what is missing.',
       'Build a second Set to detect the first repeat of each sequence, sort the duplicates, and set complete from both lists.'
     ]
-  }
+  },
+  chapter21_quantum_mimic_key: {
+  "id": "walkthrough-chapter-21-quantum-mimic-key",
+  "kind": "story",
+  "chapterId": 21,
+  "title": "Bit manipulation: quantum-mimic key",
+  "description": "A key generator must be reproducible from a seed and still avoid the degenerate all-zero state. Run a 32-bit xorshift generator, mask every step to unsigned 32 bits, and emit fixed-width lowercase hexadecimal words.",
+  "difficulty": "advanced",
+  "tags": [
+    "javascript",
+    "bit-manipulation",
+    "prng",
+    "cryptography",
+    "chapter-21"
+  ],
+  "objectives": [
+    "Return a key built from fixed-width lowercase hex words.",
+    "Produce the same key for the same seed and round count.",
+    "Produce different keys for different seeds.",
+    "Avoid the all-zero state when the seed is zero.",
+    "Handle a zero round count by returning an empty key and word list."
+  ],
+  "referenceLanguage": "javascript",
+  "referenceCode": "function xorshift32(state) {\n  let value = state >>> 0;\n  value ^= value << 13;\n  value >>>= 0;\n  value ^= value >>> 17;\n  value ^= value << 5;\n  return value >>> 0;\n}\n\nfunction solution(seed, rounds = 4) {\n  let state = Number(seed) >>> 0;\n  if (state === 0) state = 0x00000001;\n  const words = [];\n  for (let index = 0; index < rounds; index += 1) {\n    state = xorshift32(state);\n    words.push(state.toString(16).padStart(8, '0'));\n  }\n  return { key: words.join(''), words, rounds };\n}",
+  "practiceLanguage": "javascript",
+  "practiceStarter": "function solution(seed, rounds = 4) {\n  let state = Number(seed) >>> 0;\n  const words = [];\n\n  // TODO: replace a zero state with a nonzero seed so xorshift never stalls at zero.\n  // TODO: apply xorshift32 once per round and keep the result unsigned.\n  // TODO: format each word as eight lowercase hexadecimal characters.\n  // TODO: join the words into the key and keep the word list.\n  // TODO: return the requested round count alongside the result.\n\n  return { key: words.join(''), words, rounds };\n}",
+  "tests": [
+    {
+      "name": "Is deterministic for a given seed and round count",
+      "code": "const first = solution(42, 3); const second = solution(42, 3); assert.equal(first.key, second.key); assert.deepEqual(first.words, second.words);"
+    },
+    {
+      "name": "Produces different keys for different seeds",
+      "code": "const a = solution(1, 4); const b = solution(2, 4); assert.notEqual(a.key, b.key); assert.notEqual(JSON.stringify(a.words), JSON.stringify(b.words));"
+    },
+    {
+      "name": "Uses eight lowercase hex characters per round",
+      "code": "const result = solution(7, 2); assert.equal(result.key.length, 16); assert.equal(result.words.length, 2); for (const word of result.words) assert.ok(/^[0-9a-f]{8}$/.test(word));"
+    },
+    {
+      "name": "Avoids an all-zero key when the seed is zero",
+      "code": "const result = solution(0, 2); assert.equal(result.key, '0004202104080601'); assert.notEqual(result.key, '0000000000000000');"
+    },
+    {
+      "name": "Returns an empty key for zero rounds",
+      "code": "const result = solution(123, 0); assert.equal(result.key, ''); assert.deepEqual(result.words, []); assert.equal(result.rounds, 0);"
+    }
+  ],
+  "hints": [
+    "Mask after every shift with >>> 0 so signed intermediate values do not leak into the next step.",
+    "A zero state is absorbing for xorshift; substitute a fixed nonzero seed before the first step.",
+    "padStart(8, '0') keeps each word a fixed width so the key length stays predictable.",
+    "Do not use Math.random; determinism comes from the seed alone."
+  ]
+}
 };
 
 module.exports = chapterLessons;

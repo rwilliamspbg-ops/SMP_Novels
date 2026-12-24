@@ -282,7 +282,7 @@
         "choiceIds": { "type": "array", "items": { "type": "string" } },
         "codeBeat": { "type": ["string", "null"] },
         "vote": { "type": ["object", "null"] },
-        "ending": { "type": ["integer", "null"], "enum": [4, 5, 14, 20, null] },
+        "ending": { "type": ["integer", "null"], "enum": [4, 5, 14, 20, 21, null] },
         "normalization": { "type": "object" },
         "mappingNote": { "type": "string" }
       },
@@ -320,7 +320,7 @@
       "properties": {
         "id": { "type": "string", "minLength": 1 },
         "lessonId": { "type": "string", "minLength": 1 },
-        "chapter": { "type": "integer", "minimum": 1, "maximum": 20 },
+        "chapter": { "type": "integer", "minimum": 1, "maximum": 21 },
         "scene": { "type": ["string", "null"] },
         "challengeScene": { "type": ["string", "null"] },
         "language": { "type": "string", "minLength": 1 },
@@ -351,7 +351,7 @@
         "entry": { "type": "string", "minLength": 1 },
         "scene": { "type": "string", "minLength": 1 },
         "title": { "type": "string", "minLength": 1 },
-        "graphEnding": { "type": "integer", "minimum": 4, "maximum": 20 },
+        "graphEnding": { "type": "integer", "minimum": 4, "maximum": 21 },
         "terminal": { "type": "boolean" }
       },
       "additionalProperties": true

@@ -339,7 +339,7 @@ if (require.main === module) {
     const loaded = loadExpansionPackage(packagePath);
     const { metrics, longestPath } = validateExpansionPackage(loaded, {
       baseline,
-      expectedTerminals: [4, 5, 14, 20]
+      expectedTerminals: [4, 5, 14, 20, 21]
     });
     console.log(
       `OK: ${metrics.chapterCount} chapters, ${metrics.choiceCount} choices, ` +

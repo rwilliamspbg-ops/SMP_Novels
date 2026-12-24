@@ -38,11 +38,11 @@
       },
       {
         "name": "Produces different keys for different seeds",
-        "code": "const a = solution(1, 4); const b = solution(2, 4); assert.notEqual(a.key, b.key); assert.notDeepEqual(a.words, b.words);"
+        "code": "const a = solution(1, 4); const b = solution(2, 4); assert.notEqual(a.key, b.key); assert.notEqual(JSON.stringify(a.words), JSON.stringify(b.words));"
       },
       {
         "name": "Uses eight lowercase hex characters per round",
-        "code": "const result = solution(7, 2); assert.equal(result.key.length, 16); assert.equal(result.words.length, 2); for (const word of result.words) assert.match(word, /^[0-9a-f]{8}$/);"
+        "code": "const result = solution(7, 2); assert.equal(result.key.length, 16); assert.equal(result.words.length, 2); for (const word of result.words) assert.ok(/^[0-9a-f]{8}$/.test(word));"
       },
       {
         "name": "Avoids an all-zero key when the seed is zero",
@@ -57,8 +57,7 @@
       "Mask after every shift with >>> 0 so signed intermediate values do not leak into the next step.",
       "A zero state is absorbing for xorshift; substitute a fixed nonzero seed before the first step.",
       "padStart(8, '0') keeps each word a fixed width so the key length stays predictable.",
-      "Do not use Math.random; determinism comes from the seed alone.",
-      "Return the word list as well as the joined key so callers can audit each round."
+      "Do not use Math.random; determinism comes from the seed alone."
     ]
   },
   "guide": {

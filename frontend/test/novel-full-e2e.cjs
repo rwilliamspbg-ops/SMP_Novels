@@ -3,10 +3,10 @@
 /**
  * Playwright end-to-end check for the full 40/20 unified novel.
  *
- * Runs the real static server and the full manifest (63 entries, 54 chapters,
- * endings 4/5/14/20), then exercises:
+ * Runs the real static server and the full manifest (64 entries, 55 chapters,
+ * endings 4/5/14/20/21), then exercises:
  *   - ch1-5 through the bridge into the linear novel ch06-ch38/epilogue
- *   - the Simulation ch07-ch20 to endings 14 and 20
+ *   - the Simulation ch07-ch20/21 to endings 14, 20, and 21
  *   - the bridge handoffs to prototype endings 4 and 5
  *   - no console/page errors or failed content requests
  *
@@ -328,6 +328,87 @@ const ENDING20_WEAVE_CASES = [
   }
 ];
 
+const ENDING21_WEAVE_CASES = [
+  {
+    label: 'c2, no vote',
+    sequence: [
+      ['ch-07-c0', 'ch-08'],
+      ['ch-08-c2', 'ch-09'],
+      ['ch-09-c1', 'ch-11'],
+      ['ch-11-c2', 'ch-12'],
+      ['ch-12-c0', 'ch-13'],
+      ['ch-13-c1', 'ch-15'],
+      ['ch-15-c0', 'ch-16'],
+      ['ch-16-c1', 'ch-18'],
+      ['ch-18-c0', 'ch-19'],
+      ['ch-19-c2', 'ch-21']
+    ],
+    expectedWeave: ['You followed the fracture to the fission point'],
+    forbiddenWeave: [
+      'You signed the witness record',
+      'You published the record to the living nodes',
+      'You accepted the first run\'s test vector',
+      'You chose rejection over adoption'
+    ],
+    voteOption: null
+  },
+  {
+    label: 'c2 + adopt',
+    sequence: [
+      ['ch-07-c0', 'ch-08'],
+      ['ch-08-c2', 'ch-09'],
+      ['ch-09-c0', 'ch-10'],
+      ['ch-10-c0', 'ch-11'],
+      ['ch-11-c0', 'ch-12'],
+      ['ch-12-c0', 'ch-13'],
+      ['ch-13-c1', 'ch-15'],
+      ['ch-15-c0', 'ch-16'],
+      ['ch-16-c0', 'ch-17'],
+      ['ch-17-c0', 'ch-18'],
+      ['ch-18-c0', 'ch-19'],
+      ['ch-19-c2', 'ch-21']
+    ],
+    expectedWeave: [
+      'You followed the fracture to the fission point',
+      'You accepted the first run\'s test vector'
+    ],
+    forbiddenWeave: [
+      'You signed the witness record',
+      'You published the record to the living nodes',
+      'You chose rejection over adoption'
+    ],
+    voteOption: 1,
+    voteLabel: 'Adopt the test vector as acceptance'
+  },
+  {
+    label: 'c2 + reject',
+    sequence: [
+      ['ch-07-c0', 'ch-08'],
+      ['ch-08-c2', 'ch-09'],
+      ['ch-09-c0', 'ch-10'],
+      ['ch-10-c1', 'ch-12'],
+      ['ch-12-c0', 'ch-13'],
+      ['ch-13-c1', 'ch-15'],
+      ['ch-15-c0', 'ch-16'],
+      ['ch-16-c0', 'ch-17'],
+      ['ch-17-c0', 'ch-18'],
+      ['ch-18-c0', 'ch-19'],
+      ['ch-19-c2', 'ch-21']
+    ],
+    expectedWeave: [
+      'You followed the fracture to the fission point',
+      'You chose rejection over adoption'
+    ],
+    forbiddenWeave: [
+      'You signed the witness record',
+      'You published the record to the living nodes',
+      'You accepted the first run\'s test vector'
+    ],
+    voteOption: 2,
+    voteLabel: 'Reject the test vector and seal the mirror'
+  }
+];
+
 async function assertEnding20Weave(page, testCase) {
   const story = page.locator('.novel-ledger-story');
   const weave = story.locator('.novel-ledger-weave');
@@ -388,6 +469,72 @@ async function assertEnding20Weave(page, testCase) {
   }
 }
 
+async function assertEnding21Weave(page, testCase) {
+  const story = page.locator('.novel-ledger-story');
+  const weave = story.locator('.novel-ledger-weave');
+  const body = story.locator('p:not(.novel-ledger-weave)');
+
+  await body.first().waitFor({ state: 'visible' });
+  assert.equal(await page.evaluate(() => window.brassProtocolNovel.run.currentEntry), 'ch-21', `${testCase.label}: current entry`);
+  assert.equal(await page.evaluate(() => window.brassProtocolNovel.run.ending), '21', `${testCase.label}: ending`);
+  assert.match(await page.locator('.novel-ledger-title').textContent() ?? '', /Ending 21/, `${testCase.label}: ledger title`);
+
+  const weaveTexts = await weave.allTextContents();
+  assert.equal(weaveTexts.length, testCase.expectedWeave.length, `${testCase.label}: expected ${testCase.expectedWeave.length} matching weave rule(s), found ${weaveTexts.length}`);
+
+  for (const needle of testCase.expectedWeave) {
+    assert.ok(weaveTexts.some((text) => text.includes(needle)), `${testCase.label}: missing matching weave rule ${JSON.stringify(needle)}`);
+  }
+  for (const needle of testCase.forbiddenWeave) {
+    assert.ok(!weaveTexts.some((text) => text.includes(needle)), `${testCase.label}: non-applicable weave rule present: ${JSON.stringify(needle)}`);
+  }
+
+  // Every matching rule must precede the body's opening line in the ledger story.
+  const storyText = await story.textContent();
+  const bodyMarker = 'OmniCorp released a quantum-mimic key';
+  assert.ok(storyText.includes(bodyMarker), `${testCase.label}: ch-21 body opening missing`);
+  for (const needle of testCase.expectedWeave) {
+    const at = storyText.indexOf(needle);
+    assert.ok(at !== -1 && at < storyText.indexOf(bodyMarker), `${testCase.label}: ${JSON.stringify(needle)} must precede the ch-21 body opening`);
+  }
+
+  // DOM order: the last weave node comes before the first body node.
+  const layout = await page.evaluate(() => {
+    const story = document.querySelector('.novel-ledger-story');
+    return Array.from(story.children).map((node, index) => ({
+      index,
+      weave: node.classList.contains('novel-ledger-weave')
+    }));
+  });
+  const lastWeave = Math.max(...layout.filter((node) => node.weave).map((node) => node.index));
+  const firstBody = Math.min(...layout.filter((node) => !node.weave).map((node) => node.index));
+  assert.ok(lastWeave < firstBody, `${testCase.label}: weave rules must precede the ledger body in DOM order`);
+
+  // The full ch-21 manuscript remains intact: seven third-person paragraphs, including the
+  // canonical msch-21 sentences. The interactive ch-21 body is four; the full
+  // simulation renders the manuscript, while the weave lines are second-person.
+  const bodyTexts = await body.allTextContents();
+  assert.equal(bodyTexts.length, 7, `${testCase.label}: expected the full seven-paragraph msch-21 body`);
+  assert.match(bodyTexts[0], /^OmniCorp released a quantum-mimic key/, `${testCase.label}: ch-21 opening missing`);
+  assert.ok(bodyTexts.every((text) => !/\bYou\b/.test(text)), `${testCase.label}: ch-21 body must stay third-person`);
+  assert.ok(bodyTexts.some((text) => text.includes('OmniCorp')), `${testCase.label}: OmniCorp paragraph missing`);
+  assert.ok(bodyTexts.some((text) => text.includes('Quantum Fortress')), `${testCase.label}: Quantum Fortress paragraph missing`);
+  assert.ok(bodyTexts.some((text) => /survival/i.test(text)), `${testCase.label}: survival paragraph missing`);
+  assert.ok(bodyTexts.some((text) => text.includes("That's what survival means.")), `${testCase.label}: closing paragraph missing`);
+  assert.ok(bodyTexts.some((text) => text.includes('Elias worked for forty-eight hours straight')), `${testCase.label}: repair paragraph missing`);
+
+  // The vote option must match the run state and the record panel.
+  const votes = await page.evaluate(() => window.brassProtocolNovel.run.votes);
+  const record = await page.locator('.novel-ledger-record').textContent();
+  if (testCase.voteOption === null) {
+    assert.deepEqual(votes, {}, `${testCase.label}: expected no vote`);
+    assert.ok(!record.includes('G-2029-051'), `${testCase.label}: record unexpectedly shows a vote`);
+  } else {
+    assert.equal(votes['G-2029-051']?.option, testCase.voteOption, `${testCase.label}: vote option mismatch`);
+    assert.ok(record.includes(`G-2029-051: ${testCase.voteLabel}`), `${testCase.label}: record does not show vote option ${testCase.voteOption}`);
+  }
+}
+
 async function main() {
   await waitForServer();
   const browser = await chromium.launch({
@@ -402,11 +549,11 @@ async function main() {
       const collector = collect(page);
       await gotoNovel(page);
       assert.equal(await page.evaluate(() => window.brassProtocolNovel.source), 'unified');
-      assert.equal(await page.evaluate(() => window.brassProtocolNovel.content.entries.length), 63);
-      assert.equal(await page.evaluate(() => window.brassProtocolNovel.content.chapters.length), 54);
-      assert.deepEqual(Object.keys(await page.evaluate(() => window.brassProtocolNovel.content.endings)).sort(), ['14', '20', '4', '5']);
+      assert.equal(await page.evaluate(() => window.brassProtocolNovel.content.entries.length), 64);
+      assert.equal(await page.evaluate(() => window.brassProtocolNovel.content.chapters.length), 55);
+      assert.deepEqual(Object.keys(await page.evaluate(() => window.brassProtocolNovel.content.endings)).sort(), ['14', '20', '21', '4', '5']);
       await assertNoAxe(page, 'full title');
-      console.log('[e2e] full title ok (63 entries / 54 chapters / endings 4/5/14/20)');
+      console.log('[e2e] full title ok (64 entries / 55 chapters / endings 4/5/14/20/21)');
       await begin(page);
       await assert.equal(await page.evaluate(() => window.brassProtocolNovel.run.currentEntry), 'prologue');
       await playToBridge(page);
@@ -471,6 +618,21 @@ async function main() {
       await context.close();
     }
 
+    // ---------------------------------------------------------------- ending 21
+    for (const testCase of ENDING21_WEAVE_CASES) {
+      const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      const page = await context.newPage();
+      const collector = collect(page);
+      await gotoNovel(page);
+      await begin(page);
+      await playToBridge(page);
+      await playSimulationToEnding(page, testCase.sequence, 21);
+      await assertEnding21Weave(page, testCase);
+      assertNoErrors(collector, `ending 21 ${testCase.label}`);
+      console.log(`[e2e] full simulation ending 21 ok (${testCase.label}): ${testCase.expectedWeave.length} matching weave rule(s) before body`);
+      await context.close();
+    }
+
     // ---------------------------------------------------------------- prototype endings 4/5
     for (const [endingId, officeChoice, engineChoice] of [
       ['4', 'accept-efficiency', null],
@@ -496,7 +658,7 @@ async function main() {
       await context.close();
     }
 
-    console.log('FULL E2E OK: 63 entries / 54 chapters, novel ch06-38/epilogue, simulation endings 14/20 (5 ending-20 weave cases), prototype endings 4/5, axe clean, no errors');
+    console.log('FULL E2E OK: 64 entries / 55 chapters, novel ch06-38/epilogue, simulation endings 14/20/21 (5 ending-20 weave cases + 3 ending-21 weave cases), prototype endings 4/5, axe clean, no errors');
   } catch (error) {
     console.error('FULL E2E FAIL', error);
     process.exit(1);
