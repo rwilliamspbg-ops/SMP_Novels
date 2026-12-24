@@ -1,8 +1,8 @@
 # One Surface: Consolidation + Graphics Upgrade Plan
 
-**Status:** Phase 0 redirects and Phase 1 read mode committed; Phase 2 `/api/novel/run` + client sync implemented; remaining: Play expansion and art.
+**Status:** Phase 0 redirects, Phase 1 read mode, Phase 2 `/api/novel/run` + client sync, and the Play expansion (full 40/20 manifest + full E2E) are implemented; remaining: full canon map/import wiring, legacy redirect cutover, and the art upgrade.
 **Date:** 2026-12-24
-**Repo:** `SMP_Novels` (`main` @ `a2c29d7`)
+**Repo:** `SMP_Novels` (`main` @ `2ca2f62`)
 **Supersedes:** the "Phase 2/3" next-steps in `docs/unified-novel-plan.md` and
 `/home/ryan/.hermes/plans/2026-12-16_unified-techno-thriller.md` for the
 consolidation and art work. Those remain the record of the ch1–5 prototype.
@@ -89,7 +89,7 @@ Voice: third-person manuscript prose is canonical. VN second-person lines are no
 |---|---|---|---|
 | 0 — Freeze & redirect | Tag `pre-one-surface`; inventory (done); add 301 redirects; feature-flag the new shell | 2–3 days | Redirects work; current suites green; rollback = revert flag |
 | 1 — Read mode in `/novel/` | 40 entries, chapter rail, line mode, progress, cues; in-world code panels; legacy reader still live | 1–2 weeks | All 40 entries readable/progress-saving; mobile 360×640; axe 0; E2E; `/walkthrough/` regression green |
-| 2 — Play consolidation | VN engine as Play view; unified content ch1–5 parity; one save model; `/api/novel` + migrations | 2–3 weeks | ch1–5 parity with old VN/novel (FramePool, vote, endings 4/5, journal/map); backend E2E/sync E2E pass; no console errors; axe 0. Remaining Phase 2: ch6–38/endings 14–20 Play expansion and art. |
+| 2 — Play consolidation | VN engine as Play view; unified content ch1–5 parity; one save model; `/api/novel` + migrations | 2–3 weeks | ch1–5 parity with old VN/novel (FramePool, vote, endings 4/5, journal/map); backend E2E/sync E2E pass; no console errors; axe 0. Play expansion to ch6–38/endings 14–20 is implemented in the full manifest/full E2E; art remains. |
 | 3 — Full 40/20 + art | ch6–38, endings 14/20, 12 families, full portraits/expressions; generator + art upgrade | 4–6 weeks (content/art long pole) | Content/art validators pass; canon complete; visual contact sheet reviewed; perf budgets met |
 | 4 — Cutover & cleanup | Flip default; remove legacy apps/routes/scripts/assets after soak; docs; CI | 1 week + 1–2 week soak | No legacy links; old URLs 301 then 410/removed; single serve/test path; green suites |
 | 5 — Hardening/launch | Perf/a11y/offline/analytics; migration/rollback; launch review | 2 weeks | Launch checklist; monitoring; rollback plan |
@@ -163,7 +163,7 @@ Total rough: **8–12 weeks** to a single full surface with upgraded art, assumi
 - One app at `/novel/`; Read covers 40 entries; Play covers 20 chapters/34 choices/4 endings (initially ch1–5, then full).
 - One content model, one renderer, one art root/manifest, one save schema, one API namespace.
 - Content/art validators PASS; canon map complete; hashes match; no orphans.
-- E2E: ch1–5 parity, full flow later, endings, FramePool, vote, journal/map/settings, save/export/import, mobile 360×640, keyboard, reduced motion, axe 0, no console errors, perf budgets.
+- E2E: ch1–5 parity, full 40/20 flow (novel ch06–38/epilogue, simulation endings 14/20, bridge endings 4/5), FramePool, vote, journal/map/settings, save/export/import, mobile 360×640, keyboard, reduced motion, axe 0, no console errors, perf budgets.
 - Legacy URLs redirect; root hub re-pointed; docs/CI single path; legacy apps removed after soak.
 - Rollback tested; no data loss (export/migration verified).
 
@@ -187,10 +187,10 @@ Phase 1 (read mode) is committed. Phase 2 (backend/sync) is implemented:
 - `frontend/novel/src/novel/read-view.js` — chapter rail/select, prose as text nodes (no innerHTML), previous/next, progress bar, mobile select.
 - `renderer.js` / `main.js` — Read view inside the one shell, title-screen CTA, resume at the last chapter, read-back to Play/title.
 - `frontend/test/novel-read.test.mjs` (6 tests) and `frontend/test/novel-read-e2e.cjs` (40 chapters, nav, reload resume, 360×640 overflow, axe 0).
-- `package.json`: `build:novel:manuscript`, `test:novel:read:e2e`; `test:novel:all` now runs both Playwright suites.
+- `package.json`: `build:novel:manuscript`, `test:novel:read:e2e`, `test:novel:full:e2e`; `test:novel:all` runs all three Playwright suites (prototype, full 40/20, read).
 - README updated (read mode, build/test commands, known limits).
 
-Verified: `node --test frontend/test/novel-read.test.mjs` 6/6; `node --test frontend/test/novel.test.mjs` 12/12; `novel-e2e.cjs` full pass; `novel-read-e2e.cjs` pass. The read E2E needs `CHROMIUM_EXECUTABLE_PATH` pointing at an installed Chromium in this environment (Playwright's default build path was missing).
+Verified: `node --test frontend/test/novel-read.test.mjs` 6/6; `node --test frontend/test/novel.test.mjs` 14/14 (including the full-manifest normalization/preference tests); `novel-e2e.cjs` full pass; `novel-full-e2e.cjs` full pass; `novel-read-e2e.cjs` pass. The read E2E needs `CHROMIUM_EXECUTABLE_PATH` pointing at an installed Chromium in this environment (Playwright's default build path was missing).
 
 Phase 0 and the content audit are committed too:
 
@@ -205,6 +205,16 @@ Phase 2 (backend/sync slice) is implemented and uncommitted:
 - `backend/src/server_fastify.js`: `/api/novel/run` registration, `/content/` static mount for the content adapter, and the `/novel/` HTML marker; `backend/test/novel-runs.test.js` covers auth, empty, put/get, stale conflict, invalid version/body, and delete.
 - `frontend/novel/src/novel/sync.js` unit tests (4) and `frontend/test/novel-sync-e2e.cjs` (server-only adopt, local push, server load; isolated contexts, no console errors, no failed requests); `package.json` scripts.
 
-Verified: 22 unit tests pass; novel-runs/legacy/vn backend tests 20/20; sync E2E PASS; play/read E2Es pass. The sync E2E needs the Postgres test DB and a Chromium binary (`CHROMIUM_EXECUTABLE_PATH` in this environment).
+Verified: 24 unit tests pass; novel-runs/legacy/vn backend tests 20/20; sync E2E PASS; play/full/read E2Es pass. The sync E2E needs the Postgres test DB and a Chromium binary (`CHROMIUM_EXECUTABLE_PATH` in this environment).
 
-Remaining after this slice: Play expansion to ch6–38 and endings 14/20, full canon map/import, legacy redirect cutover (Phase 0 is opt-in and needs rollout), and the art/graphics upgrade.
+Play expansion (ch6–38 and endings 14/20) is implemented and uncommitted:
+
+- `content/unified/manifest.full.json` — 63 entries, 54 chapters, 89 choices, endings 4/5/14/20, 2 votes, 14 code beats, 0 full-only markers: 34 manuscript entries (ch6–38/epilogue), 14 graph entries (ch7–20), and 15 prototype entries. The bridge carries five handoffs: continue novel at ch6, enter simulation at ch7, see ending 4, see ending 5, return to quorum.
+- `content/unified/tools/build.mjs` — merges the 14 expansion chapters into the 20-chapter graph, constructs the full manifest/canon map, and records the full manifest sha256/digest; `content/unified/validate.cjs` now runs 346 checks, including full-manifest schema, chain/ending/vote/code-beat/body/audio/art/canon invariants, and the `fullScope` digest.
+- `frontend/novel/src/novel/content-adapter.js` — prefers `manifest.full.json` and falls back to the 15-entry prototype slice; VN fallback art is mapped to the novel asset set (no `visual-novel/assets/...` 404s).
+- `frontend/novel/src/novel/renderer.js` / `ui.js` — full-scope copy, 5-handoff bridge, endings 4/5/14/20, and full-manifest loading.
+- `frontend/test/novel-full-e2e.cjs` — real static server; full title (63/54/4 endings), novel ch06–38/epilogue → title, simulation endings 14 and 20, bridge endings 4/5, axe 0, no console/page errors or failed content requests.
+
+Verified: content validator 346/0/0; novel/read/sync unit 24/24; prototype E2E pass (including forced VN fallback); full E2E pass (novel path, endings 14/20, bridge 4/5, axe/no errors); backend 87/87 with the test DB. `npm run test:novel:full:e2e` runs the full-scope E2E alone.
+
+Remaining after this slice: full canon map/import wiring, legacy redirect cutover (Phase 0 is opt-in and needs rollout), and the art/graphics upgrade.

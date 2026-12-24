@@ -4595,5 +4595,20 @@
     "prototypeOnlyChoices": 2,
     "edges": 62,
     "prototypeOnlyMarkers": 78
+  },
+  "fullScope": {
+    "manifest": "manifest.full.json",
+    "manifestSha256": "f49114d73edb441947e33e3359d866a13a6e395b3a07c4274c59ccf1449ef1c1",
+    "unifiedDigest": "95b0fee44eba01e000baf30406eea98a4d129139c420cdcd3c700910da807c0c",
+    "entries": 63,
+    "chapters": 54,
+    "manuscriptEntries": 34,
+    "graphEntries": 14,
+    "endings": 4,
+    "votes": 2,
+    "codeBeats": 14,
+    "choices": 89,
+    "fullOnlyMarkers": 0,
+    "note": "The full manifest includes all 40 manuscript entries and all 20 graph chapters; manifest.json remains the ch1-5 prototype slice."
   }
 }

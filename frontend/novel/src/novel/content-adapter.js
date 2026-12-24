@@ -13,6 +13,7 @@
 import { sha256Hex, resolveLegacyAsset, resolveNovelAsset } from './art.js';
 
 const UNIFIED_MANIFEST = '/content/unified/manifest.json';
+const UNIFIED_FULL_MANIFEST = '/content/unified/manifest.full.json';
 const VN_MANIFEST = '/content/visual-novel/manifest.json';
 const VN_SCENES = (number) => `/content/visual-novel/scenes/ch-${String(number).padStart(2, '0')}.json`;
 const WALKTHROUGH_MANIFEST = '/content/walkthrough/manifest.json';
@@ -322,6 +323,28 @@ export async function normalizeUnifiedContent(manifest, options = {}) {
   return { content, warnings };
 }
 
+const VN_BACKGROUND_FILES = {
+  'ch-01-machine-hall.svg': 'f1-machine-hall.svg',
+  'ch-02-quorum-chamber.svg': 'f2-quorum-chamber.svg',
+  'ch-03-null-sink-relay.svg': 'f3-null-sink-relay.svg',
+  'ch-04-glass-office.svg': 'f4-glass-office.svg',
+  'ch-05-green-engine-room.svg': 'f5-green-engine-room.svg'
+};
+
+const VN_PORTRAIT_FILES = {
+  'elias-neutral.svg': 'elias-neutral.svg',
+  'elias-focused.svg': 'elias-focused.svg',
+  'neutral-witness.svg': 'witness-neutral.svg',
+  'echo-murmur.svg': 'echo-murmur.svg'
+};
+
+function resolveVNAsset(ref, kind) {
+  if (!ref) return null;
+  const name = ref.split('/').pop();
+  const file = (kind === 'backgrounds' ? VN_BACKGROUND_FILES : VN_PORTRAIT_FILES)[name];
+  return file ? `/novel/assets/${kind}/${file}` : null;
+}
+
 /** Normalize one VN chapter file (an array of scenes) into unified entries. */
 async function normalizeVNScenes(chapter, scenes, fetchImpl, warnings) {
   const entries = [];
@@ -351,8 +374,8 @@ async function normalizeVNScenes(chapter, scenes, fetchImpl, warnings) {
       sceneFamily: FAMILY_BY_CHAPTER[chapter.number] || 'F1',
       text: scene.text || '',
       art: {
-        background: resolveLegacyAsset(scene.background),
-        portrait: scene.portrait ? resolveLegacyAsset(scene.portrait) : null,
+        background: resolveVNAsset(scene.background, 'backgrounds') || resolveLegacyAsset(scene.background),
+        portrait: scene.portrait ? (resolveVNAsset(scene.portrait, 'portraits') || resolveLegacyAsset(scene.portrait)) : null,
         mood: ['amber-cyan', 'amber-violet', 'cyan-amber', 'violet-brass', 'amber-cyan'][chapter.number - 1] || 'amber-cyan',
         ambient: ['steam-hum', 'quorum-hum', 'relay-hum', 'office-tone', 'engine-hum'][chapter.number - 1] || 'steam-hum'
       },
@@ -430,7 +453,8 @@ export async function normalizeVNContent(manifest, options = {}) {
           sceneFamily: 'F1',
           text,
           art: {
-            background: resolveLegacyAsset('assets/visual-novel/bg/ch-01-machine-hall.svg'),
+            background: resolveVNAsset('assets/visual-novel/bg/ch-01-machine-hall.svg', 'backgrounds') ||
+              resolveLegacyAsset('assets/visual-novel/bg/ch-01-machine-hall.svg'),
             portrait: null,
             mood: 'amber-cyan',
             ambient: 'steam-hum'
@@ -522,7 +546,8 @@ export function createUnavailableContent(error) {
 export async function loadNovelContent(options = {}) {
   const fetchImpl = options.fetch || fetch;
   const warnings = [];
-  const unifiedManifest = await maybeFetchJson(fetchImpl, UNIFIED_MANIFEST);
+  const fullManifest = await maybeFetchJson(fetchImpl, UNIFIED_FULL_MANIFEST);
+  const unifiedManifest = fullManifest || await maybeFetchJson(fetchImpl, UNIFIED_MANIFEST);
 
   if (unifiedManifest) {
     try {

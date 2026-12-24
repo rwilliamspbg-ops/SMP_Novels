@@ -400,7 +400,7 @@ export class Renderer {
     const actions = el('div', 'novel-title-actions');
     append(
       actions,
-      button(hasSave ? 'Continue saved run' : 'Begin the prototype', hasSave ? 'continue-run' : 'begin', 'novel-btn novel-btn--primary'),
+      button(hasSave ? 'Continue saved run' : 'Begin the full story', hasSave ? 'continue-run' : 'begin', 'novel-btn novel-btn--primary'),
       button('Read the full 40 chapters', 'read-manuscript', 'novel-btn'),
       button('How to play', 'help', 'novel-btn')
     );
@@ -410,10 +410,10 @@ export class Renderer {
     const choiceCount = this.content?.entries?.reduce((total, entry) => total + entry.choices.length, 0) || 0;
     const endingIds = Object.keys(this.content?.endings || {}).join('/') || '4/5';
     const rows = [
-      ['Scope', 'Prologue + chapters 1–5'],
+      ['Scope', 'Prologue + ch1–38/epilogue + Simulation ch7–20'],
       ['Full text', '40 chapters · 19,818 words'],
       ['Content', `${entryCount} entries · ${choiceCount} choices · endings ${endingIds}`],
-      ['Checks', 'FramePool · G-2029-047 vote · save/load/export'],
+      ['Checks', 'FramePool · G-2029-047/051 · save/load/export'],
       ['Audio', 'Off by default · optional in-world ambience']
     ];
     for (const [label, value] of rows) {
