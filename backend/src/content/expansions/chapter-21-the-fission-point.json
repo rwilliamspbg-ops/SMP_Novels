@@ -1,0 +1,39 @@
+{
+  "id": 21,
+  "number": 21,
+  "title": "The Fission Point",
+  "text": "OmniCorp released a quantum-mimic key that could break the hybrid PQC layer. It was a theoretical attack, not a practical one--the key required computational resources that existed only in national laboratories and corporate research facilities. But the threat was real enough, and the network entered survival mode.\n\nElias had known this day would come. Post-quantum cryptography was a race, not a destination, and OmniCorp had simply run faster than expected. They had built a quantum computer, or bought access to one, or developed an algorithm that reduced the complexity of the attack to something achievable. The details didn't matter. What mattered was that the protocol's encryption was no longer unbreakable.\n\nThe network fragmented. Nodes that had trusted the PQC layer suddenly couldn't trust it anymore. Consensus stalled as nodes refused to accept packets they couldn't verify. The ledger stopped growing, frozen in place like a heart that had forgotten how to beat.\n\nElias worked for forty-eight hours straight, redesigning the encryption stack, implementing a new hybrid scheme that combined ML-KEM with a lattice-based backup, adding redundancy upon redundancy until the protocol was armored in layers of math so thick that even a quantum computer would need years to penetrate them.\n\nHe called it Quantum Fortress, and it was less elegant than the original design, less efficient, less beautiful. But it was secure. And in the end, security was all that mattered.\n\nWhen the update deployed, the network slowly came back to life. Nodes reconnected, consensus resumed, the ledger began to grow again. But the scars remained. The protocol was now slower, heavier, more cumbersome. The grace of the original design had been sacrificed for the brute strength of survival.\n\nWe survived, Marcus said, when the crisis was over. We survived, Elias agreed. But we're not the same. Nothing is the same after it survives, Priya said quietly. That's what survival means.",
+  "choices": [],
+  "interactiveElement": {
+    "type": "code_snippet",
+    "id": "chapter21_fission_point",
+    "lessonId": "walkthrough-chapter-21-quantum-mimic-key",
+    "language": "javascript",
+    "description": "Generate a reproducible quantum-mimic key and verify the hybrid PQC layer against it"
+  },
+  "weave": [
+    {
+      "id": "weave-ch19-c2-follow-fracture",
+      "when": {
+        "choice": "ch-19-c2"
+      },
+      "text": "You followed the fracture to the fission point before the ledger could close, and the split in the chain resolved into a single new seam rather than two competing histories. What the vote had left open became the shape of the fix: the protocol would have to survive the attack by changing its assumptions, not by defending the ones it already had."
+    },
+    {
+      "id": "weave-g2029-051-option-1-adopt-test-vector",
+      "when": {
+        "vote": "G-2029-051",
+        "option": 1
+      },
+      "text": "You accepted the first run's test vector as the acceptance criterion, and the fission point settled into a protocol that could be reproduced and argued about in public. The quantum-mimic key was answered not by a single clever cipher but by layers of math and a survival path that assumed the old guarantees would fail, so the standard carried both the promise and the cost."
+    },
+    {
+      "id": "weave-g2029-051-option-2-seal-mirror",
+      "when": {
+        "vote": "G-2029-051",
+        "option": 2
+      },
+      "text": "You chose rejection over adoption and sealed the mirror before the fission point, so the reproducible record of the outage stayed a private archive instead of a shared rule. The network rebuilt itself around Quantum Fortress, surviving by brute strength and redundancy rather than by an inherited standard."
+    }
+  ]
+}

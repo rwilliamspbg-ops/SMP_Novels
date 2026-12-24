@@ -682,7 +682,7 @@ const fullGraphEntry = (id) => {
   const chapter = graphChapters.get(id);
   if (!data || !chapter) throw new Error(`missing expansion chapter ${id}`);
   const entryId = graphEntryId(id);
-  const family = `F${Math.min(12, Math.max(6, id))}`;
+  const family = id === 21 ? 'F11' : `F${Math.min(12, Math.max(6, id))}`;
   const choices = chapter.choices.map((choice, index) => {
     const target = Number(choice.nextChapter);
     const targetId = target === 6 ? 'ch-03-bridge' : target === 2 ? 'ch-02-quorum' : target === 5 ? 'ch-05-engine' : graphEntryId(target);
@@ -740,7 +740,7 @@ const fullGraphEntry = (id) => {
     manuscriptCodeBeat: null,
     vote,
     ...(Array.isArray(data.weave) ? { weave: data.weave } : {}),
-    ending: id === 14 || id === 20 ? id : null,
+    ending: id === 14 || id === 20 || id === 21 ? id : null,
     scenes: [],
     prototypeOnlyScenes: [],
     prototypeOnly: false,
@@ -841,15 +841,15 @@ const fullEntries = [
 const fullChapters = [
   ...manifest.chapters,
   { number: 6, title: 'Chapter 6 — Novel', scenes: ['msch-06'], ending: null },
-  ...Array.from({ length: 14 }, (_, index) => {
+  ...Array.from({ length: 15 }, (_, index) => {
     const number = 7 + index;
     return [
       { number, title: `Chapter ${number} — Novel`, scenes: [`msch-${pad2(number)}`], ending: null },
-      { number: `S${number}`, title: `Simulation · Chapter ${number}`, scenes: [graphEntryId(number)], ending: number === 14 || number === 20 ? number : null }
+      { number: `S${number}`, title: `Simulation · Chapter ${number}`, scenes: [graphEntryId(number)], ending: number === 14 || number === 20 || number === 21 ? number : null }
     ];
   }).flat(),
-  ...Array.from({ length: 18 }, (_, index) => {
-    const number = 21 + index;
+  ...Array.from({ length: 17 }, (_, index) => {
+    const number = 22 + index;
     return { number, title: `Chapter ${number} — Novel`, scenes: [`msch-${pad2(number)}`], ending: null };
   }),
   { number: 'Epilogue', title: 'Epilogue: The Hum Returns', scenes: ['msepilogue'], ending: null }
@@ -859,7 +859,8 @@ const fullEndings = {
   '4': { entry: 'ch-04-ledger', scene: 'ch-04-ledger', title: 'Ending 4 — Centralization', graphEnding: 4, terminal: true, scope: 'full' },
   '5': { entry: 'ch-05-ledger', scene: 'ch-05-ledger', title: 'Ending 5 — Resilience', graphEnding: 5, terminal: true, scope: 'full' },
   '14': { entry: 'ch-14', scene: 'ch-14', title: 'Ending 14 — The Consensus Reborn', graphEnding: 14, terminal: true, scope: 'full' },
-  '20': { entry: 'ch-20', scene: 'ch-20', title: 'Ending 20 — The Ledger of Gaps', graphEnding: 20, terminal: true, scope: 'full' }
+  '20': { entry: 'ch-20', scene: 'ch-20', title: 'Ending 20 — The Ledger of Gaps', graphEnding: 20, terminal: true, scope: 'full' },
+  '21': { entry: 'ch-21', scene: 'ch-21', title: 'Ending 21 — The Fission Point', graphEnding: 21, terminal: true, scope: 'full' }
 };
 
 const fullVotes = [
@@ -917,9 +918,9 @@ const fullCounts = {
   prototypeChoices: 27,
   canonicalHandoffChoices: 1,
   canonicalEntries: 6,
-  endings: 4,
+  endings: 5,
   votes: 2,
-  codeBeats: 14,
+  codeBeats: 15,
   characters: characters.length,
   prototypeOnlyScenes: 0,
   prototypeOnlyChoices: 0,
@@ -977,15 +978,15 @@ const fullManifest = {
       expansionsChapters: Object.fromEntries([...expansionChapters.entries()].map(([id]) => [id, sha256(readText(path.join(EXPANSIONS, expansionsPkg.chapters.find((entry) => entry.id === id).file)))]))
     }
   },
-  canonMap: { ref: 'canon-map.json', note: 'Complete 40-entry / 20-chapter / 14-scene canon map; fullScope records the full manifest.' },
+  canonMap: { ref: 'canon-map.json', note: 'Complete 40-entry / 21-chapter / 14-scene canon map; fullScope records the full manifest.' },
   fullScope: {
     entries: fullEntries.length,
     chapters: fullChapters.length,
     manuscriptEntries: 34,
     graphEntries: expansionChapters.size,
-    endings: 4,
+    endings: 5,
     votes: 2,
-    codeBeats: 14,
+    codeBeats: 15,
     choices: fullCounts.choices,
     fullOnlyMarkers: 0
   }
@@ -1079,7 +1080,7 @@ for (const id of graphIds) {
   });
 }
 
-const graphEndingRecords = [4, 5, 14, 20].map((number) => {
+const graphEndingRecords = [4, 5, 14, 20, 21].map((number) => {
   const chapter = graphChapters.get(number);
   const vnScene = number === 4 ? 'ch-04-ledger' : number === 5 ? 'ch-05-ledger' : null;
   const manuscriptId = number <= 38 ? `manuscript-ch-${String(number).padStart(2, '0')}` : null;
@@ -1269,9 +1270,9 @@ const canonMap = {
       expansionsChapters: Object.fromEntries([...expansionChapters.entries()].map(([id]) => [id, sha256(readText(path.join(EXPANSIONS, expansionsPkg.chapters.find((entry) => entry.id === id).file)))])),
       chapterCount: graphIds.length,
       choiceCount: graphChoiceRecords.length,
-      terminals: [4, 5, 14, 20],
+      terminals: [4, 5, 14, 20, 21],
       longestPathEdges: 15,
-      simplePaths: 233
+      simplePaths: 305
     }
   },
   manuscriptEntries,
@@ -1353,12 +1354,12 @@ const canonMap = {
     chapters: fullManifest.fullScope.chapters,
     manuscriptEntries: 34,
     graphEntries: expansionChapters.size,
-    endings: 4,
+    endings: 5,
     votes: 2,
-    codeBeats: 14,
+    codeBeats: 15,
     choices: fullManifest.fullScope.choices,
     fullOnlyMarkers: 0,
-    note: 'The full manifest includes all 40 manuscript entries and all 20 graph chapters; manifest.json remains the ch1-5 prototype slice.'
+    note: 'The full manifest includes all 40 manuscript entries and all 21 graph chapters; manifest.json remains the ch1-5 prototype slice.'
   }
 };
 
@@ -1367,7 +1368,7 @@ canonMap.manifestSha256 = sha256(readText(path.join(UNIFIED, 'manifest.json')));
 fs.writeFileSync(path.join(UNIFIED, 'canon-map.json'), `${JSON.stringify(canonMap, null, 2)}\n`);
 
 console.log(`wrote manifest.json (${playableEntries.length} playable entries, ${canonicalEntries.length} canonical entries, ${vnScenes.length} scenes, ${[...choiceRecords.values()].length} VN choices + 1 handoff)`);
-console.log(`wrote manifest.full.json (${fullEntries.length} entries, ${fullChapters.length} chapters, ${fullCounts.choices} choices, endings 4/5/14/20)`);
+console.log(`wrote manifest.full.json (${fullEntries.length} entries, ${fullChapters.length} chapters, ${fullCounts.choices} choices, endings ${Object.keys(fullEndings).map(Number).sort((a, b) => a - b).join('/')})`);
 console.log(`wrote canon-map.json (${manuscriptEntries.length} manuscript entries, ${graphChoiceRecords.length} graph choices, ${vnSceneRecords.length} VN scenes)`);
 console.log(`unifiedDigest ${unifiedDigest}`);
 console.log(`manifestSha256 ${canonMap.manifestSha256}`);

@@ -5815,12 +5815,12 @@
       "prototypeSceneFamily": "F12",
       "body": {
         "ref": "content/unified/bodies/ch-19.json",
-        "sha256": "bd030aa06dcb3804363ccac0dbd67d31aa3c85e097fbab6305b9d7448692d275"
+        "sha256": "ff19b543cf9573f7919fcf7a5390d0634972d292cd1860c2239cba1c4e0c2df6"
       },
       "source": {
         "path": "backend/src/content/expansions/chapter-19-the-second-witness.json",
         "entryId": 19,
-        "sha256": "fddb4a3ffdcfe9043ccae214da881bf84ce5da7c8105a906b13e8d4e19ef9f85"
+        "sha256": "f705d67839e3853a146525f76f6d5c924dc9684cc2a1ae310cdbb5dc07f8d1e1"
       },
       "art": {
         "background": "assets/novel/backgrounds/f12-court-sunrise.svg",
@@ -5867,11 +5867,27 @@
           "mappingNote": "Full-scope simulation choice.",
           "scene": "ch-19",
           "sceneChapter": 19
+        },
+        {
+          "id": "ch-19-c2",
+          "text": "Follow the fracture to the fission point",
+          "next": "ch-21",
+          "targetKind": "scene",
+          "targetId": "ch-21",
+          "flags": [],
+          "voteOption": null,
+          "graphChoice": "g-ch-19-c2",
+          "graphChapter": 19,
+          "prototypeOnly": false,
+          "mappingNote": "Full-scope simulation choice.",
+          "scene": "ch-19",
+          "sceneChapter": 19
         }
       ],
       "choiceIds": [
         "ch-19-c0",
-        "ch-19-c1"
+        "ch-19-c1",
+        "ch-19-c2"
       ],
       "codeBeat": "chapter19_hash_chain",
       "manuscriptCodeBeat": null,
@@ -5994,6 +6010,94 @@
       "mappingNote": "Full-scope simulation chapter.",
       "journal": {
         "entry": "The Ledger of Gaps",
+        "clues": [],
+        "terms": [],
+        "characters": []
+      },
+      "alt": null,
+      "prototypeStatus": "full",
+      "layer": "full-graph"
+    },
+    {
+      "id": "ch-21",
+      "kind": "chapter",
+      "number": "S21",
+      "chapterNumber": "S21",
+      "title": "The Fission Point",
+      "chapterTitle": "The Fission Point",
+      "sceneLabel": "Simulation · Chapter 21",
+      "sceneFamily": "F11",
+      "prototypeSceneFamily": "F11",
+      "body": {
+        "ref": "content/unified/bodies/ch-21.json",
+        "sha256": "5013b6fafcc2505aa2ce0f4ab04c73379a724ac2cc4d793f383ab9232c6f8d00"
+      },
+      "source": {
+        "path": "backend/src/content/expansions/chapter-21-the-fission-point.json",
+        "entryId": 21,
+        "sha256": "745730ccc5b39fae667468bcfebdee5a63b421520389dd6d10f56803e8c10327"
+      },
+      "art": {
+        "background": "assets/novel/backgrounds/f11-quantum-fringe.svg",
+        "backgroundKey": "f11-quantum-fringe",
+        "portrait": "assets/novel/portraits/elias-neutral.svg",
+        "portraitKey": "elias-neutral",
+        "mood": "violet-cyan",
+        "ambient": "quantum-hum"
+      },
+      "audio": {
+        "music": "quantum-drone",
+        "ambient": "quantum-hum",
+        "sfx": null,
+        "enabled": false,
+        "mute": true
+      },
+      "choices": [],
+      "choiceIds": [],
+      "codeBeat": "chapter21_fission_point",
+      "manuscriptCodeBeat": null,
+      "vote": null,
+      "weave": [
+        {
+          "id": "weave-ch19-c2-follow-fracture",
+          "when": {
+            "choice": "ch-19-c2"
+          },
+          "text": "You followed the fracture to the fission point before the ledger could close, and the split in the chain resolved into a single new seam rather than two competing histories. What the vote had left open became the shape of the fix: the protocol would have to survive the attack by changing its assumptions, not by defending the ones it already had."
+        },
+        {
+          "id": "weave-g2029-051-option-1-adopt-test-vector",
+          "when": {
+            "vote": "G-2029-051",
+            "option": 1
+          },
+          "text": "You accepted the first run's test vector as the acceptance criterion, and the fission point settled into a protocol that could be reproduced and argued about in public. The quantum-mimic key was answered not by a single clever cipher but by layers of math and a survival path that assumed the old guarantees would fail, so the standard carried both the promise and the cost."
+        },
+        {
+          "id": "weave-g2029-051-option-2-seal-mirror",
+          "when": {
+            "vote": "G-2029-051",
+            "option": 2
+          },
+          "text": "You chose rejection over adoption and sealed the mirror before the fission point, so the reproducible record of the outage stayed a private archive instead of a shared rule. The network rebuilt itself around Quantum Fortress, surviving by brute strength and redundancy rather than by an inherited standard."
+        }
+      ],
+      "ending": 21,
+      "scenes": [],
+      "prototypeOnlyScenes": [],
+      "prototypeOnly": false,
+      "anchorEntry": null,
+      "relation": "full-graph",
+      "prototypeOnlyReason": null,
+      "normalization": {
+        "from": "third-person",
+        "to": "third-person",
+        "exception": null,
+        "notes": "Expansion chapter prose, third person."
+      },
+      "mappingNote": "Full-scope simulation chapter.",
+      "journal": {
+        "entry": "The Fission Point",
         "clues": [],
         "terms": [],
         "characters": []
@@ -6300,6 +6404,14 @@
         "msch-21"
       ],
       "ending": null
+    },
+    {
+      "number": "S21",
+      "title": "Simulation · Chapter 21",
+      "scenes": [
+        "ch-21"
+      ],
+      "ending": 21
     },
     {
       "number": 22,
@@ -7386,6 +7498,14 @@
       "graphEnding": 20,
       "terminal": true,
       "scope": "full"
+    },
+    "21": {
+      "entry": "ch-21",
+      "scene": "ch-21",
+      "title": "Ending 21 — The Fission Point",
+      "graphEnding": 21,
+      "terminal": true,
+      "scope": "full"
     }
   },
   "votes": [
@@ -7618,6 +7738,19 @@
       "type": "code_snippet",
       "title": "chapter20_gap_audit",
       "description": "Audit a ledger for missing and duplicate sequence numbers",
+      "scope": "full-only",
+      "prototypeOnly": false,
+      "scene": null,
+      "challengeScene": null
+    },
+    {
+      "id": "chapter21_fission_point",
+      "lessonId": "walkthrough-chapter-21-quantum-mimic-key",
+      "chapter": 21,
+      "language": "javascript",
+      "type": "code_snippet",
+      "title": "walkthrough-chapter-21-quantum-mimic-key",
+      "description": "Generate a reproducible quantum-mimic key and verify the hybrid PQC layer against it",
       "scope": "full-only",
       "prototypeOnly": false,
       "scene": null,
@@ -8428,21 +8561,21 @@
     "note": "Art keys resolve under frontend/novel/assets; missing files use the deterministic procedural fallback."
   },
   "counts": {
-    "entries": 63,
+    "entries": 64,
     "scenes": 14,
-    "choices": 89,
+    "choices": 90,
     "prototypeChoices": 27,
     "canonicalHandoffChoices": 1,
     "canonicalEntries": 6,
-    "endings": 4,
+    "endings": 5,
     "votes": 2,
-    "codeBeats": 14,
+    "codeBeats": 15,
     "characters": 5,
     "prototypeOnlyScenes": 0,
     "prototypeOnlyChoices": 0,
     "manuscriptEntries": 34,
-    "graphEntries": 14,
-    "chapters": 54
+    "graphEntries": 15,
+    "chapters": 55
   },
   "hashes": {
     "bodies": {
@@ -8507,8 +8640,9 @@
       "ch-16": "42351ad6d6b032df416b7a9aeb1ea7b53ea122fd336de38863fa432ebd0f3482",
       "ch-17": "f007211a0f55f08c26195510c35b58da14a21acb43b410b329d8055ade917de1",
       "ch-18": "7ea04ea001857ba51cf79c907db8926167d2ec69cc670d1bd96634c4e868b8ba",
-      "ch-19": "bd030aa06dcb3804363ccac0dbd67d31aa3c85e097fbab6305b9d7448692d275",
-      "ch-20": "eb87a2b4c152e9a0e7eabb9750ddfa97b9a7c7b71b625423f4ae10719d208ca0"
+      "ch-19": "ff19b543cf9573f7919fcf7a5390d0634972d292cd1860c2239cba1c4e0c2df6",
+      "ch-20": "eb87a2b4c152e9a0e7eabb9750ddfa97b9a7c7b71b625423f4ae10719d208ca0",
+      "ch-21": "5013b6fafcc2505aa2ce0f4ab04c73379a724ac2cc4d793f383ab9232c6f8d00"
     },
     "prose": {
       "ch-01-open": "001272a237228480ff71126ab15bca36f23aa3dda0393d0d6f5883e1fa496033",
@@ -8547,7 +8681,7 @@
       "manuscript": "ed0fbd5c8dde6f0a09c7aa5a47b7bddc7a184909030480f6976c868fa4974098",
       "vnManifest": "87faed5afae74a945ad8d9ecd5f0de2eb126365f1c674cc9f801d5f7b36522f3",
       "narrativeData": "89862239669f9191a4938eb673e45f581648f5a82080cab826fe0cfdab93529a",
-      "expansionsPackage": "411f67ecff92bb41da199eb05c7a01c0d520d0f3ae480f17594645007c543cb7",
+      "expansionsPackage": "ccaa34758b9b337594a303ba2984a49b3795f9c5c4e797c7f35f3cc93f738990",
       "artManifest": "8c168ea40d9b63c67db3bf63de814c5dbcafb66975c81608ae0cfa1ea4922375",
       "expansionsChapters": {
         "7": "6c2bd57354eba3a9ae638068cd463153e018799d41eb66244fd97346d1061cfc",
@@ -8562,24 +8696,25 @@
         "16": "018c5384a739e70677c294d860b926bdad2d0fbd6e9ab0669ba3e82a69346a51",
         "17": "f90bd1533018717f01f15491b70ddc6d728bcbe86f4b9683df945f1133520086",
         "18": "8b69dc15eb046877a065a3e7e962b61ed89b9e346a63312c41ce0f124663421e",
-        "19": "fddb4a3ffdcfe9043ccae214da881bf84ce5da7c8105a906b13e8d4e19ef9f85",
-        "20": "e246cfbf0eeefc356b62ecf0445022f0a0cef7c4d8a86d16aa4434628eb379ef"
+        "19": "f705d67839e3853a146525f76f6d5c924dc9684cc2a1ae310cdbb5dc07f8d1e1",
+        "20": "e246cfbf0eeefc356b62ecf0445022f0a0cef7c4d8a86d16aa4434628eb379ef",
+        "21": "745730ccc5b39fae667468bcfebdee5a63b421520389dd6d10f56803e8c10327"
       }
     }
   },
   "canonMap": {
     "ref": "canon-map.json",
-    "note": "Complete 40-entry / 20-chapter / 14-scene canon map; fullScope records the full manifest."
+    "note": "Complete 40-entry / 21-chapter / 14-scene canon map; fullScope records the full manifest."
   },
   "fullScope": {
-    "entries": 63,
-    "chapters": 54,
+    "entries": 64,
+    "chapters": 55,
     "manuscriptEntries": 34,
-    "graphEntries": 14,
-    "endings": 4,
+    "graphEntries": 15,
+    "endings": 5,
     "votes": 2,
-    "codeBeats": 14,
-    "choices": 89,
+    "codeBeats": 15,
+    "choices": 90,
     "fullOnlyMarkers": 0
   }
 }

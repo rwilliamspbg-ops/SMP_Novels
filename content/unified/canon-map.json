@@ -3,7 +3,7 @@
   "novelId": "the-brass-protocol",
   "generatedBy": "content/unified/tools/build.mjs",
   "unifiedDigest": "81a643076351d76b36b2a9ec5b7b274062bd61a436ee306b22ad5a08c10596ca",
-  "manifestSha256": "a1ae36a6f9a18412cd763150278db0b2d48cd44de9b4616fd364e75d7b8f6178",
+  "manifestSha256": "485ac3b89beed08eccfbddafa1f935f50240e1afd81ae3b51c5ead56a5ab4927",
   "sources": {
     "walkthroughManifest": {
       "path": "content/walkthrough/manifest.json",
@@ -36,7 +36,7 @@
       },
       "expansionsPackage": {
         "path": "backend/src/content/expansions/package.json",
-        "sha256": "411f67ecff92bb41da199eb05c7a01c0d520d0f3ae480f17594645007c543cb7"
+        "sha256": "ccaa34758b9b337594a303ba2984a49b3795f9c5c4e797c7f35f3cc93f738990"
       },
       "expansionsChapters": {
         "7": "6c2bd57354eba3a9ae638068cd463153e018799d41eb66244fd97346d1061cfc",
@@ -51,19 +51,21 @@
         "16": "018c5384a739e70677c294d860b926bdad2d0fbd6e9ab0669ba3e82a69346a51",
         "17": "f90bd1533018717f01f15491b70ddc6d728bcbe86f4b9683df945f1133520086",
         "18": "8b69dc15eb046877a065a3e7e962b61ed89b9e346a63312c41ce0f124663421e",
-        "19": "fddb4a3ffdcfe9043ccae214da881bf84ce5da7c8105a906b13e8d4e19ef9f85",
-        "20": "e246cfbf0eeefc356b62ecf0445022f0a0cef7c4d8a86d16aa4434628eb379ef"
+        "19": "f705d67839e3853a146525f76f6d5c924dc9684cc2a1ae310cdbb5dc07f8d1e1",
+        "20": "e246cfbf0eeefc356b62ecf0445022f0a0cef7c4d8a86d16aa4434628eb379ef",
+        "21": "745730ccc5b39fae667468bcfebdee5a63b421520389dd6d10f56803e8c10327"
       },
-      "chapterCount": 20,
-      "choiceCount": 34,
+      "chapterCount": 21,
+      "choiceCount": 35,
       "terminals": [
         4,
         5,
         14,
-        20
+        20,
+        21
       ],
       "longestPathEdges": 15,
-      "simplePaths": 233
+      "simplePaths": 305
     }
   },
   "manuscriptEntries": [
@@ -1991,7 +1993,7 @@
       "title": "The Second Witness",
       "titleSource": "expansion",
       "source": "backend/src/content/expansions/chapter-19-the-second-witness.json",
-      "choiceCount": 2,
+      "choiceCount": 3,
       "terminal": false,
       "codeBeat": "chapter19_hash_chain",
       "vote": null,
@@ -2015,6 +2017,15 @@
           "unifiedChoice": null,
           "scope": "full-only",
           "prototypeOnly": true
+        },
+        {
+          "id": "g-ch-19-c2",
+          "index": 2,
+          "text": "Follow the fracture to the fission point",
+          "nextChapter": 21,
+          "unifiedChoice": null,
+          "scope": "full-only",
+          "prototypeOnly": true
         }
       ]
     },
@@ -2026,6 +2037,19 @@
       "choiceCount": 0,
       "terminal": true,
       "codeBeat": "chapter20_gap_audit",
+      "vote": null,
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "choices": []
+    },
+    {
+      "number": 21,
+      "title": "The Fission Point",
+      "titleSource": "expansion",
+      "source": "backend/src/content/expansions/chapter-21-the-fission-point.json",
+      "choiceCount": 0,
+      "terminal": true,
+      "codeBeat": "chapter21_fission_point",
       "vote": null,
       "scope": "full-only",
       "prototypeOnly": true,
@@ -2406,6 +2430,17 @@
       "scope": "full-only",
       "prototypeOnly": true,
       "note": "Outside the ch1-5 prototype; full scope only."
+    },
+    {
+      "id": "g-ch-19-c2",
+      "chapter": 19,
+      "index": 2,
+      "text": "Follow the fracture to the fission point",
+      "nextChapter": 21,
+      "unifiedChoice": null,
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "note": "Outside the ch1-5 prototype; full scope only."
     }
   ],
   "graphEndings": [
@@ -2463,6 +2498,20 @@
       "prototypeOnly": true,
       "prototypeScene": null,
       "manuscriptEntry": "manuscript-ch-20",
+      "note": "Full-scope terminal; not reachable in the ch1-5 prototype."
+    },
+    {
+      "number": 21,
+      "chapter": 21,
+      "title": "The Fission Point",
+      "titleSource": "expansion chapter",
+      "terminal": true,
+      "codeBeat": "chapter21_fission_point",
+      "vote": null,
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "prototypeScene": null,
+      "manuscriptEntry": "manuscript-ch-21",
       "note": "Full-scope terminal; not reachable in the ch1-5 prototype."
     }
   ],
@@ -2692,6 +2741,19 @@
       "type": "code_snippet",
       "title": null,
       "description": "Audit a ledger for missing and duplicate sequence numbers",
+      "scope": "full-only",
+      "prototypeOnly": true,
+      "scene": null,
+      "challengeScene": null
+    },
+    {
+      "id": "chapter21_fission_point",
+      "lessonId": "walkthrough-chapter-21-quantum-mimic-key",
+      "chapter": 21,
+      "language": "javascript",
+      "type": "code_snippet",
+      "title": null,
+      "description": "Generate a reproducible quantum-mimic key and verify the hybrid PQC layer against it",
       "scope": "full-only",
       "prototypeOnly": true,
       "scene": null,
@@ -4021,6 +4083,13 @@
       "kind": "graph-choice",
       "choiceId": "g-ch-19-c1",
       "scope": "full-only"
+    },
+    {
+      "from": "graph-ch-19",
+      "to": "graph-ch-21",
+      "kind": "graph-choice",
+      "choiceId": "g-ch-19-c2",
+      "scope": "full-only"
     }
   ],
   "orphans": {
@@ -4173,6 +4242,11 @@
       "reason": "Outside the ch1-5 prototype; full scope only."
     },
     {
+      "kind": "graph-choice",
+      "id": "g-ch-19-c2",
+      "reason": "Outside the ch1-5 prototype; full scope only."
+    },
+    {
       "kind": "graph-ending",
       "id": "ending-14",
       "reason": "Full-scope terminal; not reachable in the ch1-5 prototype."
@@ -4180,6 +4254,11 @@
     {
       "kind": "graph-ending",
       "id": "ending-20",
+      "reason": "Full-scope terminal; not reachable in the ch1-5 prototype."
+    },
+    {
+      "kind": "graph-ending",
+      "id": "ending-21",
       "reason": "Full-scope terminal; not reachable in the ch1-5 prototype."
     },
     {
@@ -4250,6 +4329,11 @@
     {
       "kind": "code-beat",
       "id": "beat-chapter20_gap_audit",
+      "reason": "Full-scope code beat; not in the prototype."
+    },
+    {
+      "kind": "code-beat",
+      "id": "beat-chapter21_fission_point",
       "reason": "Full-scope code beat; not in the prototype."
     },
     {
@@ -4567,7 +4651,7 @@
       "manuscript": "ed0fbd5c8dde6f0a09c7aa5a47b7bddc7a184909030480f6976c868fa4974098",
       "vnManifest": "87faed5afae74a945ad8d9ecd5f0de2eb126365f1c674cc9f801d5f7b36522f3",
       "narrativeData": "89862239669f9191a4938eb673e45f581648f5a82080cab826fe0cfdab93529a",
-      "expansionsPackage": "411f67ecff92bb41da199eb05c7a01c0d520d0f3ae480f17594645007c543cb7",
+      "expansionsPackage": "ccaa34758b9b337594a303ba2984a49b3795f9c5c4e797c7f35f3cc93f738990",
       "artManifest": "8c168ea40d9b63c67db3bf63de814c5dbcafb66975c81608ae0cfa1ea4922375"
     }
   },
@@ -4575,15 +4659,15 @@
     "manuscriptEntries": 40,
     "manuscriptInPrototype": 6,
     "manuscriptFullOnly": 34,
-    "graphChapters": 20,
-    "graphChoices": 34,
+    "graphChapters": 21,
+    "graphChoices": 35,
     "graphChoicesPrototype": 9,
-    "graphChoicesFullOnly": 25,
-    "graphEndings": 4,
+    "graphChoicesFullOnly": 26,
+    "graphEndings": 5,
     "graphEndingsPrototype": 2,
-    "graphCodeBeats": 14,
+    "graphCodeBeats": 15,
     "graphCodeBeatsPrototype": 1,
-    "graphCodeBeatsFullOnly": 13,
+    "graphCodeBeatsFullOnly": 14,
     "votes": 2,
     "votesPrototype": 1,
     "vnScenes": 14,
@@ -4593,22 +4677,22 @@
     "handoffChoices": 1,
     "prototypeOnlyScenes": 1,
     "prototypeOnlyChoices": 2,
-    "edges": 62,
-    "prototypeOnlyMarkers": 78
+    "edges": 63,
+    "prototypeOnlyMarkers": 81
   },
   "fullScope": {
     "manifest": "manifest.full.json",
-    "manifestSha256": "d61a9d2218bcff8dbd21a6869a9b5f9882ce5a3a1d56bc749c1a906453160e8f",
-    "unifiedDigest": "3388f71f226df3c038efe4db113a05f638c63fc990d4e9c433e08427865d7ff4",
-    "entries": 63,
-    "chapters": 54,
+    "manifestSha256": "23bd1b4d10963bdd81b813e16a4c134d4e543532f3caff82ca4037934ff20969",
+    "unifiedDigest": "708c841ec478978aa1c8d94cd8da818177b30b42fd2d3c65d72428540b8c0830",
+    "entries": 64,
+    "chapters": 55,
     "manuscriptEntries": 34,
-    "graphEntries": 14,
-    "endings": 4,
+    "graphEntries": 15,
+    "endings": 5,
     "votes": 2,
-    "codeBeats": 14,
-    "choices": 89,
+    "codeBeats": 15,
+    "choices": 90,
     "fullOnlyMarkers": 0,
-    "note": "The full manifest includes all 40 manuscript entries and all 20 graph chapters; manifest.json remains the ch1-5 prototype slice."
+    "note": "The full manifest includes all 40 manuscript entries and all 21 graph chapters; manifest.json remains the ch1-5 prototype slice."
   }
 }
