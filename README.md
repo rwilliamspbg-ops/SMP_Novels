@@ -27,7 +27,7 @@ The explainer walks through the real `/novel/` app: the title and help, Read mod
 - Static frontend (vanilla JS, no build) and `THE_COGNOSCENT_ECHO.pdf` served by the API.
 - Unified `/novel/` full scope: one app/renderer/content adapter with the full 40-chapter novel path (ch6–38/epilogue) plus Simulation ch7–20, 89 choices, endings 4/5/14/20, FramePool, G-2029-047/051 votes, journal/codex/map, save/export/import, audio off by default, and a 31-asset procedural art set (13 backgrounds, 16 portraits, 2 fallbacks). It runs from real content/assets on a static server; `npm run test:novel:all` passes the 346-check content validator, 710-check asset validator, 24 unit tests (novel, read, sync), and both the prototype and full 40/20 Playwright E2Es (including portrait/text visibility, 1440×900, 360×640, reduced motion, keyboard, and axe 0). The backend-backed sync E2E (`npm run test:novel:sync:e2e`, needs the test database) covers server-only adopt, local push, and server load.
 - Sandbox (Phase 1): chapter 1 is a live FramePool lesson (Go reference, JavaScript practice editor, Run/Reset/Check, and Elias explain/hint/review/fix), and chapters 7-9 and 11-20 carry chapter-linked JavaScript lessons (null-sink triage, frozen loops and quorums, evidence ledgers, pattern checks, frame sequences, quorum reconciliation, ring drains, correction windows, voter registration, backpressure, hash chains, gap audits). The top-level Sandbox tab also has four free practice labs and a blank lab. Code runs in a Web Worker with a 2.5s hard timeout; the backend never executes user code. AI assist is optional, authenticated, and rate-limited.
-- `npm test`: 68 non-integration tests pass across 7 suites (5 content-contract, 9 demo-seed, 6 error-handling, 8 expansion/schema, 6 manuscript normalization/manifest, 7 narrative-loader/feature-flag, 27 sandbox catalog/assist/budget/abort/rate-limit). `npm test` also runs 5 core-loop integration tests that read `backend/.env.test` and need a reachable PostgreSQL; that file is absent here, so those 5 were not run.
+- `npm test`: 82 non-integration tests pass across the unit suites. `npm test` also runs 5 core-loop integration tests (87 total) when `backend/.env.test` points at a reachable PostgreSQL; `npm run test:db:setup` creates/validates that file.
 - Playwright E2E against the default 20-chapter app: register → 1 → 2 (vote panel) → 4 (terminal) → reload still shows chapter 4 → 40-chapter manuscript picker → manifest/body hash checks → train/generate/restart → PDF and anonymous admin checks. A second journey covers the long path `1 → 3 → 7 → 8 → 9 → 10 → 11 → 12 → 13 → 14` (new ending) and the `6 → 8` Mirror Layer insertion, plus the `13 → 15` ending. Loading/retry/error states and mobile/accessibility checks are covered by `npm run test:e2e:ux`.
 - Standalone SMIP demo console (`frontend/smip-demo`): start/skip/replay, captions, speech synthesis, scene transitions, and a mobile layout; linked from the reader UI.
 - `npm run test:smip-demo` checks the SMIP console polish at 360x640/667x375: secondary-text contrast/min size, 44px targets, keyboard focus, reduced motion, and asset failure/retry.
@@ -67,13 +67,23 @@ npm start          # http://localhost:3001
 
 The app reads `backend/.env` via dotenv. The Compose service name (`postgres`) and port 5432 apply inside the container; for local dev use your Postgres host/port.
 
-For tests, create a separate database and point `backend/.env.test` at it:
+For tests, use the bootstrap; it writes the gitignored `backend/.env.test` and verifies the connection:
+
+```bash
+cd backend
+npm run test:db:setup        # local defaults: /var/run/postgresql, current user, interactive_novel_test, peer auth
+npm run test:integration     # 5 core-loop tests
+npm test                     # full 87 when .env.test is present
+```
+
+Override with `TEST_DB_HOST/PORT/NAME/USER/PASSWORD` (or `PGHOST`/`PGPORT`/`PGUSER`/`PGPASSWORD`); use `--force` to rewrite `.env.test` and `--check` to validate it. CI supplies `DB_*` service credentials and does not need this script.
+
+Manual fallback:
 
 ```bash
 createdb interactive_novel_test
 cp .env.example backend/.env.test
 # set DB_NAME=interactive_novel_test and your host/port
-npm test           # from backend; 87 tests across 10 suites (including 5 expansion tests; full suite not rerun in this pass)
 ```
 
 `backend/.env.test` is gitignored. The test truncates the story/progress/governance tables at startup.
@@ -225,7 +235,7 @@ Chapter 1 is a live lesson, not a display-only snippet: the interactive zone sho
 ## Tests and verification
 
 ```bash
-cd backend && npm test          # 68 non-integration tests (+5 core-loop with PostgreSQL)
+cd backend && npm run test:db:setup && npm test   # 82 non-integration + 5 core-loop (87 total)
 cd .. && npm run test:e2e       # baseline app on :3001 + Playwright Chromium
 BASE_URL=http://127.0.0.1:3101 npm run test:e2e:expansions
 ```
